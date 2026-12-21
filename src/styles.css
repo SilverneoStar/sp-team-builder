@@ -2682,3 +2682,12 @@ table.stats td .bar {
 .shared__gear dd {
   margin: 0;
 }
+/* Small portraits sit next to their tag icons already: no badges over the face. */
+.mate .portrait__badges,
+.preset__faces .portrait__badges,
+.tl__banner .portrait__badges,
+.mode__faces .portrait__badges,
+.own .portrait__badges,
+.compare__col .portrait__badges {
+  display: none;
+}
