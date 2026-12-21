@@ -482,12 +482,11 @@ function MyBuild({ c }) {
 function CaseFile({ c, mine }) {
   const st = stampFor(c);
   const rows = [
-    ['Title', c.title],
-    ['Group', c.group],
     ['Attribute', c.attribute, c.attribute && art.attribute(c.attribute), 'round'],
     ['Style', c.role.label, c.role.label && art.combatStyle(c.role.label), 'tile'],
     ['Identity', c.identity, c.identity && art.identity(c.identity), 'round'],
     ['Rating', c.rarity ? '★'.repeat(c.rarity) : 'Pending'],
+    ['Group', c.group],
   ];
   return (
     <section className={`casefile casefile--r${c.rarity ?? 0}${c.isDetective ? ' casefile--det' : ''}`} aria-label={`${c.name}'s file`}>
@@ -504,14 +503,17 @@ function CaseFile({ c, mine }) {
           <span className={`stamp stamp--ghost ${st.cls}`} aria-hidden="true">
             {st.text}
           </span>
-          <p className="casefile__kicker">Subject</p>
-          <h1 className="casefile__name">{c.name}</h1>
-          {c.profile?.epithet && <p className="casefile__epithet">“{c.profile.epithet}”</p>}
+          <div className="casefile__head">
+            <p className="casefile__kicker">Subject</p>
+            <h1 className="casefile__name">{c.name}</h1>
+            {c.title && <p className="casefile__title">{c.title}</p>}
+            {c.profile?.epithet && <p className="casefile__epithet">“{c.profile.epithet}”</p>}
+          </div>
           <dl className="casefile__fields">
             {rows
               .filter(([, v]) => v)
               .map(([k, v, icon, shape]) => (
-                <div key={k}>
+                <div key={k} className={k === 'Group' ? 'casefile__wide' : undefined}>
                   <dt>{k}</dt>
                   <dd className={k === 'Rating' ? `casefile__stars casefile__stars--${c.rarity}` : ''}>
                     {icon && <img src={icon} alt="" className={`casefile__icon casefile__icon--${shape}`} />}

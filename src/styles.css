@@ -2922,3 +2922,62 @@ table.stats td .bar {
 .casefile__paper {
   overflow: hidden;
 }
+/* Phones: photo and name side by side, the typed lines across the full sheet
+   below in two columns, so no blank paper is left under the photo. */
+@media (max-width: 700px) {
+  .casefile__paper {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    grid-template-areas:
+      'photo head'
+      'fields fields'
+      'note note';
+    gap: 10px 12px;
+  }
+  .casefile__photo {
+    grid-area: photo;
+  }
+  .casefile__record {
+    display: contents;
+  }
+  .casefile__head {
+    grid-area: head;
+    align-self: center;
+  }
+  .casefile__fields {
+    grid-area: fields;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 14px;
+    margin: 0;
+  }
+  .casefile__fields > div {
+    display: block;
+    min-width: 0;
+  }
+  .casefile__fields dt {
+    padding-top: 2px;
+  }
+  .casefile__note {
+    grid-area: note;
+    margin: 0;
+  }
+  .casefile__record .stamp {
+    top: auto;
+    bottom: 14px;
+    right: 8px;
+  }
+}
+.casefile__title {
+  margin: 0 0 4px;
+  font: 700 13px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a5f14;
+}
+@media (max-width: 700px) {
+  .casefile__fields > .casefile__wide {
+    grid-column: 1 / -1;
+  }
+  .casefile__name {
+    font-size: clamp(22px, 7vw, 32px);
+  }
+}
