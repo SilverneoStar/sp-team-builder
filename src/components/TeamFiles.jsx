@@ -236,8 +236,8 @@ export default function TeamFiles() {
             })}
           </div>
           <p className="muted small autonote">
-            Auto picks suggest gear from each character's Attribute, combat style and Identity (weapons always match the Identity, so their
-            skill works). They are a starting point, not a best-in-slot guide.
+            Auto picks use the gear community build guides recommend for each character (weapons always match the Identity, so their skill
+            works). Team boosts are still picked from tags.
           </p>
         </section>
 

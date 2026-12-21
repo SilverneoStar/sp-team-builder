@@ -7,7 +7,8 @@ import { navigate } from '../lib/route.js';
 import { Portrait, TagIcons } from './Tags.jsx';
 import { Filters, useFilters } from './Filters.jsx';
 import { Dossier } from './Dossier.jsx';
-import { autoGear } from '../lib/autoPick.js';
+import { autoGear, isGuidePick } from '../lib/autoPick.js';
+import { RECOMMENDED, RECOMMENDED_SOURCES } from '../data/recommended.js';
 import { teammatesFor } from '../lib/synergy.js';
 import { PRESETS, PRESET_SOURCES, presetsWith } from '../data/presets.js';
 import { openPreset } from '../lib/teamActions.js';
@@ -258,29 +259,36 @@ function Stats({ c }) {
 
 function Gear({ c }) {
   const g = autoGear(c);
+  const alt = RECOMMENDED[c.id]?.alt ?? {};
+  const guide = isGuidePick(c);
   const weapons = MOTIVES.filter((m) => m.identity === c.identity).sort((a, b) => (b.rarity ?? 0) - (a.rarity ?? 0));
   const rows = [
-    ['Weapon', 'Motive', MOTIVE_BY_ID[g.motive], (x) => x.effectSummary],
-    ['Gear Set', 'Implement', IMPLEMENT_BY_ID[g.impl], (x) => x.bonus4pc],
-    ['Bonus Gear', 'Epiphany', EPIPHANY_BY_ID[g.epi], (x) => x.effectSummary],
+    ['Weapon', 'Motive', MOTIVE_BY_ID[g.motive], (x) => x.effectSummary, (alt.motive ?? []).map((id) => MOTIVE_BY_ID[id]?.name)],
+    ['Gear Set', 'Implement', IMPLEMENT_BY_ID[g.impl], (x) => x.bonus4pc, (alt.impl ?? []).map((id) => IMPLEMENT_BY_ID[id]?.name)],
+    ['Bonus Gear', 'Epiphany', EPIPHANY_BY_ID[g.epi], (x) => x.effectSummary, (alt.epi ?? []).map((id) => EPIPHANY_BY_ID[id]?.name)],
   ];
   return (
     <section className="ctab__body">
       <h2 className="rule">
-        Suggested gear <small>auto-picked from tags</small>
+        {guide ? 'Recommended gear' : 'Suggested gear'} <small>{guide ? 'from community build guides' : 'guessed from tags until guides cover this character'}</small>
       </h2>
       <div className="gearpicks">
-        {rows.map(([label, game, x, text]) => (
+        {rows.map(([label, game, x, text, alts]) => (
           <article key={label} className="gearpick">
             <p className="eyebrow">
               {label} <span>{game}</span>
             </p>
             <h3>{x?.name ?? 'No pick'}</h3>
             {x && <p className="small">{text(x)}</p>}
+            {alts.length > 0 && <p className="tiny muted">Also suggested: {alts.join(', ')}</p>}
           </article>
         ))}
       </div>
-      <p className="muted small">A starting point from the character's Attribute, style and Identity, not a best-in-slot guide.</p>
+      <p className="muted small">
+        {guide
+          ? `Picks shared by community guides (${RECOMMENDED_SOURCES.join(', ')}); they change as players test more.`
+          : "A starting point from the character's Attribute, style and Identity, not a best-in-slot guide."}
+      </p>
       <h2 className="rule">
         {c.identity} weapons <small>their skill works on {c.name}</small>
       </h2>
@@ -477,7 +485,7 @@ function MyBuild({ c }) {
 
       <div className="mybuild__actions">
         <button className="btn" onClick={() => set(autoGear(c))}>
-          Fill gear with the auto pick
+          Fill gear with the recommended picks
         </button>
         {saved && (
           <button className="btn btn--ghost" onClick={() => window.confirm(`Clear your ${c.name} build?`) && clearBuild(c.id)}>

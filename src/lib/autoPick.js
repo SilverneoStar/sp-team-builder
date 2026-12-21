@@ -3,7 +3,8 @@
 // Each item's effect text is scored for its Attribute, combat role and
 // Skill/Resonance lean; weapons must share the character's Identity so their
 // skill works. These are suggestions to start from, not best-in-slot claims.
-import { ATTRIBUTES, CATALYSTS, EPIPHANIES, IMPLEMENTS, MOTIVES, REACTOR } from '../data/game.js';
+import { ATTRIBUTES, CATALYSTS, EPIPHANIES, IMPLEMENTS, MOTIVES, MOTIVE_BY_ID, REACTOR } from '../data/game.js';
+import { RECOMMENDED } from '../data/recommended.js';
 
 const ATTR_NAMES = ATTRIBUTES.map((a) => a.name);
 
@@ -40,8 +41,14 @@ function score(text, c) {
 
 const best = (items, rank) => items.map((it) => [rank(it), it]).sort((a, b) => b[0] - a[0])[0]?.[1];
 
+/** True when the pick comes from the build guides rather than a tag-based guess. */
+export const isGuidePick = (c) => !!RECOMMENDED[c?.id];
+
 export function autoGear(c) {
   if (!c?.identity) return {};
+  // Guide picks first; a weapon is only kept if its Identity matches.
+  const rec = RECOMMENDED[c.id];
+  if (rec && MOTIVE_BY_ID[rec.motive]?.identity === c.identity) return { motive: rec.motive, impl: rec.impl, epi: rec.epi };
   const motive = best(
     MOTIVES.filter((m) => m.identity === c.identity),
     (m) => score(m.effectSummary, c) + (m.rarity ?? 3) * 2.5,

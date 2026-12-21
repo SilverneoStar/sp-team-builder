@@ -14,6 +14,10 @@ Some details are still unconfirmed and are marked as such in the data, for examp
 
 No game files are extracted, decompiled or redistributed.
 
+Every source, and the files that use it, is listed in [SOURCES.md](SOURCES.md), so information from any one source can be changed or removed on request.
+
+Recommended gear (`src/data/recommended.js`) and ready-made teams (`src/data/presets.js`) are community picks: only the names of characters, Motives, Implements and Epiphanies are used, not the guides' write-ups.
+
 ## Artwork
 
 | Content | Source | Terms |
@@ -28,7 +32,13 @@ Official artwork is used only for this free, non-commercial fan project, within 
 
 - [React](https://react.dev): MIT License
 - [Vite](https://vitejs.dev): MIT License
-- Fonts via [Google Fonts](https://fonts.google.com): Cinzel, Cormorant Garamond, Courier Prime and Inter, under the SIL Open Font License 1.1
+- Fonts via [Google Fonts](https://fonts.google.com): Cinzel, Cormorant Garamond, Courier Prime, Special Elite and Inter, under the SIL Open Font License 1.1
+- QR Code encoder by Kazuhiko Arase (MIT License), from qrcode-terminal (Apache License 2.0), bundled in `src/lib/vendor/qrcode.js`: draws the QR code on exported team images
+- [jsQR](https://github.com/cozmo/jsQR) (Apache License 2.0): reads QR codes from uploaded images when the browser has no built-in reader; loaded from cdn.jsdelivr.net only when needed
+
+## Reading codes from images
+
+Team images saved from the site carry their team code inside the PNG file and in a QR code (`SP:` + the code). "Read an exported image" reads the file's note first, then the QR code, on the device: pictures aren't uploaded or saved.
 
 ## Contact
 

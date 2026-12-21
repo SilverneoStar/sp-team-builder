@@ -9,6 +9,11 @@ import { BonusGearPage, GearSetsPage, TeamBoostsPage, WeaponsPage } from './comp
 import GlossaryPage from './components/GlossaryPage.jsx';
 import ResetClock from './components/ResetClock.jsx';
 import SharedTeam from './components/SharedTeam.jsx';
+import ToolsPage from './components/ToolsPage.jsx';
+import MyCharacters from './components/MyCharacters.jsx';
+import NewsPage from './components/NewsPage.jsx';
+import EndgamePage from './components/EndgamePage.jsx';
+import ThemeToggle from './components/ThemeToggle.jsx';
 
 const PAGES = {
   'team-files': TeamFiles,
@@ -20,6 +25,10 @@ const PAGES = {
   glossary: GlossaryPage,
   'reset-clock': ResetClock,
   share: SharedTeam,
+  tools: ToolsPage,
+  'my-characters': MyCharacters,
+  news: NewsPage,
+  endgame: EndgamePage,
 };
 
 export default function App() {
@@ -40,6 +49,7 @@ export default function App() {
               <p className="brand__sub">Team builder · fan-made</p>
             </div>
           </div>
+          <ThemeToggle />
           <nav className="tabs" aria-label="Pages">
             {VIEWS.filter((v) => !v.hidden).map((v) => (
               <a key={v.id} href={`#/${v.id}`} className={`tab ${v.id === view ? 'tab--on' : ''}`} aria-current={v.id === view ? 'page' : undefined}>

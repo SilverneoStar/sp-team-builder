@@ -24,10 +24,10 @@ export function reviewBuild(c, b) {
 
   const auto = autoGear(c);
   if (!b.impl) add('warn', 'No Gear Set picked.');
-  else if (b.impl !== auto.impl) add('tip', `${IMPLEMENT_BY_ID[b.impl]?.name} is fine if it suits your team; the auto pick is ${IMPLEMENT_BY_ID[auto.impl]?.name}.`);
-  else add('ok', `${IMPLEMENT_BY_ID[b.impl]?.name} matches the auto pick.`);
+  else if (b.impl !== auto.impl) add('tip', `${IMPLEMENT_BY_ID[b.impl]?.name} is fine if it suits your team; guides suggest ${IMPLEMENT_BY_ID[auto.impl]?.name}.`);
+  else add('ok', `${IMPLEMENT_BY_ID[b.impl]?.name} is the guides' pick.`);
   if (!b.epi) add('warn', 'No Bonus Gear picked.');
-  else if (b.epi !== auto.epi) add('tip', `Bonus Gear: ${EPIPHANY_BY_ID[b.epi]?.name}; the auto pick is ${EPIPHANY_BY_ID[auto.epi]?.name}.`);
+  else if (b.epi !== auto.epi) add('tip', `Bonus Gear: ${EPIPHANY_BY_ID[b.epi]?.name}; guides suggest ${EPIPHANY_BY_ID[auto.epi]?.name}.`);
 
   // Method levels: damage dealers want their damage Methods first.
   const ms = b.methods ?? {};

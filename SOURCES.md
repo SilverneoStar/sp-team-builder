@@ -1,0 +1,50 @@
+# Sources
+
+Every outside source this site's information comes from, and exactly which files use it, so anything taken from one source can be found and changed or removed if that source asks. Game data is factual information; texts are short summaries written for this site, not copied wording.
+
+**Rule for changes:** whenever information from a new source is added, list the source here in the same commit, with the files it went into. To remove a source's information, change or delete the entries in the files listed under it.
+
+Collected December 2026 for game version 1.0.
+
+## Official (Elementa / Silver Studio)
+
+| Source | What it gave | Files |
+| --- | --- | --- |
+| Silver Palace (the game itself: in-game screens and text) | Resonance Effect texts, Partner (team) presets, Methods screens, reset times, menu paths | `src/data/attributes.json`, `src/data/activities.json`, `src/data/characters.json` |
+| Official Version Calendar images | Versions, banners and events with start dates | `src/data/calendar.json`, What's New page (`src/components/NewsPage.jsx`), Worth pulling (`src/components/MyCharacters.jsx`) |
+| Official "Combat Styles and Damage Types" chart | The 11 combat styles and their icons | `src/data/roles.json`, `public/icons/combat-*.svg` |
+| Official character art, posters, title pages and profile cards | Portraits, groups, titles, taglines, likes and dislikes | `public/characters/`, `src/data/characters.json` (`title`, `group`, `profile`) |
+| Official in-game icons | Attribute and Identity icons (redrawn as vectors) | `public/icons/attribute-*.svg`, `public/icons/identity-*.svg` |
+| The 13 teams the game suggests on its Partners screen (as listed by allthings.how, below) | Ready-made teams marked "Suggested by the game" | `src/data/presets.js` |
+
+## Community sites
+
+| Source | What it gave | Files |
+| --- | --- | --- |
+| [silverpalacegame.wiki](https://silverpalacegame.wiki) | Level 1 and 80 base stats; combat style check | `src/data/characters.json` (`baseStats`) |
+| [silverpalacebuild.com](https://www.silverpalacebuild.com) | Combat styles, gear rules, Epiphany Addendums, progression, game modes; recommended Implements and Epiphanies per character | `src/data/characters.json`, `src/data/epiphanies.json` (`_meta`), `src/data/progression.json`, `src/data/activities.json`, `src/data/recommended.js` |
+| [stashgg.com](https://stashgg.com/silver-palace/builds/) | Recommended Motive, Implement and Epiphany per character | `src/data/recommended.js` |
+| [silverpalace.guide](https://silverpalace.guide/guides/builds) | Recommended Motive, Implement and Epiphany per character (alternatives) | `src/data/recommended.js` |
+| [Icy Veins](https://www.icy-veins.com/silver-palace/) | Methods and Psyche nodes per character; Motive, Implement, Epiphany and Catalyst databases; Catalyst Reactor Power rules; combat terms; banner pity rules | `src/data/characters.json` (`methods`, `psyche`), `src/data/motives.json`, `src/data/implements.json`, `src/data/epiphanies.json`, `src/data/catalysts.json`, `src/data/combat.json`, `src/lib/gacha.js` |
+| [allthings.how](https://allthings.how) | Character list with rarity, Attribute and role; the 13 suggested teams; Recreational Pursuits and Equestrian Skills; 31 Challenger's Lockboxes; banner pity and 50/50 rules | `src/data/characters.json`, `src/data/presets.js`, `src/data/activities.json`, `src/data/lockboxes.json`, `src/lib/gacha.js` |
+| [rosenberryrooms.com](https://www.rosenberryrooms.com) | Resonance Effects for all 7 Attributes; Vitality cap; extra lockboxes | `src/data/attributes.json`, `src/data/activities.json`, `src/data/lockboxes.json` |
+| [beatcopgame.com](https://beatcopgame.com) | Combat terms; community teams (Alf, Rex with Grimm, Detective with Tinsley) | `src/data/combat.json`, `src/data/presets.js` (source `guide`) |
+| [dtgre.com](https://www.dtgre.com) | Catalyst Reactor Power rules | `src/data/catalysts.json` (`_meta.reactor`) |
+| [gmtreks.com](https://gmtreks.com/silver-palace/) | Identity rule for Motives; banner rules (featured split, carry-over) | `src/data/motives.json` (`_meta`), `src/lib/gacha.js` |
+| [oslink.io](https://www.oslink.io) | Identity rule for Motives | `src/data/motives.json` (`_meta`) |
+| [Dot Esports](https://dotesports.com/silver-palace/guides/silver-palace-gacha-explained) | Banner base and overall 5-star rates, 100-pull guarantee | `src/lib/gacha.js` |
+| [NerdsChalk](https://nerdschalk.com/pull-rates-limited-standard-banners-silver-palace/) | Banner base and overall 5-star rates | `src/lib/gacha.js` |
+| [dotgg.gg](https://dotgg.gg/silver-palace/) | Limited Motive banner rates (0.4% featured, 80-pull guarantee) | `src/lib/gacha.js` |
+| [Of Zen and Computing](https://www.ofzenandcomputing.com/silver-palace-banner-schedule/) | Reactor Crystals per pull (16,000 for 100 pulls) | `src/lib/gacha.js` (`CRYSTALS_PER_PULL`) |
+| [Prydwen](https://www.prydwen.gg/silver-palace/guides/character-progression-guide) | Methods level cap of 10 (cross-check of silverpalacebuild.com) | `src/data/characters.json` (`skillLevelCap`), `src/data/progression.json` |
+| [tooltip.gg](https://tooltip.gg) | Identities by character, used only to check the data (image kept privately as a reference, not published) | `src/data/characters.json` (`identity`, checked) |
+
+The Epiphany checker's line weights, the synergy score, build review targets and the "Worth pulling" verdicts are this site's own rules of thumb, not taken from a source.
+
+## Software and services
+
+See [NOTICE.md](NOTICE.md#third-party-software): React, Vite, Google Fonts, the QR Code encoder by Kazuhiko Arase (bundled in `src/lib/vendor/qrcode.js`) and jsQR (loaded from cdn.jsdelivr.net only when reading a QR code).
+
+## Removal requests
+
+Rights holders can ask for any of the information above to be changed or removed by [opening an issue](https://github.com/SilverneoStar/sp-team-builder/issues); it will be removed from the files listed under that source.
