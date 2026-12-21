@@ -15,7 +15,7 @@ Collected December 2026 for game version 1.0.
 | Official "Combat Styles and Damage Types" chart | The 11 combat styles and their icons | `src/data/roles.json`, `public/icons/combat-*.svg` |
 | Official character art, posters, title pages and profile cards (Bunsen's portrait is cut from her official title poster, shared by the project owner) | Portraits, groups, titles, taglines, likes and dislikes | `public/characters/`, `src/data/characters.json` (`title`, `group`, `profile`) |
 | Official in-game icons | Attribute and Identity icons (redrawn as vectors) | `public/icons/attribute-*.svg`, `public/icons/identity-*.svg` |
-| Official Motive card art, as shown on [Game8](https://game8.co/games/Silver-Palace)'s Motive pages (pictures shared by the project owner; names confirmed with Game8's Motive list thumbnails, which are not published here) | Card art for Motives (26 so far) | `public/motives/`, `src/data/motiveArt.js` |
+| Official Motive card art, as shown on [Game8](https://game8.co/games/Silver-Palace)'s Motive pages (pictures shared by the project owner; names confirmed with Game8's Motive list thumbnails, which are not published here) | Card art for Motives (27 so far; The Bloodbath Mystery had no frame, so the same silver card frame was added) | `public/motives/`, `src/data/motiveArt.js` |
 | The 13 teams the game suggests on its Partners screen (as listed by allthings.how, below) | Ready-made teams marked "Suggested by the game" | `src/data/presets.js` |
 
 ## Community sites
