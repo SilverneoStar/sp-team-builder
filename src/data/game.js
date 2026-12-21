@@ -13,6 +13,8 @@ import activitiesJson from './activities.json';
 
 const list = (j, key) => (Array.isArray(j) ? j : j[key]);
 const base = import.meta.env.BASE_URL;
+// eslint-disable-next-line no-undef
+const v = `?v=${__ASSET_VERSION__}`;
 
 // Upcoming characters may not have every tag yet; give them safe blanks.
 export const CHARACTERS = list(charactersJson, 'characters').map((c) => ({
@@ -43,7 +45,7 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 /** Paths of the art in public/ (vector icons and full-resolution portraits). */
 export const art = {
-  portrait: (id) => `${base}characters/${id}.jpg`,
+  portrait: (id) => `${base}characters/${id}.jpg${v}`,
   attribute: (name) => `${base}icons/attribute-${slug(name)}.svg`,
   identity: (name) => `${base}icons/identity-${slug(name)}.svg`,
   combatStyle: (label) => `${base}icons/combat-${slug(label)}.svg`,
