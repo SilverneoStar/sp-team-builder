@@ -11,7 +11,7 @@ const CAL = calendarJson.calendar;
 const at = (date) => `${date}T04:00:00+08:00`;
 
 export const SITE_UPDATES = [
-  { date: '2026-12-21', items: ['Character pages split into tabs: Overview, Methods, Psyche, Stats, Gear, Teammates, Teams and My build.', 'Recommended gear for every character from community build guides.', 'Ready-made teams (13 from the game, 3 from guides) and a synergy score on Team Files.', 'Share links and codes; exported images carry a QR code you can read back in.', 'Tools: pull calculator and simulator, compare, Epiphany checker.', 'My Characters with "Worth pulling", What’s New, Endgame and a light theme.'] },
+  { date: '2026-12-21', items: ['Character pages split into tabs: Overview, Methods, Psyche, Stats, Gear, Teammates, Teams and My build.', 'Recommended gear for every character from community build guides.', 'Ready-made teams (13 from the game, 3 from guides) and a synergy score on Team Files.', 'Share links and codes; exported images carry a QR code you can read back in.', 'Tools: pull calculator and simulator, compare, Epiphany checker.', 'My Characters with "Worth pulling", What’s New, Endgame and a light theme.', 'Character pages open as case files.', 'Gear pages: filters and sorting by grade, level, stats and guide picks; weapon stats at any level.', 'Light theme in silver and purple.'] },
   { date: '2026-12-20', items: ['Export Team Files as case-board images.', 'Auto-pick gear and team boosts.'] },
   { date: '2026-12-19', items: ['Site opens: Team Files, Character Files, gear pages, Glossary and Reset Clock.'] },
 ];
