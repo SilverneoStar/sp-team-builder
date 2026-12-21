@@ -1306,3 +1306,280 @@ body::after {
     transition: none;
   }
 }
+
+/* ---- Case-file cards: characters as typed paper records (S.T.A.T.S.
+   personnel and suspect files) with the photo clipped on and a rubber stamp. */
+.dossier,
+.slot {
+  --paper: #ede5d2;
+  --ink-type: #2a241c;
+  --ink-soft: #6e5a3c;
+  position: relative;
+  color: var(--ink-type);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.55), transparent 45%),
+    radial-gradient(circle at 90% 95%, rgba(140, 105, 50, 0.18), transparent 50%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.018) 0 1px, transparent 1px 3px),
+    var(--paper);
+  box-shadow:
+    0 1px 0 #fff8 inset,
+    0 8px 18px rgba(0, 0, 0, 0.45);
+  font-family: var(--font-mono);
+}
+.rcard,
+.pick {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  box-shadow: none;
+}
+.rcard:hover,
+.pick:hover:not(:disabled) {
+  box-shadow: none;
+}
+.rcard:hover .dossier,
+.pick:hover:not(:disabled) .dossier {
+  box-shadow:
+    0 0 0 2px #e2c27a,
+    0 10px 24px rgba(0, 0, 0, 0.5);
+}
+.dossier {
+  padding: 0 0 12px;
+  height: 100%;
+}
+.dossier__head {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: #d8ccb0;
+  border-bottom: 1px dashed #a99878;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.dossier .portrait {
+  margin: 12px 12px 0;
+  width: calc(100% - 24px);
+}
+.dossier__fields {
+  margin: 12px 14px 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.dossier__fields > div {
+  display: contents;
+}
+.dossier__fields dt {
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 10.5px;
+  padding-top: 2px;
+}
+.dossier__fields dd {
+  margin: 0;
+  border-bottom: 1px dotted #b9a886;
+  color: var(--ink-type);
+  font-weight: 700;
+}
+.dossier__name {
+  font-family: 'Special Elite', var(--font-mono);
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.dossier__attr {
+  filter: brightness(0.62) saturate(1.4);
+}
+.dossier__stars {
+  letter-spacing: 1px;
+}
+.dossier__stars--5 {
+  color: #9a7420 !important;
+}
+.dossier__stars--4 {
+  color: #6a4a9e !important;
+}
+.dossier--mini {
+  padding-bottom: 10px;
+  text-align: center;
+}
+.dossier--mini .portrait {
+  margin: 8px 8px 0;
+  width: calc(100% - 16px);
+}
+.dossier--mini .dossier__head {
+  padding: 4px 8px;
+  font-size: 9.5px;
+}
+.dossier--mini .dossier__name {
+  margin: 8px 6px 0;
+  font-size: 13px;
+  color: var(--ink-type);
+}
+.dossier__line {
+  margin: 2px 6px 0;
+  font-size: 10px;
+  color: var(--ink-soft);
+}
+.dossier--mini .dossier__stars {
+  margin: 2px 0 0;
+  font-size: 11px;
+}
+.pick:disabled .dossier {
+  filter: grayscale(0.8) brightness(0.6);
+}
+
+/* Rubber stamps */
+.stamp {
+  position: absolute;
+  z-index: 3;
+  right: 10px;
+  top: 40%;
+  padding: 3px 8px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  font: 700 11px var(--font-title);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-9deg);
+  background: rgba(237, 229, 210, 0.55);
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.stamp--small {
+  font-size: 9px;
+  padding: 2px 5px;
+  right: 6px;
+}
+.stamp--det {
+  color: #22408a;
+}
+.stamp--poi {
+  color: #9e2a2b;
+}
+.stamp--grey {
+  color: #6a6458;
+}
+.dossier--mini .stamp {
+  top: auto;
+  bottom: 64px;
+}
+
+/* Team Files slots as subject files */
+.slot {
+  border: 0;
+}
+.slot__head {
+  border-bottom: 1px dashed #a99878;
+}
+.slot__empty {
+  margin: 10px;
+  border: 2px dashed #b9a886;
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+}
+.slot__empty span {
+  color: #9a7420;
+}
+.slot__body {
+  position: relative;
+}
+.slot__stamp {
+  top: -34px;
+  right: 14px;
+}
+.slot__title h3 a,
+.slot__title h3 {
+  font-family: 'Special Elite', var(--font-mono);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-type);
+}
+.slot .stars--5 {
+  color: #9a7420;
+}
+.slot .stars--4 {
+  color: #6a4a9e;
+}
+.slot__role {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+}
+.slot .field {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 10px;
+}
+.slot .field select {
+  border: 0;
+  border-bottom: 1px solid #a99878;
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--ink-type);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.slot .warn {
+  color: #9e2a2b;
+  text-transform: none;
+}
+.slot .btn--small {
+  border-color: #a99878;
+  color: var(--ink-type);
+  font-family: var(--font-mono);
+}
+.slot .btn--small[aria-pressed='true'] {
+  border-color: #9e2a2b;
+  background: #9e2a2b;
+  color: #fff;
+}
+.slot--on {
+  box-shadow:
+    0 0 0 2px #e2c27a,
+    0 0 22px rgba(226, 194, 122, 0.3),
+    0 8px 18px rgba(0, 0, 0, 0.45);
+}
+.slot .tags img {
+  filter: drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.5));
+}
+.roster {
+  gap: 18px;
+}
+/* stamps sit on the photo's top-right corner, clear of the centred face */
+.stamp--photo {
+  top: 12px;
+  right: 10px;
+  bottom: auto;
+  transform: rotate(8deg);
+  background: rgba(237, 229, 210, 0.78);
+  mix-blend-mode: normal;
+  opacity: 0.92;
+}
+.dossier--mini .stamp--photo {
+  top: 10px;
+  right: 8px;
+  bottom: auto;
+}
+.dossier__head span {
+  white-space: nowrap;
+}
+.dossier:not(.dossier--mini) .stamp--photo {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+}

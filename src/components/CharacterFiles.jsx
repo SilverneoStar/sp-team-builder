@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import { CHARACTER_BY_ID, CHARACTERS, METHOD_ORDER, MOTIVES, art } from '../data/game.js';
 import { navigate } from '../lib/route.js';
-import { Portrait, Stars, TagText } from './Tags.jsx';
+import { Portrait } from './Tags.jsx';
 import { Filters, useFilters } from './Filters.jsx';
+import { Dossier } from './Dossier.jsx';
 
 export default function CharacterFiles({ id }) {
   const c = id && CHARACTER_BY_ID[id];
@@ -21,13 +22,7 @@ function Roster() {
       <div className="roster">
         {list.map((c) => (
           <a key={c.id} className="rcard" href={`#/character-files/${c.id}`}>
-            <Portrait c={c} />
-            <div className="rcard__body">
-              <h3>{c.name}</h3>
-              <Stars n={c.rarity} />
-              <p className="muted small">{c.upcoming ? 'Upcoming, details may change' : c.title}</p>
-              <TagText c={c} />
-            </div>
+            <Dossier c={c} />
           </a>
         ))}
       </div>

@@ -20,6 +20,7 @@ import { load, save } from '../lib/storage.js';
 import { navigate } from '../lib/route.js';
 import { Portrait, Stars, TagIcons } from './Tags.jsx';
 import CharacterPicker from './CharacterPicker.jsx';
+import { stampFor } from './Dossier.jsx';
 
 const NUM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const emptySlot = () => ({ char: null, motive: '', impl: '', epi: '', psyche: 0, boosts: [] });
@@ -99,10 +100,17 @@ export default function TeamFiles() {
               const ok = !mot || !c || mot.identity === c.identity;
               return (
                 <article key={i} className={`slot ${file.onField === i ? 'slot--on' : ''}`}>
+                  <div className="dossier__head slot__head">
+                    <span>Subject {NUM[i]}</span>
+                    <span>{c ? (file.onField === i ? 'On field' : 'Standby') : 'Vacant'}</span>
+                  </div>
                   {c ? (
                     <button className="slot__pic" onClick={() => setPicking(i)} aria-label={`Change ${c.name}`}>
                       <Portrait c={c}>
                         <span className="portrait__num">{NUM[i]}</span>
+                        <span className={`stamp stamp--small stamp--photo ${stampFor(c).cls}`}>
+                          {stampFor(c).text === 'Person of interest' ? 'P.O.I.' : stampFor(c).text}
+                        </span>
                         {file.onField === i && <span className="portrait__stamp">On field</span>}
                       </Portrait>
                     </button>

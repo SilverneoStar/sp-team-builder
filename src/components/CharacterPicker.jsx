@@ -2,7 +2,7 @@
 // as Character Files.
 import { useEffect } from 'react';
 import { PLAYABLE } from '../data/game.js';
-import { Portrait, Stars } from './Tags.jsx';
+import { DossierMini } from './Dossier.jsx';
 import { Filters, useFilters } from './Filters.jsx';
 
 export default function CharacterPicker({ taken, current, onPick, onClose }) {
@@ -33,9 +33,7 @@ export default function CharacterPicker({ taken, current, onPick, onClose }) {
             const used = taken.includes(c.id) && c.id !== current;
             return (
               <button key={c.id} className="pick" disabled={used} onClick={() => onPick(c.id)} title={used ? 'Already in this team' : c.name}>
-                <Portrait c={c} />
-                <span className="pick__name">{c.name}</span>
-                <Stars n={c.rarity} />
+                <DossierMini c={c} />
               </button>
             );
           })}
