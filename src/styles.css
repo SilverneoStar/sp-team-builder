@@ -3520,3 +3520,85 @@ table.stats td .bar {
   background: #f3efe3;
   color: #2a2633;
 }
+
+/* ---- Light theme case files, take three: wine and burgundy against silver.
+   Silver-white paper, burgundy header strips and folder, wine labels,
+   silver pins (brass for Detectives). */
+:root[data-theme='light'] .dossier,
+:root[data-theme='light'] .slot {
+  --paper: #f7f6f5;
+  --ink-type: #2b2326;
+  --ink-soft: #7d3442;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.95), transparent 45%),
+    radial-gradient(circle at 90% 95%, rgba(125, 52, 66, 0.08), transparent 50%),
+    repeating-linear-gradient(0deg, rgba(60, 30, 36, 0.018) 0 1px, transparent 1px 3px),
+    var(--paper);
+}
+:root[data-theme='light'] .dossier__head,
+:root[data-theme='light'] .slot__head {
+  background: linear-gradient(180deg, #7a2a3a, #5e1d2a);
+  border-bottom-color: #4a1520;
+  color: #f3e6e2;
+}
+:root[data-theme='light'] .dossier__fields dd,
+:root[data-theme='light'] .casefile__fields dd {
+  border-bottom-color: #d9c3c6;
+}
+:root[data-theme='light'] .slot__empty {
+  border-color: #d9c3c6;
+  color: #7d3442;
+}
+:root[data-theme='light'] .slot .field select {
+  border-bottom-color: #cfb3b8;
+}
+:root[data-theme='light'] .slot .btn--small:not([aria-pressed='true']) {
+  border-color: #cfb3b8;
+  color: #3a2a2e;
+}
+:root[data-theme='light'] .slot .btn--small[aria-pressed='true'] {
+  background: linear-gradient(180deg, #7a2a3a, #5e1d2a);
+  border-color: #4a1520;
+  color: #fff;
+}
+:root[data-theme='light'] .casefile,
+:root[data-theme='light'] .casefile__tab {
+  background: linear-gradient(180deg, #7a2a3a, #561a26);
+}
+:root[data-theme='light'] .casefile__tab {
+  color: #f3e6e2;
+}
+:root[data-theme='light'] .casefile {
+  box-shadow: 0 14px 30px rgba(70, 20, 30, 0.25);
+}
+:root[data-theme='light'] .casefile__paper {
+  --ink-type: #2b2326;
+  --ink-soft: #7d3442;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.95), transparent 45%),
+    radial-gradient(circle at 90% 95%, rgba(125, 52, 66, 0.08), transparent 50%),
+    repeating-linear-gradient(0deg, rgba(60, 30, 36, 0.018) 0 1px, transparent 1px 3px),
+    #f7f6f5;
+}
+:root[data-theme='light'] .casefile__title,
+:root[data-theme='light'] .casefile__note {
+  color: #7d3442;
+}
+:root[data-theme='light'] .casefile__epithet {
+  color: #5e4a4e;
+}
+:root[data-theme='light'] .rcard::before,
+:root[data-theme='light'] .pick::before,
+:root[data-theme='light'] .slot::before,
+:root[data-theme='light'] .casefile__clip {
+  background: radial-gradient(circle at 34% 30%, #ffffff 0 14%, #d3d6de 40%, #8e93a5 76%, #5d6175 100%);
+}
+:root[data-theme='light'] .rcard--det::before,
+:root[data-theme='light'] .pick--det::before,
+:root[data-theme='light'] .slot--det::before,
+:root[data-theme='light'] .casefile--det .casefile__clip {
+  background: radial-gradient(circle at 34% 30%, #fff6dc 0 12%, #d8c491 38%, #a68a4e 76%, #7a6232 100%);
+}
+:root[data-theme='light'] .slot--on {
+  box-shadow: 0 0 0 2px #7a2a3a, 0 10px 24px rgba(70, 20, 30, 0.22);
+}
