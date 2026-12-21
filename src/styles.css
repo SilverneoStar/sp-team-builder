@@ -3353,3 +3353,68 @@ table.stats td .bar {
 :root[data-theme='light'] .rule::after {
   background: linear-gradient(90deg, #8c68d8, rgba(170, 176, 194, 0.6) 60%);
 }
+
+/* ---- Light theme buttons, take two: purple stays the accent (lines, meters,
+   grades), while buttons use quieter colours that contrast with it: graphite
+   for actions, champagne for export and auto picks, muted plum when switched on. */
+:root[data-theme='light'] {
+  --gold: #5a4a8a;
+  --brass: #6b5c96;
+  --gold-grad: linear-gradient(135deg, #8a7cae 0%, #6b5c96 50%, #4f4373 100%);
+}
+:root[data-theme='light'] .btn {
+  background: linear-gradient(180deg, #3d4058, #2c2e43);
+  border-color: #24263a;
+  color: #eef0f6;
+  box-shadow: 0 2px 5px rgba(30, 32, 50, 0.22);
+}
+:root[data-theme='light'] .btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #4a4d68, #35384f);
+}
+:root[data-theme='light'] .btn--export {
+  background: linear-gradient(135deg, #efe4c4, #d8c491 55%, #bfa56a);
+  border-color: #a68a4e;
+  color: #2c2540;
+}
+:root[data-theme='light'] .btn--export:hover:not(:disabled) {
+  background: linear-gradient(135deg, #f4ead0, #e0cd9d 55%, #c8ae74);
+}
+:root[data-theme='light'] .btn--auto {
+  background: linear-gradient(135deg, #faf5e6, #ece0bd 60%, #dccb98);
+  border-color: #b89c62;
+  color: #4a3a18;
+}
+:root[data-theme='light'] .fchip--on,
+:root[data-theme='light'] .pbar button.on,
+:root[data-theme='light'] .filetab[aria-selected='true'],
+:root[data-theme='light'] .btn--small[aria-pressed='true'],
+:root[data-theme='light'] .slot .btn--small[aria-pressed='true'] {
+  background: linear-gradient(180deg, #6e6194, #554877);
+  border-color: #4a3f6a;
+  color: #fff;
+}
+:root[data-theme='light'] .meter span {
+  background: linear-gradient(90deg, #4f4373, #7a6ca6, #b3a8cf);
+}
+:root[data-theme='light'] .synergy__grade {
+  border-color: #6b5c96;
+  color: #4f4373;
+}
+:root[data-theme='light'] .btn--ghost,
+:root[data-theme='light'] .btn--small:not(.btn--auto):not([aria-pressed='true']) {
+  background: linear-gradient(180deg, #ffffff, #e8eaf1);
+  border-color: #b9bed0;
+  color: #2b2840;
+  box-shadow: 0 1px 2px rgba(60, 50, 110, 0.12);
+}
+:root[data-theme='light'] .btn--ghost:hover:not(:disabled),
+:root[data-theme='light'] .btn--small:not(.btn--auto):not([aria-pressed='true']):hover {
+  background: linear-gradient(180deg, #ffffff, #dfe2eb);
+  border-color: #8a8fa6;
+}
+:root[data-theme='light'] .rcard::before,
+:root[data-theme='light'] .pick::before,
+:root[data-theme='light'] .slot::before,
+:root[data-theme='light'] .casefile__clip {
+  background: radial-gradient(circle at 34% 30%, #efeaf8 0 12%, #9d90c2 36%, #5f5384 78%, #3f3660 100%);
+}
