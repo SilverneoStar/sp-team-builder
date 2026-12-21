@@ -26,6 +26,8 @@ Recommended gear (`src/data/recommended.js`) and ready-made teams (`src/data/pre
 | Attribute, Identity and combat-style icons in `public/icons/` (redrawn as vectors from the official in-game icons) | Based on official game icons by Elementa | © Elementa; publisher's terms apply; not covered by this repository's license |
 | Cortado, the site mascot, and site icons (`public/mascot*.svg`, `public/cortado-loading*.svg`, `public/favicon.ico`, `public/icon-*.png`, `public/apple-touch-icon.png`, `src/components/Mascot.jsx`) | Original artwork by SilverneoStar (SilverStarneo-Cortado) | [CC BY-NC-ND 4.0](LICENSE-ARTWORK.md); not covered by the MIT License |
 
+Six portraits from small official images (Susan, Feys, Tinsley, Alf, Morgane, Skink) are 2× upscaled with the EDSR model in OpenCV, and the others lightly sharpened, so they stay crisp; nothing is added or changed beyond cropping, resizing and sharpening.
+
 Official artwork is used only for this free, non-commercial fan project, within the publisher's terms, and will be removed on request.
 
 ## Third-party software
