@@ -1167,3 +1167,30 @@ body {
 .portrait__badges {
   z-index: 1;
 }
+
+/* ---- Case-board backdrop: scattered squares, ink strokes, a Victorian
+   skyline and a magnifying glass, like the in-game menus. A faint square
+   grid sits over it. Fixed, so content scrolls over it. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before {
+  background: url('/bg/case-board.svg') center / cover no-repeat;
+}
+body::after {
+  background-image:
+    linear-gradient(rgba(201, 206, 214, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 206, 214, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 40%, transparent 85%);
+}
+.mast,
+.strip,
+.foot {
+  backdrop-filter: blur(2px);
+}
