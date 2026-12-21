@@ -2,7 +2,7 @@
 // the official Motive card art (Elementa) as shown on Game8's Motive pages,
 // shared by the project owner; each was matched to its name with Game8's
 // Motive list thumbnails. More are added as they come in. See SOURCES.md.
-// The Bloodbath Mystery's picture came without the in-game card frame, so the
+// The Bloodbath Mystery's picture is from silverpalace.gg; it came without the in-game card frame, so the
 // site's own copy of that frame (taken from the other cards) was laid over it.
 export const MOTIVE_ART = new Set([
   "the-blade-wind-mystery",
