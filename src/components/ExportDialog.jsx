@@ -25,7 +25,8 @@ export default function ExportDialog({ file, fileNo, onClose }) {
     import('../lib/teamCard.js')
       .then(async (m) => {
         const cv = await m.renderTeamCard(file, { scale, fileNo });
-        const b = await m.canvasToBlob(cv);
+        const [{ withCode }, { encodeTeam }] = await Promise.all([import('../lib/pngText.js'), import('../lib/teamCode.js')]);
+        const b = await withCode(await m.canvasToBlob(cv), encodeTeam(file));
         if (!alive) return;
         made = URL.createObjectURL(b);
         setBlob(b);

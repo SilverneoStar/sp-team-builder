@@ -2111,3 +2111,48 @@ table.stats thead th {
     grid-column: span 1;
   }
 }
+
+/* ---- Sharing */
+.share__code {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  background: var(--parchment);
+  color: #1a1510;
+  font: 600 14px var(--font-mono);
+  letter-spacing: 0.04em;
+  word-break: break-all;
+  user-select: all;
+}
+.share__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.share__load {
+  margin-bottom: 6px;
+}
+.share__found {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px dashed var(--brass);
+}
+.share__found p {
+  margin: 0 0 6px;
+}
+.shared__grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+  margin: 16px 0;
+  align-items: start;
+}
+.shared__members {
+  display: grid;
+  gap: 8px;
+}
+@media (max-width: 800px) {
+  .shared__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -10,6 +10,7 @@ export const VIEWS = [
   { id: 'bonus-gear', label: 'Bonus Gear', game: 'Epiphanies', about: 'The fifth gear slot: main stat, substat and effect.' },
   { id: 'team-boosts', label: 'Team Boosts', game: 'Catalysts', about: 'Boosts that sit in the shared team Reactor and trigger after Tactical Assaults.' },
   { id: 'glossary', label: 'Glossary', about: 'Game terms in plain words: Reactor Attributes, combat styles, Identities and more.' },
+  { id: 'share', hidden: true, label: 'Shared team', about: 'A team someone shared with you. Save it to your Team Files to edit it.' },
   { id: 'reset-clock', label: 'Reset Clock', about: 'Daily and weekly reset countdowns on your clock, the weekly checklist, and how to unlock each activity.' },
 ];
 

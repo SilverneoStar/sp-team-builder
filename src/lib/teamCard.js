@@ -9,6 +9,28 @@ export const CARD_H = 675;
 const NUM = ['I', 'II', 'III', 'IV'];
 const TILT = [-1.6, 1.2, -0.9, 1.5];
 const SITE = 'silverneostar.github.io/sp-team-builder';
+import QRCode, { QRErrorCorrectLevel } from './vendor/qrcode.js';
+import { encodeTeam, qrText } from './teamCode.js';
+
+/** A QR code for `text` in a white square of `size`, top-left at x, y. */
+function drawQR(ctx, text, x, y, size) {
+  const q = new QRCode(-1, QRErrorCorrectLevel.L);
+  q.addData(text);
+  q.make();
+  const n = q.getModuleCount();
+  const k = ctx.getTransform().a || 1;
+  const m = Math.max(1, Math.floor((size * k) / (n + 4))) / k;
+  const side = m * (n + 4);
+  const ox = x + (size - side) / 2;
+  const oy = y + (size - side) / 2;
+  ctx.fillStyle = '#fbf7ec';
+  ctx.fillRect(x, y, size, size);
+  ctx.strokeStyle = '#B8965A';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x + 0.5, y + 0.5, size - 1, size - 1);
+  ctx.fillStyle = '#1A1510';
+  for (let r = 0; r < n; r += 1) for (let c = 0; c < n; c += 1) if (q.isDark(r, c)) ctx.fillRect(ox + (c + 2) * m, oy + (r + 2) * m, m, m);
+}
 
 const F = {
   title: '700 30px Cinzel, Georgia, serif',
@@ -414,7 +436,8 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I' } = {}) {
   // Luggage tags
   const tagY = P.y + P.h - 88;
   const tagH = 48;
-  const tw = [(R - L) * 0.42, (R - L) * 0.25, (R - L) * 0.33 - 28];
+  const QR = 84;
+  const tw = [(R - L) * 0.42, (R - L) * 0.25, (R - L) * 0.33 - 28 - QR - 14];
   let x = L;
   // Team Boosts
   luggageTag(ctx, x, tagY, tw[0] - 14, tagH, 'Team Boosts');
@@ -455,8 +478,10 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I' } = {}) {
   ctx.font = F.foot;
   ctx.fillStyle = '#5A4E3E';
   ctx.fillText('Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarneo', L, P.y + P.h - 14);
+  const code = encodeTeam(file);
+  drawQR(ctx, qrText(code), R - QR, tagY - 18, QR);
   ctx.textAlign = 'right';
-  ctx.fillText(SITE, R, P.y + P.h - 14);
+  ctx.fillText(`${code} · ${SITE}`, R, P.y + P.h - 14);
   ctx.textAlign = 'left';
   return cv;
 }

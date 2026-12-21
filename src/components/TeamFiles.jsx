@@ -29,6 +29,7 @@ import { FILES_EVENT, NUM, emptySlot, newFile } from '../lib/teamActions.js';
 import { teamSynergy } from '../lib/synergy.js';
 import SynergyPanel from './SynergyPanel.jsx';
 import PresetsPanel from './PresetsPanel.jsx';
+import SharePanel from './SharePanel.jsx';
 
 // Reactor Power for n Catalysts on one character (slots cost 1, 2 and 4).
 const costFor = (n) => REACTOR.costByCount?.[String(n)] ?? [0, 1, 3, 7][n] ?? 0;
@@ -242,6 +243,7 @@ export default function TeamFiles() {
 
         <aside className="teamfiles__side">
           <SynergyPanel result={teamSynergy(members, file.onField)} />
+          <SharePanel file={file} />
           <section className="panel">
             <h2>
               Team Boosts <small>Catalysts</small>

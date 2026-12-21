@@ -8,6 +8,7 @@ import CharacterFiles from './components/CharacterFiles.jsx';
 import { BonusGearPage, GearSetsPage, TeamBoostsPage, WeaponsPage } from './components/GearPages.jsx';
 import GlossaryPage from './components/GlossaryPage.jsx';
 import ResetClock from './components/ResetClock.jsx';
+import SharedTeam from './components/SharedTeam.jsx';
 
 const PAGES = {
   'team-files': TeamFiles,
@@ -18,6 +19,7 @@ const PAGES = {
   'team-boosts': TeamBoostsPage,
   glossary: GlossaryPage,
   'reset-clock': ResetClock,
+  share: SharedTeam,
 };
 
 export default function App() {
@@ -39,7 +41,7 @@ export default function App() {
             </div>
           </div>
           <nav className="tabs" aria-label="Pages">
-            {VIEWS.map((v) => (
+            {VIEWS.filter((v) => !v.hidden).map((v) => (
               <a key={v.id} href={`#/${v.id}`} className={`tab ${v.id === view ? 'tab--on' : ''}`} aria-current={v.id === view ? 'page' : undefined}>
                 <span>{v.label}</span>
                 {v.game && <small>{v.game}</small>}
