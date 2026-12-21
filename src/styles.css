@@ -1194,3 +1194,115 @@ body::after {
 .foot {
   backdrop-filter: blur(2px);
 }
+
+/* ---- Portraits as photographs: an ivory print border (deeper at the
+   bottom, like a snapshot), photo-corner mounts, a soft drop shadow and a
+   slight tilt on the boards. The rarity shows as a thin strip in the
+   bottom margin. */
+.portrait {
+  background: linear-gradient(160deg, #f7f2e4, #e6dcc4);
+  border: 0;
+  border-image: none;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 6px 14px rgba(0, 0, 0, 0.45);
+}
+.portrait--r5 {
+  border: 0;
+  border-image: none;
+}
+.portrait > img {
+  inset: 7px 7px 16px 7px;
+  width: calc(100% - 14px);
+  height: calc(100% - 23px);
+  box-shadow: 0 0 0 1px rgba(60, 45, 20, 0.25);
+}
+/* rarity strip in the bottom margin */
+.portrait::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 6px;
+  height: 3px;
+  background: var(--r4);
+  z-index: 1;
+}
+.portrait--r5::before {
+  background: linear-gradient(90deg, #8a6a2c, #f4e3ae, #c9a04a);
+}
+/* gold glow for 5-stars now sits on the picture, not the frame */
+.portrait--r5::after {
+  inset: auto 7px 16px 7px;
+  height: 28%;
+}
+/* photo-corner mounts */
+.portrait__badges {
+  top: 12px;
+  left: 12px;
+}
+.portrait__num {
+  right: 13px;
+  bottom: 18px;
+}
+.portrait__stamp {
+  left: 13px;
+  bottom: 24px;
+}
+.portrait > .corner {
+  display: none;
+}
+.slot__pic .portrait,
+.pick .portrait,
+.rcard .portrait,
+.cpage__side .portrait {
+  background-image:
+    linear-gradient(135deg, #2a2416 0 9px, transparent 9px),
+    linear-gradient(225deg, #2a2416 0 9px, transparent 9px),
+    linear-gradient(45deg, #2a2416 0 9px, transparent 9px),
+    linear-gradient(315deg, #2a2416 0 9px, transparent 9px),
+    linear-gradient(160deg, #f7f2e4, #e6dcc4);
+  background-position: top left, top right, bottom left, bottom right, 0 0;
+  background-size: 16px 16px, 16px 16px, 16px 16px, 16px 16px, 100% 100%;
+  background-repeat: no-repeat;
+}
+.slot,
+.pick,
+.rcard {
+  overflow: visible;
+}
+.slot__pic,
+.pick .portrait,
+.rcard .portrait {
+  transition: transform 0.2s ease;
+}
+.slot:nth-child(odd) .slot__pic,
+.roster > :nth-child(odd) .portrait,
+.pickgrid > :nth-child(odd) .portrait {
+  transform: rotate(-0.8deg);
+}
+.slot:nth-child(even) .slot__pic,
+.roster > :nth-child(even) .portrait,
+.pickgrid > :nth-child(even) .portrait {
+  transform: rotate(0.7deg);
+}
+.slot__pic:hover,
+.rcard:hover .portrait,
+.pick:hover:not(:disabled) .portrait {
+  transform: rotate(0deg) scale(1.02);
+}
+.slot__pic {
+  padding: 8px 8px 0;
+}
+.pick .portrait,
+.rcard .portrait {
+  margin: 8px 8px 0;
+  width: calc(100% - 16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .slot__pic,
+  .pick .portrait,
+  .rcard .portrait {
+    transition: none;
+  }
+}
