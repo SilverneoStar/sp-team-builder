@@ -21,7 +21,7 @@ function Roster() {
       <p className="muted">{list.length} characters</p>
       <div className="roster">
         {list.map((c) => (
-          <a key={c.id} className="rcard" href={`#/character-files/${c.id}`}>
+          <a key={c.id} className={`rcard ${c.isDetective ? 'rcard--det' : ''}`} href={`#/character-files/${c.id}`}>
             <Dossier c={c} />
           </a>
         ))}

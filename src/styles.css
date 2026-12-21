@@ -1671,3 +1671,113 @@ body::after {
 .slot__body {
   overflow: hidden;
 }
+
+/* ---- Pinned to the suspect board: a push pin at the top of every file,
+   and the files themselves hang slightly askew (the photos sit straight). */
+.rcard,
+.pick,
+.slot {
+  position: relative;
+}
+.rcard::before,
+.pick::before,
+.slot::before {
+  content: '';
+  position: absolute;
+  z-index: 5;
+  top: -7px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ffb3a8 0 12%, #d5433b 34%, #8e1d1d 78%, #5e1010 100%);
+  box-shadow:
+    0 0 0 1px rgba(60, 10, 10, 0.5),
+    3px 5px 4px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+/* the pin's needle shadow on the paper */
+.rcard::after,
+.pick::after,
+.slot::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  top: 9px;
+  left: calc(50% + 2px);
+  width: 9px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(40, 25, 10, 0.35);
+  transform: rotate(35deg);
+  transform-origin: left center;
+  filter: blur(0.5px);
+  pointer-events: none;
+}
+/* detectives get a brass pin */
+.rcard--det::before,
+.pick--det::before,
+.slot--det::before {
+  background: radial-gradient(circle at 34% 30%, #fff3d0 0 12%, #e2c27a 34%, #9a7420 78%, #5e4410 100%);
+}
+.pick .dossier,
+.rcard .dossier {
+  transition: transform 0.2s ease;
+}
+.roster > :nth-child(3n + 1) .dossier,
+.pickgrid > :nth-child(3n + 1) .dossier {
+  transform: rotate(-1deg);
+}
+.roster > :nth-child(3n + 2) .dossier,
+.pickgrid > :nth-child(3n + 2) .dossier {
+  transform: rotate(0.6deg);
+}
+.roster > :nth-child(3n) .dossier,
+.pickgrid > :nth-child(3n) .dossier {
+  transform: rotate(-0.3deg);
+}
+.roster > :nth-child(3n + 1)::before,
+.pickgrid > :nth-child(3n + 1)::before {
+  margin-left: -12px;
+}
+.rcard:hover .dossier,
+.pick:hover:not(:disabled) .dossier {
+  transform: rotate(0deg) translateY(-2px);
+}
+/* photos sit straight inside the files now */
+.slot:nth-child(odd) .slot__pic,
+.slot:nth-child(even) .slot__pic,
+.roster > :nth-child(odd) .portrait,
+.roster > :nth-child(even) .portrait,
+.pickgrid > :nth-child(odd) .portrait,
+.pickgrid > :nth-child(even) .portrait {
+  transform: none;
+}
+.slot__pic:hover {
+  transform: scale(1.01);
+}
+.pickgrid {
+  padding-top: 8px;
+  row-gap: 18px;
+}
+.roster {
+  padding-top: 6px;
+  row-gap: 26px;
+}
+.slots {
+  padding-top: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pick .dossier,
+  .rcard .dossier {
+    transition: none;
+  }
+}
+.pickgrid > :nth-child(3n + 1)::before {
+  margin-left: -9px;
+}
+.dossier--mini .dossier__head {
+  justify-content: space-between;
+  gap: 24px;
+}

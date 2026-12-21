@@ -99,7 +99,7 @@ export default function TeamFiles() {
               const mot = MOTIVE_BY_ID[s.motive];
               const ok = !mot || !c || mot.identity === c.identity;
               return (
-                <article key={i} className={`slot ${file.onField === i ? 'slot--on' : ''}`}>
+                <article key={i} className={`slot ${file.onField === i ? 'slot--on' : ''} ${c?.isDetective ? 'slot--det' : ''}`}>
                   <div className="dossier__head slot__head">
                     <span>Subject {NUM[i]}</span>
                     <span>{c ? (file.onField === i ? 'On field' : 'Standby') : 'Vacant'}</span>

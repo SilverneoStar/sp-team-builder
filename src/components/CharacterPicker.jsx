@@ -32,7 +32,7 @@ export default function CharacterPicker({ taken, current, onPick, onClose }) {
           {list.map((c) => {
             const used = taken.includes(c.id) && c.id !== current;
             return (
-              <button key={c.id} className="pick" disabled={used} onClick={() => onPick(c.id)} title={used ? 'Already in this team' : c.name}>
+              <button key={c.id} className={`pick ${c.isDetective ? 'pick--det' : ''}`} disabled={used} onClick={() => onPick(c.id)} title={used ? 'Already in this team' : c.name}>
                 <DossierMini c={c} />
               </button>
             );
