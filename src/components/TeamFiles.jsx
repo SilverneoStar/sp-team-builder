@@ -108,9 +108,6 @@ export default function TeamFiles() {
                     <button className="slot__pic" onClick={() => setPicking(i)} aria-label={`Change ${c.name}`}>
                       <Portrait c={c}>
                         <span className="portrait__num">{NUM[i]}</span>
-                        <span className={`stamp stamp--small stamp--photo ${stampFor(c).cls}`}>
-                          {stampFor(c).text === 'Person of interest' ? 'P.O.I.' : stampFor(c).text}
-                        </span>
                         {file.onField === i && <span className="portrait__stamp">On field</span>}
                       </Portrait>
                     </button>
@@ -121,6 +118,9 @@ export default function TeamFiles() {
                   )}
                   {c && (
                     <div className="slot__body">
+                      <span className={`stamp stamp--ghost ${stampFor(c).cls}`} aria-hidden="true">
+                        {stampFor(c).text}
+                      </span>
                       <div className="slot__title">
                         <h3>
                           <a href={`#/character-files/${c.id}`}>{c.name}</a>

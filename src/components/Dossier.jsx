@@ -21,9 +21,10 @@ export function Dossier({ c }) {
         <span>Case File</span>
         <span>No. {fileNo(c)}</span>
       </div>
-      <Portrait c={c}>
-        <span className={`stamp stamp--photo ${st.cls}`}>{st.text}</span>
-      </Portrait>
+      <Portrait c={c} />
+      <span className={`stamp stamp--ghost ${st.cls}`} aria-hidden="true">
+        {st.text}
+      </span>
       <dl className="dossier__fields">
         <div>
           <dt>Name</dt>
@@ -65,9 +66,10 @@ export function DossierMini({ c }) {
         <span>File</span>
         <span>No. {fileNo(c)}</span>
       </div>
-      <Portrait c={c}>
-        <span className={`stamp stamp--small stamp--photo ${st.cls}`}>{st.text === 'Person of interest' ? 'P.O.I.' : st.text}</span>
-      </Portrait>
+      <Portrait c={c} />
+      <span className={`stamp stamp--ghost ${st.cls}`} aria-hidden="true">
+        {st.text === 'Person of interest' ? 'P.O.I.' : st.text}
+      </span>
       <p className="dossier__name">{c.name}</p>
       <p className="dossier__line">
         {c.role.label ?? 'Unknown'} · {c.identity ?? '?'}

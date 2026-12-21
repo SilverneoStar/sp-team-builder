@@ -1583,3 +1583,91 @@ body::after {
   letter-spacing: 0.08em;
   padding: 2px 6px;
 }
+
+/* ---- Thinner photo border, smaller corner mounts */
+.portrait > img {
+  inset: 3px 3px 9px 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 12px);
+}
+.portrait::before {
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  height: 3px;
+}
+.portrait--r5::after {
+  inset: auto 3px 9px 3px;
+}
+.slot__pic .portrait,
+.pick .portrait,
+.rcard .portrait,
+.cpage__side .portrait {
+  background-size: 9px 9px, 9px 9px, 9px 9px, 9px 9px, 100% 100%;
+}
+.slot__pic .portrait,
+.pick .portrait,
+.rcard .portrait,
+.cpage__side .portrait {
+  background-image:
+    linear-gradient(135deg, #2a2416 0 5px, transparent 5px),
+    linear-gradient(225deg, #2a2416 0 5px, transparent 5px),
+    linear-gradient(45deg, #2a2416 0 5px, transparent 5px),
+    linear-gradient(315deg, #2a2416 0 5px, transparent 5px),
+    linear-gradient(160deg, #f7f2e4, #e6dcc4);
+}
+.portrait__badges {
+  top: 8px;
+  left: 8px;
+}
+.portrait__num {
+  right: 9px;
+  bottom: 11px;
+}
+.portrait__stamp {
+  left: 9px;
+  bottom: 16px;
+}
+
+/* ---- Stamps as faint, blurred ink behind the typed text */
+.stamp--ghost {
+  top: auto;
+  right: 50%;
+  bottom: 22px;
+  z-index: 0;
+  transform: translateX(50%) rotate(-12deg);
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  padding: 4px 12px;
+  border-width: 3px;
+  white-space: nowrap;
+  background: none;
+  opacity: 0.13;
+  filter: blur(0.8px);
+  mix-blend-mode: multiply;
+}
+.dossier--mini .stamp--ghost {
+  top: auto;
+  right: 50%;
+  bottom: 14px;
+  font-size: 16px;
+  padding: 2px 8px;
+  border-width: 2px;
+}
+.slot__body .stamp--ghost {
+  bottom: auto;
+  top: 70px;
+  font-size: 20px;
+}
+.dossier__fields,
+.dossier__name,
+.dossier__line,
+.dossier__stars,
+.slot__body > :not(.stamp) {
+  position: relative;
+  z-index: 1;
+}
+.dossier,
+.slot__body {
+  overflow: hidden;
+}
