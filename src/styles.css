@@ -3697,3 +3697,29 @@ table.stats td .bar {
 :root[data-theme='light'] .slot--on {
   box-shadow: 0 0 0 2px #627656, 0 10px 24px rgba(40, 50, 35, 0.22);
 }
+
+/* ---- Motive card art */
+.gcard--art {
+  padding-top: 0;
+  overflow: hidden;
+}
+.gcard__art {
+  display: block;
+  width: calc(100% + 2 * var(--gcard-pad, 16px));
+  margin: 0 calc(-1 * var(--gcard-pad, 16px)) 10px;
+  aspect-ratio: 632 / 338;
+  object-fit: cover;
+  background: var(--slate-2);
+}
+.gearpick__art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 632 / 338;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+.gcard__art {
+  height: auto;
+  max-width: none;
+  margin-top: 0;
+}
