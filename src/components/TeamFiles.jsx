@@ -25,9 +25,10 @@ import { autoBoosts, autoGear } from '../lib/autoPick.js';
 import { lazy, Suspense } from 'react';
 const ExportDialog = lazy(() => import('./ExportDialog.jsx'));
 
-const NUM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
-const emptySlot = () => ({ char: null, motive: '', impl: '', epi: '', psyche: 0, boosts: [] });
-const newFile = (n) => ({ id: Date.now().toString(36) + n, name: `Team File No. ${NUM[n] ?? n + 1}`, note: '', onField: 0, slots: [0, 1, 2, 3].map(emptySlot) });
+import { FILES_EVENT, NUM, emptySlot, newFile } from '../lib/teamActions.js';
+import { teamSynergy } from '../lib/synergy.js';
+import SynergyPanel from './SynergyPanel.jsx';
+import PresetsPanel from './PresetsPanel.jsx';
 
 // Reactor Power for n Catalysts on one character (slots cost 1, 2 and 4).
 const costFor = (n) => REACTOR.costByCount?.[String(n)] ?? [0, 1, 3, 7][n] ?? 0;
@@ -39,6 +40,15 @@ export default function TeamFiles() {
   const [exporting, setExporting] = useState(false);
   useEffect(() => save('files', files), [files]);
   useEffect(() => save('activeFile', active), [active]);
+  // Another page (a ready-made team, a shared code) added a file: reload.
+  useEffect(() => {
+    const on = () => {
+      setFiles(load('files', [newFile(0)]));
+      setActive(load('activeFile', 0));
+    };
+    window.addEventListener(FILES_EVENT, on);
+    return () => window.removeEventListener(FILES_EVENT, on);
+  }, []);
 
   const file = files[Math.min(active, files.length - 1)];
   const update = (fn) => setFiles((fs) => fs.map((f, i) => (i === Math.min(active, fs.length - 1) ? fn(structuredClone(f)) : f)));
@@ -231,6 +241,7 @@ export default function TeamFiles() {
         </section>
 
         <aside className="teamfiles__side">
+          <SynergyPanel result={teamSynergy(members, file.onField)} />
           <section className="panel">
             <h2>
               Team Boosts <small>Catalysts</small>
@@ -313,6 +324,8 @@ export default function TeamFiles() {
           </section>
         </aside>
       </div>
+
+      <PresetsPanel />
 
       {exporting && (
         <Suspense fallback={null}>

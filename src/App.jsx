@@ -21,7 +21,7 @@ const PAGES = {
 };
 
 export default function App() {
-  const { view, sub } = useHashRoute();
+  const { view, sub, tab } = useHashRoute();
   const meta = VIEWS.find((v) => v.id === view);
   const Page = PAGES[view];
   return (
@@ -54,7 +54,7 @@ export default function App() {
         </p>
       </div>
       <main id="main" className="main">
-        <Page id={sub} />
+        <Page id={sub} tab={tab} />
       </main>
       <footer className="foot">
         <SocialLinks>

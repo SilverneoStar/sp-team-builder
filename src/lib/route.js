@@ -14,16 +14,20 @@ export const VIEWS = [
 ];
 
 function parse() {
-  const [view, sub] = window.location.hash.replace(/^#\/?/, '').split('/');
-  return { view: VIEWS.some((v) => v.id === view) ? view : 'team-files', sub: sub || null };
+  const [view, sub, tab] = window.location.hash.replace(/^#\/?/, '').split('/');
+  return { view: VIEWS.some((v) => v.id === view) ? view : 'team-files', sub: sub || null, tab: tab || null };
 }
 
 export function useHashRoute() {
   const [route, setRoute] = useState(parse);
   useEffect(() => {
+    let last = parse();
     const on = () => {
-      setRoute(parse());
-      window.scrollTo(0, 0);
+      const next = parse();
+      // Switching tabs inside one character keeps the scroll position.
+      if (next.view !== last.view || next.sub !== last.sub) window.scrollTo(0, 0);
+      last = next;
+      setRoute(next);
     };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
@@ -31,6 +35,6 @@ export function useHashRoute() {
   return route;
 }
 
-export const navigate = (view, sub) => {
-  window.location.hash = `/${view}${sub ? `/${sub}` : ''}`;
+export const navigate = (view, sub, tab) => {
+  window.location.hash = `/${view}${sub ? `/${sub}` : ''}${sub && tab ? `/${tab}` : ''}`;
 };

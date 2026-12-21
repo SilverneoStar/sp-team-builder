@@ -1,15 +1,34 @@
-// Character Files: the roster, and one page per character with their tags,
-// profile, Methods (skills) and Psyche nodes.
+// Character Files: the roster, and one page per character split into tabs
+// (#/character-files/<id>/<tab>): Overview, Methods, Psyche, Stats, Gear,
+// Teammates, Teams and My build.
 import { useState } from 'react';
-import { CHARACTER_BY_ID, CHARACTERS, METHOD_ORDER, MOTIVES, art } from '../data/game.js';
+import { CHARACTER_BY_ID, CHARACTERS, EPIPHANIES, IMPLEMENTS, METHOD_ORDER, MOTIVES, MOTIVE_BY_ID, IMPLEMENT_BY_ID, EPIPHANY_BY_ID, art } from '../data/game.js';
 import { navigate } from '../lib/route.js';
-import { Portrait } from './Tags.jsx';
+import { Portrait, TagIcons } from './Tags.jsx';
 import { Filters, useFilters } from './Filters.jsx';
 import { Dossier } from './Dossier.jsx';
+import { autoGear } from '../lib/autoPick.js';
+import { teammatesFor } from '../lib/synergy.js';
+import { PRESETS, PRESET_SOURCES, presetsWith } from '../data/presets.js';
+import { openPreset } from '../lib/teamActions.js';
+import { buildOf, clearBuild, emptyBuild, setBuild, useStore } from '../lib/myBuilds.js';
+import BuildReview from './BuildReview.jsx';
+import { statFocus } from '../lib/statFocus.js';
 
-export default function CharacterFiles({ id }) {
+export const CHAR_TABS = [
+  ['overview', 'Overview'],
+  ['methods', 'Methods'],
+  ['psyche', 'Psyche'],
+  ['stats', 'Stats'],
+  ['gear', 'Gear'],
+  ['teammates', 'Teammates'],
+  ['teams', 'Teams'],
+  ['mine', 'My build'],
+];
+
+export default function CharacterFiles({ id, tab }) {
   const c = id && CHARACTER_BY_ID[id];
-  return c ? <CharacterPage c={c} /> : <Roster />;
+  return c ? <CharacterPage c={c} tab={CHAR_TABS.some(([k]) => k === tab) ? tab : 'overview'} /> : <Roster />;
 }
 
 function Roster() {
@@ -30,9 +49,10 @@ function Roster() {
   );
 }
 
-function CharacterPage({ c }) {
-  const [p, setP] = useState(0);
-  const weapons = c.identity ? MOTIVES.filter((m) => m.identity === c.identity) : [];
+function CharacterPage({ c, tab }) {
+  const store = useStore();
+  const mine = store.builds[c.id];
+  const Body = { overview: Overview, methods: Methods, psyche: Psyche, stats: Stats, gear: Gear, teammates: Teammates, teams: Teams, mine: MyBuild }[tab];
   return (
     <div className="cpage">
       <button className="btn btn--ghost back" onClick={() => navigate('character-files')}>
@@ -46,7 +66,6 @@ function CharacterPage({ c }) {
           </p>
           <h1 className="cpage__name">{c.name}</h1>
           {c.group && <p className="muted small">{c.group}</p>}
-          {c.profile?.epithet && <p className="epithet">“{c.profile.epithet}”</p>}
           <div className="cpage__tags" hidden={!c.attribute && !c.role.label && !c.identity}>
             <span className="tagrow">
               {c.attribute && <img src={art.attribute(c.attribute)} alt="" />} {c.attribute ?? 'Attribute not revealed'}
@@ -58,73 +77,416 @@ function CharacterPage({ c }) {
               {c.identity && <img src={art.identity(c.identity)} alt="" />} {c.identity ?? 'Identity not revealed'}
             </span>
           </div>
-          {c.obtain && <p className="muted small">{c.obtain}</p>}
-          {c.kitSummary && <p className="small">{c.kitSummary}</p>}
+          {mine && <p className="small gold">You have a saved build (P{mine.psyche ?? 0}).</p>}
         </aside>
 
         <div className="cpage__main">
-          <section>
-            <h2 className="rule">
-              Methods <small>the game's word for skills</small>
-            </h2>
-            {c.methods ? (
-              METHOD_ORDER.filter(([k]) => c.methods[k]).map(([k, label]) => (
-                <article key={k} className="method">
-                  <p className="eyebrow">{label}</p>
-                  <div>
-                    <h3>{c.methods[k].name}</h3>
-                    <p>{c.methods[k].summary}</p>
-                  </div>
-                </article>
-              ))
-            ) : (
-              <p className="muted">Not revealed yet.</p>
-            )}
-          </section>
-
-          {c.psyche?.length > 0 && (
-            <section>
-              <div className="rulebar">
-                <h2 className="rule">Psyche</h2>
-                <div className="pbar" role="radiogroup" aria-label="Psyche level">
-                  {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-                    <button key={i} role="radio" aria-checked={i === p} className={i === p ? 'on' : ''} onClick={() => setP(i)}>
-                      P{i}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <p className="muted small">Pick how many Psyche nodes you've unlocked; the rest stay dimmed.</p>
-              <div className="nodes">
-                {c.psyche.map((n, i) => (
-                  <article key={n.node} className={`node ${i < p ? 'node--on' : ''}`}>
-                    <p className="eyebrow">
-                      Node {['I', 'II', 'III', 'IV', 'V', 'VI'][i]} <span>{i < p ? 'Unlocked' : 'Locked'}</span>
-                    </p>
-                    <h3>{n.name}</h3>
-                    <p>{n.effect}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
-          )}
-
-          <section hidden={!weapons.length}>
-            <h2 className="rule">
-              {c.identity} weapons <small>skills work on {c.name}</small>
-            </h2>
-            <ul className="simple">
-              {weapons.map((m) => (
-                <li key={m.id}>
-                  <strong>{m.name}</strong> {m.rarity ? <span className="muted">★{m.rarity}</span> : null}
-                  <span className="muted"> · {m.effectSummary}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <nav className="ctabs" aria-label={`${c.name} sections`}>
+            {CHAR_TABS.map(([k, label]) => (
+              <a key={k} href={`#/character-files/${c.id}/${k}`} className={`ctab ${k === tab ? 'ctab--on' : ''}`} aria-current={k === tab ? 'page' : undefined}>
+                {label}
+              </a>
+            ))}
+          </nav>
+          <Body c={c} />
         </div>
       </div>
     </div>
   );
 }
 
+function Overview({ c }) {
+  const p = c.profile ?? {};
+  return (
+    <section className="ctab__body">
+      {p.epithet && <p className="epithet">“{p.epithet}”</p>}
+      {c.kitSummary && (
+        <>
+          <h2 className="rule">In one line</h2>
+          <p>{c.kitSummary}</p>
+        </>
+      )}
+      <h2 className="rule">File</h2>
+      <dl className="facts">
+        {[
+          ['Rarity', c.rarity ? `${c.rarity}-star` : 'Not revealed'],
+          ['Attribute', c.attribute],
+          ['Combat style', c.role.label],
+          ['Identity', c.identity],
+          ['Group', c.group],
+          ['Social identity', p.socialIdentity],
+          ['How to get', c.obtain],
+          ['Interests and skills', p.interestsAndSkills],
+          ['Likes', p.likes],
+          ['Dislikes', p.dislikes],
+        ]
+          .filter(([, v]) => v)
+          .map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+      </dl>
+      {p.quotes?.length > 0 && (
+        <blockquote className="quote">
+          “{p.quotes[0]}”<cite>— {c.name}</cite>
+        </blockquote>
+      )}
+    </section>
+  );
+}
+
+function Methods({ c }) {
+  return (
+    <section className="ctab__body">
+      <h2 className="rule">
+        Methods <small>the game's word for skills · levels 1 to {c.skillLevelCap ?? 10}</small>
+      </h2>
+      {c.methods ? (
+        METHOD_ORDER.filter(([k]) => c.methods[k]).map(([k, label]) => (
+          <article key={k} className="method">
+            <p className="eyebrow">{label}</p>
+            <div>
+              <h3>{c.methods[k].name}</h3>
+              <p>{c.methods[k].summary}</p>
+            </div>
+          </article>
+        ))
+      ) : (
+        <p className="muted">Not revealed yet.</p>
+      )}
+    </section>
+  );
+}
+
+function Psyche({ c }) {
+  const [p, setP] = useState(() => buildOf(c.id)?.psyche ?? 0);
+  if (!c.psyche?.length) return <p className="muted">Psyche nodes not revealed yet.</p>;
+  return (
+    <section className="ctab__body">
+      <div className="rulebar">
+        <h2 className="rule">Psyche</h2>
+        <div className="pbar" role="radiogroup" aria-label="Psyche level">
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <button key={i} role="radio" aria-checked={i === p} className={i === p ? 'on' : ''} onClick={() => setP(i)}>
+              P{i}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="muted small">Each node needs one extra copy, so 7 copies unlock all six.</p>
+      <div className="nodes">
+        {c.psyche.map((n, i) => (
+          <article key={n.node} className={`node ${i < p ? 'node--on' : ''}`}>
+            <p className="eyebrow">
+              Node {['I', 'II', 'III', 'IV', 'V', 'VI'][i]} <span>{i < p ? 'Unlocked' : 'Locked'}</span>
+            </p>
+            <h3>{n.name}</h3>
+            <p>{n.effect}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const fmt = (n) => (n == null ? '–' : n.toLocaleString());
+
+function Stats({ c }) {
+  const weapons = MOTIVES.filter((m) => m.identity === c.identity && m.baseStatsLv80);
+  const [w, setW] = useState(() => buildOf(c.id)?.motive || autoGear(c).motive || '');
+  const m = MOTIVE_BY_ID[w];
+  const b = c.baseStats;
+  if (!b) return <p className="muted">Stats not revealed yet.</p>;
+  return (
+    <section className="ctab__body">
+      <h2 className="rule">
+        Base stats <small>before gear</small>
+      </h2>
+      <table className="stats">
+        <thead>
+          <tr>
+            <th />
+            <th>Lv. 1</th>
+            <th>Lv. 80</th>
+            <th>Lv. 80 + weapon</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            ['HP', 'hp'],
+            ['ATK', 'atk'],
+            ['DEF', 'def'],
+          ].map(([label, k]) => (
+            <tr key={k}>
+              <th>{label}</th>
+              <td>{fmt(b.lv1?.[k])}</td>
+              <td>{fmt(b.lv80?.[k])}</td>
+              <td className="gold">{fmt((b.lv80?.[k] ?? 0) + (m?.baseStatsLv80?.[k] ?? 0))}</td>
+            </tr>
+          ))}
+          <tr>
+            <th>CRIT Rate</th>
+            <td colSpan="3">{b.critRate ?? 5}%</td>
+          </tr>
+          <tr>
+            <th>CRIT DMG</th>
+            <td colSpan="3">{b.critDmg ?? 50}%</td>
+          </tr>
+        </tbody>
+      </table>
+      <label className="field">
+        <span>Weapon for the last column</span>
+        <select value={w} onChange={(e) => setW(e.target.value)}>
+          <option value="">None</option>
+          {weapons.map((x) => (
+            <option key={x.id} value={x.id}>
+              {x.name} ★{x.rarity} · {x.baseStatsLv80.atk} ATK
+            </option>
+          ))}
+        </select>
+      </label>
+      <p className="muted small">
+        Weapon stats are at Lv. 80 with Enigma Resolved. Gear, Bonus Gear and buffs come on top. Stats a {c.role.label ?? 'character'} wants:{' '}
+        {statFocus(c).join(', ')}.
+      </p>
+    </section>
+  );
+}
+
+
+function Gear({ c }) {
+  const g = autoGear(c);
+  const weapons = MOTIVES.filter((m) => m.identity === c.identity).sort((a, b) => (b.rarity ?? 0) - (a.rarity ?? 0));
+  const rows = [
+    ['Weapon', 'Motive', MOTIVE_BY_ID[g.motive], (x) => x.effectSummary],
+    ['Gear Set', 'Implement', IMPLEMENT_BY_ID[g.impl], (x) => x.bonus4pc],
+    ['Bonus Gear', 'Epiphany', EPIPHANY_BY_ID[g.epi], (x) => x.effectSummary],
+  ];
+  return (
+    <section className="ctab__body">
+      <h2 className="rule">
+        Suggested gear <small>auto-picked from tags</small>
+      </h2>
+      <div className="gearpicks">
+        {rows.map(([label, game, x, text]) => (
+          <article key={label} className="gearpick">
+            <p className="eyebrow">
+              {label} <span>{game}</span>
+            </p>
+            <h3>{x?.name ?? 'No pick'}</h3>
+            {x && <p className="small">{text(x)}</p>}
+          </article>
+        ))}
+      </div>
+      <p className="muted small">A starting point from the character's Attribute, style and Identity, not a best-in-slot guide.</p>
+      <h2 className="rule">
+        {c.identity} weapons <small>their skill works on {c.name}</small>
+      </h2>
+      <ul className="simple">
+        {weapons.map((m) => (
+          <li key={m.id}>
+            <strong>{m.name}</strong> {m.rarity ? <span className="muted">★{m.rarity}</span> : null}
+            {m.baseStatsLv80 && <span className="muted"> · {m.baseStatsLv80.atk} ATK</span>}
+            <span className="muted"> · {m.effectSummary}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Teammates({ c }) {
+  const list = teammatesFor(c);
+  return (
+    <section className="ctab__body">
+      <h2 className="rule">
+        Good teammates <small>from tags and suggested teams</small>
+      </h2>
+      {list.length ? (
+        <div className="mates">
+          {list.map(({ c: o, why }) => (
+            <a key={o.id} className="mate" href={`#/character-files/${o.id}`}>
+              <Portrait c={o} />
+              <div>
+                <strong>{o.name}</strong>
+                <TagIcons c={o} size={16} />
+                <p className="small muted">{why.join(' · ')}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p className="muted">No suggestions yet.</p>
+      )}
+    </section>
+  );
+}
+
+export function PresetCard({ p }) {
+  return (
+    <article className="preset">
+      <div className="preset__faces">
+        {p.members.map((id) => (
+          <a key={id} href={`#/character-files/${id}`} title={CHARACTER_BY_ID[id]?.name}>
+            <Portrait c={CHARACTER_BY_ID[id]} />
+          </a>
+        ))}
+      </div>
+      <div className="preset__text">
+        <h3>{p.name}</h3>
+        <p className="small muted">
+          {p.members.map((id) => CHARACTER_BY_ID[id]?.name).join(' · ')}
+        </p>
+        <p className="small">{p.note}</p>
+        <p className="tiny muted">{PRESET_SOURCES[p.source]}</p>
+      </div>
+      <button className="btn btn--small" onClick={() => openPreset(p)}>
+        Open as Team File
+      </button>
+    </article>
+  );
+}
+
+function Teams({ c }) {
+  const list = presetsWith(c.id);
+  return (
+    <section className="ctab__body">
+      <h2 className="rule">
+        Teams with {c.name} <small>{list.length} found</small>
+      </h2>
+      {list.length ? list.map((p) => <PresetCard key={p.id} p={p} />) : <p className="muted">Not in any suggested team yet. Try the Teammates tab.</p>}
+      {c.isDetective && <p className="muted small">The Detective is listed as Munin; Hugin fits the same teams.</p>}
+      <p className="muted small">{PRESETS.length} ready-made teams in all, on the Team Files page.</p>
+    </section>
+  );
+}
+
+const METHOD_KEYS = METHOD_ORDER.filter(([k]) => k !== 'passive');
+const STAT_FIELDS = ['HP', 'ATK', 'DEF', 'CRIT Rate', 'CRIT DMG', 'Resonance CRIT', 'Resonance CRIT Multiplier', 'Ultimate Charge Efficiency', 'Break DMG', 'Break Exploit', 'Healing Efficiency', 'Attribute DMG'];
+
+function MyBuild({ c }) {
+  const store = useStore();
+  const b = { ...emptyBuild(), ...(store.builds[c.id] ?? {}) };
+  const saved = !!store.builds[c.id];
+  const set = (patch) => setBuild(c.id, patch);
+  const num = (v, lo, hi) => Math.max(lo, Math.min(hi, Number(v) || lo));
+  return (
+    <section className="ctab__body mybuild">
+      <h2 className="rule">
+        My build <small>saved in this browser</small>
+      </h2>
+      <div className="mybuild__grid">
+        <label className="field">
+          <span>Level</span>
+          <input type="number" min="1" max="80" value={b.level} onChange={(e) => set({ level: num(e.target.value, 1, 80) })} />
+        </label>
+        <label className="field">
+          <span>Psyche</span>
+          <select value={b.psyche} onChange={(e) => set({ psyche: +e.target.value })}>
+            {[0, 1, 2, 3, 4, 5, 6].map((n) => (
+              <option key={n} value={n}>
+                P{n}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field field--wide">
+          <span>Weapon</span>
+          <select value={b.motive} onChange={(e) => set({ motive: e.target.value })}>
+            <option value="">None</option>
+            {MOTIVES.filter((m) => m.identity === c.identity).map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name} ★{m.rarity}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          <span>Attunement</span>
+          <select value={b.attunement} onChange={(e) => set({ attunement: +e.target.value })}>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <option key={n} value={n}>
+                T{n}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field field--wide">
+          <span>Gear Set</span>
+          <select value={b.impl} onChange={(e) => set({ impl: e.target.value })}>
+            <option value="">None</option>
+            {IMPLEMENTS.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field field--wide">
+          <span>Bonus Gear</span>
+          <select value={b.epi} onChange={(e) => set({ epi: e.target.value })}>
+            <option value="">None</option>
+            {EPIPHANIES.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <h3 className="subhead">Method levels</h3>
+      <div className="mybuild__grid">
+        {METHOD_KEYS.map(([k, label]) => (
+          <label key={k} className="field">
+            <span>{label}</span>
+            <input
+              type="number"
+              min="1"
+              max={c.skillLevelCap ?? 10}
+              value={b.methods[k] ?? 1}
+              onChange={(e) => set({ methods: { ...b.methods, [k]: num(e.target.value, 1, c.skillLevelCap ?? 10) } })}
+            />
+          </label>
+        ))}
+      </div>
+
+      <h3 className="subhead">
+        Stats from the character screen <small>optional, for the review</small>
+      </h3>
+      <div className="mybuild__grid">
+        {STAT_FIELDS.map((k) => (
+          <label key={k} className="field">
+            <span>{k === 'Attribute DMG' ? `${c.attribute ?? 'Attribute'} DMG %` : k}</span>
+            <input
+              inputMode="decimal"
+              value={b.stats[k] ?? ''}
+              placeholder="–"
+              onChange={(e) => set({ stats: { ...b.stats, [k]: e.target.value.replace(/[^0-9.]/g, '') } })}
+            />
+          </label>
+        ))}
+      </div>
+
+      <label className="field">
+        <span>Notes</span>
+        <textarea rows="2" value={b.note} onChange={(e) => set({ note: e.target.value })} placeholder="Substats you're chasing, what to farm next…" />
+      </label>
+
+      <div className="mybuild__actions">
+        <button className="btn" onClick={() => set(autoGear(c))}>
+          Fill gear with the auto pick
+        </button>
+        {saved && (
+          <button className="btn btn--ghost" onClick={() => window.confirm(`Clear your ${c.name} build?`) && clearBuild(c.id)}>
+            Clear build
+          </button>
+        )}
+      </div>
+
+      {saved && <BuildReview c={c} b={b} />}
+    </section>
+  );
+}
