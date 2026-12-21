@@ -16,6 +16,8 @@ import { buildOf, clearBuild, emptyBuild, setBuild, useStore } from '../lib/myBu
 import BuildReview from './BuildReview.jsx';
 import { motiveArt } from './GearPages.jsx';
 import { statFocus } from '../lib/statFocus.js';
+import DetectivePicker from './DetectivePicker.jsx';
+import { asChosen, oneDetective, useDetective } from '../lib/detective.js';
 
 export const CHAR_TABS = [
   ['overview', 'Overview'],
@@ -35,7 +37,8 @@ export default function CharacterFiles({ id, tab }) {
 
 function Roster() {
   const f = useFilters();
-  const list = CHARACTERS.filter(f.match);
+  const det = useDetective();
+  const list = oneDetective(CHARACTERS, det).filter(f.match);
   return (
     <div>
       <Filters f={f} />
@@ -316,10 +319,11 @@ function Teammates({ c }) {
 }
 
 export function PresetCard({ p }) {
+  useDetective();
   return (
     <article className="preset">
       <div className="preset__faces">
-        {p.members.map((id) => (
+        {p.members.map(asChosen).map((id) => (
           <a key={id} href={`#/character-files/${id}`} title={CHARACTER_BY_ID[id]?.name}>
             <Portrait c={CHARACTER_BY_ID[id]} />
           </a>
@@ -328,7 +332,7 @@ export function PresetCard({ p }) {
       <div className="preset__text">
         <h3>{p.name}</h3>
         <p className="small muted">
-          {p.members.map((id) => CHARACTER_BY_ID[id]?.name).join(' · ')}
+          {p.members.map((id) => CHARACTER_BY_ID[asChosen(id)]?.name).join(' · ')}
         </p>
         <p className="small">{p.note}</p>
         <p className="tiny muted">{PRESET_SOURCES[p.source]}</p>
@@ -348,7 +352,7 @@ function Teams({ c }) {
         Teams with {c.name} <small>{list.length} found</small>
       </h2>
       {list.length ? list.map((p) => <PresetCard key={p.id} p={p} />) : <p className="muted">Not in any suggested team yet. Try the Teammates tab.</p>}
-      {c.isDetective && <p className="muted small">The Detective is listed as Munin; Hugin fits the same teams.</p>}
+      {c.isDetective && <p className="muted small">Munin and Hugin are the same Detective, so these teams fit whichever you play as.</p>}
       <p className="muted small">{PRESETS.length} ready-made teams in all, on the Team Files page.</p>
     </section>
   );
@@ -526,9 +530,12 @@ function CaseFile({ c, mine }) {
                 </div>
               ))}
           </dl>
+          {c.isDetective && <DetectivePicker onPick={(id) => id !== c.id && navigate('character-files', id, tabOf())} />}
           {mine && <p className="casefile__note">Your build on file: P{mine.psyche ?? 0}</p>}
         </div>
       </div>
     </section>
   );
 }
+
+const tabOf = () => window.location.hash.split('/')[3] || undefined;

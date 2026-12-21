@@ -4,6 +4,7 @@ import { CHARACTER_BY_ID } from '../data/game.js';
 import { load, save } from './storage.js';
 import { navigate } from './route.js';
 import { autoBoosts, autoGear } from './autoPick.js';
+import { asChosen } from './detective.js';
 
 export const NUM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
 export const emptySlot = () => ({ char: null, motive: '', impl: '', epi: '', psyche: 0, boosts: [] });
@@ -36,7 +37,7 @@ export function openPreset(p) {
   const f = newFile(files.length);
   f.name = p.name;
   f.note = p.note;
-  const members = p.members.map((id) => CHARACTER_BY_ID[id] ?? null);
+  const members = p.members.map((id) => CHARACTER_BY_ID[asChosen(id)] ?? null);
   const boosts = autoBoosts(members, 0);
   f.slots = members.map((c, i) => (c ? { ...emptySlot(), char: c.id, ...autoGear(c), boosts: boosts[i] } : emptySlot()));
   addFile(f);

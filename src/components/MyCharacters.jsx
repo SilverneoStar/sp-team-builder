@@ -6,16 +6,20 @@ import calendarJson from '../data/calendar.json';
 import { PRESETS } from '../data/presets.js';
 import { setOwned, useStore } from '../lib/myBuilds.js';
 import { Portrait } from './Tags.jsx';
+import DetectivePicker from './DetectivePicker.jsx';
+import { oneDetective, useDetective } from '../lib/detective.js';
 
 const FREE = ['munin', 'hugin'];
 // The Detective (the main character) is one character played as Munin or Hugin,
 // so the collection shows one card and keeps both ids in step.
 const ROSTER = PLAYABLE.filter((c) => c.id !== 'hugin');
 const setChar = (id, value) => {
-  setOwned('chars', id, value);
-  if (id === 'munin') setOwned('chars', 'hugin', value);
+  if (id === 'munin' || id === 'hugin') {
+    setOwned('chars', 'munin', value);
+    setOwned('chars', 'hugin', value);
+  } else setOwned('chars', id, value);
 };
-const displayName = (c) => (c.id === 'munin' ? 'The Detective' : c.name);
+const displayName = (c) => (c.isDetective ? 'The Detective' : c.name);
 const TABS = [
   ['characters', 'Characters'],
   ['weapons', 'Weapons'],
@@ -47,7 +51,8 @@ export default function MyCharacters({ id }) {
 
 function CharGrid({ collection }) {
   const [filter, setFilter] = useState('all');
-  const list = ROSTER.filter((c) => (filter === 'all' ? true : filter === 'owned' ? collection.chars[c.id] : !collection.chars[c.id]));
+  const det = useDetective();
+  const list = oneDetective(PLAYABLE, det).filter((c) => (filter === 'all' ? true : filter === 'owned' ? collection.chars[c.id] : !collection.chars[c.id]));
   return (
     <>
       <div className="pbar pbar--wide" role="radiogroup" aria-label="Show">
@@ -72,8 +77,8 @@ function CharGrid({ collection }) {
               </button>
               <p className="own__name">
                 {displayName(c)}
-                {c.id === 'munin' && <span className="own__sub">Munin or Hugin</span>}
               </p>
+              {c.isDetective && <DetectivePicker compact />}
               {own && (
                 <select value={own.psyche} aria-label={`${displayName(c)} Psyche`} onChange={(e) => setChar(c.id, { psyche: +e.target.value })}>
                   {[0, 1, 2, 3, 4, 5, 6].map((n) => (

@@ -3736,3 +3736,72 @@ table.stats td .bar {
   padding: 6px 14px;
   white-space: nowrap;
 }
+
+/* ---- Play the Detective as Munin or Hugin */
+.det-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+.det-pick__label {
+  font: 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft, var(--dim));
+  margin-right: 2px;
+}
+.det-pick__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 3px;
+  border: 1px solid var(--rule-2);
+  border-radius: 999px;
+  background: var(--slate-2);
+  color: var(--silver);
+  font: 600 12px var(--font-body);
+  cursor: pointer;
+}
+.det-pick__btn img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.det-pick__btn[aria-checked='true'] {
+  border-color: var(--brass);
+  background: var(--gold-grad);
+  color: #1a1510;
+}
+.casefile .det-pick__btn {
+  background: rgba(255, 255, 255, 0.55);
+  color: #2a241c;
+  border-color: #b9a886;
+}
+.casefile .det-pick__btn[aria-checked='true'] {
+  background: #2a241c;
+  color: #f3ead6;
+  border-color: #2a241c;
+}
+.det-pick--compact {
+  justify-content: center;
+  margin: 2px 0 6px;
+}
+.det-pick--compact .det-pick__btn {
+  padding: 2px 8px 2px 2px;
+  font-size: 11px;
+}
+.det-pick--compact .det-pick__btn img {
+  width: 18px;
+  height: 18px;
+}
+.sheet .det-pick {
+  margin: 4px 0 10px;
+}
+.casefile__paper > .casefile__record > .det-pick,
+.casefile .det-pick {
+  grid-column: 1 / -1;
+}
