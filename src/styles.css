@@ -3723,3 +3723,16 @@ table.stats td .bar {
   max-width: none;
   margin-top: 0;
 }
+.own__sub {
+  display: block;
+  font-size: 11px;
+  color: var(--dim);
+}
+/* Text buttons in a switch row (All / Owned / Missing, banners) size to their words. */
+.pbar.pbar--wide button,
+.tool .pbar button {
+  width: auto;
+  min-width: 0;
+  padding: 6px 14px;
+  white-space: nowrap;
+}

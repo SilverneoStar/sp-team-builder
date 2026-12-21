@@ -8,6 +8,14 @@ import { setOwned, useStore } from '../lib/myBuilds.js';
 import { Portrait } from './Tags.jsx';
 
 const FREE = ['munin', 'hugin'];
+// The Detective (the main character) is one character played as Munin or Hugin,
+// so the collection shows one card and keeps both ids in step.
+const ROSTER = PLAYABLE.filter((c) => c.id !== 'hugin');
+const setChar = (id, value) => {
+  setOwned('chars', id, value);
+  if (id === 'munin') setOwned('chars', 'hugin', value);
+};
+const displayName = (c) => (c.id === 'munin' ? 'The Detective' : c.name);
 const TABS = [
   ['characters', 'Characters'],
   ['weapons', 'Weapons'],
@@ -17,7 +25,7 @@ const TABS = [
 export default function MyCharacters({ id }) {
   const tab = TABS.some(([k]) => k === id) ? id : 'characters';
   const { collection } = useStore();
-  const owned = Object.keys(collection.chars).length;
+  const owned = ROSTER.filter((c) => collection.chars[c.id]).length;
   return (
     <div className="mine">
       <nav className="ctabs" aria-label="My Characters">
@@ -28,7 +36,7 @@ export default function MyCharacters({ id }) {
         ))}
       </nav>
       <p className="muted small">
-        {owned} of {PLAYABLE.length} characters marked. Saved in this browser only.
+        {owned} of {ROSTER.length} characters marked (the Detective counts once). Saved in this browser only.
       </p>
       {tab === 'characters' && <CharGrid collection={collection} />}
       {tab === 'weapons' && <WeaponList collection={collection} />}
@@ -39,7 +47,7 @@ export default function MyCharacters({ id }) {
 
 function CharGrid({ collection }) {
   const [filter, setFilter] = useState('all');
-  const list = PLAYABLE.filter((c) => (filter === 'all' ? true : filter === 'owned' ? collection.chars[c.id] : !collection.chars[c.id]));
+  const list = ROSTER.filter((c) => (filter === 'all' ? true : filter === 'owned' ? collection.chars[c.id] : !collection.chars[c.id]));
   return (
     <>
       <div className="pbar pbar--wide" role="radiogroup" aria-label="Show">
@@ -58,13 +66,16 @@ function CharGrid({ collection }) {
           const own = collection.chars[c.id];
           return (
             <article key={c.id} className={`own ${own ? 'own--yes' : ''}`}>
-              <button className="own__pic" aria-pressed={!!own} onClick={() => setOwned('chars', c.id, own ? null : { psyche: 0 })} title={own ? 'Mark as not owned' : 'Mark as owned'}>
+              <button className="own__pic" aria-pressed={!!own} onClick={() => setChar(c.id, own ? null : { psyche: 0 })} title={own ? 'Mark as not owned' : 'Mark as owned'}>
                 <Portrait c={c} />
                 <span className="own__tick">{own ? '✓' : '+'}</span>
               </button>
-              <p className="own__name">{c.name}</p>
+              <p className="own__name">
+                {displayName(c)}
+                {c.id === 'munin' && <span className="own__sub">Munin or Hugin</span>}
+              </p>
               {own && (
-                <select value={own.psyche} aria-label={`${c.name} Psyche`} onChange={(e) => setOwned('chars', c.id, { psyche: +e.target.value })}>
+                <select value={own.psyche} aria-label={`${displayName(c)} Psyche`} onChange={(e) => setChar(c.id, { psyche: +e.target.value })}>
                   {[0, 1, 2, 3, 4, 5, 6].map((n) => (
                     <option key={n} value={n}>
                       P{n}
@@ -89,7 +100,7 @@ function WeaponList({ collection }) {
           <ul className="simple">
             {MOTIVES.filter((m) => m.rarity === r).map((m) => {
               const own = collection.motives[m.id];
-              const users = PLAYABLE.filter((c) => c.identity === m.identity && collection.chars[c.id]);
+              const users = ROSTER.filter((c) => c.identity === m.identity && collection.chars[c.id]);
               return (
                 <li key={m.id} className="ownweapon">
                   <label className="check-inline">
@@ -105,7 +116,7 @@ function WeaponList({ collection }) {
                       ))}
                     </select>
                   )}
-                  {own && <span className="muted small">{users.length ? `for ${users.map((c) => c.name).join(', ')}` : 'none of your characters can use its skill'}</span>}
+                  {own && <span className="muted small">{users.length ? `for ${users.map(displayName).join(', ')}` : 'none of your characters can use its skill'}</span>}
                 </li>
               );
             })}
@@ -138,7 +149,7 @@ export function pullValue(c, collection) {
     why.push(`Completes ${completes.length} ready-made team${completes.length > 1 ? 's' : ''}: ${completes.map((p) => p.name).join(', ')}.`);
   }
   const fn = c.role?.function;
-  const ownedChars = PLAYABLE.filter((x) => owns(x.id));
+  const ownedChars = ROSTER.filter((x) => owns(x.id));
   const sameRole = ownedChars.filter((x) => x.role?.function === fn).length;
   if (!own && fn && sameRole === 0) (score += 3), why.push(`You have no ${fn} yet.`);
   else if (!own && fn === 'Healer' && sameRole < 2) (score += 1), why.push('A second Healer lets you run two teams.');
