@@ -18,6 +18,7 @@ export const PRESETS = [
   { id: 'alf', name: 'Alf Resonance', source: 'guide', lead: 'alf', members: ['alf', 'tinsley', 'morgane', 'gratia'], note: 'Community build: Tinsley breaks, Morgane adds Resonance CRIT, Gratia shields.' },
   { id: 'rex-grimm', name: 'Rex with Grimm', source: 'guide', lead: 'rex', members: ['rex', 'tinsley', 'grimm', 'gratia'], note: 'Community build with an all-round Fulmen support.' },
   { id: 'detective-tinsley', name: 'Detective with Tinsley', source: 'guide', lead: 'munin', members: ['munin', 'tinsley', 'susan', 'gratia'], note: 'Community build for the free Detective.' },
+  { id: 'bunsen-f2p', name: 'Bunsen Gravitas (upcoming)', source: 'guide', lead: 'bunsen', members: ['munin', 'susan', 'cynthia-ii', 'bunsen'], note: 'Suggested for Bunsen once she is out (25 Jan 2027): the Detective, Susan and Cynthia II, built around Gravitas.' },
 ];
 
 export const PRESET_SOURCES = {

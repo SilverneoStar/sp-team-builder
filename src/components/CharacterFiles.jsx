@@ -7,7 +7,7 @@ import { navigate } from '../lib/route.js';
 import { Portrait, TagIcons } from './Tags.jsx';
 import { Filters, useFilters } from './Filters.jsx';
 import { Dossier, stampFor, fileNo } from './Dossier.jsx';
-import { autoGear, isGuidePick } from '../lib/autoPick.js';
+import { autoGear, isGuidePick, isPartialGuidePick } from '../lib/autoPick.js';
 import { RECOMMENDED, RECOMMENDED_SOURCES } from '../data/recommended.js';
 import { teammatesFor } from '../lib/synergy.js';
 import { PRESETS, PRESET_SOURCES, presetsWith } from '../data/presets.js';
@@ -264,7 +264,9 @@ function Gear({ c }) {
         ))}
       </div>
       <p className="muted small">
-        {guide
+        {isPartialGuidePick(c)
+          ? 'Not released yet: the Gear Set comes from a guide; the weapon and Bonus Gear are guessed from tags until guides cover them.'
+          : guide
           ? `Picks shared by community guides (${RECOMMENDED_SOURCES.join(', ')}); they change as players test more.`
           : "A starting point from the character's Attribute, style and Identity, not a best-in-slot guide."}
       </p>

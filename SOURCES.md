@@ -13,7 +13,7 @@ Collected December 2026 for game version 1.0.
 | Silver Palace (the game itself: in-game screens and text) | Resonance Effect texts, Partner (team) presets, Methods screens, reset times, menu paths | `src/data/attributes.json`, `src/data/activities.json`, `src/data/characters.json` |
 | Official Version Calendar images | Versions, banners and events with start dates | `src/data/calendar.json`, What's New page (`src/components/NewsPage.jsx`), Worth pulling (`src/components/MyCharacters.jsx`) |
 | Official "Combat Styles and Damage Types" chart | The 11 combat styles and their icons | `src/data/roles.json`, `public/icons/combat-*.svg` |
-| Official character art, posters, title pages and profile cards | Portraits, groups, titles, taglines, likes and dislikes | `public/characters/`, `src/data/characters.json` (`title`, `group`, `profile`) |
+| Official character art, posters, title pages and profile cards (Bunsen's portrait is cut from her official title poster, shared by the project owner) | Portraits, groups, titles, taglines, likes and dislikes | `public/characters/`, `src/data/characters.json` (`title`, `group`, `profile`) |
 | Official in-game icons | Attribute and Identity icons (redrawn as vectors) | `public/icons/attribute-*.svg`, `public/icons/identity-*.svg` |
 | The 13 teams the game suggests on its Partners screen (as listed by allthings.how, below) | Ready-made teams marked "Suggested by the game" | `src/data/presets.js` |
 
@@ -23,6 +23,7 @@ Collected December 2026 for game version 1.0.
 | --- | --- | --- |
 | [silverpalacegame.wiki](https://silverpalacegame.wiki) | Level 1 and 80 base stats; combat style check | `src/data/characters.json` (`baseStats`) |
 | [silverpalacebuild.com](https://www.silverpalacebuild.com) | Combat styles, gear rules, Epiphany Addendums, progression, game modes; recommended Implements and Epiphanies per character | `src/data/characters.json`, `src/data/epiphanies.json` (`_meta`), `src/data/progression.json`, `src/data/activities.json`, `src/data/recommended.js` |
+| [silverpalacemeta.com](https://www.silverpalacemeta.com/characters/bunsen) | Bunsen's rarity, combat style, Methods (Targeted Sweep, Reverse Flush, Total Clean-up), Gear Set pick (Hey, Jack) and suggested team, gathered from official reveals | `src/data/characters.json` (`bunsen`), `src/data/recommended.js` (`bunsen`), `src/data/presets.js` (`bunsen-f2p`) |
 | [stashgg.com](https://stashgg.com/silver-palace/builds/) | Recommended Motive, Implement and Epiphany per character | `src/data/recommended.js` |
 | [silverpalace.guide](https://silverpalace.guide/guides/builds) | Recommended Motive, Implement and Epiphany per character (alternatives) | `src/data/recommended.js` |
 | [Icy Veins](https://www.icy-veins.com/silver-palace/) | Methods and Psyche nodes per character; Motive, Implement, Epiphany and Catalyst databases; Catalyst Reactor Power rules; combat terms; banner pity rules; Motive HP and ATK at every level and ascension (The Love and Death Mystery and The Entwined Fates Mystery pages) | `src/data/characters.json` (`methods`, `psyche`), `src/data/motives.json`, `src/data/implements.json`, `src/data/epiphanies.json`, `src/data/catalysts.json`, `src/data/combat.json`, `src/lib/gacha.js`, `src/data/gearExtras.js` (`MOTIVE_LEVELS`) |

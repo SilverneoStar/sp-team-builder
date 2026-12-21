@@ -2080,27 +2080,44 @@
       "profile": {
         "epithet": "Twilight Morningstar"
       },
-      "rarity": null,
-      "rarityLikely": 5,
+      "rarity": 5,
       "attribute": "Gravitas",
-      "role": null,
+      "role": {
+        "label": "Skill Breaker",
+        "prefix": "Skill",
+        "function": "Breaker"
+      },
       "identity": "Guardian",
       "isDetective": false,
       "twinOf": null,
       "obtain": "Limited banner: Twilight Morningstar, from 25 Jan 2027 (version Of Bygone Dreams and First Snow)",
       "freeStarter": false,
       "baseStats": null,
-      "kitSummary": "Revealed kit uses Cleaning Fluid and Tainted Fluid.",
+      "kitSummary": "Skill Breaker who builds Tainted Fluid with sweeping Skill strikes, then pulls enemies together and leaves damaging Tainted Stains; her Ultimate summons Queen Vactoria.",
       "quote": "The sun is out in all its glory... Enjoy it with me while I can still feel its warmth.",
       "splash": null,
       "card": "assets/cards/bunsen.jpg",
-      "skillLevelCap": null,
-      "methods": null,
+      "cardFull": "assets/cards-full/bunsen.jpg",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Vactory Settings",
+          "summary": "Details not revealed yet."
+        },
+        "skill": {
+          "name": "Targeted Sweep / Reverse Flush",
+          "summary": "Targeted Sweep: three strikes that attack and dodge in one move, filling Tainted Fluid (built by Cleaning Fluid). At full Tainted Fluid, Reverse Flush pulls enemies together and leaves Tainted Stains that deal damage over time."
+        },
+        "ultimate": {
+          "name": "Total Clean-up",
+          "summary": "Summons Queen Vactoria in Silverium form for five plunging attacks."
+        }
+      },
       "psyche": null,
       "portrait": null,
       "upcoming": true,
       "beta": true,
-      "betaNote": "Not playable yet. Attribute, Identity, title and banner date are official (title page and version calendar). Rarity is likely 5-star since her banner is a limited character banner, but not confirmed. Combat role and skills not published. Hide by default and mark Beta, subject to change."
+      "betaNote": "Not playable yet (banner from 25 Jan 2027). Rarity, combat style and Methods are from official reveals (launch livestream, Acquaintance Intel, reveal posts) as gathered by silverpalacemeta.com; the kit demo was in-development footage. Base stats, Tactical Assault, passive and Psyche not revealed. Subject to change."
     }
   ]
 }

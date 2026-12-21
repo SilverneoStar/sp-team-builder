@@ -26,6 +26,10 @@ export const RECOMMENDED = {
   'gucia': { motive: 'the-empty-armour-mystery', impl: 's-ance-whispers', epi: 'the-metamorphosis', alt: { impl: ['born-with-a-silver-spoon'], epi: ['the-sword-in-silvernia'] } },
   'susan': { motive: 'the-silent-rain-mystery', impl: 'the-pre-argent-light', epi: 'frustrations-of-youth', alt: { impl: ['retainer-s-code'] } },
   'skink': { motive: 'the-mechanical-creations-mystery', impl: 's-ance-whispers', epi: 'villainous-crown', alt: { impl: ['born-with-a-silver-spoon'], epi: ['return-from-the-underworld'] } },
+  // Not released yet: only the Gear Set is known (silverpalacemeta.com). Her suggested
+  // weapon, The Final Journey Mystery, isn't in the Motive list yet, so the weapon
+  // and Bonus Gear are still guessed from tags.
+  'bunsen': { motive: '', impl: 'hey-jack', epi: '', alt: {} },
 };
 
-export const RECOMMENDED_SOURCES = ['stashgg.com', 'silverpalacebuild.com', 'silverpalace.guide'];
+export const RECOMMENDED_SOURCES = ['stashgg.com', 'silverpalacebuild.com', 'silverpalace.guide', 'silverpalacemeta.com (Bunsen)'];

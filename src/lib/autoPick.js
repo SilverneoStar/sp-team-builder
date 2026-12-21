@@ -43,12 +43,26 @@ const best = (items, rank) => items.map((it) => [rank(it), it]).sort((a, b) => b
 
 /** True when the pick comes from the build guides rather than a tag-based guess. */
 export const isGuidePick = (c) => !!RECOMMENDED[c?.id];
+/** True when the guides only cover part of the gear. */
+export const isPartialGuidePick = (c) => !!RECOMMENDED[c?.id] && !(RECOMMENDED[c.id].motive && RECOMMENDED[c.id].impl && RECOMMENDED[c.id].epi);
 
 export function autoGear(c) {
   if (!c?.identity) return {};
   // Guide picks first; a weapon is only kept if its Identity matches.
   const rec = RECOMMENDED[c.id];
-  if (rec && MOTIVE_BY_ID[rec.motive]?.identity === c.identity) return { motive: rec.motive, impl: rec.impl, epi: rec.epi };
+  if (rec && MOTIVE_BY_ID[rec.motive]?.identity === c.identity && rec.impl && rec.epi) return { motive: rec.motive, impl: rec.impl, epi: rec.epi };
+  // Partial guide picks (a character not out yet): use what the guides give, guess the rest.
+  const guess = guessGear(c);
+  if (rec)
+    return {
+      motive: MOTIVE_BY_ID[rec.motive]?.identity === c.identity ? rec.motive : guess.motive,
+      impl: rec.impl || guess.impl,
+      epi: rec.epi || guess.epi,
+    };
+  return guess;
+}
+
+function guessGear(c) {
   const motive = best(
     MOTIVES.filter((m) => m.identity === c.identity),
     (m) => score(m.effectSummary, c) + (m.rarity ?? 3) * 2.5,
