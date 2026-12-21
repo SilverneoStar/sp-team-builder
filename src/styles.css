@@ -3602,3 +3602,45 @@ table.stats td .bar {
 :root[data-theme='light'] .slot--on {
   box-shadow: 0 0 0 2px #7a2a3a, 0 10px 24px rgba(70, 20, 30, 0.22);
 }
+
+/* ---- Light theme case files, take four: green-tinted white paper (like the
+   greenhouse light in the game's key art), sage rules, burgundy strips and
+   folder like the red book covers. */
+:root[data-theme='light'] .dossier,
+:root[data-theme='light'] .slot {
+  --paper: #eef1e5;
+  --ink-type: #262a22;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 250, 0.85), transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(120, 140, 95, 0.16), transparent 52%),
+    radial-gradient(circle at 70% 20%, rgba(170, 160, 120, 0.08), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(60, 70, 40, 0.022) 0 1px, transparent 1px 3px),
+    var(--paper);
+}
+:root[data-theme='light'] .casefile__paper {
+  --ink-type: #262a22;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 250, 0.85), transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(120, 140, 95, 0.16), transparent 52%),
+    radial-gradient(circle at 70% 20%, rgba(170, 160, 120, 0.08), transparent 40%),
+    repeating-linear-gradient(0deg, rgba(60, 70, 40, 0.022) 0 1px, transparent 1px 3px),
+    #eef1e5;
+}
+:root[data-theme='light'] .dossier__fields dd,
+:root[data-theme='light'] .casefile__fields dd {
+  border-bottom-color: #bfc8ad;
+}
+:root[data-theme='light'] .slot__empty {
+  border-color: #bfc8ad;
+  background: rgba(255, 255, 250, 0.5);
+}
+:root[data-theme='light'] .slot .field select {
+  border-bottom-color: #b5bfa1;
+  background: rgba(255, 255, 250, 0.6);
+}
+:root[data-theme='light'] .slot .btn--small:not([aria-pressed='true']) {
+  border-color: #b5bfa1;
+}
+:root[data-theme='light'] .casefile__epithet {
+  color: #4f5a45;
+}
