@@ -36,15 +36,30 @@ export default function SharedTeam({ id, tab }) {
             members[i] ? (
               <article key={i} className="mate shared__m">
                 <Portrait c={members[i]} />
-                <div>
-                  <strong>
-                    {members[i].name} <span className="muted small">P{s.psyche}</span>
-                    {team.onField === i && <span className="gold small"> · on field</span>}
-                  </strong>
-                  <TagIcons c={members[i]} size={16} />
-                  <p className="small muted">
-                    {[MOTIVE_BY_ID[s.motive]?.name, IMPLEMENT_BY_ID[s.impl]?.name, EPIPHANY_BY_ID[s.epi]?.name].filter(Boolean).join(' · ') || 'No gear set'}
+                <div className="shared__info">
+                  <p className="shared__name">
+                    <strong>{members[i].name}</strong>
+                    <span className="shared__psy">P{s.psyche}</span>
+                    {team.onField === i && <span className="shared__field">On field</span>}
                   </p>
+                  <p className="shared__tags">
+                    <TagIcons c={members[i]} size={16} />
+                    <span className="muted small">
+                      {members[i].role.label} · {members[i].identity}
+                    </span>
+                  </p>
+                  <dl className="shared__gear">
+                    {[
+                      ['Weapon', MOTIVE_BY_ID[s.motive]?.name],
+                      ['Gear Set', IMPLEMENT_BY_ID[s.impl]?.name],
+                      ['Bonus Gear', EPIPHANY_BY_ID[s.epi]?.name],
+                    ].map(([k, v]) => (
+                      <div key={k}>
+                        <dt>{k}</dt>
+                        <dd className={v ? '' : 'muted'}>{v ?? 'Not picked'}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
               </article>
             ) : null,

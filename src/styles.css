@@ -2624,3 +2624,61 @@ table.stats td .bar {
   background-clip: text;
   color: transparent;
 }
+.shared__m {
+  grid-template-columns: 72px 1fr;
+  align-items: start;
+}
+.shared__m .portrait {
+  width: 72px;
+}
+.shared__info > p {
+  margin: 0;
+}
+.shared__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+.shared__name strong {
+  font-size: 16px;
+}
+.shared__psy {
+  font: 12px var(--font-mono);
+  color: var(--dim);
+}
+.shared__field {
+  font: 600 10px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border: 1px solid var(--brass);
+  color: var(--gold);
+}
+.shared__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 4px 0 8px !important;
+}
+.shared__gear {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  font-size: 13px;
+}
+.shared__gear div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 8px;
+}
+.shared__gear dt {
+  font: 11px var(--font-mono);
+  text-transform: uppercase;
+  color: var(--brass);
+  padding-top: 2px;
+}
+.shared__gear dd {
+  margin: 0;
+}

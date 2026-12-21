@@ -39,6 +39,10 @@ export function teamSynergy(members, onField = 0) {
   else if (strikers > 2) (score += 6), checks.push({ ok: false, warn: true, text: `${strikers} Strikers: the others mostly sit idle, so swap one for a Support or Breaker.` });
   else checks.push({ ok: false, text: 'No Striker: the team lacks a main damage dealer.' });
 
+  const lead = members[onField];
+  if (lead && carry && lead !== carry && fn(carry) === 'Striker')
+    checks.push({ ok: false, warn: true, text: `${lead.name} is set on field, but ${carry.name} is the main damage dealer: put ${carry.name} on field.` });
+
   if (count('Breaker')) (score += 15), checks.push({ ok: true, text: 'A Breaker builds Stun for Executes.' });
   else checks.push({ ok: false, text: 'No Breaker: Stun builds slowly, so Executes come later.' });
 
