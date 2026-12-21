@@ -1,0 +1,117 @@
+// Export a Team File as a 1200×675 case-board image: preview, pick a size,
+// then save, copy or share it (sharing opens the phone's share sheet).
+import { useEffect, useState } from 'react';
+import { load, save } from '../lib/storage.js';
+
+const SIZES = [
+  { id: 1, label: '1×', note: '1200 × 675' },
+  { id: 2, label: '2×', note: '2400 × 1350' },
+  { id: 3, label: '3×', note: '3600 × 2025' },
+];
+
+const safeName = (s) => (s || 'Team File').replace(/[^A-Za-z0-9 _.-]+/g, '').trim() || 'Team File';
+
+export default function ExportDialog({ file, fileNo, onClose }) {
+  const [scale, setScale] = useState(() => load('exportScale', 2));
+  const [url, setUrl] = useState(null);
+  const [blob, setBlob] = useState(null);
+  const [msg, setMsg] = useState('');
+
+  useEffect(() => save('exportScale', scale), [scale]);
+  useEffect(() => {
+    let alive = true;
+    let made = null;
+    setUrl(null);
+    import('../lib/teamCard.js')
+      .then(async (m) => {
+        const cv = await m.renderTeamCard(file, { scale, fileNo });
+        const b = await m.canvasToBlob(cv);
+        if (!alive) return;
+        made = URL.createObjectURL(b);
+        setBlob(b);
+        setUrl(made);
+      })
+      .catch(() => alive && setMsg('Could not draw the image. Try again.'));
+    return () => {
+      alive = false;
+      if (made) URL.revokeObjectURL(made);
+    };
+  }, [file, fileNo, scale]);
+
+  useEffect(() => {
+    const k = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [onClose]);
+
+  const name = `${safeName(file.name)} - Silver Palace.png`;
+  const fileObj = blob ? new File([blob], name, { type: 'image/png' }) : null;
+  const canShare = !!(fileObj && navigator.canShare?.({ files: [fileObj] }));
+  const canCopy = !!(blob && window.ClipboardItem && navigator.clipboard?.write);
+
+  const download = () => {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.click();
+    setMsg('Saved.');
+  };
+  const copy = async () => {
+    try {
+      await navigator.clipboard.write([new window.ClipboardItem({ 'image/png': blob })]);
+      setMsg('Copied. Paste it into a post or chat.');
+    } catch {
+      setMsg('This browser would not copy images. Use Save instead.');
+    }
+  };
+  const share = async () => {
+    try {
+      await navigator.share({ files: [fileObj], title: file.name });
+    } catch {
+      /* closed the share sheet */
+    }
+  };
+
+  return (
+    <div className="sheet" role="dialog" aria-modal="true" aria-label="Export team image" onClick={onClose}>
+      <div className="sheet__card export" onClick={(e) => e.stopPropagation()}>
+        <div className="sheet__head">
+          <h2>Export Team File</h2>
+          <button className="btn btn--ghost" onClick={onClose}>
+            Close
+          </button>
+        </div>
+        <div className="export__preview">
+          {url ? <img src={url} alt={`${file.name} team image`} /> : <p className="muted">Drawing the case file…</p>}
+        </div>
+        <div className="export__row">
+          <div className="export__sizes" role="radiogroup" aria-label="Image size">
+            {SIZES.map((s) => (
+              <button key={s.id} role="radio" aria-checked={scale === s.id} className={`fchip ${scale === s.id ? 'fchip--on' : ''}`} onClick={() => setScale(s.id)}>
+                {s.label} <span className="muted small">{s.note}</span>
+              </button>
+            ))}
+          </div>
+          <div className="export__actions">
+            <button className="btn" disabled={!url} onClick={download}>
+              Save image
+            </button>
+            {canCopy && (
+              <button className="btn btn--ghost" disabled={!url} onClick={copy}>
+                Copy
+              </button>
+            )}
+            {canShare && (
+              <button className="btn btn--ghost" disabled={!url} onClick={share}>
+                Share
+              </button>
+            )}
+          </div>
+        </div>
+        <p className="muted small" aria-live="polite">
+          {msg || '1200 × 675 fits X and Discord previews; 2× or 3× stays sharp when people zoom in.'}
+        </p>
+      </div>
+    </div>
+  );
+}

@@ -21,6 +21,9 @@ import { navigate } from '../lib/route.js';
 import { Portrait, Stars, TagIcons } from './Tags.jsx';
 import CharacterPicker from './CharacterPicker.jsx';
 import { stampFor } from './Dossier.jsx';
+import { autoBoosts, autoGear } from '../lib/autoPick.js';
+import { lazy, Suspense } from 'react';
+const ExportDialog = lazy(() => import('./ExportDialog.jsx'));
 
 const NUM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const emptySlot = () => ({ char: null, motive: '', impl: '', epi: '', psyche: 0, boosts: [] });
@@ -33,6 +36,7 @@ export default function TeamFiles() {
   const [files, setFiles] = useState(() => load('files', [newFile(0)]));
   const [active, setActive] = useState(() => load('activeFile', 0));
   const [picking, setPicking] = useState(null); // slot index
+  const [exporting, setExporting] = useState(false);
   useEffect(() => save('files', files), [files]);
   useEffect(() => save('activeFile', active), [active]);
 
@@ -79,6 +83,24 @@ export default function TeamFiles() {
               onChange={(e) => update((f) => ((f.note = e.target.value), f))}
             />
             <div className="filehead__actions">
+              <button
+                className="btn"
+                disabled={!members.some(Boolean)}
+                title="Fill weapons, gear and team boosts for everyone in this file"
+                onClick={() =>
+                  update((f) => {
+                    const ms = f.slots.map((sl) => (sl.char ? CHARACTER_BY_ID[sl.char] : null));
+                    const boosts = autoBoosts(ms, f.onField);
+                    f.slots = f.slots.map((sl, k) => (ms[k] ? { ...sl, ...autoGear(ms[k]), boosts: boosts[k] } : sl));
+                    return f;
+                  })
+                }
+              >
+                Auto-pick team
+              </button>
+              <button className="btn btn--export" disabled={!members.some(Boolean)} onClick={() => setExporting(true)}>
+                Export image
+              </button>
               <button
                 className="btn btn--ghost"
                 onClick={() => {
@@ -185,6 +207,9 @@ export default function TeamFiles() {
                             ))}
                           </select>
                         </label>
+                        <button className="btn btn--small btn--auto" title={`Pick a weapon and gear for ${c.name}`} onClick={() => setSlot(i, autoGear(c))}>
+                          Auto
+                        </button>
                         <button
                           className="btn btn--small"
                           aria-pressed={file.onField === i}
@@ -199,6 +224,10 @@ export default function TeamFiles() {
               );
             })}
           </div>
+          <p className="muted small autonote">
+            Auto picks suggest gear from each character's Attribute, combat style and Identity (weapons always match the Identity, so their
+            skill works). They are a starting point, not a best-in-slot guide.
+          </p>
         </section>
 
         <aside className="teamfiles__side">
@@ -206,6 +235,20 @@ export default function TeamFiles() {
             <h2>
               Team Boosts <small>Catalysts</small>
             </h2>
+            <button
+              className="btn btn--small btn--auto boosts__auto"
+              disabled={!members.some(Boolean)}
+              onClick={() =>
+                update((f) => {
+                  const ms = f.slots.map((sl) => (sl.char ? CHARACTER_BY_ID[sl.char] : null));
+                  const b = autoBoosts(ms, f.onField);
+                  f.slots = f.slots.map((sl, k) => ({ ...sl, boosts: b[k] }));
+                  return f;
+                })
+              }
+            >
+              Auto-pick boosts
+            </button>
             <div className="meter" aria-label={`Reactor Power ${power} of ${REACTOR.teamPowerMax}`}>
               <span style={{ width: `${Math.min(100, (power / REACTOR.teamPowerMax) * 100)}%` }} />
             </div>
@@ -271,6 +314,11 @@ export default function TeamFiles() {
         </aside>
       </div>
 
+      {exporting && (
+        <Suspense fallback={null}>
+          <ExportDialog file={file} fileNo={NUM[Math.min(active, files.length - 1)] ?? String(active + 1)} onClose={() => setExporting(false)} />
+        </Suspense>
+      )}
       {picking != null && (
         <CharacterPicker
           taken={file.slots.map((s) => s.char).filter(Boolean)}

@@ -1781,3 +1781,67 @@ body::after {
   justify-content: space-between;
   gap: 24px;
 }
+
+/* ---- Auto picks */
+.filehead__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn--auto {
+  border-color: #9a7420;
+  color: #5e4410;
+  background: linear-gradient(135deg, #f4e3ae, #e2c27a 60%, #c9a04a);
+}
+.boosts__auto {
+  margin-bottom: 10px;
+  color: #1a1510;
+}
+.slot__row {
+  flex-wrap: wrap;
+}
+.autonote {
+  margin-top: 14px;
+}
+
+/* ---- Export dialog */
+.btn--export {
+  background: var(--gold-grad);
+  border-color: #e2c27a;
+  color: #1a1510;
+}
+.export {
+  width: min(1100px, 100%);
+}
+.export__preview {
+  margin: 6px 0 14px;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #05081a;
+  border: 1px solid var(--rule);
+}
+.export__preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.export__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.export__sizes,
+.export__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
