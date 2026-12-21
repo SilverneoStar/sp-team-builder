@@ -3644,3 +3644,56 @@ table.stats td .bar {
 :root[data-theme='light'] .casefile__epithet {
   color: #4f5a45;
 }
+
+/* ---- Light theme case files, take five: no burgundy. Sage folder and header
+   strips (the greenhouse light of the key art), off-white paper. */
+:root[data-theme='light'] .dossier,
+:root[data-theme='light'] .slot {
+  --paper: #f4f4ec;
+  --ink-soft: #5b6a4e;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 250, 0.9), transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(120, 140, 95, 0.12), transparent 52%),
+    repeating-linear-gradient(0deg, rgba(60, 70, 40, 0.02) 0 1px, transparent 1px 3px),
+    var(--paper);
+  box-shadow: 0 6px 16px rgba(40, 50, 35, 0.14), 0 1px 2px rgba(40, 50, 35, 0.18);
+}
+:root[data-theme='light'] .dossier__head,
+:root[data-theme='light'] .slot__head {
+  background: linear-gradient(180deg, #e2e9d6, #d3ddc4);
+  border-bottom-color: #b2bf9e;
+  color: #4a5840;
+}
+:root[data-theme='light'] .casefile,
+:root[data-theme='light'] .casefile__tab {
+  background: linear-gradient(180deg, #cdd7c0, #b5c2a5);
+}
+:root[data-theme='light'] .casefile__tab {
+  color: #2f3a29;
+}
+:root[data-theme='light'] .casefile {
+  box-shadow: 0 14px 30px rgba(40, 50, 35, 0.2);
+}
+:root[data-theme='light'] .casefile__paper {
+  --ink-soft: #5b6a4e;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 250, 0.9), transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(120, 140, 95, 0.12), transparent 52%),
+    repeating-linear-gradient(0deg, rgba(60, 70, 40, 0.02) 0 1px, transparent 1px 3px),
+    #f4f4ec;
+}
+:root[data-theme='light'] .casefile__title,
+:root[data-theme='light'] .casefile__note {
+  color: #4f6146;
+}
+:root[data-theme='light'] .slot__empty {
+  color: #5b6a4e;
+}
+:root[data-theme='light'] .slot .btn--small[aria-pressed='true'] {
+  background: linear-gradient(180deg, #627656, #4b5c41);
+  border-color: #3f4e37;
+  color: #fff;
+}
+:root[data-theme='light'] .slot--on {
+  box-shadow: 0 0 0 2px #627656, 0 10px 24px rgba(40, 50, 35, 0.22);
+}
