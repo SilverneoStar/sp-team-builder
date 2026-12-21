@@ -86,7 +86,7 @@ export default function TeamFiles() {
               <button
                 className="btn"
                 disabled={!members.some(Boolean)}
-                title="Fill weapons, gear and team boosts for everyone in this file"
+                title="Pick weapons, gear and team boosts for the characters in this file"
                 onClick={() =>
                   update((f) => {
                     const ms = f.slots.map((sl) => (sl.char ? CHARACTER_BY_ID[sl.char] : null));
@@ -96,7 +96,7 @@ export default function TeamFiles() {
                   })
                 }
               >
-                Auto-pick team
+                Auto-pick gear
               </button>
               <button className="btn btn--export" disabled={!members.some(Boolean)} onClick={() => setExporting(true)}>
                 Export image
