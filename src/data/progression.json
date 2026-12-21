@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "Fan data, unofficial. Effect texts are short summaries, not in-game wording; check against the game before publishing.",
+    "source": "silverpalacebuild.com character progression guide"
+  },
+  "progression": {
+    "levels": {
+      "cap": 80,
+      "potentialBreaks": 6,
+      "material": "Potential Break Material from Potential Exploration stages; concentrates match the character's Attribute",
+      "levelMaterial": "The Science of All Things books (Insight)"
+    },
+    "methods": {
+      "levels": "Standard Attack, Skill, Ultimate and Tactical Assault: 1 to 10; Passive: single level",
+      "materials": [
+        "Methods Study Materials",
+        "Methods Study Essentials (Case Review boss drops)",
+        "Twin Argent Strands (needed for level 9 to 10; bought with Antique Coins in Info Exchange)"
+      ]
+    },
+    "psyche": {
+      "nodes": 6,
+      "rule": "Each node is unlocked by one extra copy, so 7 copies max a character."
+    },
+    "mindShards": {
+      "summary": "Paid out for duplicates",
+      "fiveStar": {
+        "firstCopy": 20,
+        "copies2to7": 20,
+        "copy8plus": 50
+      },
+      "fourStar": {
+        "copies2to7": 4,
+        "copy8plus": 10
+      },
+      "shardExchange": {
+        "12": "one Shot of any banner",
+        "90": "a character's Mystery item (limit 2 in stock)"
+      }
+    },
+    "reactorEnergy": "Team charge up to 3; swapping in a character with Energy spends 1 on their Tactical Assault."
+  }
+}

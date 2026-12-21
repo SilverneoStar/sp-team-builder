@@ -1,0 +1,121 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "Fan data, unofficial. Effect texts are short summaries, not in-game wording; check against the game before publishing.",
+    "rules": [
+      "Once the Resonance meter is full, a Resonance Effect is triggered based on the attributes of the character's Reactor (in-game text).",
+      "Characters build Resonance meters as they attack; Resonance Efficiency fills them faster.",
+      "No elemental reactions and no weakness chart; some enemies resist an Attribute."
+    ],
+    "source": "Fulmen, Gravitas, Radiatio, Alba, Ferrugo texts are in-game wording (reference/official/resonance-effects-ingame.jpg, test build); Glacies and Ignis are summaries."
+  },
+  "attributes": [
+    {
+      "id": "glacies",
+      "name": "Glacies",
+      "meaning": "Ice",
+      "resonanceEffect": {
+        "name": "Zero Degrees",
+        "text": "Minor Glacies damage to the target over 5s.",
+        "textIsInGame": false
+      },
+      "icon": "assets/icons/attribute-glacies.jpg",
+      "uiColor": "#65C7EB",
+      "uiTextColor": "#A2DDF3",
+      "uiColorSource": "measured from the official icon",
+      "iconMatch": "confirmed by the official Combat Styles and Damage Types chart"
+    },
+    {
+      "id": "ignis",
+      "name": "Ignis",
+      "meaning": "Fire",
+      "resonanceEffect": {
+        "name": "Extreme Heat",
+        "text": "An explosion deals large Ignis damage to the target and half that to all enemies in range.",
+        "textIsInGame": false
+      },
+      "icon": "assets/icons/attribute-ignis.jpg",
+      "uiColor": "#D65634",
+      "uiTextColor": "#E69985",
+      "uiColorSource": "measured from the official icon",
+      "iconMatch": "confirmed by the official Combat Styles and Damage Types chart"
+    },
+    {
+      "id": "fulmen",
+      "name": "Fulmen",
+      "meaning": "Lightning",
+      "resonanceEffect": {
+        "name": "Superconductor",
+        "text": "When the Fulmen Resonance meter is full, the target enters the Overloaded state, taking additional Fulmen DMG each time they are hit.",
+        "textIsInGame": true
+      },
+      "icon": "assets/icons/attribute-fulmen.jpg",
+      "uiColor": "#E3BF43",
+      "uiTextColor": "#EED88E",
+      "uiColorSource": "measured from the official icon",
+      "iconMatch": "confirmed by the official Combat Styles and Damage Types chart"
+    },
+    {
+      "id": "gravitas",
+      "name": "Gravitas",
+      "meaning": "Gravity",
+      "resonanceEffect": {
+        "name": "Dark Star",
+        "text": "Upon reaching full Gravitas Resonance, a Gravity Field is spawned beneath the target, pulling in all enemies within range and continuously dealing minor Gravitas DMG for 5s.",
+        "textIsInGame": true
+      },
+      "icon": "assets/icons/attribute-gravitas.jpg",
+      "uiColor": "#9769EA",
+      "uiTextColor": "#C0A5F2",
+      "uiColorSource": "measured from the official icon",
+      "iconMatch": "confirmed by the official Combat Styles and Damage Types chart"
+    },
+    {
+      "id": "radiatio",
+      "name": "Radiatio",
+      "meaning": "Radiation (poison)",
+      "resonanceEffect": {
+        "name": "Decay",
+        "text": "Upon reaching full Radiatio Resonance, a Decay Zone is spawned beneath the target, continuously dealing minor Radiatio DMG to all enemies within range for 5s.",
+        "textIsInGame": true
+      },
+      "icon": "assets/icons/attribute-radiatio.jpg",
+      "uiColor": "#2AD177",
+      "uiTextColor": "#7FE3AD",
+      "uiColorSource": "measured from the official icon",
+      "iconMatch": "confirmed by the official Combat Styles and Damage Types chart"
+    },
+    {
+      "id": "alba",
+      "name": "Alba",
+      "meaning": "Light (physical)",
+      "resonanceEffect": {
+        "name": "Purification",
+        "text": "Upon reaching full Alba Resonance, the target is struck once, then again 2s later. Both attacks deal moderate Alba DMG.",
+        "textIsInGame": true
+      },
+      "icon": "assets/icons/attribute-alba.jpg",
+      "uiColor": "#8D92CF",
+      "uiTextColor": "#BABDE2",
+      "uiColorSource": "measured from the official icon",
+      "iconMatch": "confirmed by the official Combat Styles and Damage Types chart"
+    },
+    {
+      "id": "ferrugo",
+      "name": "Ferrugo",
+      "meaning": "Corrosion",
+      "resonanceEffect": {
+        "name": "Disintegration",
+        "text": "Upon reaching full Ferrugo Resonance, Disintegration is applied to the target for 5s. Enemies with Disintegration generate Infection when hit. Every 3 Infections trigger an explosion, dealing massive Ferrugo DMG and ending Disintegration.",
+        "textIsInGame": true
+      },
+      "icon": "assets/icons/attribute-ferrugo.jpg",
+      "uiColor": "#B6296A",
+      "uiTextColor": "#D37EA5",
+      "uiColorSource": "measured from the official icon",
+      "iconMatch": "confirmed by the official Combat Styles and Damage Types chart"
+    }
+  ]
+}

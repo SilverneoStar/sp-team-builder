@@ -1,0 +1,110 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "Fan data, unofficial. Effect texts are short summaries, not in-game wording; check against the game before publishing."
+  },
+  "glossary": [
+    {
+      "id": "reactor-attribute",
+      "term": "Reactor Attribute",
+      "plain": "Element"
+    },
+    {
+      "id": "motive",
+      "term": "Motive",
+      "plain": "Weapon"
+    },
+    {
+      "id": "identity",
+      "term": "Identity",
+      "plain": "Weapon class (decides which Motive skills work)"
+    },
+    {
+      "id": "implement",
+      "term": "Implement",
+      "plain": "Gear set (4 pieces)"
+    },
+    {
+      "id": "epiphany",
+      "term": "Epiphany",
+      "plain": "Extra gear piece with its own effect"
+    },
+    {
+      "id": "catalyst",
+      "term": "Catalyst",
+      "plain": "Team boost in the shared Reactor"
+    },
+    {
+      "id": "methods",
+      "term": "Methods",
+      "plain": "A character's skills"
+    },
+    {
+      "id": "psyche",
+      "term": "Psyche",
+      "plain": "A character's upgrade tree (6 nodes)"
+    },
+    {
+      "id": "attunement",
+      "term": "Attunement",
+      "plain": "Motive upgrade tier; raises its skill values"
+    },
+    {
+      "id": "revelation",
+      "term": "Revelation",
+      "plain": "One pull"
+    },
+    {
+      "id": "standard-shot",
+      "term": "Standard Shot",
+      "plain": "Standard pull ticket"
+    },
+    {
+      "id": "judgement-shot",
+      "term": "Judgement Shot",
+      "plain": "Limited character pull ticket"
+    },
+    {
+      "id": "deduction-shot",
+      "term": "Deduction Shot",
+      "plain": "Limited weapon pull ticket"
+    },
+    {
+      "id": "reactor-crystals",
+      "term": "Reactor Crystals",
+      "plain": "Premium currency"
+    },
+    {
+      "id": "antique-coins",
+      "term": "Antique Coins",
+      "plain": "City currency from Free Time and property"
+    },
+    {
+      "id": "argent-docks",
+      "term": "Argent Docks",
+      "plain": "Shop"
+    },
+    {
+      "id": "trust",
+      "term": "Trust",
+      "plain": "Friendship level"
+    },
+    {
+      "id": "vitality",
+      "term": "Vitality",
+      "plain": "Combat stamina: challenges, bosses, materials"
+    },
+    {
+      "id": "free-time",
+      "term": "Free Time",
+      "plain": "City stamina: Recreational Pursuits and errands"
+    },
+    {
+      "id": "crisis-level",
+      "term": "Crisis Level",
+      "plain": "Account level that sets team Reactor Power for Catalysts"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "Fan data, unofficial. Effect texts are short summaries, not in-game wording; check against the game before publishing."
+  },
+  "combat": {
+    "terms": [
+      {
+        "id": "combat-loop",
+        "term": "Combat loop",
+        "summary": "Parry or dodge, fill the enemy's Stun Gauge, Execute, bank Silverdrip, charge Reactor Energy, then swap for a Tactical Assault."
+      },
+      {
+        "id": "team",
+        "term": "Team",
+        "summary": "Four characters, one on the field at a time; swapping has no cooldown."
+      },
+      {
+        "id": "basic-attack",
+        "term": "Basic Attack",
+        "summary": "A combo; holding it gives a Charged Attack."
+      },
+      {
+        "id": "skill",
+        "term": "Skill",
+        "summary": "A cooldown ability with a Charged Skill version."
+      },
+      {
+        "id": "ultimate",
+        "term": "Ultimate",
+        "summary": "Strongest ability, used when its gauge is full; then unavailable for 18s. Ultimate Charge Efficiency (UCE) shortens the wait."
+      },
+      {
+        "id": "passive",
+        "term": "Passive",
+        "summary": "An automatic effect in each kit."
+      },
+      {
+        "id": "follow-ups",
+        "term": "Follow-ups",
+        "summary": "Execution, Parry Counter, Dodge Counter and Pursuit."
+      },
+      {
+        "id": "yellow-flash",
+        "term": "Yellow flash",
+        "summary": "Can be parried (or dodged). Costs Stamina."
+      },
+      {
+        "id": "red-flash",
+        "term": "Red flash",
+        "summary": "Cannot be parried; dodge it. Costs Stamina, builds no Stun."
+      },
+      {
+        "id": "blue-flash",
+        "term": "Blue flash",
+        "summary": "Cannot be parried; interrupt it with a Skill, Ultimate or heavy attack. Costs no Stamina."
+      },
+      {
+        "id": "stamina",
+        "term": "Stamina",
+        "summary": "Budget for parries and dodges."
+      },
+      {
+        "id": "stun-gauge",
+        "term": "Stun Gauge",
+        "summary": "Fills from attacks and successful parries. Break Exploit builds it faster."
+      },
+      {
+        "id": "stun-vulnerability",
+        "term": "Stun Vulnerability",
+        "summary": "Damage multiplier on stunned targets, up to 150%; also boosts Execution damage and Resonance build-up."
+      },
+      {
+        "id": "execution",
+        "term": "Execution",
+        "summary": "When the Stun Gauge fills, a red F marker appears; Execute, and the enemy enters a Weakened State."
+      },
+      {
+        "id": "reactor-energy",
+        "term": "Reactor Energy",
+        "summary": "Charges in stages I to III as you hit; a full bar turns the swap orb gold."
+      },
+      {
+        "id": "silverdrip",
+        "term": "Silverdrip",
+        "summary": "Earned from clean hits and parries; speeds up Reactor Energy."
+      },
+      {
+        "id": "tactical-assault",
+        "term": "Tactical Assault",
+        "summary": "Swap at full Reactor Energy; the incoming character attacks with their own Tactical Assault effect and can't be hurt during it. Catalysts trigger from it."
+      },
+      {
+        "id": "resonance",
+        "term": "Resonance",
+        "summary": "Per-Attribute meter on enemies; when full, that Attribute's Resonance Effect fires. Damage scales with amplitude stats."
+      },
+      {
+        "id": "immune",
+        "term": "IMMUNE",
+        "summary": "The boss takes no damage during this phase; dodge and save Skills and Ultimates."
+      },
+      {
+        "id": "casual-mode",
+        "term": "Casual mode",
+        "summary": "92% of Classic damage, slow-motion on some attacks, on-screen parry and dodge prompts, auto combos. Settings > Combat > Gameplay Mode."
+      },
+      {
+        "id": "classic-mode",
+        "term": "Classic mode",
+        "summary": "Full damage, no prompts, full manual control."
+      }
+    ],
+    "stats": [
+      "HP",
+      "ATK",
+      "DEF",
+      "CRIT Rate",
+      "CRIT DMG",
+      "Ultimate Charge Efficiency (UCE)",
+      "Break DMG",
+      "Break Exploit",
+      "Resonance CRIT",
+      "Resonance CRIT Multiplier",
+      "Amplitude Coefficient",
+      "Amplitude Multiplier",
+      "Healing Efficiency",
+      "DMG Bonus",
+      "Attribute DMG Bonus (per Attribute)"
+    ]
+  }
+}

@@ -1,0 +1,1016 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "Fan data, unofficial. Effect texts are short summaries, not in-game wording; check against the game before publishing.",
+    "count": 71,
+    "rules": [
+      "Every character equips one Motive.",
+      "Base stats apply to anyone; the Motive Skill only works when the character's Identity matches the Motive's Identity.",
+      "Rarities: 3-star, 4-star and 5-star, shown as stars on the Motive."
+    ],
+    "rarityNote": "Rarity is guessed from the stat band (high = 5, mid = 4, low = 3). Confirmed: The Entwined Fates Mystery (4-star); The Burning Stone, The Bloodbath and The Daydream Mystery (5-star). Two Motives with a 'T6' label are marked special.",
+    "progression": {
+      "levelCaps": "20 at first, raised by breakthroughs to a final cap of 80; each Identity needs its own breakthrough material",
+      "amplify": "Raises level, HP and ATK with upgrade materials and coin",
+      "resonate": "Feed a duplicate to raise the Resonation Tier by one (max Tier 5 with four duplicates); strengthens the Motive Skill. effectAtAttunement is this tier."
+    }
+  },
+  "motives": [
+    {
+      "id": "the-bloodbath-mystery",
+      "name": "The Bloodbath Mystery",
+      "identity": "Saviour",
+      "rarity": 5,
+      "rarityConfirmed": true,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 5250,
+        "atk": 525
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+22% ATK; Tactical Assault boosts Ignis DMG; skills stack team Ignis DMG"
+    },
+    {
+      "id": "the-burning-stone-mystery",
+      "name": "The Burning Stone Mystery",
+      "identity": "Outlaw",
+      "rarity": 5,
+      "rarityConfirmed": true,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 5250,
+        "atk": 525
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+24% CRIT Rate; Basic Attacks stack Ignis DMG; Ultimate enables a CRIT DMG bonus"
+    },
+    {
+      "id": "the-chivalry-mystery",
+      "name": "The Chivalry Mystery",
+      "identity": "Guardian",
+      "rarity": 5,
+      "rarityConfirmed": true,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 5512,
+        "atk": 525
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+16% Max HP; shields boost team ATK and Ultimate Charge Efficiency"
+    },
+    {
+      "id": "the-cinderella-mystery",
+      "name": "The Cinderella Mystery",
+      "identity": "Guardian",
+      "rarity": 5,
+      "rarityConfirmed": false,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 4987,
+        "atk": 498
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+14% ATK; +20% DMG vs enemies below 50% HP"
+    },
+    {
+      "id": "the-daydream-mystery",
+      "name": "The Daydream Mystery",
+      "identity": "Witness",
+      "rarity": 5,
+      "rarityConfirmed": true,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 5250,
+        "atk": 525
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+30% UCE; Tactical Assault and Ultimate boost ATK"
+    },
+    {
+      "id": "the-doppelganger-mystery",
+      "name": "The Doppelganger Mystery",
+      "identity": "Hero",
+      "rarity": 5,
+      "rarityConfirmed": false,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 4987,
+        "atk": 551
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+16% ATK; Tactical Assault boosts Gravitas DMG; skills stack DMG"
+    },
+    {
+      "id": "the-little-mermaid-mystery",
+      "name": "The Little Mermaid Mystery",
+      "identity": "Victim",
+      "rarity": 5,
+      "rarityConfirmed": false,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 4987,
+        "atk": 498
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+21% UCE; Tactical Assault and Ultimate stack team ATK"
+    },
+    {
+      "id": "the-little-red-riding-hood-mystery",
+      "name": "The Little Red Riding Hood Mystery",
+      "identity": "Outlaw",
+      "rarity": 5,
+      "rarityConfirmed": false,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 4987,
+        "atk": 498
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+14% ATK; after Ultimate, gains ATK per damage dealt"
+    },
+    {
+      "id": "the-love-and-death-mystery",
+      "name": "The Love and Death Mystery",
+      "identity": "Victim",
+      "rarity": 5,
+      "rarityConfirmed": true,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 5250,
+        "atk": 525
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+30% UCE; Tactical Assault boosts Ferrugo DMG; skills stack team ATK"
+    },
+    {
+      "id": "the-ordinance-mystery",
+      "name": "The Ordinance Mystery",
+      "identity": "Hero",
+      "rarity": 5,
+      "rarityConfirmed": true,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 5250,
+        "atk": 525
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+24% Resonance CRIT; Tactical Assault grants Resonance CRIT Multiplier"
+    },
+    {
+      "id": "the-peter-pan-mystery",
+      "name": "The Peter Pan Mystery",
+      "identity": "Hero",
+      "rarity": 5,
+      "rarityConfirmed": false,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 4987,
+        "atk": 498
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+14% ATK; Tactical Assault grants stacks that boost Skill DMG"
+    },
+    {
+      "id": "the-sleeping-beauty-mystery",
+      "name": "The Sleeping Beauty Mystery",
+      "identity": "Witness",
+      "rarity": 5,
+      "rarityConfirmed": false,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 4987,
+        "atk": 498
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+21% UCE; Tactical Assault boosts other members' DMG"
+    },
+    {
+      "id": "the-snow-white-mystery",
+      "name": "The Snow White Mystery",
+      "identity": "Saviour",
+      "rarity": 5,
+      "rarityConfirmed": false,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 4987,
+        "atk": 498
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+21% UCE; Ultimate boosts team ATK"
+    },
+    {
+      "id": "the-unrecognised-gear-mystery",
+      "name": "The Unrecognised Gear Mystery",
+      "identity": "Guardian",
+      "rarity": 5,
+      "rarityConfirmed": true,
+      "statBand": "high",
+      "baseStatsLv80": {
+        "hp": 5250,
+        "atk": 525
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+20% Break DMG; Charged Attacks and Skill hits boost Break and Alba DMG"
+    },
+    {
+      "id": "the-adolescence-mystery",
+      "name": "The Adolescence Mystery",
+      "identity": "Victim",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; spending Stamina boosts Ignis DMG"
+    },
+    {
+      "id": "the-buried-coffin-mystery",
+      "name": "The Buried Coffin Mystery",
+      "identity": "Outlaw",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; after Ultimate, brief +36% ATK"
+    },
+    {
+      "id": "the-burned-to-cinders-mystery",
+      "name": "The Burned to Cinders Mystery",
+      "identity": "Outlaw",
+      "rarity": null,
+      "rarityConfirmed": false,
+      "statBand": "special",
+      "baseStatsLv80": {
+        "hp": 2742,
+        "atk": 274
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+8% ATK; after Tactical Assault, +10% Ignis DMG"
+    },
+    {
+      "id": "the-bygone-saint-mystery",
+      "name": "The Bygone Saint Mystery",
+      "identity": "Victim",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; healing grants team ATK"
+    },
+    {
+      "id": "the-clever-tricks-mystery",
+      "name": "The Clever Tricks Mystery",
+      "identity": "Guardian",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% DEF; team UCE at battle start; shields grant team ATK"
+    },
+    {
+      "id": "the-conjuring-mystery",
+      "name": "The Conjuring Mystery",
+      "identity": "Guardian",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; after Ultimate, brief +36% ATK"
+    },
+    {
+      "id": "the-curiosity-mystery",
+      "name": "The Curiosity Mystery",
+      "identity": "Hero",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; skills give a brief +36% Ignis DMG"
+    },
+    {
+      "id": "the-duplicity-mystery",
+      "name": "The Duplicity Mystery",
+      "identity": "Witness",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; Ultimate damage stacks team ATK"
+    },
+    {
+      "id": "the-empty-armour-mystery",
+      "name": "The Empty Armour Mystery",
+      "identity": "Saviour",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; Tactical Assault grants ATK stacks"
+    },
+    {
+      "id": "the-entwined-fates-mystery",
+      "name": "The Entwined Fates Mystery",
+      "identity": "Guardian",
+      "rarity": 4,
+      "rarityConfirmed": true,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; Tactical Assault gives a brief +36% DMG"
+    },
+    {
+      "id": "the-evermore-mystery",
+      "name": "The Evermore Mystery",
+      "identity": "Saviour",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; Basic Attacks boost Charged Attack DMG"
+    },
+    {
+      "id": "the-festival-drinks-mystery",
+      "name": "The Festival Drinks Mystery",
+      "identity": "Witness",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; Ultimate grants team ATK"
+    },
+    {
+      "id": "the-fine-stitches-mystery",
+      "name": "The Fine Stitches Mystery",
+      "identity": "Saviour",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; healing grants team ATK"
+    },
+    {
+      "id": "the-flashbulb-mystery",
+      "name": "The Flashbulb Mystery",
+      "identity": "Witness",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; skills stack team Fulmen DMG"
+    },
+    {
+      "id": "the-formalism-mystery",
+      "name": "The Formalism Mystery",
+      "identity": "Guardian",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% Break DMG; dodges stack Fulmen DMG"
+    },
+    {
+      "id": "the-hatching-fledgling-mystery",
+      "name": "The Hatching Fledgling Mystery",
+      "identity": "Hero",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; +50% Skill DMG"
+    },
+    {
+      "id": "the-heart-rate-mystery",
+      "name": "The Heart Rate Mystery",
+      "identity": "Guardian",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% Max HP; healing grants team ATK and UCE stacks"
+    },
+    {
+      "id": "the-hunted-hunter-mystery",
+      "name": "The Hunted Hunter Mystery",
+      "identity": "Hero",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; Basic Attack hits give a brief +36% DMG"
+    },
+    {
+      "id": "the-hunting-eye-mystery",
+      "name": "The Hunting Eye Mystery",
+      "identity": "Witness",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; +36% DMG"
+    },
+    {
+      "id": "the-ivory-tower-mystery",
+      "name": "The Ivory Tower Mystery",
+      "identity": "Saviour",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; Tactical Assault and skills stack team ATK"
+    },
+    {
+      "id": "the-lucidity-mystery",
+      "name": "The Lucidity Mystery",
+      "identity": "Hero",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3150,
+        "atk": 315
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+30% UCE; +30% ATK while on field"
+    },
+    {
+      "id": "the-mechanical-creations-mystery",
+      "name": "The Mechanical Creations Mystery",
+      "identity": "Outlaw",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; skills grant team ATK"
+    },
+    {
+      "id": "the-mind-palace-mystery",
+      "name": "The Mind Palace Mystery",
+      "identity": "Saviour",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; Charged Attacks give a brief DMG boost"
+    },
+    {
+      "id": "the-office-mystery",
+      "name": "The Office Mystery",
+      "identity": "Outlaw",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; skills stack Glacies DMG"
+    },
+    {
+      "id": "the-primordial-mother-mystery",
+      "name": "The Primordial Mother Mystery",
+      "identity": "Saviour",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; +50.4% Skill DMG"
+    },
+    {
+      "id": "the-prosperity-mystery",
+      "name": "The Prosperity Mystery",
+      "identity": "Victim",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; damage stacks team ATK"
+    },
+    {
+      "id": "the-remembered-figure-mystery",
+      "name": "The Remembered Figure Mystery",
+      "identity": "Guardian",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; Tactical Assault after time off-field boosts Skill DMG"
+    },
+    {
+      "id": "the-resurrection-mystery",
+      "name": "The Resurrection Mystery",
+      "identity": "Guardian",
+      "rarity": null,
+      "rarityConfirmed": false,
+      "statBand": "special",
+      "baseStatsLv80": {
+        "hp": 2742,
+        "atk": 274
+      },
+      "effectAtAttunement": 1,
+      "effectSummary": "+12% UCE; brief +15% UCE at battle start"
+    },
+    {
+      "id": "the-rite-of-awakening-mystery",
+      "name": "The Rite of Awakening Mystery",
+      "identity": "Victim",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; +36% DMG"
+    },
+    {
+      "id": "the-scaled-sojourner-mystery",
+      "name": "The Scaled Sojourner Mystery",
+      "identity": "Outlaw",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; Ultimate boosts team Radiatio DMG"
+    },
+    {
+      "id": "the-silent-rain-mystery",
+      "name": "The Silent Rain Mystery",
+      "identity": "Guardian",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; skills stack team Gravitas DMG"
+    },
+    {
+      "id": "the-soulless-mystery",
+      "name": "The Soulless Mystery",
+      "identity": "Witness",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; Tactical Assault grants team ATK over time"
+    },
+    {
+      "id": "the-stolen-silver-mystery",
+      "name": "The Stolen Silver Mystery",
+      "identity": "Hero",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; Resonance Effect DMG gives a brief +36%"
+    },
+    {
+      "id": "the-toiling-bees-mystery",
+      "name": "The Toiling Bees Mystery",
+      "identity": "Outlaw",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; Ultimate boosts Basic Attack DMG"
+    },
+    {
+      "id": "the-undying-flesh-mystery",
+      "name": "The Undying Flesh Mystery",
+      "identity": "Outlaw",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; skills give a brief +36% DMG"
+    },
+    {
+      "id": "the-wild-ones-mystery",
+      "name": "The Wild Ones Mystery",
+      "identity": "Guardian",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; shields grant team ATK"
+    },
+    {
+      "id": "the-wingbeats-among-towers-mystery",
+      "name": "The Wingbeats Among Towers Mystery",
+      "identity": "Victim",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% ATK; after 20 skill hits, Charged Attack DMG up"
+    },
+    {
+      "id": "the-withering-violets-mystery",
+      "name": "The Withering Violets Mystery",
+      "identity": "Hero",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3412,
+        "atk": 341
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+42% UCE; Tactical Assault grants team ATK"
+    },
+    {
+      "id": "the-would-be-adult-mystery",
+      "name": "The Would-Be Adult Mystery",
+      "identity": "Saviour",
+      "rarity": 4,
+      "rarityConfirmed": false,
+      "statBand": "mid",
+      "baseStatsLv80": {
+        "hp": 3675,
+        "atk": 367
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+28% Break DMG; Charged Attacks stack Radiatio DMG"
+    },
+    {
+      "id": "the-aberrant-mystery",
+      "name": "The Aberrant Mystery",
+      "identity": "Outlaw",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; Tactical Assault gives a brief +20% DMG"
+    },
+    {
+      "id": "the-bellowing-mystery",
+      "name": "The Bellowing Mystery",
+      "identity": "Hero",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; Charged Attacks +20% DMG"
+    },
+    {
+      "id": "the-blade-wind-mystery",
+      "name": "The Blade Wind Mystery",
+      "identity": "Saviour",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; +20% DMG at full HP"
+    },
+    {
+      "id": "the-bullet-mystery",
+      "name": "The Bullet Mystery",
+      "identity": "Saviour",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+24% UCE; Tactical Assault gives a brief +20% DMG"
+    },
+    {
+      "id": "the-cannon-fire-mystery",
+      "name": "The Cannon Fire Mystery",
+      "identity": "Saviour",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; +20% Radiatio DMG"
+    },
+    {
+      "id": "the-coin-mystery",
+      "name": "The Coin Mystery",
+      "identity": "Hero",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; Tactical Assault gives a brief +20% DMG"
+    },
+    {
+      "id": "the-fatuity-mystery",
+      "name": "The Fatuity Mystery",
+      "identity": "Witness",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; Tactical Assault gives a brief +20% DMG"
+    },
+    {
+      "id": "the-furious-speed-mystery",
+      "name": "The Furious Speed Mystery",
+      "identity": "Outlaw",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; dodging gives a brief +20% DMG"
+    },
+    {
+      "id": "the-pincers-mystery",
+      "name": "The Pincers Mystery",
+      "identity": "Guardian",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; defeats stack DMG"
+    },
+    {
+      "id": "the-protection-mystery",
+      "name": "The Protection Mystery",
+      "identity": "Victim",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+24% UCE; Tactical Assault gives a brief +20% DMG"
+    },
+    {
+      "id": "the-rich-fragrance-mystery",
+      "name": "The Rich Fragrance Mystery",
+      "identity": "Witness",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; taking damage gives a brief +20% DMG"
+    },
+    {
+      "id": "the-richness-mystery",
+      "name": "The Richness Mystery",
+      "identity": "Guardian",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+24% UCE; Tactical Assault gives a brief +20% DMG"
+    },
+    {
+      "id": "the-sealed-fortune-mystery",
+      "name": "The Sealed Fortune Mystery",
+      "identity": "Guardian",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; +20% Alba DMG"
+    },
+    {
+      "id": "the-shadowed-cult-mystery",
+      "name": "The Shadowed Cult Mystery",
+      "identity": "Victim",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; +20% Ignis DMG"
+    },
+    {
+      "id": "the-soft-songs-mystery",
+      "name": "The Soft Songs Mystery",
+      "identity": "Victim",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; parrying gives a brief +20% DMG"
+    },
+    {
+      "id": "the-tailbreak-mystery",
+      "name": "The Tailbreak Mystery",
+      "identity": "Outlaw",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; +20% Glacies DMG"
+    },
+    {
+      "id": "the-treasure-casket-mystery",
+      "name": "The Treasure Casket Mystery",
+      "identity": "Witness",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; +20% Ferrugo DMG"
+    },
+    {
+      "id": "the-unsung-merit-mystery",
+      "name": "The Unsung Merit Mystery",
+      "identity": "Hero",
+      "rarity": 3,
+      "rarityConfirmed": false,
+      "statBand": "low",
+      "baseStatsLv80": {
+        "hp": 2887,
+        "atk": 288
+      },
+      "effectAtAttunement": 5,
+      "effectSummary": "+16% ATK; +20% Fulmen DMG"
+    }
+  ]
+}

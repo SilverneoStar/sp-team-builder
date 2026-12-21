@@ -1,0 +1,230 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "Fan data, unofficial. Effect texts are short summaries, not in-game wording; check against the game before publishing.",
+    "count": 24,
+    "reactor": {
+      "maxCatalystsPerCharacter": 3,
+      "eachCatalystOncePerTeam": true,
+      "slotCost": [
+        1,
+        2,
+        4
+      ],
+      "costByCount": {
+        "1": 1,
+        "2": 3,
+        "3": 7
+      },
+      "teamPowerFrom": "Crisis Level",
+      "teamPowerMax": 14,
+      "teamPowerByCrisisLevelKnown": {
+        "1": 1,
+        "2": 3,
+        "3": 7
+      }
+    },
+    "rules": [
+      "Catalysts sit in a shared team Reactor, not on gear.",
+      "Effects trigger after the holder's Tactical Assault.",
+      "Earned from Uncover the Perilous Personage and by raising Crisis Level."
+    ],
+    "todo": "Confirm the full Crisis Level to Reactor Power table; rarities; whether more Catalysts exist (sources list 17 to 24)"
+  },
+  "catalysts": [
+    {
+      "id": "asphaltnium",
+      "name": "Asphaltnium",
+      "type": "Omni",
+      "category": "Trauma",
+      "tacticalAssaultEffect": "Applies Trauma to the target when a Tactical Assault hits.",
+      "rarity": null
+    },
+    {
+      "id": "concentrated-nitric-acid",
+      "name": "Concentrated Nitric Acid",
+      "type": "Omni",
+      "category": "Resonance Effect",
+      "tacticalAssaultEffect": "For 20s, grants Nitric Acid (+7.2% Resonance CRIT), which turns into Volatilisation (-15% DEF) below 80% HP.",
+      "rarity": null
+    },
+    {
+      "id": "fluorescent-uranium",
+      "name": "Fluorescent Uranium",
+      "type": "Omni",
+      "category": "Trauma",
+      "tacticalAssaultEffect": "No Tactical Assault effect; extends Trauma to 50s when used with a Trauma Catalyst.",
+      "rarity": null
+    },
+    {
+      "id": "green-vitriol",
+      "name": "Green Vitriol",
+      "type": "Omni",
+      "category": "Bleed",
+      "tacticalAssaultEffect": "Turns Bleed gained into Blood Sacrifice (team-wide HP loss); extra Devotion stacks.",
+      "rarity": null
+    },
+    {
+      "id": "lotus-agate",
+      "name": "Lotus Agate",
+      "type": "Omni",
+      "category": "Bleed",
+      "tacticalAssaultEffect": "After a Tactical Assault, the team gets Baptism for 50s, turning Bleed and Blood Sacrifice HP loss into healing.",
+      "rarity": null
+    },
+    {
+      "id": "wolframite",
+      "name": "Wolframite",
+      "type": "Omni",
+      "category": "Bleed",
+      "tacticalAssaultEffect": "Applies Bleed for 10s; Devotion stacks grant team ATK after leaving the field.",
+      "rarity": null
+    },
+    {
+      "id": "acetic-acid",
+      "name": "Acetic Acid",
+      "type": "Omni",
+      "category": "Healer",
+      "tacticalAssaultEffect": "For 12s after the holder's Tactical Assault, Healing Efficiency +25%.",
+      "rarity": null
+    },
+    {
+      "id": "alkali",
+      "name": "Alkali",
+      "type": "Omni",
+      "category": "RES Reduction",
+      "tacticalAssaultEffect": "For 12s after the holder's Tactical Assault, their Execution lowers enemy DEF by 12% for 16s.",
+      "rarity": null
+    },
+    {
+      "id": "tin",
+      "name": "Tin",
+      "type": "Omni",
+      "category": "Healer",
+      "tacticalAssaultEffect": "The holder's Tactical Assault heals the whole team for 18% of the holder's HP.",
+      "rarity": null
+    },
+    {
+      "id": "aurum-sand",
+      "name": "Aurum Sand",
+      "type": "Fulmen",
+      "category": "Thundercall",
+      "tacticalAssaultEffect": "For the rest of the battle, each Lightning Strike gives the team +3% DMG for 50s.",
+      "rarity": null
+    },
+    {
+      "id": "hexogen",
+      "name": "Hexogen",
+      "type": "Fulmen",
+      "category": "CRIT Bonus",
+      "tacticalAssaultEffect": "For 20s, Detonator (+7.2% CRIT Rate), which turns into Misfire (-15% DEF) below 80% HP.",
+      "rarity": null
+    },
+    {
+      "id": "nightshine-pearl",
+      "name": "Nightshine Pearl",
+      "type": "Fulmen",
+      "category": "Resonance Effect",
+      "tacticalAssaultEffect": "Gains Polymorphic, Composite and Mimetic States, each adding Resonance CRIT Multiplier to a skill type.",
+      "rarity": null
+    },
+    {
+      "id": "refined-tourmaline",
+      "name": "Refined Tourmaline",
+      "type": "Fulmen",
+      "category": "Thundercall",
+      "tacticalAssaultEffect": "Halves the Conductivity needed for Lightning Strike with Thundercall; a trigger resets Thundercall's duration.",
+      "rarity": 4
+    },
+    {
+      "id": "tourmaline",
+      "name": "Tourmaline",
+      "type": "Fulmen",
+      "category": "Thundercall",
+      "tacticalAssaultEffect": "Grants Thundercall for 20s; Basic Attacks build Conductivity into a Lightning Strike with a Fulmen DMG Bonus.",
+      "rarity": null
+    },
+    {
+      "id": "blaze-salts",
+      "name": "Blaze Salts",
+      "type": "Ignis",
+      "category": "Scorch",
+      "tacticalAssaultEffect": "Grants Scorch for 20s; parries and dodges build Anticipation to trigger Flame Burst (Ignis DMG Bonus).",
+      "rarity": null
+    },
+    {
+      "id": "galena",
+      "name": "Galena",
+      "type": "Ignis",
+      "category": "Resonance Effect",
+      "tacticalAssaultEffect": "Dodges during 20s build Anticipation; at 6 stacks the team gets Resonance CRIT Multiplier for 50s.",
+      "rarity": null
+    },
+    {
+      "id": "galmei",
+      "name": "Galmei",
+      "type": "Ignis",
+      "category": "Scorch",
+      "tacticalAssaultEffect": "With Scorch, Anticipation gain doubles; Flame Burst resets Scorch's duration.",
+      "rarity": null
+    },
+    {
+      "id": "heavy-black-lead",
+      "name": "Heavy Black Lead",
+      "type": "Ignis",
+      "category": "CRIT Bonus",
+      "tacticalAssaultEffect": "Parries during 20s build Anticipation; at 6 stacks the team gets CRIT DMG for 50s.",
+      "rarity": null
+    },
+    {
+      "id": "rhodonite",
+      "name": "Rhodonite",
+      "type": "Ignis",
+      "category": "Scorch",
+      "tacticalAssaultEffect": "For the rest of the battle, each Flame Burst gives the team a DMG Bonus.",
+      "rarity": null
+    },
+    {
+      "id": "tiger-s-eye",
+      "name": "Tiger's Eye",
+      "type": "Ignis",
+      "category": "CRIT Bonus",
+      "tacticalAssaultEffect": "For 20s, Skill hits build up to 20 Predation stacks, each adding Charged Attack CRIT DMG.",
+      "rarity": null
+    },
+    {
+      "id": "golden-topaz",
+      "name": "Golden Topaz",
+      "type": "Gravitas",
+      "category": "Jovian",
+      "tacticalAssaultEffect": "Grants Jupiter for 12s, building Stardust that triggers Comet Impact (Gravitas DMG Bonus) when it ends.",
+      "rarity": null
+    },
+    {
+      "id": "limestone",
+      "name": "Limestone",
+      "type": "Gravitas",
+      "category": "CRIT Bonus",
+      "tacticalAssaultEffect": "Grants Compression for 20s; after 8 Skill uses, switches to Internal Combustion (Ultimate DMG up).",
+      "rarity": null
+    },
+    {
+      "id": "starbrite",
+      "name": "Starbrite",
+      "type": "Gravitas",
+      "category": "Jovian",
+      "tacticalAssaultEffect": "For the rest of the battle, Comet Impact at 12 Stardust gives the team a DMG Bonus.",
+      "rarity": null
+    },
+    {
+      "id": "titanite",
+      "name": "Titanite",
+      "type": "Gravitas",
+      "category": "Jovian",
+      "tacticalAssaultEffect": "With Jupiter, adds extra Stardust per second; can regain Jupiter stacks.",
+      "rarity": null
+    }
+  ]
+}

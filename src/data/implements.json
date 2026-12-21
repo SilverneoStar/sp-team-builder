@@ -1,0 +1,106 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "Fan data, unofficial. Effect texts are short summaries, not in-game wording; check against the game before publishing.",
+    "count": 16,
+    "slots": [
+      "Head",
+      "Neck",
+      "Secondary Weapon",
+      "Accessory"
+    ],
+    "rules": [
+      "There are no 2-piece bonuses; every set has one 4-piece bonus.",
+      "Each piece has two fixed stat lines set by its name, rarity and level (no random substats). The Secondary Weapon is a stat piece, not a second weapon.",
+      "Refine raises the second line, up to double its value at Refine 5.",
+      "Drop levels: 20, 40, 60, 70; the character must be at least that level.",
+      "Rarities: gray, green, blue, purple, orange.",
+      "Farmed in Implement Overhaul (30 Vitality per run)."
+    ],
+    "todo": "Which stats each slot can have"
+  },
+  "implements": [
+    {
+      "id": "flora-and-fate",
+      "name": "Flora and Fate",
+      "bonus4pc": "Ignis DMG raises ATK of other teammates with the same Reactor Attribute by 12% for 50s."
+    },
+    {
+      "id": "born-with-a-silver-spoon",
+      "name": "Born With a Silver Spoon",
+      "bonus4pc": "+18% Ultimate Charge Efficiency; using an Ultimate raises team ATK by 12% for 50s."
+    },
+    {
+      "id": "city-grime-alliance",
+      "name": "City Grime Alliance",
+      "bonus4pc": "Glacies DMG builds Floral Clusters (max 10), spent on shields for ATK and Ultimate Charge Efficiency gains."
+    },
+    {
+      "id": "embers-and-flame",
+      "name": "Embers and Flame",
+      "bonus4pc": "Using an Ultimate raises CRIT DMG by 48% for 20s."
+    },
+    {
+      "id": "s-ance-whispers",
+      "name": "Séance Whispers",
+      "bonus4pc": "At 125%+ Ultimate Charge Efficiency, Tactical Assault raises team Resonance CRIT Multiplier by 20.2% for 50s."
+    },
+    {
+      "id": "the-hunter-and-the-hunted",
+      "name": "The Hunter and the Hunted",
+      "bonus4pc": "Extra +12% ATK when Ultimate Charge Efficiency is 150% or more."
+    },
+    {
+      "id": "hey-jack",
+      "name": "Hey, Jack",
+      "bonus4pc": "Skills or successful fends grant All In stacks (max 3), each raising Break DMG by 8% for 5s."
+    },
+    {
+      "id": "centuries-of-wisdom",
+      "name": "Centuries of Wisdom",
+      "bonus4pc": "Alba Skill DMG builds Precise Planning; at 9 stacks they are spent for +24% Break DMG for 20s."
+    },
+    {
+      "id": "elitism",
+      "name": "Elitism",
+      "bonus4pc": "Each Skill grants a Lightning stack (max 2), each raising Break DMG by 12% for 20s."
+    },
+    {
+      "id": "illusion-of-life",
+      "name": "Illusion of Life",
+      "bonus4pc": "Dealing DMG raises Resonance CRIT Multiplier by 13.5% for 16s per stack (max 3)."
+    },
+    {
+      "id": "cogs-of-the-city",
+      "name": "Cogs of the City",
+      "bonus4pc": "+220 Break Exploit; at 500+ Break Exploit, Break DMG rises by 8.4%."
+    },
+    {
+      "id": "hippocratic-oath",
+      "name": "Hippocratic Oath",
+      "bonus4pc": "Restoring HP raises team ATK by 7% for 50s; using an Ultimate raises team Ultimate Charge Efficiency by 7% for 50s."
+    },
+    {
+      "id": "the-pre-argent-light",
+      "name": "The Pre-Argent Light",
+      "bonus4pc": "At 125%+ Ultimate Charge Efficiency, Tactical Assault raises team CRIT DMG by 20.2% for 50s."
+    },
+    {
+      "id": "retainer-s-code",
+      "name": "Retainer's Code",
+      "bonus4pc": "Tactical Assault grants Pure Grace (+10.5% Ultimate Charge Efficiency for 50s); shields during it also raise team ATK by 7%."
+    },
+    {
+      "id": "to-serve-and-protect",
+      "name": "To Serve and Protect",
+      "bonus4pc": "+28.8% Resonance CRIT Multiplier; another +28.8% via Thunderous Fury at 50%+ Resonance CRIT."
+    },
+    {
+      "id": "queen-s-divine-right",
+      "name": "Queen's Divine Right",
+      "bonus4pc": "Tactical Assault raises Skill DMG by 15%; above 50% CRIT Rate, DMG rises by 12% for 16s."
+    }
+  ]
+}

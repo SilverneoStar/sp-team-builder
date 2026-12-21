@@ -1,0 +1,70 @@
+// The whole site: the masthead with Cortado and the page tabs, the open page
+// (chosen by the address after #, see lib/route.js) and the footer.
+import { useHashRoute, VIEWS } from './lib/route.js';
+import Mascot from './components/Mascot.jsx';
+import SocialLinks from './components/SocialLinks.jsx';
+import TeamFiles from './components/TeamFiles.jsx';
+import CharacterFiles from './components/CharacterFiles.jsx';
+import { BonusGearPage, GearSetsPage, TeamBoostsPage, WeaponsPage } from './components/GearPages.jsx';
+import GlossaryPage from './components/GlossaryPage.jsx';
+import ResetClock from './components/ResetClock.jsx';
+
+const PAGES = {
+  'team-files': TeamFiles,
+  'character-files': CharacterFiles,
+  weapons: WeaponsPage,
+  'gear-sets': GearSetsPage,
+  'bonus-gear': BonusGearPage,
+  'team-boosts': TeamBoostsPage,
+  glossary: GlossaryPage,
+  'reset-clock': ResetClock,
+};
+
+export default function App() {
+  const { view, sub } = useHashRoute();
+  const meta = VIEWS.find((v) => v.id === view);
+  const Page = PAGES[view];
+  return (
+    <div className="site">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <header className="mast">
+        <div className="mast__inner">
+          <div className="brand">
+            <Mascot />
+            <div>
+              <p className="brand__name">Silver Palace</p>
+              <p className="brand__sub">Team builder · fan-made</p>
+            </div>
+          </div>
+          <nav className="tabs" aria-label="Pages">
+            {VIEWS.map((v) => (
+              <a key={v.id} href={`#/${v.id}`} className={`tab ${v.id === view ? 'tab--on' : ''}`} aria-current={v.id === view ? 'page' : undefined}>
+                <span>{v.label}</span>
+                {v.game && <small>{v.game}</small>}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+      <div className="strip">
+        <p>
+          <b>{meta.label}:</b> {meta.about}
+        </p>
+      </div>
+      <main id="main" className="main">
+        <Page id={sub} />
+      </main>
+      <footer className="foot">
+        <SocialLinks>
+          <p className="social__note">
+            Unofficial fan project, not affiliated with Elementa or Silver Studio. Silver Palace and its characters belong to
+            their owners. Game data is collected from the game and community guides and may change with updates.{' '}
+            <a href="https://github.com/SilverneoStar/sp-team-builder/blob/main/NOTICE.md">Notice and attribution</a>.
+          </p>
+        </SocialLinks>
+      </footer>
+    </div>
+  );
+}

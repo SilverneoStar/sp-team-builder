@@ -1,0 +1,194 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "Start dates only; the calendar shows no exact end dates. Möbius Strip start is read from the bar position, so check it.",
+    "source": "Official Version Calendar images (Elementa), see reference/official/"
+  },
+  "calendar": {
+    "versions": [
+      {
+        "name": "Burned to Cinders",
+        "version": "1.0",
+        "start": "2026-12-14"
+      },
+      {
+        "name": "Of Bygone Dreams and First Snow",
+        "version": "1.1",
+        "start": "2027-01-25"
+      }
+    ],
+    "bannerTypes": {
+      "Limited-Time Repertoire": "Limited character banner",
+      "Limited-Time Monologue": "Limited Motive (weapon) banner",
+      "Partner Debut": "Characters (and their Motives) debuting that phase",
+      "Standard Repertoire": "Standard character banner",
+      "Standard Monologue": "Standard Motive banner",
+      "Debut Performance": "Beginner banner"
+    },
+    "banners": [
+      {
+        "name": "The Ant's Revenge",
+        "type": "Limited-Time Repertoire",
+        "featured": "cinderella",
+        "start": "2026-12-14"
+      },
+      {
+        "name": "Her Heart, the Flames Within",
+        "type": "Limited-Time Monologue",
+        "featured": "cinderella",
+        "start": "2026-12-14"
+      },
+      {
+        "name": "The Rose Upon the Rood of Blood",
+        "type": "Limited-Time Repertoire",
+        "featured": "red-rose",
+        "start": "2027-01-04"
+      },
+      {
+        "name": "Wars of the Roses",
+        "type": "Limited-Time Monologue",
+        "featured": "red-rose",
+        "start": "2027-01-04"
+      },
+      {
+        "name": "Twilight Morningstar",
+        "type": "Limited-Time Repertoire",
+        "featured": "bunsen",
+        "start": "2027-01-25"
+      },
+      {
+        "name": "Neither Longing nor Belonging",
+        "type": "Limited-Time Monologue",
+        "featured": "bunsen",
+        "start": "2027-01-25"
+      },
+      {
+        "name": "Beyond the Curtain",
+        "type": "Standard Repertoire",
+        "featured": null,
+        "start": "2026-12-14",
+        "permanent": true
+      },
+      {
+        "name": "Hidden Pages",
+        "type": "Standard Monologue",
+        "featured": null,
+        "start": "2026-12-14",
+        "permanent": true
+      },
+      {
+        "name": "A New Curtain Rises",
+        "type": "Debut Performance",
+        "featured": null,
+        "start": "2026-12-14",
+        "permanent": true
+      }
+    ],
+    "events": [
+      {
+        "name": "Burned to Cinders",
+        "type": "Story Quest",
+        "start": "2026-12-14"
+      },
+      {
+        "name": "The Resurrection Mystery",
+        "type": "Story Quest",
+        "start": "2026-12-14"
+      },
+      {
+        "name": "Where Love Withers",
+        "type": "Story Quest",
+        "start": "2027-01-04"
+      },
+      {
+        "name": "The Séance Mystery",
+        "type": "Story Quest",
+        "start": "2027-01-25"
+      },
+      {
+        "name": "Opening Sign In",
+        "type": "Limited-Time Event",
+        "start": "2026-12-14",
+        "note": "Sign in to claim Judgement Shot x10"
+      },
+      {
+        "name": "Starlight Gleaning",
+        "type": "Limited-Time Event",
+        "start": "2026-12-14",
+        "note": "Limited-edition steed and outfit in the event banner"
+      },
+      {
+        "name": "Handbook to Short Jaunts",
+        "type": "Limited-Time Event",
+        "start": "2026-12-31"
+      },
+      {
+        "name": "Daily Procurement",
+        "type": "Limited-Time Event",
+        "start": "2027-01-17"
+      },
+      {
+        "name": "A Night in Full Bloom",
+        "type": "Limited-Time Event",
+        "start": "2027-01-25"
+      },
+      {
+        "name": "Anipop's Adventures Between the Pages",
+        "type": "Limited-Time Event",
+        "start": "2027-01-30"
+      },
+      {
+        "name": "Daily Procurement",
+        "type": "Limited-Time Event",
+        "start": "2027-02-10"
+      },
+      {
+        "name": "Brainstorm: Phase 1",
+        "type": "Permanent Gameplay",
+        "start": "2026-12-14"
+      },
+      {
+        "name": "Brainstorm: Phase 2",
+        "type": "Permanent Gameplay",
+        "start": "2027-01-11"
+      },
+      {
+        "name": "Brainstorm: Cognitive Cleansing",
+        "type": "Permanent Gameplay",
+        "start": "2027-01-25"
+      },
+      {
+        "name": "Brainstorm: Tidal Effect",
+        "type": "Permanent Gameplay",
+        "start": "2027-02-08"
+      },
+      {
+        "name": "Hilbert's Hotel",
+        "type": "Permanent Gameplay",
+        "start": "2026-12-14"
+      },
+      {
+        "name": "Möbius Strip",
+        "type": "Permanent Gameplay",
+        "start": "2027-01-25"
+      },
+      {
+        "name": "Fortnight of Deduction",
+        "type": "Permanent Event",
+        "start": "2026-12-14"
+      },
+      {
+        "name": "A Tale of Growth",
+        "type": "Permanent Event",
+        "start": "2026-12-14"
+      },
+      {
+        "name": "City Wanderer's Guide",
+        "type": "Permanent Event",
+        "start": "2026-12-14"
+      }
+    ]
+  }
+}

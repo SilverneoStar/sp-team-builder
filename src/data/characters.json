@@ -1,0 +1,2106 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "Fan data, unofficial. Effect texts are short summaries, not in-game wording; check against the game before publishing.",
+    "count": 22,
+    "todo": "Skill multipliers per level",
+    "statsSource": "silverpalacegame.wiki character pages",
+    "methodsNote": "Each character has 5 Methods (Standard Attack, Skill, Ultimate, Tactical Assault, Passive) up to Lv. 10, and a 6-node Psyche tree. Summaries are short; check wording in-game."
+  },
+  "characters": [
+    {
+      "id": "munin",
+      "name": "Munin",
+      "rarity": 5,
+      "attribute": "Gravitas",
+      "role": {
+        "prefix": "Skill",
+        "function": "Striker",
+        "label": "Skill Striker",
+        "confirmedOfficial": false
+      },
+      "identity": "Hero",
+      "isDetective": true,
+      "twinOf": "hugin",
+      "obtain": "Free at start (choose a twin)",
+      "freeStarter": true,
+      "baseStats": {
+        "lv1": {
+          "hp": 705,
+          "atk": 42,
+          "def": 34
+        },
+        "lv80": {
+          "hp": 5145,
+          "atk": 535,
+          "def": 765
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Detective",
+      "group": "Surveillance, Tracking, and Troubleshooting Services (S.T.A.T.S.)",
+      "profile": {
+        "epithet": "The Raven's Claws",
+        "appearance": "Female twin: long hair, wide-brimmed hat"
+      },
+      "kitSummary": "Builds Ammunition and Gravity Overdrive, spent on Skill and held Skill; Tactical Assault refills Ammunition.",
+      "splash": "assets/splash/munin.png",
+      "card": "assets/cards/munin.jpg",
+      "cardFull": "assets/cards-full/munin.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Double-Edged Sword: Truth & Deceit",
+          "summary": "Up to 5 Gravitas strikes that build Ammunition; Charged Attack grants Ammunition and Gravity Overdrive. Includes Parry Counter, Dodge Counter and Pursuit."
+        },
+        "skill": {
+          "name": "Raven Slayer",
+          "summary": "Spends 1 Ammunition for up to 3 strikes that build Gravity Overdrive; Hold Skill at full Gravity Overdrive fires a piercing Charged Shot."
+        },
+        "ultimate": {
+          "name": "\"One-Half\" of a Retaliation",
+          "summary": "Gravitas attack that leaves a Gravity Field dealing damage and applying Time Dilation for 3s."
+        },
+        "tacticalAssault": {
+          "name": "Thus Spake the Raven",
+          "summary": "Gravitas attack that grants 1 Ammunition."
+        },
+        "passive": {
+          "name": "Occam's Razor",
+          "summary": "Hold Skill hits grant +6% ATK for 10s, up to 2 stacks."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Detectives' Golden Age",
+          "effect": "Tactical Assault boosts the next 2 Hold Skill attacks by 58%."
+        },
+        {
+          "node": 2,
+          "name": "Crow Flies the Nest",
+          "effect": "Skill hits grant +12% ATK for 16s, up to 2 stacks."
+        },
+        {
+          "node": 3,
+          "name": "Falling From the Heights",
+          "effect": "Tactical Assault or Skill marks an enemy; Hold Skill on a marked enemy deals extra damage."
+        },
+        {
+          "node": 4,
+          "name": "Defying Gravity",
+          "effect": "+15% Ultimate DMG and +2s Gravity Field."
+        },
+        {
+          "node": 5,
+          "name": "True Reflections",
+          "effect": "Tactical Assault gives the team +15% ATK for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Thought and Memory",
+          "effect": "First target hit by Hold Skill takes 50% more Final DMG."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "hugin",
+      "name": "Hugin",
+      "rarity": 5,
+      "attribute": "Gravitas",
+      "role": {
+        "prefix": "Skill",
+        "function": "Striker",
+        "label": "Skill Striker",
+        "confirmedOfficial": false
+      },
+      "identity": "Hero",
+      "isDetective": true,
+      "twinOf": "munin",
+      "obtain": "Free at start (choose a twin)",
+      "freeStarter": true,
+      "baseStats": {
+        "lv1": {
+          "hp": 705,
+          "atk": 42,
+          "def": 34
+        },
+        "lv80": {
+          "hp": 5145,
+          "atk": 535,
+          "def": 765
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Detective",
+      "group": "Surveillance, Tracking, and Troubleshooting Services (S.T.A.T.S.)",
+      "profile": {
+        "epithet": "The Raven's Beak",
+        "appearance": "Male twin: short hair, top hat"
+      },
+      "kitSummary": "Same kit and stats as Munin.",
+      "splash": "assets/splash/hugin.png",
+      "card": "assets/cards/hugin.jpg",
+      "cardFull": "assets/cards-full/hugin.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Double-Edged Sword: Truth & Deceit",
+          "summary": "Up to 5 Gravitas strikes that build Ammunition; Charged Attack grants Ammunition and Gravity Overdrive. Includes Parry Counter, Dodge Counter and Pursuit."
+        },
+        "skill": {
+          "name": "Raven Slayer",
+          "summary": "Spends 1 Ammunition for up to 3 strikes that build Gravity Overdrive; Hold Skill at full Gravity Overdrive fires a piercing Charged Shot."
+        },
+        "ultimate": {
+          "name": "\"One-Half\" of a Retaliation",
+          "summary": "Gravitas attack that leaves a Gravity Field dealing damage and applying Time Dilation for 3s."
+        },
+        "tacticalAssault": {
+          "name": "Thus Spake the Raven",
+          "summary": "Gravitas attack that grants 1 Ammunition."
+        },
+        "passive": {
+          "name": "Occam's Razor",
+          "summary": "Hold Skill hits grant +6% ATK for 10s, up to 2 stacks."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Detectives' Golden Age",
+          "effect": "Tactical Assault boosts the next 2 Hold Skill attacks by 58%."
+        },
+        {
+          "node": 2,
+          "name": "Crow Flies the Nest",
+          "effect": "Skill hits grant +12% ATK for 16s, up to 2 stacks."
+        },
+        {
+          "node": 3,
+          "name": "Falling From the Heights",
+          "effect": "Tactical Assault or Skill marks an enemy; Hold Skill on a marked enemy deals extra damage."
+        },
+        {
+          "node": 4,
+          "name": "Defying Gravity",
+          "effect": "+15% Ultimate DMG and +2s Gravity Field."
+        },
+        {
+          "node": 5,
+          "name": "True Reflections",
+          "effect": "Tactical Assault gives the team +15% ATK for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Thought and Memory",
+          "effect": "First target hit by Hold Skill takes 50% more Final DMG."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "cinderella",
+      "name": "Cinderella",
+      "rarity": 5,
+      "attribute": "Ignis",
+      "role": {
+        "prefix": "Skill",
+        "function": "Striker",
+        "label": "Skill Striker",
+        "confirmedOfficial": false
+      },
+      "identity": "Outlaw",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Limited banner: The Ant's Revenge",
+      "freeStarter": false,
+      "baseStats": {
+        "lv1": {
+          "hp": 662,
+          "atk": 45,
+          "def": 36
+        },
+        "lv80": {
+          "hp": 4830,
+          "atk": 566,
+          "def": 811
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": null,
+      "group": "Fableborne",
+      "profile": {
+        "epithet": "The Vengeful Ant",
+        "nameNote": "Her card shows the name in quotes, as an alias (real name Ashley). In game she first appears as Ashley | Assistant, later Ashley | Cinderella."
+      },
+      "kitSummary": "Builds Vengeful Flame to fire Re-Smelt, then enters Quenched State for burst damage.",
+      "splash": "assets/splash/cinderella.png",
+      "card": "assets/cards/cinderella.jpg",
+      "cardFull": "assets/cards-full/cinderella.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Double-Quenched Blade",
+          "summary": "Up to 5-hit chain that builds Vengeful Flame; in Quenched State a 4-hit chain builds Overheat. Includes Charged and Enhanced Charged Attacks, counters and Pursuit."
+        },
+        "skill": {
+          "name": "Re-Smelt",
+          "summary": "At 25+ Vengeful Flame, sprays shots then fires a Charged Shot; in Quenched State, at full Blazing Ash, leaps back and fires a barrage."
+        },
+        "ultimate": {
+          "name": "Carriage of Conflagration",
+          "summary": "Enters Quenched State for 12s, burning enemies each second; All to Ashes (chariot charge) ends it."
+        },
+        "tacticalAssault": {
+          "name": "Tactical Assault",
+          "summary": "Flying kick."
+        },
+        "passive": {
+          "name": "Thermal Rampage",
+          "summary": "+12% ATK while in Quenched State."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Riddle-Sealed Heart",
+          "effect": "Faster Blazing Ash in Quenched State and stronger Skill: Quenched."
+        },
+        {
+          "node": 2,
+          "name": "The Stolen Silver Allegory",
+          "effect": "Stronger Enhanced Charged Attack; Re-Smelt restores Vengeful Flame."
+        },
+        {
+          "node": 3,
+          "name": "Forgotten Ant",
+          "effect": "Stacking All to Ashes damage from Enhanced Charged Attacks (up to 3)."
+        },
+        {
+          "node": 4,
+          "name": "Fleeting Arcane",
+          "effect": "Tactical Assault grants +30% ATK for 25s."
+        },
+        {
+          "node": 5,
+          "name": "Desperate Will",
+          "effect": "Entering Quenched State gives the team +15% Ignis DMG for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Forged in Tears and Flame",
+          "effect": "More Ultimate Energy, DEF ignore and enemy pull in Quenched State."
+        }
+      ],
+      "portrait": null,
+      "altName": "Ashley",
+      "altNameNote": "A wiki lists her as Cinderella (Ashley) and a trust gift is named Companionship - Ashley; no explanation given."
+    },
+    {
+      "id": "red-rose",
+      "name": "Red Rose",
+      "rarity": 5,
+      "attribute": "Ignis",
+      "role": {
+        "prefix": "Skill",
+        "function": "Support",
+        "label": "Skill Support",
+        "confirmedOfficial": false
+      },
+      "identity": "Saviour",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Limited banner: The Rose Upon the Rood of Blood",
+      "freeStarter": false,
+      "baseStats": {
+        "lv1": {
+          "hp": 734,
+          "atk": 31,
+          "def": 33
+        },
+        "lv80": {
+          "hp": 5355,
+          "atk": 390,
+          "def": 736
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Dancer",
+      "group": "Royalty and Aristocracy",
+      "profile": {
+        "epithet": "The Rose as an Engine of War",
+        "quotes": [
+          "Cariño, we gave them a flawless performance.",
+          "The curtain falls; thus have I come to thee. Long parted, how brief shall our meeting be?"
+        ],
+        "interestsAndSkills": "All manner of dance, and assassination contracts.",
+        "likes": "Flowers, dancing, and blood.",
+        "dislikes": "Non-romantics and House Luna.",
+        "combatStyleNote": "Skill Support per three guides and a wiki with in-game data. The icon on her official promo art looks like the Universal Support icon; worth a glance at her in-game screen."
+      },
+      "kitSummary": "Gains Rose Petals to fire a multi-hit War of the Roses and enter Bright Rhythm, boosting team damage with Blooms.",
+      "splash": "assets/splash/red-rose.png",
+      "card": "assets/cards/red-rose.jpg",
+      "cardFull": "assets/cards-full/red-rose.webp",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Akimbo Overture",
+          "summary": "Up to 5 Ignis strikes that build Rose Petals; covers Charged Attack, counters and Pursuit."
+        },
+        "skill": {
+          "name": "War of the Roses",
+          "summary": "At 6 Rose Petals, multi-strike Ignis attack and Bright Rhythm for 10s; Crimson Bloom boosts team DMG by 20% for 50s and spawns Rose Blooms."
+        },
+        "ultimate": {
+          "name": "Grand Finale",
+          "summary": "Ignis thorns; team CRIT DMG +40% for 50s (more with ATK); sprouts 8 Rose Blooms."
+        },
+        "tacticalAssault": {
+          "name": "Epic Debut",
+          "summary": "Ignis attack that grants 6 Rose Petals."
+        },
+        "passive": {
+          "name": "Onstage Preparation",
+          "summary": "Each Rose Bloom hit gives the team +2% Ignis DMG for 50s, up to 5 stacks."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "A Prelude in Scarlet",
+          "effect": "More Rose Blooms in Bright Rhythm; stronger passive with more stacks."
+        },
+        {
+          "node": 2,
+          "name": "Sanguine Mark",
+          "effect": "Ultimate makes the team ignore 10% enemy DEF for 50s."
+        },
+        {
+          "node": 3,
+          "name": "Floral Shadow",
+          "effect": "Rose Bloom Final DMG +100%; dodges leave a Rose Bloom."
+        },
+        {
+          "node": 4,
+          "name": "Love's Affliction",
+          "effect": "Basic Attacks give double Rose Petals; Crimson Bloom Final DMG +100% in Bright Rhythm."
+        },
+        {
+          "node": 5,
+          "name": "Death's Malediction",
+          "effect": "Skill gives the team +18% CRIT Rate for 50s."
+        },
+        {
+          "node": 6,
+          "name": "A Blooming Finale",
+          "effect": "Her attacks ignore 40% DEF; Ultimate gives the team +18% Ignis DMG for 50s."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "cynthia-ii",
+      "name": "Cynthia II",
+      "rarity": 5,
+      "attribute": "Alba",
+      "role": {
+        "prefix": "Universal",
+        "function": "Support",
+        "label": "Universal Support",
+        "confirmedOfficial": false
+      },
+      "identity": "Witness",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard, beginner or Opening Act Curation banner",
+      "freeStarter": true,
+      "baseStats": {
+        "lv1": {
+          "hp": 734,
+          "atk": 31,
+          "def": 33
+        },
+        "lv80": {
+          "hp": 5355,
+          "atk": 390,
+          "def": 736
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Luna's Scion",
+      "group": "Royalty and Aristocracy",
+      "profile": {
+        "epithet": "The Goldbud"
+      },
+      "kitSummary": "Builds Sweetness and Fluffiness to boost team damage; boomerang throw; passive blocks a hit.",
+      "splash": "assets/splash/cynthia-ii.png",
+      "card": "assets/cards/cynthia-ii.jpg",
+      "cardFull": "assets/cards-full/cynthia-ii.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Basic Attack",
+          "summary": "Up to 5 Alba strikes; the 4th builds Sweetness, the 5th hits harder on Sweetness Overload; Charged Attack spends Sweetness to apply Sweetness Overload."
+        },
+        "skill": {
+          "name": "Cakeball's Frolic",
+          "summary": "Repeated Alba jumps that build Fluffiness; at full Fluffiness, Boosted Leaping Strike gives the team Fluffy (+12% DMG for 50s)."
+        },
+        "ultimate": {
+          "name": "Crescent Boon",
+          "summary": "Boomerang that pulls enemies together and deals Alba damage for 5s."
+        },
+        "tacticalAssault": {
+          "name": "Golden Bough's Present",
+          "summary": "Alba damage and 100 Fluffiness."
+        },
+        "passive": {
+          "name": "Toast's Lament",
+          "summary": "Sir Toast blocks one hit every 10s."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Rising Crescent",
+          "effect": "Sweetness Overload adds 15% damage taken."
+        },
+        {
+          "node": 2,
+          "name": "To the Moonlit Court",
+          "effect": "+30% UCE; Ultimate lasts 8s and applies Sweetness Overload."
+        },
+        {
+          "node": 3,
+          "name": "The Captured Moon",
+          "effect": "Ultimate gives the team +15% ATK for 50s."
+        },
+        {
+          "node": 4,
+          "name": "Lone Lunar Shadow",
+          "effect": "+30% Ultimate DMG."
+        },
+        {
+          "node": 5,
+          "name": "Moon Freed From Mortal Dust",
+          "effect": "Boosted Leaping Strike gives the team +15% DMG for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Moonbound Howl",
+          "effect": "Less damage taken and no interrupts during Strike 4; extra hit and pull on Sweetness Overload targets."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "gratia",
+      "name": "Gratia",
+      "rarity": 5,
+      "attribute": "Glacies",
+      "role": {
+        "prefix": "Sustain",
+        "function": "Healer",
+        "label": "Sustain Healer",
+        "confirmedOfficial": false
+      },
+      "identity": "Guardian",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard, beginner or Opening Act Curation banner",
+      "freeStarter": false,
+      "baseStats": {
+        "lv1": {
+          "hp": 844,
+          "atk": 71,
+          "def": 27
+        },
+        "lv80": {
+          "hp": 6209,
+          "atk": 523,
+          "def": 606
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear.",
+        "check": "Source page last read 26 Nov 2026 (before launch); confirm in-game."
+      },
+      "title": "Knight",
+      "group": "Royalty and Aristocracy",
+      "profile": {
+        "epithet": "Her Majesty's Protégé"
+      },
+      "kitSummary": "Builds Muscle Memory to fire a team shield; Parry blocks and builds Stalwart Fury; heals via Silverium Blessing.",
+      "splash": "assets/splash/gratia.png",
+      "card": "assets/cards/gratia.jpg",
+      "cardFull": "assets/cards-full/gratia.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Blunted Blade",
+          "summary": "Up to 5 strikes; strikes 4 and 5 build Muscle Memory. Includes Charged Attack, counters and Pursuit."
+        },
+        "skill": {
+          "name": "Flowing Shield",
+          "summary": "Spends all Muscle Memory to slam a shield down: Glacies damage and a team shield for 50s."
+        },
+        "ultimate": {
+          "name": "Spear of Glory",
+          "summary": "Spiral spear for Glacies damage; team DMG +8% for 50s."
+        },
+        "tacticalAssault": {
+          "name": "Severe Deterrent",
+          "summary": "Glacies attack; being hit during it triggers a Counterforce strike."
+        },
+        "passive": {
+          "name": "Silverium Blessing",
+          "summary": "+12% Max HP after her Tactical Assault; team UCE +45% at battle start; Basic Attacks give Reactor Energy."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Bewildered Bunny Knight",
+          "effect": "Skill shield 20% stronger."
+        },
+        {
+          "node": 2,
+          "name": "The Foolish and the Brave",
+          "effect": "Tactical Assault +6% DMG; Counterforce makes enemies take 4% more DMG."
+        },
+        {
+          "node": 3,
+          "name": "Failed Hopes",
+          "effect": "Tactical Assault multiplier +50%; fully charges Stalwart Fury."
+        },
+        {
+          "node": 4,
+          "name": "The Eight Virtues",
+          "effect": "After a parry, +24% DMG to that attacker for 10s."
+        },
+        {
+          "node": 5,
+          "name": "Under Your Guidance",
+          "effect": "+25% UCE; Ultimate gives the team +20% ATK for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Throneside Honour",
+          "effect": "Flowing Shield +20% DMG; its hit boosts Ultimate DMG by 24% for 10s."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "rex",
+      "name": "Rex",
+      "rarity": 5,
+      "attribute": "Fulmen",
+      "role": {
+        "prefix": "Resonance",
+        "function": "Striker",
+        "label": "Resonance Striker",
+        "confirmedOfficial": false
+      },
+      "identity": "Hero",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard, beginner or Opening Act Curation banner",
+      "freeStarter": false,
+      "baseStats": {
+        "lv1": {
+          "hp": 676,
+          "atk": 44,
+          "def": 36
+        },
+        "lv80": {
+          "hp": 4935,
+          "atk": 556,
+          "def": 796
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Superintendent",
+      "group": "River Constabulary",
+      "profile": {
+        "epithet": "The Scales of Black and White"
+      },
+      "kitSummary": "Builds Rage and Volt Charge for Nunchucks Law; Thunderous Judgement summons police dogs.",
+      "splash": "assets/splash/rex.png",
+      "card": "assets/cards/rex.jpg",
+      "cardFull": "assets/cards-full/rex.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Basic Attack",
+          "summary": "Up to 4 Fulmen strikes; strikes 2 to 4 build Rage. Follow-ups include Whirling Strike and Dashing Cleave."
+        },
+        "skill": {
+          "name": "Dual Truncheons / Extended Truncheon / Nunchucks Law",
+          "summary": "Truncheon attacks cost 60 Rage and give 1 Volt Charge; at full Volt Charge, Nunchucks Law summons lightning. Damage negated during parts of each."
+        },
+        "ultimate": {
+          "name": "Thunderous Judgement",
+          "summary": "Two police dogs and a lightning strike for Fulmen damage; grants 120 Rage."
+        },
+        "tacticalAssault": {
+          "name": "Tactical Assault",
+          "summary": "Fulmen attack that grants 1 Volt Charge."
+        },
+        "passive": {
+          "name": "Righteous Spirit",
+          "summary": "Dual Truncheons hits grant +6% ATK for 16s (2 stacks); Resonance Efficiency +40.8%."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Iron Superintendent",
+          "effect": "Tactical Assault grants 120 Rage; damage stacks Fulmen DMG."
+        },
+        {
+          "node": 2,
+          "name": "Naval Governance",
+          "effect": "+8% Resonance RES Penetration; truncheon skills sometimes refund Rage."
+        },
+        {
+          "node": 3,
+          "name": "Darkened White",
+          "effect": "Gaining Rage stacks ATK (up to 4)."
+        },
+        {
+          "node": 4,
+          "name": "Righteous Clause",
+          "effect": "Truncheons or Tactical Assault stack Resonance CRIT Multiplier (up to 2)."
+        },
+        {
+          "node": 5,
+          "name": "Model Enforcer",
+          "effect": "Nunchucks Law gives the team +18% Resonance CRIT for 60s."
+        },
+        {
+          "node": 6,
+          "name": "Evil Eradicator",
+          "effect": "+15% Resonance RES Penetration; Nunchucks Law adds an extra lightning bolt."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "tinsley",
+      "name": "Tinsley",
+      "rarity": 5,
+      "attribute": "Alba",
+      "role": {
+        "prefix": "Resonance",
+        "function": "Breaker",
+        "label": "Resonance Breaker",
+        "confirmedOfficial": false
+      },
+      "identity": "Guardian",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard, beginner or Opening Act Curation banner",
+      "freeStarter": false,
+      "baseStats": {
+        "lv1": {
+          "hp": 691,
+          "atk": 43,
+          "def": 35
+        },
+        "lv80": {
+          "hp": 5040,
+          "atk": 545,
+          "def": 780
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Star Student",
+      "group": "Oz School of Metallurgy",
+      "profile": {
+        "epithet": "Great Expectations"
+      },
+      "kitSummary": "Gathers Triple Steel Shots to switch into Artillery Form; Recalibration fires an Ultima Round.",
+      "splash": "assets/splash/tinsley.png",
+      "card": "assets/cards/tinsley.jpg",
+      "cardFull": "assets/cards-full/tinsley.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Mechanised Axe",
+          "summary": "Up to 3 Alba strikes; the 3rd grants a Triple Steel Shot. Charged Attack and a counter Signature Move reduce damage taken by 40%."
+        },
+        "skill": {
+          "name": "Recalibration",
+          "summary": "Enters Artillery Form (60% less damage taken); Basic Attack fires shots that apply Piercing Gaze."
+        },
+        "ultimate": {
+          "name": "Ultra-Efficient Design",
+          "summary": "Fires an Ultima Round that detonates all Piercing Gaze stacks (max 12)."
+        },
+        "tacticalAssault": {
+          "name": "Tactical Assault",
+          "summary": "Alba bombardment that grants a Triple Steel Shot."
+        },
+        "passive": {
+          "name": "Collected Findings",
+          "summary": "250 Break Exploit and +35% Resonance RES Penetration on entry; stuns give 20 Reactor Energy; Artillery Form +12% Break DMG for 20s."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "A Glimpse of Genius",
+          "effect": "+8% DMG for 20s per Piercing Gaze applied (2 stacks)."
+        },
+        {
+          "node": 2,
+          "name": "Blueprints, Formulae, and Intuition",
+          "effect": "Triple Steel Shot +15% Final DMG; hits stack Ultimate DMG."
+        },
+        {
+          "node": 3,
+          "name": "A Prison of Gears",
+          "effect": "+15% DMG for 15s on entering Artillery Form."
+        },
+        {
+          "node": 4,
+          "name": "The Measure of Truth",
+          "effect": "Tactical Assault gives +15% ATK for 20s."
+        },
+        {
+          "node": 5,
+          "name": "A Voyage Inward",
+          "effect": "Multi-Alloy Heavy Shot gives the team +15% Alba DMG for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Glimmer Within",
+          "effect": "+25% DMG for 20s when a charged Signature Move hits; +20% Ultimate Final DMG."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "morgane",
+      "name": "Morgane",
+      "rarity": 5,
+      "attribute": "Ferrugo",
+      "role": {
+        "prefix": "Resonance",
+        "function": "Support",
+        "label": "Resonance Support",
+        "confirmedOfficial": false
+      },
+      "identity": "Victim",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard, beginner or Opening Act Curation banner",
+      "freeStarter": false,
+      "baseStats": {
+        "lv1": {
+          "hp": 748,
+          "atk": 30,
+          "def": 32
+        },
+        "lv80": {
+          "hp": 5460,
+          "atk": 380,
+          "def": 721
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Gravekeeper",
+      "group": "Hunters' Guild",
+      "profile": {
+        "epithet": "The Mind Witch"
+      },
+      "kitSummary": "Applies Torment and detonates it for extra damage; a giant flower keeps attacking after she swaps out.",
+      "splash": "assets/splash/morgane.png",
+      "card": "assets/cards/morgane.jpg",
+      "cardFull": "assets/cards-full/morgane.jpg",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Basic Attack",
+          "summary": "Up to 5 Ferrugo strikes; the 3rd pulls enemies, the 4th and 5th apply Torment (max 10). Charged Attack detonates 10 Torment."
+        },
+        "skill": {
+          "name": "Reality Revealed",
+          "summary": "Needs 50+ Thoughts; rapid Ferrugo hits that apply Torment. Thoughts max 150, regenerate 3 per second."
+        },
+        "ultimate": {
+          "name": "The End Draws Nigh",
+          "summary": "A flower deals area Ferrugo damage and keeps attacking; it explodes after 15s or when someone swaps in, giving the team Truth Undenied (+12% DMG for 50s)."
+        },
+        "tacticalAssault": {
+          "name": "Soul Projection",
+          "summary": "Saw-blade charge for Ferrugo damage; gains 50 Thoughts."
+        },
+        "passive": {
+          "name": "Mind in Flood",
+          "summary": "When a Charged Attack triggers Torment, team Resonance CRIT +18% for 50s."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "One With the Tomb",
+          "effect": "Torment detonation gives the team +36% Resonance CRIT Multiplier for 50s."
+        },
+        {
+          "node": 2,
+          "name": "Duality of Insight",
+          "effect": "Tactical Assault gives the team +7.5% Resonance RES Penetration for 50s."
+        },
+        {
+          "node": 3,
+          "name": "Until the Soul Perishes",
+          "effect": "Ultimate grants Truth Undenied; detonations +42% Final DMG."
+        },
+        {
+          "node": 4,
+          "name": "The Sleepless",
+          "effect": "Skill Final DMG +42%."
+        },
+        {
+          "node": 5,
+          "name": "From Darkness and Depths",
+          "effect": "Charged Attack gives the team +36% Resonance CRIT Multiplier for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Entwined by Life and Death",
+          "effect": "Ultimate Final DMG +47%."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "alf",
+      "name": "Alf",
+      "rarity": 4,
+      "attribute": "Ignis",
+      "role": {
+        "prefix": "Resonance",
+        "function": "Striker",
+        "label": "Resonance Striker",
+        "confirmedOfficial": false
+      },
+      "identity": "Hero",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard 4-star pool (Beyond the Curtain)",
+      "freeStarter": true,
+      "baseStats": {
+        "lv1": {
+          "hp": 691,
+          "atk": 34,
+          "def": 35
+        },
+        "lv80": {
+          "hp": 5040,
+          "atk": 436,
+          "def": 780
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Maid",
+      "group": "Maid Institute, Society, and Services (MISS)",
+      "profile": {
+        "epithet": "A Story Truly Yours",
+        "quotes": [
+          "The most important job of a maid is to protect her employer!"
+        ],
+        "interestsAndSkills": "Firearms combat and flamethrower maintenance.",
+        "likes": "All things dairy, marbles, curling up in the corner of the sofa, sitting in high places, cats, and going on business trips with Master.",
+        "dislikes": "Literacy practice, maths, and breakable objects.",
+        "socialIdentity": "Maid No. 49 of MISS"
+      },
+      "kitSummary": "Uses Reserve and Special Ammo for shotgun blasts and an Artless Strike.",
+      "splash": "assets/splash/alf.png",
+      "card": "assets/cards/alf.jpg",
+      "cardFull": "assets/cards-full/alf.jpg",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Basic Attack",
+          "summary": "Up to 3 Ignis strikes that build Reserve Ammo; Artless Strike at 6+ Special Ammo. Includes Headbutt special parry, counters and Pursuit."
+        },
+        "skill": {
+          "name": "Zeroth Shell",
+          "summary": "Slide Shot into Zeroth Shell, then rapid Ignis shots, each turning 1 Reserve Ammo into 1 Special Ammo (max 6 each)."
+        },
+        "ultimate": {
+          "name": "Flare of Enlightenment",
+          "summary": "Ignis damage and 6 Special Ammo."
+        },
+        "tacticalAssault": {
+          "name": "Dustproof Magazine",
+          "summary": "Ignis attack and 6 Reserve Ammo."
+        },
+        "passive": {
+          "name": "Maid in Training",
+          "summary": "Entering Zeroth Shell with 5+ Reserve Ammo gives +20% Skill DMG for 4s; Resonance Efficiency +40%."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Maid No. 49",
+          "effect": "Tactical Assault Final DMG +28%."
+        },
+        {
+          "node": 2,
+          "name": "Boundless Curiosity",
+          "effect": "Ultimate Final DMG +15%."
+        },
+        {
+          "node": 3,
+          "name": "Abandoned Cat Effect",
+          "effect": "Artless Strike Final DMG +11%."
+        },
+        {
+          "node": 4,
+          "name": "Blank Page",
+          "effect": "Tactical Assault gives +7% Resonance CRIT for 16s."
+        },
+        {
+          "node": 5,
+          "name": "A Story Truly Yours",
+          "effect": "Ultimate gives the team +15% Ignis DMG for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Sacrificial Sincerity",
+          "effect": "Final DMG +11%."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "argos",
+      "name": "Argos",
+      "rarity": 4,
+      "attribute": "Glacies",
+      "role": {
+        "prefix": "Universal",
+        "function": "Support",
+        "label": "Universal Support",
+        "confirmedOfficial": false
+      },
+      "identity": "Witness",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard 4-star pool; rate-up on Cinderella's banner",
+      "freeStarter": false,
+      "baseStats": {
+        "lv1": {
+          "hp": 696,
+          "atk": 67,
+          "def": 27
+        },
+        "lv80": {
+          "hp": 5115,
+          "atk": 493,
+          "def": 595
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear.",
+        "check": "Source page last read 26 Nov 2026 (before launch); confirm in-game."
+      },
+      "title": "Bartender",
+      "group": "Maid Institute, Society, and Services (MISS)",
+      "profile": {
+        "epithet": "The Eye of Argos"
+      },
+      "kitSummary": "Collects Champagne Bubbles for Celebratory and Brimming Champagne, boosting Glacies damage.",
+      "splash": "assets/splash/argos.png",
+      "card": "assets/cards/argos.jpg",
+      "cardFull": "assets/cards-full/argos.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Cane and Spirits",
+          "summary": "Up to 3 Glacies strikes that grant Champagne Bubbles; Signature Move while Tipsy. Includes counters and Pursuit."
+        },
+        "skill": {
+          "name": "Celebratory Champagne",
+          "summary": "Three shots: Still Champagne, Champagne Waves (area, Buzzed debuff at 6 bubbles) and Brimming Champagne (Inebriation while Tipsy)."
+        },
+        "ultimate": {
+          "name": "The Eye of Argos",
+          "summary": "Continuous Glacies damage in range; grants Tipsy for 10s and 6 bubbles."
+        },
+        "tacticalAssault": {
+          "name": "Screwdriver",
+          "summary": "Attack that grants 3 bubbles and ends in the 3rd basic strike."
+        },
+        "passive": {
+          "name": "Bartending Insight",
+          "summary": "After his Ultimate, team DMG +8% for 50s."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "City Wanderer",
+          "effect": "Inebriated enemies take double the extra Glacies damage."
+        },
+        {
+          "node": 2,
+          "name": "Non-Violent Communication",
+          "effect": "Brimming Champagne Final DMG +20%."
+        },
+        {
+          "node": 3,
+          "name": "Self-Fulfilling Prophecy",
+          "effect": "Ultimate gives the team +10% ATK for 50s."
+        },
+        {
+          "node": 4,
+          "name": "Perceptual Blindness",
+          "effect": "Ultimate Final DMG +17%."
+        },
+        {
+          "node": 5,
+          "name": "Old Reserves",
+          "effect": "Ultimate gives the team +15% Glacies DMG for 50s."
+        },
+        {
+          "node": 6,
+          "name": "All-Seeing Eye",
+          "effect": "Final DMG +10% while Tipsy."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "bentham",
+      "name": "Bentham",
+      "rarity": 4,
+      "attribute": "Glacies",
+      "role": {
+        "prefix": "Resonance",
+        "function": "Striker",
+        "label": "Resonance Striker",
+        "confirmedOfficial": false
+      },
+      "identity": "Outlaw",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard 4-star pool; rate-up on Cinderella's banner",
+      "freeStarter": false,
+      "baseStats": {
+        "lv1": {
+          "hp": 691,
+          "atk": 34,
+          "def": 35
+        },
+        "lv80": {
+          "hp": 5040,
+          "atk": 436,
+          "def": 780
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Secretary",
+      "group": "United Mining Industry (UMI)",
+      "profile": {
+        "epithet": "The Quartz Net"
+      },
+      "kitSummary": "Collects Funds and Liquid Assets through a Contractual Circle; ATK rises after Tactical Assault and Skill.",
+      "splash": "assets/splash/bentham.png",
+      "card": "assets/cards/bentham.jpg",
+      "cardFull": "assets/cards-full/bentham.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Hidden Blade",
+          "summary": "Up to 4 Glacies strikes that build Funds; Charged Attack makes a Contractual Circle; Signature Moves spend Liquid Assets."
+        },
+        "skill": {
+          "name": "Spot Check",
+          "summary": "Spends 40 Funds for a 2-strike attack that grants Liquid Assets (Funds max 80, Liquid Assets max 6)."
+        },
+        "ultimate": {
+          "name": "Unflinching Order",
+          "summary": "Security Personnel fire on enemies in front for Glacies damage."
+        },
+        "tacticalAssault": {
+          "name": "Emergency Meeting",
+          "summary": "Series of Glacies blade strikes."
+        },
+        "passive": {
+          "name": "Set Schedule",
+          "summary": "Tactical Assault +6% ATK; Skills stack more ATK; Glacies Resonance Effects hit 2 extra times."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Orchestrator",
+          "effect": "4th basic strike grants Liquid Assets; can spend Funds for Skill's 2nd strike."
+        },
+        {
+          "node": 2,
+          "name": "Meshing Gears",
+          "effect": "Charged Signature Move Final DMG +10%."
+        },
+        {
+          "node": 3,
+          "name": "Curse of Knowledge",
+          "effect": "Ultimate grants 6 Liquid Assets; Skill's 2nd strike grants 1."
+        },
+        {
+          "node": 4,
+          "name": "Price of Ascension",
+          "effect": "Basic Attack hits stack Charged DMG (+5%, 2 stacks)."
+        },
+        {
+          "node": 5,
+          "name": "The Invisible Hand",
+          "effect": "His Resonance Effects give the team +15% Glacies DMG for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Aloof Balance",
+          "effect": "Ultimate and Signature Move Final DMG +10%."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "captain-kaboom",
+      "name": "Captain Kaboom",
+      "rarity": 4,
+      "attribute": "Radiatio",
+      "role": {
+        "prefix": "Skill",
+        "function": "Breaker",
+        "label": "Skill Breaker",
+        "confirmedOfficial": false
+      },
+      "identity": "Saviour",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard 4-star pool",
+      "freeStarter": false,
+      "baseStats": {
+        "lv1": {
+          "hp": 696,
+          "atk": 74,
+          "def": 24
+        },
+        "lv80": {
+          "hp": 5115,
+          "atk": 546,
+          "def": 529
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear.",
+        "check": "Source page last read 26 Nov 2026 (before launch); confirm in-game."
+      },
+      "title": "Technician",
+      "group": "United Mining Industry (UMI)",
+      "profile": {
+        "epithet": "Of Tinkers and Tunes"
+      },
+      "kitSummary": "Builds Pressure to raise Charged Attack level; uses a clockwork bear and a balloon attack.",
+      "splash": "assets/splash/captain-kaboom.png",
+      "card": "assets/cards/captain-kaboom.jpg",
+      "cardFull": "assets/cards-full/captain-kaboom.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Basic Attack",
+          "summary": "Up to 4 Radiatio strikes that build Pressure (max 90); held Charged Attack spends Pressure up to Charge Lv. 3 with 50% less damage taken."
+        },
+        "skill": {
+          "name": "Captain's Ambush",
+          "summary": "At full Maximum Current, balloon attack for Radiatio damage; gains 60 Pressure."
+        },
+        "ultimate": {
+          "name": "Explosive Bear",
+          "summary": "Clockwork bear that explodes on landing."
+        },
+        "tacticalAssault": {
+          "name": "Maintenance Support",
+          "summary": "Arrives in a balloon and detonates it; gains 60 Pressure."
+        },
+        "passive": {
+          "name": "Repair Toolbox",
+          "summary": "250 Break Exploit on entry; stuns give 20 Reactor Energy; spending Pressure gives +12% Break DMG for 8s."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Spinotrode Mender",
+          "effect": "Charge Lv. 3 Faulty Part Removal Final DMG +15%."
+        },
+        {
+          "node": 2,
+          "name": "City Worker Bee",
+          "effect": "2nd basic strike boosts Charged Attack DMG, range and pull."
+        },
+        {
+          "node": 3,
+          "name": "Beyond City Lights",
+          "effect": "Ultimate DMG +60%."
+        },
+        {
+          "node": 4,
+          "name": "Small Stature, Big Spirit",
+          "effect": "Tactical Assault gives +10% Radiatio DMG for 20s."
+        },
+        {
+          "node": 5,
+          "name": "Root Cause of the Fault",
+          "effect": "Ultimate gives the team +10% Radiatio DMG for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Home Is Where the Kaboom Is",
+          "effect": "Charged Attacks ignore 16% DEF; Charge Lv. 3 release restores 30 Pressure."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "cordelia",
+      "name": "Cordelia",
+      "rarity": 4,
+      "attribute": "Ignis",
+      "role": {
+        "prefix": "Skill",
+        "function": "Breaker",
+        "label": "Skill Breaker",
+        "confirmedOfficial": false
+      },
+      "identity": "Victim",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard 4-star pool; rate-up on Red Rose's banner",
+      "freeStarter": true,
+      "baseStats": {
+        "lv1": {
+          "hp": 691,
+          "atk": 34,
+          "def": 35
+        },
+        "lv80": {
+          "hp": 5040,
+          "atk": 436,
+          "def": 780
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Delinquent",
+      "group": "Oz School of Metallurgy",
+      "profile": {
+        "epithet": "Hard Times"
+      },
+      "kitSummary": "Builds Chainsaw Speed for extra hits; Special Parry during her 3rd strike.",
+      "splash": "assets/splash/cordelia.png",
+      "card": "assets/cards/cordelia.jpg",
+      "cardFull": "assets/cards-full/cordelia.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Comic-Style Chainsaw",
+          "summary": "Up to 4 Ignis strikes that build Chainsaw Speed; includes Special Parry, Charged Attack, counters and Pursuit."
+        },
+        "skill": {
+          "name": "Lesson Served",
+          "summary": "Speed Up ride for 4 Stamina that builds Chainsaw Speed, ending in a finishing strike."
+        },
+        "ultimate": {
+          "name": "Operation Mischief",
+          "summary": "Ignis damage and 80 Chainsaw Speed, then the 4th basic strike."
+        },
+        "tacticalAssault": {
+          "name": "Break Time",
+          "summary": "Ignis attack."
+        },
+        "passive": {
+          "name": "Hatching Schemes",
+          "summary": "At 40+ Chainsaw Speed, Basic Attacks add an extra Ignis hit; stuns give 20 Reactor Energy."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Bad Kid's Debut",
+          "effect": "Chainsaw Speed doesn't drop while idle."
+        },
+        {
+          "node": 2,
+          "name": "Elite's Challenge",
+          "effect": "Charged Attack Final DMG +30%."
+        },
+        {
+          "node": 3,
+          "name": "Flower Beneath A Jagged Edge",
+          "effect": "Tactical Assault gives +3% Break DMG for 16s."
+        },
+        {
+          "node": 4,
+          "name": "Untrimmed Buds",
+          "effect": "Skill Final DMG +20%."
+        },
+        {
+          "node": 5,
+          "name": "Leader Of Idiots",
+          "effect": "Tactical Assault gives the team +15% Ignis DMG for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Beyond Campus Walls",
+          "effect": "Ultimate Final DMG +50%."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "feys",
+      "name": "Feys",
+      "rarity": 4,
+      "attribute": "Gravitas",
+      "role": {
+        "prefix": "Sustain",
+        "function": "Healer",
+        "label": "Sustain Healer",
+        "confirmedOfficial": false
+      },
+      "identity": "Guardian",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard 4-star pool",
+      "freeStarter": false,
+      "baseStats": {
+        "lv1": {
+          "hp": 777,
+          "atk": 21,
+          "def": 31
+        },
+        "lv80": {
+          "hp": 5670,
+          "atk": 262,
+          "def": 692
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Host",
+      "group": "Maid Institute, Society, and Services (MISS)",
+      "profile": {
+        "epithet": "A Ship Adrift"
+      },
+      "kitSummary": "Builds Languor; Stress Relief slams the target and shields the team.",
+      "splash": "assets/splash/feys.png",
+      "card": "assets/cards/feys.jpg",
+      "cardFull": "assets/cards-full/feys.jpg",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Multi-Purpose Briefcase",
+          "summary": "Up to 4 Gravitas strikes that build Languor; parrying after the 3rd triggers Troubles Away."
+        },
+        "skill": {
+          "name": "Sub-Maximum Effort",
+          "summary": "Dodges back, throws a grenade and enters Shooting state with less damage taken; full Snooze unlocks Stress Relief, a slam that shields the team for 50s."
+        },
+        "ultimate": {
+          "name": "No More Slacking",
+          "summary": "Water jet for Gravitas damage in front."
+        },
+        "tacticalAssault": {
+          "name": "Temporary Effort",
+          "summary": "Area grenade for Gravitas damage and 120 Languor."
+        },
+        "passive": {
+          "name": "Idle Time",
+          "summary": "Stress Relief gives the team +8% ATK for 50s; team UCE +30% at battle start; Basic Attacks give Reactor Energy."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Beaming Service",
+          "effect": "Relaxed Mind heals the team over 10s based on DEF."
+        },
+        {
+          "node": 2,
+          "name": "Tactical Idleness",
+          "effect": "Relaxed Mind raises team ATK for 50s."
+        },
+        {
+          "node": 3,
+          "name": "Abyss of Insincerity",
+          "effect": "Stress Relief Final DMG up."
+        },
+        {
+          "node": 4,
+          "name": "Pragmatic Survival Skills",
+          "effect": "Tactical Assault boosts Gravitas DMG for 20s."
+        },
+        {
+          "node": 5,
+          "name": "Dulled Edge",
+          "effect": "Ultimate boosts team Gravitas DMG for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Impregnable Harbour",
+          "effect": "Ultimate DMG greatly up; Parry Counter grants extra Languor."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "firtho",
+      "name": "Firtho",
+      "rarity": 4,
+      "attribute": "Radiatio",
+      "role": {
+        "prefix": "Sustain",
+        "function": "Healer",
+        "label": "Sustain Healer",
+        "confirmedOfficial": false
+      },
+      "identity": "Guardian",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard 4-star pool; rate-up on Cinderella's banner",
+      "freeStarter": true,
+      "baseStats": {
+        "lv1": {
+          "hp": 756,
+          "atk": 22,
+          "def": 32
+        },
+        "lv80": {
+          "hp": 5512,
+          "atk": 275,
+          "def": 714
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Doctor",
+      "group": "The Corner Clinic",
+      "profile": {
+        "epithet": "The Medical Lancet"
+      },
+      "kitSummary": "Spends Serum and her own HP to boost team ATK and heal over time.",
+      "splash": "assets/splash/firtho.png",
+      "card": "assets/cards/firtho.jpg",
+      "cardFull": "assets/cards-full/firtho.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Amputation Saw",
+          "summary": "Up to 6 Radiatio strikes that build Special Serum; Surgical Technique counters if hit before the 5th or 6th strike."
+        },
+        "skill": {
+          "name": "Second Heart",
+          "summary": "Press: Radiatio hit for 6 Serum. Hold: 18 Serum for team Serum Effect (ATK buff) and healing over 12s."
+        },
+        "ultimate": {
+          "name": "Visage of Death",
+          "summary": "Powerful saw swing for Radiatio damage."
+        },
+        "tacticalAssault": {
+          "name": "Law of Exchange",
+          "summary": "Radiatio attack."
+        },
+        "passive": {
+          "name": "Pain Management",
+          "summary": "Less damage taken during Serum Effect; team UCE at battle start; Basic Attacks give Reactor Energy."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Pathologist",
+          "effect": "+10% Healing Bonus; 10% less damage taken during Serum Effect."
+        },
+        {
+          "node": 2,
+          "name": "Fate-Defying Lancet",
+          "effect": "+12% Resonance CRIT during Serum Effect."
+        },
+        {
+          "node": 3,
+          "name": "Shadow of the Heart",
+          "effect": "Basic Attack DMG +18% for 16s after Hold Skill."
+        },
+        {
+          "node": 4,
+          "name": "Early Cooperation",
+          "effect": "Hold Skill grants Ultimate Charge based on buff stacks."
+        },
+        {
+          "node": 5,
+          "name": "Detective and Doctor",
+          "effect": "Ultimate gives the team +10% Radiatio DMG for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Shared Days",
+          "effect": "Hold Skill DMG +26%; each enemy hit raises next Ultimate DMG (up to 75%)."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "grimm",
+      "name": "Grimm",
+      "rarity": 4,
+      "attribute": "Fulmen",
+      "role": {
+        "prefix": "Universal",
+        "function": "Support",
+        "label": "Universal Support",
+        "confirmedOfficial": false
+      },
+      "identity": "Witness",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard 4-star pool",
+      "freeStarter": false,
+      "baseStats": {
+        "lv1": {
+          "hp": 744,
+          "atk": 69,
+          "def": 24
+        },
+        "lv80": {
+          "hp": 5468,
+          "atk": 511,
+          "def": 529
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear.",
+        "check": "Source page last read 26 Nov 2026 (before launch); confirm in-game."
+      },
+      "title": "Journalist",
+      "group": "Surveillance, Tracking, and Troubleshooting Services (S.T.A.T.S.)",
+      "profile": {
+        "epithet": "Silver-Tongued Headliner"
+      },
+      "kitSummary": "Builds First-Hand Intel into Camera Batteries; Joint Reporting boosts team Fulmen damage.",
+      "splash": "assets/splash/grimm.png",
+      "card": "assets/cards/grimm.jpg",
+      "cardFull": "assets/cards-full/grimm.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Compact Handgun",
+          "summary": "Up to 5 Fulmen strikes that build First-Hand Intel; Charged Attack spends 3 Camera Batteries for an aimed shot."
+        },
+        "skill": {
+          "name": "Explosive Scoop",
+          "summary": "Costs 30 First-Hand Intel for 1 Camera Battery; a follow-up within 10s applies Relentless Tail (+10% Fulmen DMG taken)."
+        },
+        "ultimate": {
+          "name": "Airborne Scoop",
+          "summary": "Leaping Fulmen attack."
+        },
+        "tacticalAssault": {
+          "name": "Undercover Inquiry",
+          "summary": "Fulmen attack that grants 60 First-Hand Intel."
+        },
+        "passive": {
+          "name": "Live Recording",
+          "summary": "After his Ultimate, team DMG +8% for 50s."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Mouthpiece or Propagandist?",
+          "effect": "Relentless Tail effect +10%."
+        },
+        {
+          "node": 2,
+          "name": "The Spotlight Effect",
+          "effect": "Joint Reporting effect +10%."
+        },
+        {
+          "node": 3,
+          "name": "Spiral of Silence",
+          "effect": "Skill DMG +18%."
+        },
+        {
+          "node": 4,
+          "name": "The Three Languages",
+          "effect": "Tactical Assault gives +15% ATK for 20s."
+        },
+        {
+          "node": 5,
+          "name": "The Singing Bone",
+          "effect": "Ultimate gives the team +10% Fulmen DMG for 50s."
+        },
+        {
+          "node": 6,
+          "name": "True Accounts",
+          "effect": "Ultimate DMG +100%; Basic Attacks +50% vs Relentless Tail targets."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "gucia",
+      "name": "Gucia",
+      "rarity": 4,
+      "attribute": "Alba",
+      "role": {
+        "prefix": "Resonance",
+        "function": "Support",
+        "label": "Resonance Support",
+        "confirmedOfficial": false
+      },
+      "identity": "Saviour",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard 4-star pool; rate-up on Red Rose's banner",
+      "freeStarter": false,
+      "baseStats": {
+        "lv1": {
+          "hp": 720,
+          "atk": 67,
+          "def": 26
+        },
+        "lv80": {
+          "hp": 5292,
+          "atk": 493,
+          "def": 573
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear.",
+        "check": "Source page last read 26 Nov 2026 (before launch); confirm in-game."
+      },
+      "title": "Apprentice",
+      "group": "Hunters' Guild",
+      "profile": {
+        "epithet": "From the Ivory Tower"
+      },
+      "kitSummary": "Builds Intellectual Zeal and Working Hypothesis; Metaphysical Inquiry raises Alba damage taken by enemies.",
+      "splash": "assets/splash/gucia.png",
+      "card": "assets/cards/gucia.jpg",
+      "cardFull": "assets/cards-full/gucia.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Basic Attack",
+          "summary": "Up to 4 Alba strikes that build Intellectual Zeal; attacks build Working Hypothesis, turned into Research Findings by Skill, parry or dodge."
+        },
+        "skill": {
+          "name": "Metaphysical Inquiry",
+          "summary": "At full Zeal, 3 Fireflies deal Alba damage; enemies hit take +10% Alba DMG for 50s."
+        },
+        "ultimate": {
+          "name": "Unknown Species Detected",
+          "summary": "5 Fireflies for Alba damage; team DMG +8% for 50s."
+        },
+        "tacticalAssault": {
+          "name": "Interdisciplinary",
+          "summary": "Lantern flurry; gains 150 Zeal and 300 Research Findings."
+        },
+        "passive": {
+          "name": "Academite",
+          "summary": "Tactical Assault or Skill gives Illumination (+6% ATK for 10s, 2 stacks)."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Supernatural Enthusiast",
+          "effect": "Ultimate gives the team +24% Resonance CRIT Multiplier for 50s."
+        },
+        {
+          "node": 2,
+          "name": "Protégé",
+          "effect": "Tactical Assault gives the team +10% DMG for 50s."
+        },
+        {
+          "node": 3,
+          "name": "Nothing Hidden Under the Sun",
+          "effect": "Skill DMG +30%."
+        },
+        {
+          "node": 4,
+          "name": "Apprentice From Afar",
+          "effect": "Skill boosts her next Ultimate by 50%."
+        },
+        {
+          "node": 5,
+          "name": "Leaving the Ivory Tower",
+          "effect": "Ultimate gives the team +10% ATK for 50s."
+        },
+        {
+          "node": 6,
+          "name": "To Life Unknown",
+          "effect": "Skill and Ultimate ignore 18% Alba RES."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "lorin",
+      "name": "Lorin",
+      "rarity": 4,
+      "attribute": "Fulmen",
+      "role": {
+        "prefix": "Resonance",
+        "function": "Breaker",
+        "label": "Resonance Breaker",
+        "confirmedOfficial": false
+      },
+      "identity": "Guardian",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard 4-star pool; rate-up on Red Rose's banner",
+      "freeStarter": true,
+      "baseStats": {
+        "lv1": {
+          "hp": 691,
+          "atk": 34,
+          "def": 35
+        },
+        "lv80": {
+          "hp": 5040,
+          "atk": 436,
+          "def": 780
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Chief Inspector",
+      "group": "River Constabulary",
+      "profile": {
+        "epithet": "The Indispensable"
+      },
+      "kitSummary": "Builds Street Smarts and Combat Instinct for uppercuts and Silverfist Wallop.",
+      "splash": "assets/splash/lorin.png",
+      "card": "assets/cards/lorin.jpg",
+      "cardFull": "assets/cards-full/lorin.png",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Reflex Fist",
+          "summary": "Up to 5 Fulmen strikes that build Street Smarts; Sway, counters and Pursuit extend it."
+        },
+        "skill": {
+          "name": "Strategic Retreat",
+          "summary": "At full Street Smarts, Fulmen uppercut for 1 Combat Instinct; hold with 2 Combat Instinct for Silverfist Wallop."
+        },
+        "ultimate": {
+          "name": "Non-Lethal Current",
+          "summary": "Ground smash for Fulmen damage; grants 1 Combat Instinct."
+        },
+        "tacticalAssault": {
+          "name": "Conflict Interception",
+          "summary": "Charged punch; fully restores Street Smarts."
+        },
+        "passive": {
+          "name": "Judgemental Intuition",
+          "summary": "250 Break Exploit and +35% Resonance RES Penetration on entry; stuns give 20 Reactor Energy; after Skill, +12% Break DMG for 5s."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Model Chief Inspector",
+          "effect": "Strategic Retreat makes the next Ultimate +10% Final DMG."
+        },
+        {
+          "node": 2,
+          "name": "Bar Regular",
+          "effect": "Strategic Retreat Final DMG +12%."
+        },
+        {
+          "node": 3,
+          "name": "Unresolved Sin",
+          "effect": "Sway gives +40% Basic Attack DMG for 5s."
+        },
+        {
+          "node": 4,
+          "name": "Unerring Justice",
+          "effect": "Tactical Assault gives +8% ATK for 20s."
+        },
+        {
+          "node": 5,
+          "name": "Fist of the Rising Dawn",
+          "effect": "Ultimate gives the team +10% Fulmen DMG for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Sound Sleeper",
+          "effect": "+15% UCE and +145% Ultimate DMG."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "skink",
+      "name": "Skink",
+      "rarity": 4,
+      "attribute": "Radiatio",
+      "role": {
+        "prefix": "Universal",
+        "function": "Support",
+        "label": "Universal Support",
+        "confirmedOfficial": false
+      },
+      "identity": "Outlaw",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard 4-star pool",
+      "freeStarter": false,
+      "baseStats": {
+        "lv1": {
+          "hp": 734,
+          "atk": 23,
+          "def": 33
+        },
+        "lv80": {
+          "hp": 5355,
+          "atk": 287,
+          "def": 736
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Strategist",
+      "group": "Crag Edgers",
+      "profile": {
+        "epithet": "The Honeyed Tongue"
+      },
+      "kitSummary": "Collects Short Darts for an area Chilling Malice attack; Erasure refills Darts.",
+      "splash": "assets/splash/skink.png",
+      "card": "assets/cards/skink.jpg",
+      "cardFull": "assets/cards-full/skink.jpg",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Umbral Edge",
+          "summary": "Up to 4 Radiatio strikes that gain Short Darts; Concealment signature move allows dodging."
+        },
+        "skill": {
+          "name": "Chilling Malice",
+          "summary": "Throws a Short Dart for up to 3 strikes; hold at 6 darts to throw all six with damage negated."
+        },
+        "ultimate": {
+          "name": "From the Abyss",
+          "summary": "Radiatio attack; team Radiatio DMG +15% for 50s."
+        },
+        "tacticalAssault": {
+          "name": "Erasure",
+          "summary": "Area attack that grants 2 Short Darts."
+        },
+        "passive": {
+          "name": "Shadow Gaze",
+          "summary": "Hold Skill gives the team +8% DMG for 50s."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Outlaw",
+          "effect": "Team Radiatio DMG +10% at battle start."
+        },
+        {
+          "node": 2,
+          "name": "Sandswept Dream",
+          "effect": "Ultimate DMG +15%."
+        },
+        {
+          "node": 3,
+          "name": "Slaughter of Kin",
+          "effect": "Ultimate gives the team +15% UCE for 50s."
+        },
+        {
+          "node": 4,
+          "name": "Venomous Lineage",
+          "effect": "Hold Skill DMG +15%."
+        },
+        {
+          "node": 5,
+          "name": "The Call of Home",
+          "effect": "Ultimate lowers enemy Radiatio RES by 15%."
+        },
+        {
+          "node": 6,
+          "name": "Golden Wish",
+          "effect": "Each Short Dart gained adds Envenom (+1% DMG, up to 12)."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "susan",
+      "name": "Susan",
+      "rarity": 4,
+      "attribute": "Gravitas",
+      "role": {
+        "prefix": "Universal",
+        "function": "Support",
+        "label": "Universal Support",
+        "confirmedOfficial": false
+      },
+      "identity": "Guardian",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Standard 4-star pool",
+      "freeStarter": true,
+      "baseStats": {
+        "lv1": {
+          "hp": 763,
+          "atk": 21,
+          "def": 32
+        },
+        "lv80": {
+          "hp": 5565,
+          "atk": 270,
+          "def": 707
+        },
+        "critRate": 5,
+        "critDmg": 50,
+        "note": "Before gear."
+      },
+      "title": "Messenger",
+      "group": "United Mining Industry (UMI)",
+      "profile": {
+        "epithet": "The Songless Bird, Lost"
+      },
+      "kitSummary": "Uses Clockfeather Longbow and a Delivery chain to deal Gravitas damage and pull enemies in.",
+      "splash": "assets/splash/susan.png",
+      "card": "assets/cards/susan.jpg",
+      "cardFull": "assets/cards-full/susan.jpg",
+      "skillLevelCap": 10,
+      "methods": {
+        "standardAttack": {
+          "name": "Basic Attack",
+          "summary": "Up to 5 Gravitas strikes; unlocks Special Delivery after the 4th. Charged Attack (Silvered Missive) spends Joint Delivery for a pulling arrow."
+        },
+        "skill": {
+          "name": "Skill / Hold Skill",
+          "summary": "Skill spends Single Delivery for Gravitas damage and 1 Multi-Line Delivery; Hold Skill spends Multi-Line Delivery for an area missive and 1 Joint Delivery."
+        },
+        "ultimate": {
+          "name": "Ultimate",
+          "summary": "Gravitas attack that pulls enemies; team Gravitas DMG +15% for 50s."
+        },
+        "tacticalAssault": {
+          "name": "Tactical Assault",
+          "summary": "Multi-strike Gravitas attack that pulls once and grants Multi-Line Delivery; team DMG +8% for 50s."
+        },
+        "passive": {
+          "name": "Map Marker",
+          "summary": "Pulling grants Route Planning: +12% DMG for 5s."
+        }
+      },
+      "psyche": [
+        {
+          "node": 1,
+          "name": "Silent Messenger",
+          "effect": "Charged Attack lowers enemy Gravitas RES by 10% for 50s."
+        },
+        {
+          "node": 2,
+          "name": "Wordless Riddle",
+          "effect": "Ultimate DMG +15%."
+        },
+        {
+          "node": 3,
+          "name": "Lost In the Tide's Roar",
+          "effect": "Team Skill DMG +14% at battle start."
+        },
+        {
+          "node": 4,
+          "name": "Wings of the Lost",
+          "effect": "Charged Attack DMG +25%."
+        },
+        {
+          "node": 5,
+          "name": "Leader's Ballad",
+          "effect": "Hidden-Pattern Missive gives the team +15% Gravitas DMG for 50s."
+        },
+        {
+          "node": 6,
+          "name": "Winged Bringer of Fortune",
+          "effect": "Hidden-Pattern Missive gives +15% ATK for 16s."
+        }
+      ],
+      "portrait": null
+    },
+    {
+      "id": "bunsen",
+      "name": "Bunsen",
+      "title": "Sanitiser",
+      "group": "United Mining Industry (UMI)",
+      "profile": {
+        "epithet": "Twilight Morningstar"
+      },
+      "rarity": null,
+      "rarityLikely": 5,
+      "attribute": "Gravitas",
+      "role": null,
+      "identity": "Guardian",
+      "isDetective": false,
+      "twinOf": null,
+      "obtain": "Limited banner: Twilight Morningstar, from 25 Jan 2027 (version Of Bygone Dreams and First Snow)",
+      "freeStarter": false,
+      "baseStats": null,
+      "kitSummary": "Revealed kit uses Cleaning Fluid and Tainted Fluid.",
+      "quote": "The sun is out in all its glory... Enjoy it with me while I can still feel its warmth.",
+      "splash": null,
+      "card": "assets/cards/bunsen.jpg",
+      "skillLevelCap": null,
+      "methods": null,
+      "psyche": null,
+      "portrait": null,
+      "upcoming": true,
+      "beta": true,
+      "betaNote": "Not playable yet. Attribute, Identity, title and banner date are official (title page and version calendar). Rarity is likely 5-star since her banner is a limited character banner, but not confirmed. Combat role and skills not published. Hide by default and mark Beta, subject to change."
+    }
+  ]
+}

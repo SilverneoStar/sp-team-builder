@@ -1,0 +1,38 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "Fan data, unofficial. Effect texts are short summaries, not in-game wording; check against the game before publishing.",
+    "rules": [
+      "Every character and every Motive has one Identity.",
+      "A Motive's skill only works on a character with the same Identity."
+    ]
+  },
+  "identities": [
+    {
+      "id": "hero",
+      "name": "Hero"
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian"
+    },
+    {
+      "id": "outlaw",
+      "name": "Outlaw"
+    },
+    {
+      "id": "victim",
+      "name": "Victim"
+    },
+    {
+      "id": "saviour",
+      "name": "Saviour"
+    },
+    {
+      "id": "witness",
+      "name": "Witness"
+    }
+  ]
+}

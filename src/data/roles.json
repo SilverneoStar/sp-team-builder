@@ -1,0 +1,139 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "The game calls these Combat Styles. 11 exist; at launch characters use only some of them.",
+    "source": "Official 'Combat Styles and Damage Types' chart (reference/official/combat-styles-and-damage-types.jpg)"
+  },
+  "roles": {
+    "functions": [
+      {
+        "id": "striker",
+        "name": "Striker",
+        "summary": "Main damage."
+      },
+      {
+        "id": "breaker",
+        "name": "Breaker",
+        "summary": "Builds Break (Stun) on enemies."
+      },
+      {
+        "id": "support",
+        "name": "Support",
+        "summary": "Buffs the team."
+      },
+      {
+        "id": "healer",
+        "name": "Healer",
+        "summary": "Heals and adds shields."
+      }
+    ],
+    "prefixes": [
+      {
+        "id": "skill",
+        "name": "Skill",
+        "summary": "Strength tied to the character's Skill."
+      },
+      {
+        "id": "resonance",
+        "name": "Resonance",
+        "summary": "Strength tied to Resonance Effects."
+      },
+      {
+        "id": "hybrid",
+        "name": "Hybrid",
+        "summary": "Mixes Skill and Resonance (Breaker only)."
+      },
+      {
+        "id": "universal",
+        "name": "Universal",
+        "summary": "No lean (Support only)."
+      },
+      {
+        "id": "sustain",
+        "name": "Sustain",
+        "summary": "No lean (Healer only)."
+      }
+    ],
+    "combatStyles": [
+      {
+        "id": "skill-striker",
+        "label": "Skill Striker",
+        "prefix": "Skill",
+        "function": "Striker",
+        "icon": "assets/icons/combat-styles/skill-striker.png"
+      },
+      {
+        "id": "resonance-striker",
+        "label": "Resonance Striker",
+        "prefix": "Resonance",
+        "function": "Striker",
+        "icon": "assets/icons/combat-styles/resonance-striker.png"
+      },
+      {
+        "id": "hybrid-breaker",
+        "label": "Hybrid Breaker",
+        "prefix": "Hybrid",
+        "function": "Breaker",
+        "icon": "assets/icons/combat-styles/hybrid-breaker.png"
+      },
+      {
+        "id": "skill-breaker",
+        "label": "Skill Breaker",
+        "prefix": "Skill",
+        "function": "Breaker",
+        "icon": "assets/icons/combat-styles/skill-breaker.png"
+      },
+      {
+        "id": "resonance-breaker",
+        "label": "Resonance Breaker",
+        "prefix": "Resonance",
+        "function": "Breaker",
+        "icon": "assets/icons/combat-styles/resonance-breaker.png"
+      },
+      {
+        "id": "universal-support",
+        "label": "Universal Support",
+        "prefix": "Universal",
+        "function": "Support",
+        "icon": "assets/icons/combat-styles/universal-support.png"
+      },
+      {
+        "id": "skill-support",
+        "label": "Skill Support",
+        "prefix": "Skill",
+        "function": "Support",
+        "icon": "assets/icons/combat-styles/skill-support.png"
+      },
+      {
+        "id": "resonance-support",
+        "label": "Resonance Support",
+        "prefix": "Resonance",
+        "function": "Support",
+        "icon": "assets/icons/combat-styles/resonance-support.png"
+      },
+      {
+        "id": "sustain-healer",
+        "label": "Sustain Healer",
+        "prefix": "Sustain",
+        "function": "Healer",
+        "icon": "assets/icons/combat-styles/sustain-healer.png"
+      },
+      {
+        "id": "skill-healer",
+        "label": "Skill Healer",
+        "prefix": "Skill",
+        "function": "Healer",
+        "icon": "assets/icons/combat-styles/skill-healer.png"
+      },
+      {
+        "id": "resonance-healer",
+        "label": "Resonance Healer",
+        "prefix": "Resonance",
+        "function": "Healer",
+        "icon": "assets/icons/combat-styles/resonance-healer.png"
+      }
+    ]
+  }
+}

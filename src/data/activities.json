@@ -1,0 +1,265 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "Fan data, unofficial. Effect texts are short summaries, not in-game wording; check against the game before publishing.",
+    "todo": "Remaining 36 Equestrian Skills; other Detective Talents trees; Uncover the Perilous Personage payouts"
+  },
+  "activities": {
+    "energy": [
+      {
+        "name": "Vitality",
+        "cap": 240,
+        "regen": "1 per 6 min",
+        "usedFor": "Challenges, boss fights, Detective's Gauntlet, Hilbert's Hotel check-in rewards"
+      },
+      {
+        "name": "Free Time",
+        "cap": 300,
+        "regen": "about 1 per 23 min",
+        "usedFor": "City Affairs: Recreational Pursuits and errands",
+        "refill": "Time Itinerary adds 60"
+      }
+    ],
+    "recreationalPursuits": [
+      {
+        "id": "coffeehouse",
+        "name": "Coffeehouse",
+        "place": "Voicepipe Café (run by Ginkgo)",
+        "summary": "Timed minigame: make each customer's drink in the right style and size.",
+        "structure": "Standard Service: 7 stages, 3 Revenue Target objectives each; Peak Service unlocks after stage 7 (each order adds time).",
+        "freeTimeCost": "1 per 1,000 Antique Coins (stage 7: 20)",
+        "antiqueCoins": "up to 20,000 per stage",
+        "firstClear": "Reactor Crystals x20 and x10",
+        "notes": "A failed run costs no Free Time."
+      },
+      {
+        "id": "royal-equestrian-tournament",
+        "name": "Royal Equestrian Tournament",
+        "place": "City-road courses (e.g. Finance Quarter, North Church Quarter, UMI Branch Quarter)",
+        "summary": "Two-lap horse race against three rivals.",
+        "freeTimeCost": 25,
+        "antiqueCoins": 25000,
+        "firstClear": "Reactor Crystals x20, The Science of All Things: Volume III x6"
+      },
+      {
+        "id": "scarlet-gambit",
+        "name": "Scarlet Gambit",
+        "place": "Scarlet Gambit hall, Morgue Street",
+        "summary": "Roguelike poker-style card game: make 5-card hands, score points, win rounds. Opponents include Red Rose.",
+        "structure": "8 lounges, starting with Outsiders' Hall; more opponents unlock with Popularity.",
+        "freeTimeCost": "5 per claim",
+        "antiqueCoins": "5,000 per claim",
+        "firstClear": "Reactor Crystals x30 plus one item per lounge"
+      },
+      {
+        "id": "uncover-the-perilous-personage",
+        "name": "Uncover the Perilous Personage",
+        "place": "Around the city",
+        "summary": "Track and expose disguised monsters (daily targets, e.g. Feral Werewolf, Incandescent Waxghoul, Shrieking Harpy).",
+        "freeTimeCost": "at least 30",
+        "notes": "A source of Catalysts."
+      }
+    ],
+    "claimRule": "Claim converts Free Time into Antique Coins; Skip keeps Free Time but still gives first-clear rewards (skips don't count for Free Time tasks).",
+    "cityAffairs": [
+      {
+        "name": "City Property",
+        "summary": "Buy and level shops and homes, assign assistants (12-hour payouts) and Intel Zones (per-minute income) for Revenue and Antique Coins."
+      },
+      {
+        "name": "Curio Exchange",
+        "summary": "Argent Port exchange with Materials, Gift, Scarlet Gambit and Interactive Furniture tabs, paid in Antique Coins; some stock needs Popularity Lv. 3 or 5."
+      }
+    ],
+    "progressTracks": [
+      {
+        "name": "Reputation",
+        "summary": "How established the Detective is as an investigator; gates world difficulty."
+      },
+      {
+        "name": "Popularity",
+        "summary": "Social standing built from coffee, cards and horse races; unlocks opponents and shop stock."
+      }
+    ],
+    "dailyReset": {
+      "time": "04:00",
+      "timezone": "server time"
+    },
+    "servers": {
+      "list": [
+        "Americas",
+        "Asia",
+        "Europe",
+        "HK, MO, TW"
+      ],
+      "serverTime": "UTC+8",
+      "note": "Guides report UTC+8 server time (weekly reset = Sunday 20:00 UTC). Not yet confirmed whether the Americas and Europe servers use their own clocks."
+    },
+    "weeklyReset": {
+      "day": "Monday",
+      "time": "04:00",
+      "timezone": "server time",
+      "checklist": [
+        "Case Review: claim all 3 rewards (60 Vitality each, 180 total)",
+        "Hilbert's Hotel: reach 3,000 Weekly Merits (no Vitality needed)",
+        "Truthfinder's Warrant: finish the weekly missions"
+      ]
+    },
+    "teamPresets": {
+      "name": "Partners",
+      "slots": 15,
+      "perPreset": 4,
+      "note": "In-game team screen is Partner Overview: presets named Partners 1, 2... with an In Use tag and Quick Team-Up."
+    },
+    "otherActivities": [
+      {
+        "name": "Newspaper publishing",
+        "summary": "Lay out a newspaper page by placing collected news items into blank sections, then publish for revenue (Available Stories, Estimated Revenue)."
+      },
+      {
+        "name": "Sparrow Mail",
+        "summary": "In-world letters from characters (Personal Correspondence, Case Archive), separate from system Mail."
+      },
+      {
+        "name": "Trust",
+        "summary": "Per-character friendship level; gifts, Rendezvous, Memoir, Silvernia Ramble; levels unlock letters."
+      }
+    ],
+    "otherModes": [
+      {
+        "name": "Hilbert's Hotel",
+        "reset": "Weekly",
+        "summary": "Roguelike: you control one character and call in three supports with quick-time prompts, room by room to a boss. Main source of Epiphanies.",
+        "unlock": "Finish Major Case Act III, Scene II \"Trust\", then complete the Business Expansion commission \"Hilbert's Hotel\" (starts with new mail at S.T.A.T.S.; Riverside, Morgue Street). Its first run is Difficulty I, ending against Superintendent Rex.",
+        "access": "Agenda > Ongoing Commissions, or the carriage in Silvernia to the hotel lobby.",
+        "weeklyGoal": {
+          "currency": "Weekly Merits",
+          "target": 3000,
+          "vitalityCost": 0,
+          "rewards": [
+            "50 Reactor Crystals",
+            "1 Deduction Shot",
+            "60,000 to 120,000 Ounces",
+            "Various upgrade materials"
+          ]
+        }
+      },
+      {
+        "name": "Thought Experiment",
+        "reset": "Permanent (a recurring version is planned)",
+        "summary": "10 timed combat floors, up to 3 stars each (30 total), with Depth Rewards by star count."
+      },
+      {
+        "name": "Case Review",
+        "reset": "Weekly",
+        "summary": "Weekly bosses that drop Methods Study Essentials, needed to level character Methods (skills).",
+        "rewardClaims": {
+          "perWeek": 3,
+          "vitalityEach": 60
+        },
+        "unlock": "Detective's Gauntlets open with The Stolen Silver Mystery. Boss 1, Vita et Mors (The Eternal and the Ephemeral), is the prologue boss; Boss 2, Farewells and Cinders, unlocks after Major Case \"Burned to Cinders\". Tiers I to VI open at Crisis Level 2 to 7 (recommended Lv. 20 to 70).",
+        "access": "Esc > Agenda > Detective's Gauntlets > Case Review."
+      },
+      {
+        "name": "Truthfinder's Warrant",
+        "reset": "Daily and weekly records",
+        "summary": "Journal (pass) with Daily, Weekly and Period Records that give Journal EXP; raising the Journal level pays Reactor Crystals, Judgement Shots and materials. Current period runs until 2027-02-17 03:59 server time.",
+        "unlock": "Active from the Version 1.0 update; no story requirement found yet.",
+        "access": "Esc > Truthfinder's Warrant > Records (Daily, Weekly, Period).",
+        "weeklyRecords": {
+          "tasks": [
+            [
+              "Log in on 4 days",
+              1000
+            ],
+            [
+              "Claim Stocks 3 times",
+              800
+            ],
+            [
+              "Expose enemies and win 5 times",
+              1000
+            ],
+            [
+              "Give gifts 5 times",
+              1000
+            ],
+            [
+              "Spend 200 Free Time",
+              1000
+            ],
+            [
+              "Collect 10 gatherables",
+              800
+            ],
+            [
+              "Spend 720 Vitality",
+              800
+            ],
+            [
+              "Craft 5 times",
+              800
+            ]
+          ],
+          "totalExp": 7200,
+          "weeklyExpCap": 12000
+        },
+        "periodRecordExample": "Clear Hilbert's Hotel 3 times (2,500 Journal EXP)"
+      },
+      {
+        "name": "Curious Deductions",
+        "reset": "One-off cases",
+        "summary": "Mystery cases on the Evidence Board with several endings; the true ending gives a collectable and an achievement."
+      },
+      {
+        "name": "City Roaming",
+        "reset": "Daily",
+        "summary": "Daily task list in the Agenda menu."
+      },
+      {
+        "name": "Acquaintances",
+        "reset": "Daily gift limit per character",
+        "summary": "Friendship system."
+      },
+      {
+        "name": "Implement Overhaul",
+        "reset": "Vitality (30 per run)",
+        "summary": "Farm Implement sets and Epiphanies."
+      },
+      {
+        "name": "Coming soon (at launch)",
+        "summary": "A multiplayer horror survival mode was listed as coming soon."
+      }
+    ],
+    "detectiveTalents": {
+      "equestrianSkills": {
+        "mount": "Silverium Pegasus (from Chief Inspector Lorin, Act II Scene I)",
+        "currency": "Bridle Set (4-star material) plus Antique Coins",
+        "totalSkills": 39,
+        "known": [
+          {
+            "name": "On The Bit",
+            "type": "Key",
+            "cost": "1 Bridle Set",
+            "effect": "Readies the horse for riding."
+          },
+          {
+            "name": "Mounted Flight",
+            "type": "Key",
+            "cost": "2 Bridle Sets",
+            "effect": "Take off from high places or Liftways."
+          },
+          {
+            "name": "Swift Speed",
+            "type": "Key",
+            "cost": "3 Bridle Sets, 5,000 Antique Coins",
+            "effect": "Faster ground dash and movement."
+          }
+        ]
+      },
+      "otherTrees": null
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "Plain safes without codes (about 35, 10 Reactor Crystals each) aren't listed.",
+    "source": "allthings.how (31 Challenger's Lockboxes), rosenberryrooms.com (extras)"
+  },
+  "lockboxes": {
+    "lockboxes": [
+      {
+        "no": 1,
+        "street": "Morgue Street",
+        "district": "Riverside",
+        "location": "~200 m NW of S.T.A.T.S.",
+        "code": "0421"
+      },
+      {
+        "no": 2,
+        "street": "Morgue Street",
+        "district": "Felix",
+        "location": "~60 m W of In-Time Newsstand",
+        "code": "3842"
+      },
+      {
+        "no": 3,
+        "street": "Morgue Street",
+        "district": "Meadow",
+        "location": "~150 m SW of Riverbank Park (spiral garden)",
+        "code": "4869"
+      },
+      {
+        "no": 4,
+        "street": "Morgue Street",
+        "district": "Meadow",
+        "location": "~100 m N of Skea Private Hospital (upstairs window room)",
+        "code": "2026"
+      },
+      {
+        "no": 5,
+        "street": "Morgue Street",
+        "district": "Bridgehead",
+        "location": "~220 m NE of Bridgehead Street",
+        "code": "1235"
+      },
+      {
+        "no": 6,
+        "street": "Morgue Street",
+        "district": "Bridgehead",
+        "location": "~200 m NE of Bridgehead Street",
+        "code": "1025"
+      },
+      {
+        "no": 7,
+        "street": "Morgue Street",
+        "district": "Bridgehead",
+        "location": "~60 m NW of Bushes Street",
+        "code": "2468"
+      },
+      {
+        "no": 8,
+        "street": "Four Crowns Street",
+        "district": "Boutique",
+        "location": "~60 m SW of Midsummer Night's Ballroom",
+        "code": "3652"
+      },
+      {
+        "no": 9,
+        "street": "Four Crowns Street",
+        "district": "Boutique",
+        "location": "~100 m SE of Midsummer Night's Ballroom",
+        "code": "0004"
+      },
+      {
+        "no": 10,
+        "street": "Four Crowns Street",
+        "district": "Sentinel",
+        "location": "~200 m S of River Constabulary",
+        "code": "8432"
+      },
+      {
+        "no": 11,
+        "street": "Four Crowns Street",
+        "district": "Sentinel",
+        "location": "~210 m S of River Constabulary",
+        "code": "2193"
+      },
+      {
+        "no": 12,
+        "street": "Four Crowns Street",
+        "district": "Finance Quarter",
+        "location": "~230 m S of Toroid Spine",
+        "code": "0315"
+      },
+      {
+        "no": 13,
+        "street": "Four Crowns Street",
+        "district": "Finance Quarter",
+        "location": "Indoors, ~250 m S of Toroid Spine",
+        "code": "8471"
+      },
+      {
+        "no": 14,
+        "street": "Four Crowns Street",
+        "district": "First Crown",
+        "location": "~150 m N of Royal Bank",
+        "code": "2468"
+      },
+      {
+        "no": 15,
+        "street": "Four Crowns Street",
+        "district": "First Crown",
+        "location": "~120 m NW of Royal Bank",
+        "code": "0009"
+      },
+      {
+        "no": 16,
+        "street": "Four Crowns Street",
+        "district": "UMI Branch Quarter",
+        "location": "~60 m N of Sparrow Post",
+        "code": "1120"
+      },
+      {
+        "no": 17,
+        "street": "Four Crowns Street",
+        "district": "Central Toroid",
+        "location": "~70 m S of Sparrow Post",
+        "code": "1004"
+      },
+      {
+        "no": 18,
+        "street": "Four Crowns Street",
+        "district": "Central Toroid",
+        "location": "~150 m SE of Toroid Spine",
+        "code": "1476"
+      },
+      {
+        "no": 19,
+        "street": "Four Crowns Street",
+        "district": "Central Toroid",
+        "location": "~210 m SW of Toroid Spine",
+        "code": "5280"
+      },
+      {
+        "no": 20,
+        "street": "Four Crowns Street",
+        "district": "Central Toroid",
+        "location": "~210 m W of Toroid Spine",
+        "code": "1030"
+      },
+      {
+        "no": 21,
+        "street": "Dayfair Way",
+        "district": "North Church Quarter",
+        "location": "~220 m E of Freemen Square",
+        "code": "1748"
+      },
+      {
+        "no": 22,
+        "street": "Dayfair Way",
+        "district": "North Church Quarter",
+        "location": "~320 m NE of Freemen Square",
+        "code": "2513"
+      },
+      {
+        "no": 23,
+        "street": "Dayfair Way",
+        "district": "North Church Quarter",
+        "location": "~280 m SE of Freemen Square",
+        "code": "3748"
+      },
+      {
+        "no": 24,
+        "street": "Dayfair Way",
+        "district": "North Church Quarter",
+        "location": "~310 m SE of Freemen Square",
+        "code": "4726"
+      },
+      {
+        "no": 25,
+        "street": "Dayfair Way",
+        "district": "South Church Quarter",
+        "location": "~200 m SE of River Constabulary",
+        "code": "0617"
+      },
+      {
+        "no": 26,
+        "street": "Dayfair Way",
+        "district": "South Church Quarter",
+        "location": "~240 m SE of The Corner Clinic",
+        "code": "0319"
+      },
+      {
+        "no": 27,
+        "street": "Dayfair Way",
+        "district": "South Church Quarter",
+        "location": "~10 m NE of The Corner Clinic",
+        "code": "0322"
+      },
+      {
+        "no": 28,
+        "street": "Sewer",
+        "district": "Below Central Toroid",
+        "location": "~190 m E of Toroid Spine",
+        "code": "4268"
+      },
+      {
+        "no": 29,
+        "street": "Sewer",
+        "district": "Below Central Toroid",
+        "location": "~60 m E of Toroid Spine",
+        "code": "1458"
+      },
+      {
+        "no": 30,
+        "street": "Sewer",
+        "district": "Below Central Toroid",
+        "location": "~140 m E of Toroid Spine",
+        "code": "5438"
+      },
+      {
+        "no": 31,
+        "street": "Sewer",
+        "district": "Below Finance Quarter",
+        "location": "~260 m S of Toroid Spine",
+        "code": "5418"
+      }
+    ],
+    "extra": [
+      {
+        "district": "Sewer below South Church Quarter",
+        "code": "9742",
+        "note": "Listed by one guide only."
+      },
+      {
+        "district": "River Constabulary",
+        "location": "Act II evidence room",
+        "code": "1209",
+        "note": "Story safe. The code comes from the 'Memo From the Archive Constable' note and has changed before (earlier 0721); read the memo again if it fails."
+      }
+    ],
+    "rewards": {
+      "standard": "Reactor Crystal x20, The Science of All Things: Volume III x2, Gold Bookmark of Simulation x2, Ounce x4,000, Reputation x40",
+      "no3Extra": "Exquisite Park Model x1, Unsigned Letter x1"
+    },
+    "keypad": "Press F at the safe. W/S change the digit, A/D move between the four dials; it opens by itself on the right code. Esc cancels."
+  }
+}

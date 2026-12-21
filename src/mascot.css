@@ -1,0 +1,816 @@
+/* Cortado (mascot), footer and social-link styles, shared with the NTE and ZZZ builders. */
+.brand__mascot-btn {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 16px;
+  transition: transform 0.15s ease;
+}
+
+.brand__mascot-btn:hover {
+  transform: rotate(-4deg) translateY(-2px);
+}
+
+.brand__mascot-btn:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand__mascot-btn,
+  .brand__mascot-btn:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+.mascot {
+  display: block;
+  position: relative;
+}
+
+.mascot__rig {
+  display: block;
+  position: relative;
+  transform-origin: 50% 92%;
+}
+
+.mascot .brand__mascot {
+  position: relative;
+  z-index: 1;
+}
+
+.mascot__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mascot__layer--back {
+  z-index: 0;
+}
+
+.mascot__layer--front {
+  z-index: 2;
+}
+
+.mascot__tail,
+.mascot__wheels,
+.mascot__speed,
+.mascot__star {
+  transform-box: view-box;
+}
+
+.mascot__star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mascot--hop .mascot__rig {
+  animation: cortado-hop 0.9s ease-out;
+}
+
+.mascot--wag .mascot__rig {
+  animation: cortado-wiggle 1.2s ease-in-out;
+}
+
+.mascot--wag .mascot__tail {
+  transform-origin: 44px 50px;
+  animation: cortado-tail 1.2s ease-in-out forwards;
+}
+
+.mascot--hat .mascot__rig {
+  animation: cortado-squash 0.8s ease-in-out;
+}
+
+.mascot--dash .mascot__rig {
+  animation: cortado-dash 1.1s ease-in-out;
+}
+
+.mascot--dash .mascot__wheels {
+  animation: cortado-wheels 1.1s ease-in-out forwards;
+}
+
+.mascot--dash .mascot__speed {
+  animation: cortado-speed 1.1s linear forwards;
+}
+
+.mascot--swim .mascot__rig {
+  animation: cortado-bob 1.6s ease-in-out;
+}
+
+.mascot--swim .mascot__ring {
+  transform-box: view-box;
+  transform-origin: 32px 52px;
+  animation: cortado-inflate 1.6s ease-out both;
+}
+
+.mascot--swim .mascot__water {
+  transform-box: view-box;
+  animation: cortado-water 1.6s ease-in-out both;
+}
+
+.mascot--sparkle .mascot__rig {
+  animation: cortado-glow 1.2s ease-in-out;
+}
+
+.mascot--dice .mascot__rig {
+  animation: cortado-shake 1s ease-in-out;
+}
+
+.mascot--dice .mascot__die {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cortado-tumble 1s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.mascot--dice .mascot__die--2 {
+  animation-name: cortado-tumble-2;
+  animation-duration: 1.1s;
+}
+
+.mascot--charge .mascot__rig {
+  animation: cortado-settle 2.6s ease-in-out;
+}
+
+.mascot--charge .mascot__coffee {
+  transform-box: view-box;
+  animation: cortado-fill 2.6s ease-in-out both;
+}
+
+.mascot--charge .mascot__batt {
+  animation: cortado-blink 2.6s ease-in-out;
+}
+
+.mascot--charge .mascot__bolt {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cortado-bolt 2.6s ease-in-out both;
+}
+
+.mascot--sparkle .mascot__star {
+  animation: cortado-star 1.2s ease-out both;
+}
+
+.mascot--sparkle .mascot__star--2 {
+  animation-delay: 0.12s;
+}
+
+.mascot--sparkle .mascot__star--3 {
+  animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot *,
+  .mascot__rig {
+    animation: none !important;
+  }
+}
+
+.brand__mascot {
+  display: block;
+  flex: none;
+  width: auto;
+  height: clamp(64px, 11vw, 92px);
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.35));
+}
+
+.foot {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.foot__notes {
+  margin: 0;
+}
+
+.foot__grid {
+  display: grid;
+  gap: 22px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.foot__col {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 10px;
+}
+
+.foot__col .social__title {
+  margin: 0;
+}
+
+.foot__col .social__note {
+  margin: 0;
+}
+
+.foot__col .sister {
+  margin: 0;
+  width: 100%;
+  text-align: left;
+}
+
+.foot__ask {
+  margin: 0;
+  max-width: 44ch;
+  padding: 8px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--fg);
+}
+
+.foot__legal {
+  margin: 18px auto 0;
+  padding-top: 12px;
+  max-width: 1100px;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .foot__grid {
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 28px;
+    text-align: left;
+  }
+  .foot__col {
+    justify-items: start;
+  }
+  .foot__col .social__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: start;
+    width: 100%;
+  }
+}
+
+.social__title {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.social__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.social__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 14px 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.social__link:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.social__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.social__icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+
+.social__icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.social__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.social__name {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.social__handle {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+@media (max-width: 520px) {
+  .social__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+  .social__link {
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+  }
+  .social__handle {
+    display: none;
+  }
+}
+
+.social__note {
+  margin: 10px auto 0;
+  max-width: 70ch;
+  font-size: 0.75rem;
+  font-style: italic;
+}
+
+.sister {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+  margin: 14px auto 0;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--fg);
+  text-align: left;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.sister:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.sister:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sister__icon {
+  flex: none;
+}
+
+.sister__text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.sister__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sister__name {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.sister__game {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.sister__arrow {
+  margin-left: auto;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sister {
+    transition: none;
+  }
+  .sister:hover {
+    transform: none;
+  }
+}
+
+.page-loading {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 40px 0;
+  color: var(--muted);
+  font: 700 0.95rem var(--font-body);
+  /* Quick loads stay blank; Cortado only appears if it takes a moment. */
+  animation: page-loading-in 0.25s ease-out 0.35s both;
+}
+
+.page-loading img {
+  display: block;
+  width: 112px;
+  height: 112px;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.18));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loading {
+    animation: none;
+  }
+}
+
+.checks__mascot {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+@keyframes cortado-hop {
+  0% {
+    transform: none;
+  }
+  18% {
+    transform: scale(1.08, 0.9);
+  }
+  45% {
+    transform: translateY(-16%) scale(0.95, 1.06);
+  }
+  70% {
+    transform: scale(1.06, 0.94);
+  }
+  85% {
+    transform: scale(0.98, 1.02);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes cortado-wiggle {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: rotate(-4deg);
+  }
+  40% {
+    transform: rotate(4deg);
+  }
+  60% {
+    transform: rotate(-3deg);
+  }
+  80% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes cortado-tail {
+  0% {
+    transform: scale(0) rotate(-30deg);
+  }
+  15% {
+    transform: scale(1) rotate(10deg);
+  }
+  35% {
+    transform: rotate(-14deg);
+  }
+  55% {
+    transform: rotate(12deg);
+  }
+  75% {
+    transform: rotate(-8deg);
+  }
+  90% {
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    transform: scale(0) rotate(0deg);
+  }
+}
+
+@keyframes cortado-squash {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(4%) scale(1.08, 0.82);
+  }
+  55% {
+    transform: translateY(-6%) scale(0.95, 1.08);
+  }
+  80% {
+    transform: scale(1.02, 0.98);
+  }
+}
+
+@keyframes cortado-dash {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: translateX(-6%) rotate(-4deg);
+  }
+  45% {
+    transform: translateX(22%) rotate(8deg);
+  }
+  70% {
+    transform: translateX(-4%) rotate(-2deg);
+  }
+}
+
+@keyframes cortado-wheels {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  15%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes cortado-speed {
+  0%,
+  25% {
+    opacity: 0;
+  }
+  40%,
+  60% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cortado-bob {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(6%);
+  }
+  45% {
+    transform: translateY(2%) rotate(-3deg);
+  }
+  65% {
+    transform: translateY(4%) rotate(3deg);
+  }
+  85% {
+    transform: translateY(3%);
+  }
+}
+
+@keyframes cortado-inflate {
+  0% {
+    opacity: 0;
+    transform: scale(0.75, 0.45);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(0.8, 0.5);
+  }
+  45% {
+    transform: scale(1.06, 1.08);
+  }
+  60%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.75, 0.45);
+  }
+}
+
+@keyframes cortado-water {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  20%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  50% {
+    transform: translateX(-3px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes cortado-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: translateX(-3%) rotate(-4deg);
+  }
+  30% {
+    transform: translateX(3%) rotate(4deg);
+  }
+  45% {
+    transform: translateX(-2%) rotate(-2deg);
+  }
+  60% {
+    transform: translateX(1%) rotate(1deg);
+  }
+}
+
+@keyframes cortado-tumble {
+  0% {
+    transform: rotate(0deg) scale(0.6);
+  }
+  25% {
+    transform: rotate(250deg) scale(1.1) translateY(-8%);
+  }
+  70% {
+    transform: rotate(560deg) scale(0.95);
+  }
+  85% {
+    transform: rotate(700deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(720deg) scale(1);
+  }
+}
+
+@keyframes cortado-tumble-2 {
+  0% {
+    transform: rotate(0deg) scale(0.6);
+  }
+  25% {
+    transform: rotate(-250deg) scale(1.1) translateY(-8%);
+  }
+  70% {
+    transform: rotate(-560deg) scale(0.95);
+  }
+  85% {
+    transform: rotate(-700deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(-720deg) scale(1);
+  }
+}
+
+@keyframes cortado-settle {
+  0%,
+  100% {
+    transform: none;
+  }
+  15%,
+  85% {
+    transform: translateY(5%) scale(1.02, 0.97);
+  }
+}
+
+@keyframes cortado-fill {
+  0%,
+  10% {
+    transform: translateX(-12.4px);
+  }
+  80%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes cortado-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0.4;
+  }
+  96% {
+    opacity: 1;
+  }
+}
+
+@keyframes cortado-bolt {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  15%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  45% {
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes cortado-glow {
+  0%,
+  100% {
+    transform: none;
+    filter: none;
+  }
+  30% {
+    transform: scale(1.1);
+    filter: brightness(1.15);
+  }
+  60% {
+    transform: scale(0.98);
+  }
+}
+
+@keyframes cortado-star {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.3) rotate(25deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(90deg);
+  }
+}
+
+@keyframes page-loading-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cortado-tail {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}

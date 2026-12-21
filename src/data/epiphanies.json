@@ -1,0 +1,431 @@
+{
+  "_meta": {
+    "game": "Silver Palace",
+    "gameVersion": "1.0 (launch, 14 Dec 2026)",
+    "collected": "2026-12-19",
+    "note": "Fan data, unofficial. Effect texts are short summaries, not in-game wording; check against the game before publishing.",
+    "count": 29,
+    "expectedCount": 30,
+    "rules": [
+      "One Epiphany (a book) per character: the fifth gear slot, outside Implement sets.",
+      "Each has a main stat, three fixed lines and a named Epiphany Effect.",
+      "Levels 20, 40, 60, 70 or 80; the level is part of the title and never changes.",
+      "Same five rarities as Implements.",
+      "Sources: Implement Overhaul and map bosses; the Epiphany Archive sells any listed title for 1,000 Fate Clippings.",
+      "Perfection: feed a duplicate title (any level) for a 1,000 fee; one of the three lines rises at random, never fails."
+    ],
+    "mainStatOptions": [
+      "ATK % +24%",
+      "DMG Bonus +18%",
+      "Ultimate Charge Efficiency +30%",
+      "HP % +24%",
+      "Break Exploit +100 or +130"
+    ],
+    "addendums": {
+      "summary": "Up to four extra lines on an Epiphany, each a bonus stat or skill level.",
+      "lines": [
+        "HP",
+        "HP %",
+        "ATK",
+        "ATK %",
+        "CRIT Rate",
+        "CRIT DMG",
+        "Ultimate Charge Efficiency",
+        "Resonance CRIT Multiplier",
+        "Charged Attack DMG Bonus",
+        "Skill DMG Bonus",
+        "Break DMG Bonus",
+        "Standard Attack level",
+        "Skill level",
+        "Ultimate level",
+        "Tactical Assault level",
+        "All skills level"
+      ],
+      "inks": {
+        "Sketch Ink": "600 Surplus Materials; rolls a random line",
+        "Custom Ink": "3,000 plus a Sketch Ink; rolls lines for a chosen character"
+      },
+      "upgrades": "A matching roll upgrades a saved line up to 5 times (3 for skill-level lines); overwriting a line wipes its upgrades."
+    },
+    "todo": "One Epiphany missing (30 exist, 29 listed)"
+  },
+  "epiphanies": [
+    {
+      "id": "bloodline-feud",
+      "name": "Bloodline Feud",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "10.5%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "18%"
+      },
+      "effectSummary": "+200 Break Exploit; above 300 Break Exploit, Resonance CRIT scales up to 19.2%"
+    },
+    {
+      "id": "cinderella",
+      "name": "Cinderella",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "Ignis DMG",
+        "value": "16%"
+      },
+      "effectSummary": "Ultimate DMG applies Miracle Fade; CRITs on affected enemies add Ignis DMG"
+    },
+    {
+      "id": "death-of-a-clerk",
+      "name": "Death of a Clerk",
+      "mainStatMasterwork": {
+        "stat": "HP",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "24%"
+      },
+      "effectSummary": "Ultimate Fulmen DMG gives the team +12% ATK for 50s"
+    },
+    {
+      "id": "diamond-necklace",
+      "name": "Diamond Necklace",
+      "mainStatMasterwork": {
+        "stat": "DEF",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "24%"
+      },
+      "effectSummary": "Tactical Assault gives the team +10% UCE; shields grant +10% ATK"
+    },
+    {
+      "id": "farewell-chivalrous-age",
+      "name": "Farewell, Chivalrous Age",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "24%"
+      },
+      "effectSummary": "Shields give the team +10% ATK; Kite Shield restores Ultimate Energy"
+    },
+    {
+      "id": "flattery-and-honesty",
+      "name": "Flattery and Honesty",
+      "mainStatMasterwork": {
+        "stat": "Break DMG",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "Ignis DMG",
+        "value": "16%"
+      },
+      "effectSummary": "Spending Stamina boosts Ignis DMG for 16s"
+    },
+    {
+      "id": "frustrations-of-youth",
+      "name": "Frustrations of Youth",
+      "mainStatMasterwork": {
+        "stat": "UCE",
+        "value": "21%"
+      },
+      "substatAtPlus5": {
+        "stat": "ATK",
+        "value": "16%"
+      },
+      "effectSummary": "Team Gravitas DMG rises with the holder's ATK gained, max 12%"
+    },
+    {
+      "id": "killing-that-which-you-love",
+      "name": "Killing That Which You Love",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "24%"
+      },
+      "effectSummary": "Veil Dance stacks boost Glacies DMG; full stacks grant Pomegranate Kiss"
+    },
+    {
+      "id": "resurrected-monstrosity",
+      "name": "Resurrected Monstrosity",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "10.5%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "18%"
+      },
+      "effectSummary": "+200 Break Exploit; above 180, CRIT Rate scales up to 9.6%"
+    },
+    {
+      "id": "return-from-the-underworld",
+      "name": "Return From the Underworld",
+      "mainStatMasterwork": {
+        "stat": "HP",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "24%"
+      },
+      "effectSummary": "Tactical Assault gives the team +15% UCE; healing grants ATK stacks"
+    },
+    {
+      "id": "song-of-the-paladin",
+      "name": "Song of the Paladin",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "Alba DMG",
+        "value": "16%"
+      },
+      "effectSummary": "Charged Attack applies Anticipated Weakness; hits stack Alba DMG"
+    },
+    {
+      "id": "the-barber-of-meadow",
+      "name": "The Barber of Meadow",
+      "mainStatMasterwork": {
+        "stat": "HP",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "24%"
+      },
+      "effectSummary": "Glacies DMG while off the field grants Aria stacks for team ATK"
+    },
+    {
+      "id": "the-castaway-s-tale",
+      "name": "The Castaway's Tale",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "Radiatio DMG",
+        "value": "16%"
+      },
+      "effectSummary": "Tactical Assault applies Fatal Shadow; Charged Attacks stack Radiatio DMG"
+    },
+    {
+      "id": "the-count-of-the-cavern",
+      "name": "The Count of the Cavern",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "10.5%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "18%"
+      },
+      "effectSummary": "Tactical Assault boosts Resonance CRIT by 19.2% for 16s"
+    },
+    {
+      "id": "the-cursed-hound",
+      "name": "The Cursed Hound",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "Fulmen DMG",
+        "value": "16%"
+      },
+      "effectSummary": "+12% ATK and Thunderclap, which scales with HP lost, up to 12%"
+    },
+    {
+      "id": "the-fall-of-the-house-of-rot",
+      "name": "The Fall of the House of Rot",
+      "mainStatMasterwork": {
+        "stat": "HP",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "24%"
+      },
+      "effectSummary": "Ferrugo Ultimate DMG gives team ATK stacks, up to 6"
+    },
+    {
+      "id": "the-hero-s-shoulder-blades",
+      "name": "The Hero's Shoulder Blades",
+      "mainStatMasterwork": {
+        "stat": "HP",
+        "value": "10.5%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "18%"
+      },
+      "effectSummary": "At 140%+ UCE, healing boosts team Resonance CRIT Multiplier by 19.2%"
+    },
+    {
+      "id": "the-last-leaf",
+      "name": "The Last Leaf",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "Gravitas DMG",
+        "value": "16%"
+      },
+      "effectSummary": "Skill hits apply Pessimism; +57.6% CRIT DMG against affected enemies"
+    },
+    {
+      "id": "the-metamorphosis",
+      "name": "The Metamorphosis",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "24%"
+      },
+      "effectSummary": "Builds Testing Records stacks; Alba DMG spends them for team ATK"
+    },
+    {
+      "id": "the-murders-in-morgue-street",
+      "name": "The Murders in Morgue Street",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "Gravitas DMG",
+        "value": "16%"
+      },
+      "effectSummary": "Black Cat and Crimson Mask stacks raise Ultimate DMG, up to 15%"
+    },
+    {
+      "id": "the-price-of-safe-passage",
+      "name": "The Price of Safe Passage",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "10.5%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "18%"
+      },
+      "effectSummary": "At 140%+ UCE, healing boosts team CRIT DMG by 19.2%"
+    },
+    {
+      "id": "the-priest-and-the-bread-thief",
+      "name": "The Priest and the Bread Thief",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "10.5%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "18%"
+      },
+      "effectSummary": "Teammates with the same Reactor Attribute gain +19.2% CRIT DMG"
+    },
+    {
+      "id": "the-red-shoes",
+      "name": "The Red Shoes",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "24%"
+      },
+      "effectSummary": "Ultimate Ignis DMG grants team Sanguine Step stacks, up to 3"
+    },
+    {
+      "id": "the-sword-in-silvernia",
+      "name": "The Sword in Silvernia",
+      "mainStatMasterwork": {
+        "stat": "UCE",
+        "value": "21%"
+      },
+      "substatAtPlus5": {
+        "stat": "DEF",
+        "value": "16%"
+      },
+      "effectSummary": "Alba DMG by the holder gives the team +12% Alba DMG for 50s"
+    },
+    {
+      "id": "the-tragedy-of-man",
+      "name": "The Tragedy of Man",
+      "mainStatMasterwork": {
+        "stat": "UCE",
+        "value": "15.75%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "18%"
+      },
+      "effectSummary": "Teammates with the same Reactor Attribute gain +19.2% Resonance CRIT Multiplier"
+    },
+    {
+      "id": "thunderous-strike",
+      "name": "Thunderous Strike",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "Fulmen DMG",
+        "value": "16%"
+      },
+      "effectSummary": "Basic Attacks build Chivalrous Dream; full stacks trigger a Fulmen DMG boost"
+    },
+    {
+      "id": "till-death-do-us-part",
+      "name": "Till Death Do Us Part",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "Ignis DMG",
+        "value": "16%"
+      },
+      "effectSummary": "Each Skill use boosts Ignis DMG, up to 3 stacks"
+    },
+    {
+      "id": "villainous-crown",
+      "name": "Villainous Crown",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "14%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "24%"
+      },
+      "effectSummary": "Each Radiatio character boosts Radiatio DMG of Radiatio characters"
+    },
+    {
+      "id": "white-beast-of-the-deep",
+      "name": "White Beast of the Deep",
+      "mainStatMasterwork": {
+        "stat": "ATK",
+        "value": "10.5%"
+      },
+      "substatAtPlus5": {
+        "stat": "UCE",
+        "value": "18%"
+      },
+      "effectSummary": "Ultimate gives ATK per 1% CRIT Rate, up to 16%"
+    }
+  ]
+}
