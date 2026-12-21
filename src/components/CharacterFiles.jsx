@@ -6,7 +6,7 @@ import { CHARACTER_BY_ID, CHARACTERS, EPIPHANIES, IMPLEMENTS, METHOD_ORDER, MOTI
 import { navigate } from '../lib/route.js';
 import { Portrait, TagIcons } from './Tags.jsx';
 import { Filters, useFilters } from './Filters.jsx';
-import { Dossier } from './Dossier.jsx';
+import { Dossier, stampFor, fileNo } from './Dossier.jsx';
 import { autoGear, isGuidePick } from '../lib/autoPick.js';
 import { RECOMMENDED, RECOMMENDED_SOURCES } from '../data/recommended.js';
 import { teammatesFor } from '../lib/synergy.js';
@@ -59,28 +59,8 @@ function CharacterPage({ c, tab }) {
       <button className="btn btn--ghost back" onClick={() => navigate('character-files')}>
         ← All characters
       </button>
-      <div className="cpage__grid">
-        <aside className="cpage__side">
-          <Portrait c={c} className="portrait--big" />
-          <p className="eyebrow">
-            {c.rarity ? `${c.rarity}-star` : 'Upcoming'} {c.title ? `· ${c.title}` : ''}
-          </p>
-          <h1 className="cpage__name">{c.name}</h1>
-          {c.group && <p className="muted small">{c.group}</p>}
-          <div className="cpage__tags" hidden={!c.attribute && !c.role.label && !c.identity}>
-            <span className="tagrow">
-              {c.attribute && <img src={art.attribute(c.attribute)} alt="" />} {c.attribute ?? 'Attribute not revealed'}
-            </span>
-            <span className="tagrow">
-              {c.role.label && <img src={art.combatStyle(c.role.label)} alt="" className="sq" />} {c.role.label ?? 'Combat style not revealed'}
-            </span>
-            <span className="tagrow">
-              {c.identity && <img src={art.identity(c.identity)} alt="" />} {c.identity ?? 'Identity not revealed'}
-            </span>
-          </div>
-          {mine && <p className="small gold">You have a saved build (P{mine.psyche ?? 0}).</p>}
-        </aside>
-
+      <CaseFile c={c} mine={mine} />
+      <div className="cpage__body">
         <div className="cpage__main">
           <nav className="ctabs" aria-label={`${c.name} sections`}>
             {CHAR_TABS.map(([k, label]) => (
@@ -100,7 +80,6 @@ function Overview({ c }) {
   const p = c.profile ?? {};
   return (
     <section className="ctab__body">
-      {p.epithet && <p className="epithet">“{p.epithet}”</p>}
       {c.kitSummary && (
         <>
           <h2 className="rule">In one line</h2>
@@ -495,6 +474,55 @@ function MyBuild({ c }) {
       </div>
 
       {saved && <BuildReview c={c} b={b} />}
+    </section>
+  );
+}
+
+/** The character's opened case file: a manila folder with the photo pinned on the left and the typed record beside it. */
+function CaseFile({ c, mine }) {
+  const st = stampFor(c);
+  const rows = [
+    ['Title', c.title],
+    ['Group', c.group],
+    ['Attribute', c.attribute, c.attribute && art.attribute(c.attribute), 'round'],
+    ['Style', c.role.label, c.role.label && art.combatStyle(c.role.label), 'tile'],
+    ['Identity', c.identity, c.identity && art.identity(c.identity), 'round'],
+    ['Rating', c.rarity ? '★'.repeat(c.rarity) : 'Pending'],
+  ];
+  return (
+    <section className={`casefile casefile--r${c.rarity ?? 0}${c.isDetective ? ' casefile--det' : ''}`} aria-label={`${c.name}'s file`}>
+      <div className="casefile__tab">
+        Case File No. {fileNo(c)}
+        <span>{st.text}</span>
+      </div>
+      <div className="casefile__paper">
+        <div className="casefile__photo">
+          <Portrait c={c} />
+          <span className="casefile__clip" aria-hidden="true" />
+        </div>
+        <div className="casefile__record">
+          <span className={`stamp stamp--ghost ${st.cls}`} aria-hidden="true">
+            {st.text}
+          </span>
+          <p className="casefile__kicker">Subject</p>
+          <h1 className="casefile__name">{c.name}</h1>
+          {c.profile?.epithet && <p className="casefile__epithet">“{c.profile.epithet}”</p>}
+          <dl className="casefile__fields">
+            {rows
+              .filter(([, v]) => v)
+              .map(([k, v, icon, shape]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd className={k === 'Rating' ? `casefile__stars casefile__stars--${c.rarity}` : ''}>
+                    {icon && <img src={icon} alt="" className={`casefile__icon casefile__icon--${shape}`} />}
+                    {v}
+                  </dd>
+                </div>
+              ))}
+          </dl>
+          {mine && <p className="casefile__note">Your build on file: P{mine.psyche ?? 0}</p>}
+        </div>
+      </div>
     </section>
   );
 }

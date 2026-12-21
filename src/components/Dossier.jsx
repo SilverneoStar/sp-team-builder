@@ -4,7 +4,7 @@
 import { CHARACTERS, attrColor } from '../data/game.js';
 import { Portrait } from './Tags.jsx';
 
-const fileNo = (c) => String(CHARACTERS.findIndex((x) => x.id === c.id) + 1).padStart(3, '0');
+export const fileNo = (c) => String(CHARACTERS.findIndex((x) => x.id === c.id) + 1).padStart(3, '0');
 
 export function stampFor(c) {
   if (c.isDetective) return { text: 'Detective', cls: 'stamp--det' };

@@ -2731,3 +2731,194 @@ table.stats td .bar {
 .tabs {
   max-width: 100%;
 }
+
+/* ---- Character page: the opened case file */
+.casefile {
+  position: relative;
+  margin: 14px 0 26px;
+  padding: 26px 10px 10px;
+  background: linear-gradient(180deg, #c9a96a, #b08d4c);
+  border-radius: 2px 8px 6px 6px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+.casefile__tab {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 6px 16px 4px;
+  background: #c9a96a;
+  border-radius: 8px 8px 0 0;
+  font: 700 12px var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3b2c12;
+}
+.casefile__tab span {
+  font-weight: 400;
+  opacity: 0.75;
+}
+.casefile__paper {
+  --ink-type: #2a241c;
+  --ink-soft: #6e5a3c;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 22px;
+  padding: 18px;
+  color: var(--ink-type);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.55), transparent 45%),
+    radial-gradient(circle at 90% 95%, rgba(140, 105, 50, 0.18), transparent 50%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.018) 0 1px, transparent 1px 3px),
+    #ede5d2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.casefile__photo {
+  position: relative;
+  align-self: start;
+  transform: rotate(-1.2deg);
+}
+.casefile__photo .portrait {
+  width: 100%;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+.casefile__clip {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a7a, #b3261e 60%, #6e140f);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45);
+  z-index: 4;
+}
+.casefile--det .casefile__clip {
+  background: radial-gradient(circle at 35% 30%, #fff1c2, #c9a04a 60%, #7a5a1e);
+}
+.casefile__record {
+  position: relative;
+  min-width: 0;
+  font-family: var(--font-mono);
+}
+.casefile__record .stamp {
+  top: 4px;
+  right: 0;
+}
+.casefile__kicker {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.casefile__name {
+  margin: 2px 0 4px;
+  font: 400 clamp(26px, 6vw, 40px) / 1.1 'Special Elite', var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-type);
+  overflow-wrap: anywhere;
+}
+.casefile__epithet {
+  margin: 0 0 10px;
+  font: italic 17px/1.3 var(--font-flavour);
+  color: #5a4630;
+}
+.casefile__fields {
+  margin: 8px 0 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 14px;
+  font-size: 13px;
+}
+.casefile__fields > div {
+  display: contents;
+}
+.casefile__fields dt {
+  padding-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.casefile__fields dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 2px 0 3px;
+  border-bottom: 1px dotted #b9a886;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.casefile__icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.casefile__icon--round {
+  border-radius: 50%;
+  background: #1a1f38;
+}
+.casefile__stars--5 {
+  color: #9a7420;
+  letter-spacing: 1px;
+}
+.casefile__stars--4 {
+  color: #6a4a9e;
+  letter-spacing: 1px;
+}
+.casefile__note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #8a5f14;
+}
+.cpage__body {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .casefile {
+    padding: 22px 6px 6px;
+  }
+  .casefile__paper {
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 10px;
+  }
+  .casefile__fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    font-size: 12px;
+  }
+  .casefile__fields dt {
+    padding-top: 5px;
+    font-size: 9.5px;
+  }
+  .casefile__fields dd {
+    padding-top: 0;
+  }
+  .casefile__icon {
+    width: 16px;
+    height: 16px;
+  }
+  .casefile__epithet {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .casefile__tab {
+    font-size: 10.5px;
+    padding: 5px 12px 3px;
+    top: -19px;
+  }
+}
+.casefile .portrait__badges {
+  display: none;
+}
+.casefile__paper {
+  overflow: hidden;
+}
