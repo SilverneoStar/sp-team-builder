@@ -2691,3 +2691,34 @@ table.stats td .bar {
 .compare__col .portrait__badges {
   display: none;
 }
+/* Keep every page inside a phone screen: grid columns may shrink below their content. */
+.cpage__grid > *,
+.teamfiles__grid > *,
+.shared__grid > * {
+  min-width: 0;
+}
+.rulebar {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.rulebar .pbar {
+  flex-wrap: wrap;
+  margin-top: 0;
+}
+.addendum {
+  grid-template-columns: minmax(0, 1fr) 64px 64px;
+}
+.addendum select {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .pbar button {
+    width: 38px;
+    height: 36px;
+  }
+  .method {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
