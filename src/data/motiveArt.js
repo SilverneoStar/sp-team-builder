@@ -9,7 +9,9 @@ export const MOTIVE_ART = new Set([
   "the-bloodbath-mystery",
   "the-bullet-mystery",
   "the-buried-coffin-mystery",
+  "the-burned-to-cinders-mystery",
   "the-burning-stone-mystery",
+  "the-bygone-saint-mystery",
   "the-cannon-fire-mystery",
   "the-chivalry-mystery",
   "the-cinderella-mystery",
@@ -23,9 +25,11 @@ export const MOTIVE_ART = new Set([
   "the-little-red-riding-hood-mystery",
   "the-love-and-death-mystery",
   "the-lucidity-mystery",
+  "the-mechanical-creations-mystery",
   "the-office-mystery",
   "the-ordinance-mystery",
   "the-peter-pan-mystery",
+  "the-prosperity-mystery",
   "the-protection-mystery",
   "the-richness-mystery",
   "the-shadowed-cult-mystery",
@@ -36,11 +40,6 @@ export const MOTIVE_ART = new Set([
   "the-tailbreak-mystery",
   "the-treasure-casket-mystery",
   "the-undying-flesh-mystery",
-  "the-unrecognised-gear-mystery"
+  "the-unrecognised-gear-mystery",
+  "the-withering-violets-mystery"
 ]);
-
-// Motives whose art differs by Detective. The default file shows Munin (the
-// female twin); the listed file is shown when the reader plays as Hugin.
-export const MOTIVE_ART_BY_DETECTIVE = {
-  'the-lucidity-mystery': { hugin: 'the-lucidity-mystery--hugin' },
-};
