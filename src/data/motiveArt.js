@@ -68,9 +68,11 @@ export const MOTIVE_ART_BY_DETECTIVE = {
 export const MOTIVE_ART_ENIGMA = new Set([
   "the-adolescence-mystery",
   "the-bygone-saint-mystery",
+  "the-conjuring-mystery",
   "the-curiosity-mystery",
   "the-duplicity-mystery",
   "the-empty-armour-mystery",
+  "the-entwined-fates-mystery",
   "the-festival-drinks-mystery",
   "the-flashbulb-mystery",
   "the-hatching-fledgling-mystery",
