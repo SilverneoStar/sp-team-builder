@@ -194,7 +194,7 @@ function Stats({ c }) {
             <th />
             <th>Lv. 1</th>
             <th>Lv. 80</th>
-            <th>Lv. 80 + weapon</th>
+            <th>Lv. 80 + Motive</th>
           </tr>
         </thead>
         <tbody>
@@ -221,7 +221,7 @@ function Stats({ c }) {
         </tbody>
       </table>
       <label className="field">
-        <span>Weapon for the last column</span>
+        <span>Motive for the last column</span>
         <select value={w} onChange={(e) => setW(e.target.value)}>
           <option value="">None</option>
           {weapons.map((x) => (
@@ -232,7 +232,7 @@ function Stats({ c }) {
         </select>
       </label>
       <p className="muted small">
-        Weapon stats are at Lv. 80 with Enigma Resolved. Gear, Bonus Gear and buffs come on top. Stats a {c.role.label ?? 'character'} wants:{' '}
+        Motive stats are at Lv. 80 with Enigma Resolved. Gear, Bonus Gear and buffs come on top. Stats a {c.role.label ?? 'character'} wants:{' '}
         {statFocus(c).join(', ')}.
       </p>
     </section>
@@ -271,13 +271,13 @@ function Gear({ c }) {
       </div>
       <p className="muted small">
         {isPartialGuidePick(c)
-          ? 'Not released yet: the Gear Set comes from a guide; the weapon and Bonus Gear are guessed from tags until guides cover them.'
+          ? 'Not released yet: the Gear Set comes from a guide; the Motive and Bonus Gear are guessed from tags until guides cover them.'
           : guide
           ? `Picks shared by community guides (${RECOMMENDED_SOURCES.join(', ')}); they change as players test more.`
           : "A starting point from the character's Attribute, style and Identity, not a best-in-slot guide."}
       </p>
       <h2 className="rule">
-        {c.identity} weapons <small>their skill works on {c.name}</small>
+        {c.identity} Motives <small>their skill works on {c.name}</small>
       </h2>
       <ul className="simple">
         {weapons.map((m) => (
@@ -389,7 +389,7 @@ function MyBuild({ c }) {
           </select>
         </label>
         <label className="field field--wide">
-          <span>Weapon</span>
+          <span>Motive</span>
           <select value={b.motive} onChange={(e) => set({ motive: e.target.value })}>
             <option value="">None</option>
             {MOTIVES.filter((m) => m.identity === c.identity).map((m) => (

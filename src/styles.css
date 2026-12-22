@@ -3843,3 +3843,49 @@ body::before {
 /* Export: layout choice row */
 .export__layouts { margin: 10px 0 4px; flex-wrap: wrap; }
 .export .fchip--on .muted { color: inherit; opacity: 0.75; }
+
+/* Epiphany substats picker on a Team File slot */
+.endings {
+  gap: 6px;
+  min-width: 0;
+}
+.endings__row,
+.endings__row select {
+  min-width: 0;
+}
+.endings__dots {
+  display: flex;
+  align-items: center;
+  margin-left: -4px;
+}
+.endings__dot {
+  width: 20px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.endings__dot::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid #8a6a22;
+}
+.endings__dot--on::before {
+  background: #a87b1e;
+}
+.endings__dots b {
+  margin-left: auto;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--ink-type);
+}
+
+/* Epiphany checker: room for values like +32.64% */
+.addendum {
+  grid-template-columns: minmax(0, 1fr) 96px 56px;
+}

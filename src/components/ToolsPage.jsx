@@ -1,5 +1,6 @@
 // Tools (#/tools/<tool>): pull calculator, pull simulator, compare, and the
 // Epiphany line checker. "Worth pulling" sits on My Characters.
+import { ADDENDUMS, addendumValue } from '../lib/addendums.js';
 import { useMemo, useState } from 'react';
 import { CHARACTERS, CHARACTER_BY_ID, EPIPHANIES, METHOD_ORDER, MOTIVES, MOTIVE_BY_ID, PLAYABLE } from '../data/game.js';
 import { BANNERS, CRYSTALS_PER_PULL, averagePulls, chanceOfCopies, pullOnce, worstCase } from '../lib/gacha.js';
@@ -202,7 +203,7 @@ function Compare() {
       <div className="pbar" role="radiogroup" aria-label="Compare">
         {[
           ['characters', 'Characters'],
-          ['weapons', 'Weapons'],
+          ['weapons', 'Motives'],
         ].map(([k, label]) => (
           <button key={k} role="radio" aria-checked={k === mode} className={k === mode ? 'on' : ''} onClick={() => setMode(k)}>
             {label}
@@ -298,8 +299,8 @@ function WeaponCol({ id, onChange, other }) {
   const users = m ? PLAYABLE.filter((c) => c.identity === m.identity) : [];
   return (
     <div className="compare__col">
-      <select value={id} onChange={(e) => onChange(e.target.value)} aria-label="Weapon">
-        <option value="">Pick a weapon</option>
+      <select value={id} onChange={(e) => onChange(e.target.value)} aria-label="Motive">
+        <option value="">Pick a Motive</option>
         {[5, 4, 3].map((r) => (
           <optgroup key={r} label={`${r}-star`}>
             {MOTIVES.filter((x) => x.rarity === r).map((x) => (
@@ -339,17 +340,18 @@ function WeaponCol({ id, onChange, other }) {
 }
 
 // Epiphany addendum lines: how much each kind of line helps each style.
-const LINES = ['ATK %', 'ATK', 'HP %', 'HP', 'CRIT Rate', 'CRIT DMG', 'Resonance CRIT Multiplier', 'Ultimate Charge Efficiency', 'Skill DMG Bonus', 'Charged Attack DMG Bonus', 'Break DMG Bonus', 'Standard Attack level', 'Skill level', 'Ultimate level', 'Tactical Assault level', 'All skills level'];
+const LINES = ADDENDUMS.map((x) => x.name);
+const LINE = Object.fromEntries(ADDENDUMS.map((x) => [x.name, x]));
 function lineWeight(c, line) {
   const f = c.role?.function;
   const p = c.role?.prefix;
   const w = {
     Striker: p === 'Resonance'
-      ? { 'Resonance CRIT Multiplier': 1, 'ATK %': 0.8, 'Tactical Assault level': 0.9, 'Skill level': 0.7, 'All skills level': 1, ATK: 0.4, 'Ultimate level': 0.5, 'Ultimate Charge Efficiency': 0.3 }
-      : { 'CRIT Rate': 1, 'CRIT DMG': 1, 'ATK %': 0.8, 'Skill DMG Bonus': 0.9, 'Skill level': 0.9, 'All skills level': 1, 'Charged Attack DMG Bonus': 0.5, ATK: 0.4, 'Ultimate level': 0.5 },
-    Breaker: { 'Break DMG Bonus': 1, 'ATK %': 0.6, 'Skill level': 0.6, 'All skills level': 0.8, 'Ultimate Charge Efficiency': 0.5, 'CRIT Rate': 0.4 },
-    Support: { 'Ultimate Charge Efficiency': 1, 'ATK %': 0.7, 'Ultimate level': 0.8, 'All skills level': 0.9, 'Skill level': 0.5, 'HP %': 0.3 },
-    Healer: { 'HP %': 1, 'Ultimate Charge Efficiency': 0.9, 'Ultimate level': 0.7, 'All skills level': 0.8, HP: 0.5, 'Skill level': 0.5 },
+      ? { 'Resonance CRIT': 1, 'Resonance CRIT Multiplier': 1, 'ATK %': 0.8, 'Tactical Assault level': 0.9, 'Skill level': 0.7, 'All Skill Level': 1, ATK: 0.4, 'Ultimate level': 0.5, 'Ultimate Charge Efficiency': 0.3 }
+      : { 'CRIT Rate': 1, 'CRIT DMG': 1, 'ATK %': 0.8, 'Skill DMG Bonus': 0.9, 'Skill level': 0.9, 'All Skill Level': 1, 'Charged Attack DMG Bonus': 0.5, 'Basic Attack DMG Bonus': 0.5, 'Ultimate DMG Bonus': 0.6, 'Tactical Assault DMG Bonus': 0.4, ATK: 0.4, 'Ultimate level': 0.5 },
+    Breaker: { 'Break DMG': 1, 'ATK %': 0.6, 'Skill level': 0.6, 'All Skill Level': 0.8, 'Ultimate Charge Efficiency': 0.5, 'CRIT Rate': 0.4 },
+    Support: { 'Ultimate Charge Efficiency': 1, 'ATK %': 0.7, 'Ultimate level': 0.8, 'All Skill Level': 0.9, 'Skill level': 0.5, 'HP %': 0.3 },
+    Healer: { 'HP %': 1, 'Ultimate Charge Efficiency': 0.9, 'Ultimate level': 0.7, 'All Skill Level': 0.8, HP: 0.5, 'Skill level': 0.5 },
   }[f] ?? {};
   return w[line] ?? 0.1;
 }
@@ -358,20 +360,19 @@ function EpiphanyChecker() {
   const [char, setChar] = useState('alf');
   const [epi, setEpi] = useState('till-death-do-us-part');
   const [lines, setLines] = useState([
-    { stat: 'ATK %', up: 0 },
-    { stat: '', up: 0 },
-    { stat: '', up: 0 },
-    { stat: '', up: 0 },
+    { stat: 'ATK %', up: 1 },
+    { stat: '', up: 1 },
+    { stat: '', up: 1 },
+    { stat: '', up: 1 },
   ]);
   const c = CHARACTER_BY_ID[char];
   const e = EPIPHANIES.find((x) => x.id === epi);
   const setLine = (i, patch) => setLines((ls) => ls.map((l, k) => (k === i ? { ...l, ...patch } : l)));
   const scored = lines.map((l) => {
     if (!l.stat || !c) return null;
-    const isLevel = /level$/.test(l.stat);
-    const maxUp = isLevel ? 3 : 5;
+    const maxUp = LINE[l.stat]?.max ?? 5;
     const w = lineWeight(c, l.stat);
-    return { w, score: w * ((1 + Math.min(l.up, maxUp)) / (1 + maxUp)), maxUp };
+    return { w, score: w * (Math.min(l.up, maxUp) / maxUp), maxUp };
   });
   const filled = scored.filter(Boolean);
   const total = filled.length ? filled.reduce((t, x) => t + x.score, 0) / 4 : 0;
@@ -408,12 +409,12 @@ function EpiphanyChecker() {
         </p>
       )}
       <h3 className="subhead">
-        Addendum lines <small>up to four; upgrades up to 5 (3 for skill levels)</small>
+        Epiphany substats <small>up to four; 5 dots each (3 for skill levels)</small>
       </h3>
       <div className="addenda">
         {lines.map((l, i) => (
           <div key={i} className="addendum">
-            <select value={l.stat} onChange={(ev) => setLine(i, { stat: ev.target.value })} aria-label={`Line ${i + 1}`}>
+            <select value={l.stat} onChange={(ev) => setLine(i, { stat: ev.target.value, up: Math.min(l.up, LINE[ev.target.value]?.max ?? 5) })} aria-label={`Line ${i + 1}`}>
               <option value="">Empty line</option>
               {LINES.map((x) => (
                 <option key={x} value={x}>
@@ -422,9 +423,9 @@ function EpiphanyChecker() {
               ))}
             </select>
             <select value={l.up} onChange={(ev) => setLine(i, { up: +ev.target.value })} aria-label={`Line ${i + 1} upgrades`} disabled={!l.stat}>
-              {[0, 1, 2, 3, 4, 5].slice(0, (scored[i]?.maxUp ?? 5) + 1).map((n) => (
+              {[1, 2, 3, 4, 5].slice(0, scored[i]?.maxUp ?? 5).map((n) => (
                 <option key={n} value={n}>
-                  +{n}
+                  {l.stat ? addendumValue(LINE[l.stat].id, n) : '–'}
                 </option>
               ))}
             </select>

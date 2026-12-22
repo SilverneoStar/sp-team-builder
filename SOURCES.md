@@ -24,7 +24,8 @@ Collected December 2026 for game version 1.0.
 
 | Source | What it gave | Files |
 | --- | --- | --- |
-| [silverpalacegame.wiki](https://silverpalacegame.wiki) | Level 1 and 80 base stats; combat style check | `src/data/characters.json` (`baseStats`) |
+| ["Alf sheet" SP calculator](https://docs.google.com/spreadsheets/d/1DekITOoiR5vKvysKf5SsyWuDQJH4sOwL7k2kzPj3giQ/) (Google Sheet, used with its owner's permission, as told to the project owner) | Fully upgraded value of each Epiphany Ending Effect (the "addenda stats" tab) | `src/lib/addendums.js`, `src/data/epiphanies.json` (`_meta.addendums`) |
+| [silverpalacegame.wiki](https://silverpalacegame.wiki) | Level 1 and 80 base stats; combat style check; [the 22 Ending Effects](https://silverpalacegame.wiki/equipment/epiphanies/) and their value per dot | `src/data/characters.json` (`baseStats`), `src/lib/addendums.js`, `src/data/epiphanies.json` (`_meta.addendums`) |
 | [silverpalacebuild.com](https://www.silverpalacebuild.com) | Combat styles, gear rules, Epiphany Addendums, progression, game modes; recommended Implements and Epiphanies per character | `src/data/characters.json`, `src/data/epiphanies.json` (`_meta`), `src/data/progression.json`, `src/data/activities.json`, `src/data/recommended.js` |
 | [silverpalacemeta.com](https://www.silverpalacemeta.com/characters/bunsen) | Bunsen's rarity, combat style, Methods (Targeted Sweep, Reverse Flush, Total Clean-up), Gear Set pick (Hey, Jack) and suggested team, gathered from official reveals | `src/data/characters.json` (`bunsen`), `src/data/recommended.js` (`bunsen`), `src/data/presets.js` (`bunsen-f2p`) |
 | [stashgg.com](https://stashgg.com/silver-palace/builds/) | Recommended Motive, Implement and Epiphany per character | `src/data/recommended.js` |

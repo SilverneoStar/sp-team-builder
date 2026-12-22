@@ -22,7 +22,7 @@ const setChar = (id, value) => {
 const displayName = (c) => (c.isDetective ? 'The Detective' : c.name);
 const TABS = [
   ['characters', 'Characters'],
-  ['weapons', 'Weapons'],
+  ['weapons', 'Motives'],
   ['worth-pulling', 'Worth pulling'],
 ];
 
@@ -101,7 +101,7 @@ function WeaponList({ collection }) {
     <div className="ownweapons">
       {[5, 4].map((r) => (
         <section key={r}>
-          <h2 className="rule">{r}-star weapons</h2>
+          <h2 className="rule">{r}-star Motives</h2>
           <ul className="simple">
             {MOTIVES.filter((m) => m.rarity === r).map((m) => {
               const own = collection.motives[m.id];

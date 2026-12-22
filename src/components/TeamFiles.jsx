@@ -27,6 +27,7 @@ const ExportDialog = lazy(() => import('./ExportDialog.jsx'));
 
 import { FILES_EVENT, NAME_MAX, NOTE_MAX, NUM, emptySlot, newFile } from '../lib/teamActions.js';
 import { teamSynergy } from '../lib/synergy.js';
+import { ADDENDUMS, ADDENDUM_BY_ID, ADDENDUM_SLOTS, addendumValue, cleanAddenda } from '../lib/addendums.js';
 import SynergyPanel from './SynergyPanel.jsx';
 import PresetsPanel from './PresetsPanel.jsx';
 import SharePanel from './SharePanel.jsx';
@@ -98,7 +99,7 @@ export default function TeamFiles() {
               <button
                 className="btn"
                 disabled={!members.some(Boolean)}
-                title="Pick weapons, gear and team boosts for the characters in this file"
+                title="Pick Motives, gear and Catalysts for the characters in this file"
                 onClick={() =>
                   update((f) => {
                     const ms = f.slots.map((sl) => (sl.char ? CHARACTER_BY_ID[sl.char] : null));
@@ -166,7 +167,7 @@ export default function TeamFiles() {
                         {c.role.label} · {c.identity}
                       </p>
                       <label className="field">
-                        <span>Weapon</span>
+                        <span>Motive</span>
                         <select value={s.motive} onChange={(e) => setSlot(i, { motive: e.target.value })}>
                           <option value="">None</option>
                           <optgroup label={`${c.identity} (skill works)`}>
@@ -184,7 +185,7 @@ export default function TeamFiles() {
                             ))}
                           </optgroup>
                         </select>
-                        {!ok && <em className="warn">Skill inactive: weapon is {mot.identity}, {c.name} is {c.identity}.</em>}
+                        {!ok && <em className="warn">Skill inactive: Motive is {mot.identity}, {c.name} is {c.identity}.</em>}
                       </label>
                       <label className="field">
                         <span>Gear Set</span>
@@ -208,6 +209,53 @@ export default function TeamFiles() {
                           ))}
                         </select>
                       </label>
+                      <div className="endings field" role="group" aria-label="Epiphany substats">
+                        <span>Epiphany substats</span>
+                        {Array.from({ length: ADDENDUM_SLOTS }, (_, k) => {
+                          const list = s.addenda ?? [];
+                          const a = list[k];
+                          const line = a ? ADDENDUM_BY_ID[a.id] : null;
+                          const taken = list.filter((x, j) => j !== k).map((x) => x.id);
+                          const setLine = (patch) => {
+                            const next = [...list];
+                            if (patch === null) next.splice(k, 1);
+                            else next[k] = { ...(a ?? { up: 1 }), ...patch };
+                            setSlot(i, { addenda: cleanAddenda(next) });
+                          };
+                          if (k > list.length) return null;
+                          return (
+                            <div className="endings__row" key={k}>
+                              <select
+                                aria-label={`Ending Effect ${k + 1}`}
+                                value={a?.id ?? ''}
+                                onChange={(e) => (e.target.value ? setLine({ id: e.target.value }) : setLine(null))}
+                              >
+                                <option value="">{a ? 'Remove' : 'Add a line…'}</option>
+                                {ADDENDUMS.filter((x) => !taken.includes(x.id)).map((x) => (
+                                  <option key={x.id} value={x.id}>
+                                    {x.name}
+                                  </option>
+                                ))}
+                              </select>
+                              {line && (
+                                <div className="endings__dots" role="group" aria-label={`Dots on ${line.name}`}>
+                                  {Array.from({ length: line.max }, (_, n) => (
+                                    <button
+                                      key={n}
+                                      type="button"
+                                      className={n < a.up ? 'endings__dot endings__dot--on' : 'endings__dot'}
+                                      aria-label={`${n + 1} of ${line.max}: ${addendumValue(line.id, n + 1)}`}
+                                      aria-pressed={a.up === n + 1}
+                                      onClick={() => setLine({ up: n + 1 })}
+                                    />
+                                  ))}
+                                  <b>{addendumValue(line.id, a.up)}</b>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
                       <div className="slot__row">
                         <label className="field field--inline">
                           <span>Psyche</span>
@@ -219,7 +267,7 @@ export default function TeamFiles() {
                             ))}
                           </select>
                         </label>
-                        <button className="btn btn--small btn--auto" title={`Pick a weapon and gear for ${c.name}`} onClick={() => setSlot(i, autoGear(c))}>
+                        <button className="btn btn--small btn--auto" title={`Pick a Motive and gear for ${c.name}`} onClick={() => setSlot(i, autoGear(c))}>
                           Auto
                         </button>
                         <button
@@ -237,8 +285,8 @@ export default function TeamFiles() {
             })}
           </div>
           <p className="muted small autonote">
-            Auto picks use the gear community build guides recommend for each character (weapons always match the Identity, so their skill
-            works). Team boosts are still picked from tags.
+            Auto picks use the gear community build guides recommend for each character (Motives always match the Identity, so their skill
+            works). Catalysts are still picked from tags.
           </p>
         </section>
 
@@ -247,7 +295,7 @@ export default function TeamFiles() {
           <SharePanel file={file} />
           <section className="panel">
             <h2>
-              Team Boosts <small>Catalysts</small>
+              Catalysts <small>Team boosts</small>
             </h2>
             <button
               className="btn btn--small btn--auto boosts__auto"
@@ -261,7 +309,7 @@ export default function TeamFiles() {
                 })
               }
             >
-              Auto-pick boosts
+              Auto-pick Catalysts
             </button>
             <div className="meter" aria-label={`Reactor Power ${power} of ${REACTOR.teamPowerMax}`}>
               <span style={{ width: `${Math.min(100, (power / REACTOR.teamPowerMax) * 100)}%` }} />
@@ -285,7 +333,7 @@ export default function TeamFiles() {
                       <select
                         className="chip chip--add"
                         value=""
-                        aria-label={`Add a team boost on ${members[i].name}`}
+                        aria-label={`Add a Catalyst on ${members[i].name}`}
                         onChange={(e) => e.target.value && setSlot(i, { boosts: [...s.boosts, e.target.value] })}
                       >
                         <option value="">+ Add</option>

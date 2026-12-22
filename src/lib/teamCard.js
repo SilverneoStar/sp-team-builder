@@ -3,6 +3,7 @@
 // and luggage tags for Team Boosts, Attributes and roles. Drawn on a canvas so
 // it can be saved, copied or shared.
 import { CATALYST_BY_ID, CHARACTER_BY_ID, EPIPHANY_BY_ID, IMPLEMENT_BY_ID, MOTIVE_BY_ID, art, attrColor } from '../data/game.js';
+import { ADDENDUM_BY_ID, addendumValue, cleanAddenda } from './addendums.js';
 import { MOTIVE_ART, MOTIVE_ART_BY_DETECTIVE } from '../data/motiveArt.js';
 import { gearArt } from '../data/gearArt.js';
 import { statFocus } from './statFocus.js';
@@ -16,6 +17,23 @@ import QRCode, { QRErrorCorrectLevel } from './vendor/qrcode.js';
 import { encodeTeam, qrText } from './teamCode.js';
 
 /** A QR code for `text` in a white square of `size`, top-left at x, y. */
+/** The bottom line: credit on the left, team code and address on the right, shrunk together until they don't touch. */
+function footerLine(ctx, code, x, right, y) {
+  const a = 'Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarneo';
+  const b = `${code} · ${SITE}`;
+  let px = 9.5;
+  const set = () => (ctx.font = `400 ${px}px Inter, system-ui, sans-serif`);
+  set();
+  while (px > 5 && ctx.measureText(a).width + ctx.measureText(b).width + 20 > right - x) {
+    px -= 0.25;
+    set();
+  }
+  ctx.fillText(a, x, y);
+  ctx.textAlign = 'right';
+  ctx.fillText(b, right, y);
+  ctx.textAlign = 'left';
+}
+
 function drawQR(ctx, text, x, y, size) {
   const q = new QRCode(-1, QRErrorCorrectLevel.L);
   q.addData(text);
@@ -133,7 +151,7 @@ function lineBreak(ctx, text, maxW) {
  * The team note in italics, wrapped into the box (maxW × maxH) and shrunk until it fits.
  * The last line sits on baseline y; align 'left' or 'right' at x. Returns the widest line.
  */
-function noteFit(ctx, text, x, y, maxW, maxH, align = 'right') {
+function noteFit(ctx, text, x, y, maxW, maxH, align = 'right', centreTop = null) {
   let px = 17;
   let lines;
   for (; ; px -= 0.5) {
@@ -147,6 +165,8 @@ function noteFit(ctx, text, x, y, maxW, maxH, align = 'right') {
     lines = lines.slice(0, fitsLines);
     lines[fitsLines - 1] = fit(ctx, lines[fitsLines - 1], maxW);
   }
+  // centred in a box starting at centreTop, or sitting on baseline y
+  if (centreTop !== null) y = centreTop + (maxH + (lines.length - 1) * lh + px * 0.7) / 2;
   ctx.textAlign = align;
   lines.forEach((l, i) => ctx.fillText(l, x, y - (lines.length - 1 - i) * lh));
   ctx.textAlign = 'left';
@@ -540,9 +560,9 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
       ctx.arc(tr - 4, ty + 55, 4, 0, Math.PI * 2);
       ctx.fill();
       const rows = [
-        ['WEAPON', MOTIVE_BY_ID[s.motive]?.name],
+        ['MOTIVE', MOTIVE_BY_ID[s.motive]?.name],
         ['GEAR SET', IMPLEMENT_BY_ID[s.impl]?.name],
-        ['BONUS', EPIPHANY_BY_ID[s.epi]?.name],
+        ['EPIPHANY', EPIPHANY_BY_ID[s.epi]?.name],
       ];
       rows.forEach(([k, v], r) => {
         const y = ty + 84 + r * 20;
@@ -551,7 +571,7 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
         ctx.fillText(k, tx, y);
         ctx.font = F.typeBold;
         ctx.fillStyle = v ? '#2A241C' : '#9A8A6A';
-        ctx.fillText(fit(ctx, v ?? 'None', colW - 96), tx + 68, y);
+        shrinkFit(ctx, v ?? 'None', tx + 68, y, tr - tx - 68, 10.5, 6.5, 700, '"Courier Prime", monospace');
         ctx.strokeStyle = 'rgba(185,168,134,0.8)';
         ctx.setLineDash([1, 2]);
         ctx.beginPath();
@@ -574,11 +594,26 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
   const tw = [(R - L) * 0.42, (R - L) * 0.25, (R - L) * 0.33 - 28 - QR - 14];
   let x = L;
   // Team Boosts
-  luggageTag(ctx, x, tagY, tw[0] - 14, tagH, 'Team Boosts');
+  luggageTag(ctx, x, tagY, tw[0] - 14, tagH, 'Catalysts');
   const boosts = file.slots.flatMap((sl, i) => (members[i] ? sl.boosts.map((b) => CATALYST_BY_ID[b]?.name).filter(Boolean) : []));
   ctx.font = F.type;
   ctx.fillStyle = '#3A3226';
-  ctx.fillText(fit(ctx, boosts.length ? boosts.join(' · ') : 'None', tw[0] - 60), x + 30, tagY + 38);
+  const catText = boosts.length ? boosts.join(' · ') : 'None';
+  const catMax = tw[0] - 54;
+  ctx.font = F.type;
+  if (ctx.measureText(catText).width <= catMax) ctx.fillText(catText, x + 30, tagY + 38);
+  else {
+    const half = Math.ceil(boosts.length / 2);
+    const two = [boosts.slice(0, half).join(' · '), boosts.slice(half).join(' · ')];
+    let cp = 9;
+    const setF = () => (ctx.font = `400 ${cp}px "Courier Prime", monospace`);
+    setF();
+    while (cp > 5 && two.some((t) => ctx.measureText(t).width > catMax)) {
+      cp -= 0.25;
+      setF();
+    }
+    two.forEach((t, i) => ctx.fillText(t, x + 30, tagY + 31 + i * 11));
+  }
   x += tw[0];
   // Attributes
   luggageTag(ctx, x, tagY, tw[1] - 14, tagH, 'Attributes');
@@ -606,17 +641,14 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
   luggageTag(ctx, x, tagY, tw[2], tagH, 'Roles');
   ctx.font = F.type;
   ctx.fillStyle = '#3A3226';
-  ctx.fillText(fit(ctx, members.filter(Boolean).map((c) => c.role.function ?? '?').join(' · ') || 'None', tw[2] - 44), x + 30, tagY + 38);
+  shrinkFit(ctx, members.filter(Boolean).map((c) => c.role.function ?? '?').join(' · ') || 'None', x + 30, tagY + 38, tw[2] - 48, 10.5, 6, 400, '"Courier Prime", monospace');
 
   // Footer
   ctx.font = F.foot;
   ctx.fillStyle = '#5A4E3E';
-  ctx.fillText('Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarneo', L, P.y + P.h - 14);
   const code = encodeTeam(file);
+  footerLine(ctx, code, L, R, P.y + P.h - 14);
   drawQR(ctx, qrText(code), R - QR, tagY - 18, QR);
-  ctx.textAlign = 'right';
-  ctx.fillText(`${code} · ${SITE}`, R, P.y + P.h - 14);
-  ctx.textAlign = 'left';
   return cv;
 }
 
@@ -814,10 +846,7 @@ function footerAndQR(ctx, file, qrX, qrY, QR, light = true, right = CARD_W - 52,
   drawQR(ctx, qrText(code), qrX, qrY, QR);
   ctx.font = F.foot;
   ctx.fillStyle = light ? '#B9B3C8' : '#5A4E3E';
-  ctx.fillText('Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarneo', 52, fy);
-  ctx.textAlign = 'right';
-  ctx.fillText(`${code} · ${SITE}`, right, fy);
-  ctx.textAlign = 'left';
+  footerLine(ctx, code, 52, right, fy);
 }
 
 function stars(n) {
@@ -838,6 +867,62 @@ function shrinkFit(ctx, text, x, y, max, size, min, weight, family) {
     ctx.font = `${weight} ${px}px ${family}`;
   }
   ctx.fillText(fit(ctx, text, max), x, y);
+}
+
+/**
+ * A window of Epiphany Ending Effects: a 2 × 2 grid of lines with their value,
+ * and a bar underneath with one segment per dot. Empty cells are dashed.
+ */
+function endingsWindow(ctx, lines, x, y, w, h) {
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,0.7)';
+  rr(ctx, x, y, w, h, 4);
+  ctx.fill();
+  ctx.strokeStyle = '#A88F5C';
+  ctx.lineWidth = 1;
+  rr(ctx, x + 0.5, y + 0.5, w - 1, h - 1, 4);
+  ctx.stroke();
+  if (!lines.length) {
+    ctx.font = 'italic 500 13px "Cormorant Garamond", Georgia, serif';
+    ctx.fillStyle = '#6E5B38';
+    ctx.textAlign = 'center';
+    ctx.fillText('None picked yet', x + w / 2, y + h / 2 + 4);
+    ctx.textAlign = 'left';
+    ctx.restore();
+    return;
+  }
+  const cw = (w - 11) / 2;
+  const ch = (h - 11) / 2;
+  for (let k = 0; k < 4; k++) {
+    const cx = x + 4 + (k % 2) * (cw + 3);
+    const cy = y + 4 + Math.floor(k / 2) * (ch + 3);
+    const a = lines[k];
+    if (!a) {
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = 'rgba(140,115,70,0.45)';
+      rr(ctx, cx + 0.5, cy + 0.5, cw - 1, ch - 1, 3);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      continue;
+    }
+    const line = ADDENDUM_BY_ID[a.id];
+    ctx.fillStyle = '#F1E6CC';
+    rr(ctx, cx, cy, cw, ch, 3);
+    ctx.fill();
+    const val = addendumValue(a.id, a.up);
+    ctx.font = '700 9.5px "Courier Prime", monospace';
+    const vw = ctx.measureText(val).width;
+    ctx.fillStyle = '#6B4A0C';
+    ctx.fillText(val, cx + cw - 4 - vw, cy + 11);
+    ctx.fillStyle = '#1A1510';
+    shrinkFit(ctx, line.short, cx + 4, cy + 11, cw - 12 - vw, 9.5, 6.5, 700, '"Courier Prime", monospace');
+    const sw = (cw - 8 - (line.max - 1) * 2) / line.max;
+    for (let n = 0; n < line.max; n++) {
+      ctx.fillStyle = n < a.up ? '#A87B1E' : 'rgba(140,115,70,0.25)';
+      ctx.fillRect(cx + 4 + n * (sw + 2), cy + ch - 4.5, sw, 2);
+    }
+  }
+  ctx.restore();
 }
 
 /** A strip of translucent masking tape with torn ends, centred on (cx, cy). */
@@ -1070,7 +1155,7 @@ function corkHeader(ctx, file, fileNo) {
     ctx.fillStyle = 'rgba(0,0,0,0.06)';
     ctx.fillRect(nx, 24, nw, 9);
     ctx.fillStyle = '#3A2E10';
-    noteFit(ctx, file.note, nx + 15, 82, nw - 30, 44, 'left');
+    noteFit(ctx, file.note, nx + 15, 82, nw - 30, 50, 'left', 36);
   }
 }
 
@@ -1162,10 +1247,9 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
     ctx.fillStyle = '#5E4A28';
     shrinkFit(ctx, `Identity: ${c.identity ?? '?'}`, nx, T + 88, tr - nx, 10.5, 8, 400, '"Courier Prime", monospace');
 
-    // stats: Lv 80 base plus the weapon's base stats
+    // Epiphany Ending Effects: a little window of up to four lines
     let y = T + 112;
     const mot = MOTIVE_BY_ID[s.motive];
-    const b = c.baseStats?.lv80 ?? {};
     const mw = mot?.baseStatsLv80 ?? {};
     ctx.strokeStyle = '#A88F5C';
     ctx.beginPath();
@@ -1174,24 +1258,8 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
     ctx.stroke();
     ctx.font = F.label;
     ctx.fillStyle = '#5A4114';
-    spaced(ctx, 'STATS · LV 80 WITH WEAPON', tx, y + 4, 1.2);
-    const stat = [
-      ['HP', fmt((b.hp ?? 0) + (mw.hp ?? 0))],
-      ['ATK', fmt((b.atk ?? 0) + (mw.atk ?? 0))],
-      ['DEF', fmt(b.def)],
-      ['CRIT', `${c.baseStats?.critRate ?? 5}% / ${c.baseStats?.critDmg ?? 50}%`],
-    ];
-    const half = (tr - tx) / 2;
-    stat.forEach(([k, v], j) => {
-      const sx = tx + (j % 2) * half;
-      const sy = y + 23 + Math.floor(j / 2) * 20;
-      ctx.font = F.type;
-      ctx.fillStyle = '#5E4A28';
-      ctx.fillText(k, sx, sy);
-      ctx.font = '700 13px "Courier Prime", monospace';
-      ctx.fillStyle = '#1A1510';
-      ctx.fillText(v, sx + 36, sy);
-    });
+    spaced(ctx, 'EPIPHANY SUBSTATS', tx, y + 4, 1.2);
+    endingsWindow(ctx, cleanAddenda(s.addenda), tx, y + 9, tr - tx, 48);
     y += 70;
     ctx.font = F.type;
     ctx.fillStyle = '#5E4A28';
@@ -1214,7 +1282,7 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
     const wx = tx + stW + 14;
     ctx.font = F.label;
     ctx.fillStyle = '#5A4114';
-    spaced(ctx, 'WEAPON', wx, y + 24, 1.2);
+    spaced(ctx, 'MOTIVE', wx, y + 24, 1.2);
     ctx.fillStyle = mot ? '#1A1510' : '#9A8A6A';
     const wname = mot ? mot.name.replace(/^The\s+/, '').replace(/\s+Mystery$/, '') : 'None';
     let wpx = 10.5;
@@ -1242,7 +1310,7 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
     y += 130;
     const rows = [
       ['GEAR SET', IMPLEMENT_BY_ID[s.impl], im.impl, (g) => (g?.bonus4pc ? `4-pc: ${g.bonus4pc}` : '')],
-      ['BONUS', EPIPHANY_BY_ID[s.epi], im.epi, (g) =>
+      ['EPIPHANY', EPIPHANY_BY_ID[s.epi], im.epi, (g) =>
         g?.mainStatMasterwork
           ? `${g.mainStatMasterwork.stat} ${g.mainStatMasterwork.value}${g.substatAtPlus5 ? ` · ${g.substatAtPlus5.stat} ${g.substatAtPlus5.value}` : ''}`
           : '',
@@ -1295,19 +1363,22 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
   }
   ctx.font = F.label;
   ctx.fillStyle = cork ? '#5A4114' : '#E2C78A';
-  spaced(ctx, 'TEAM BOOSTS', bL + (cork ? 10 : 0), by + 20, 2);
-  let bx = bL + (cork ? 10 : 0) + ctx.measureText('TEAM BOOSTS').width + 11 * 2 + 18;
-  boostIds.forEach((id, j) => {
-    const g = CATALYST_BY_ID[id];
-    ctx.font = '600 12px Inter, system-ui, sans-serif';
-    const nm = g?.name ?? id;
-    const w = 30 + ctx.measureText(nm).width + 16;
-    if (bx + w > qrX - 44) return;
-    gearIcon(ctx, boostImgs[j], g?.name, bx, by + 2, 24, '#5A4114');
+  spaced(ctx, 'CATALYSTS', bL + (cork ? 10 : 0), by + 20, 2);
+  let bx = bL + (cork ? 10 : 0) + ctx.measureText('CATALYSTS').width + 9 * 2 + 18;
+  // every Catalyst shows: text and icons shrink together until the row fits
+  const names = boostIds.map((id) => CATALYST_BY_ID[id]?.name ?? id);
+  let z = 1;
+  const catW = () => {
+    ctx.font = `600 ${12 * z}px Inter, system-ui, sans-serif`;
+    return names.reduce((t, nm) => t + ctx.measureText(nm).width + 46 * z, -16 * z);
+  };
+  while (z > 0.45 && bx + catW() > qrX - 40) z -= 0.02;
+  names.forEach((nm, j) => {
+    gearIcon(ctx, boostImgs[j], nm, bx, by + 14 - 12 * z, 24 * z, '#5A4114');
     ctx.fillStyle = cork ? '#1A1510' : '#FFFFFF';
-    ctx.font = '600 12px Inter, system-ui, sans-serif';
-    ctx.fillText(nm, bx + 30, by + 19);
-    bx += w;
+    ctx.font = `600 ${12 * z}px Inter, system-ui, sans-serif`;
+    ctx.fillText(nm, bx + 30 * z, by + 14 + 4.5 * z);
+    bx += ctx.measureText(nm).width + 46 * z;
   });
   if (!boostIds.length) {
     ctx.fillStyle = cork ? '#5E4A28' : '#C9C3D6';
@@ -1322,10 +1393,7 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
     tape(ctx, qrX + QR / 2, by - 11, 38, 12, -0.08);
     ctx.font = F.foot;
     ctx.fillStyle = '#F1E2C6';
-    ctx.fillText('Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarneo', 40, CARD_H - 6);
-    ctx.textAlign = 'right';
-    ctx.fillText(`${code} · ${SITE}`, qrX - 16, CARD_H - 6);
-    ctx.textAlign = 'left';
+    footerLine(ctx, code, 40, qrX - 16, CARD_H - 6);
   } else footerAndQR(ctx, file, qrX, by - 6, QR, true, qrX - 14, CARD_H - 22);
   return cv;
 }

@@ -18,8 +18,8 @@ export function reviewBuild(c, b) {
   else add('ok', 'Level 80.');
 
   const m = MOTIVE_BY_ID[b.motive];
-  if (!m) add('warn', 'No weapon picked.');
-  else if (m.identity !== c.identity) add('warn', `${m.name} is a ${m.identity} weapon, so its skill doesn't work on ${c.name} (${c.identity}).`);
+  if (!m) add('warn', 'No Motive picked.');
+  else if (m.identity !== c.identity) add('warn', `${m.name} is a ${m.identity} Motive, so its skill doesn't work on ${c.name} (${c.identity}).`);
   else add('ok', `${m.name}'s skill works on ${c.name}${b.attunement > 1 ? ` at T${b.attunement}` : ''}.`);
 
   const auto = autoGear(c);

@@ -135,7 +135,7 @@ export function WeaponsPage() {
       <Toolbar
         s={s}
         set={set}
-        label="weapons"
+        label="Motives"
         count={list.length}
         total={MOTIVES.length}
         sorts={[
@@ -184,7 +184,7 @@ export function WeaponsPage() {
           </label>
         </div>
       </Toolbar>
-      <p className="muted small">A weapon's skill only works on a character with the same Identity; its stats work on anyone. "T" is the ascension tier.</p>
+      <p className="muted small">A Motive's skill only works on a character with the same Identity; its stats work on anyone. "T" is the ascension tier.</p>
       <div className="cards">
         {list.map((m) => {
           const st = motiveStatsAt(m, s.level);
@@ -354,7 +354,7 @@ export function TeamBoostsPage() {
   );
   return (
     <div>
-      <Toolbar s={s} set={set} label="team boosts" count={list.length} total={CATALYSTS.length} sorts={[['type', 'Attribute (Omni first)'], ['category', 'Category'], ['name', 'Name A to Z']]}>
+      <Toolbar s={s} set={set} label="Catalysts" count={list.length} total={CATALYSTS.length} sorts={[['type', 'Attribute (Omni first)'], ['category', 'Category'], ['name', 'Name A to Z']]}>
         <Chips label="Attribute" options={BOOST_TYPES} value={s.type} onChange={(v) => set({ type: v })} render={(t) => (t === 'Omni' ? 'Omni (any team)' : t)} />
         <Chips label="Category" options={BOOST_CATS} value={s.cat} onChange={(v) => set({ cat: v })} />
       </Toolbar>

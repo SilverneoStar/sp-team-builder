@@ -22,30 +22,146 @@
       "Break Exploit +100 or +130"
     ],
     "addendums": {
-      "summary": "Up to four extra lines on an Epiphany, each a bonus stat or skill level.",
+      "summary": "Up to four different extra lines (Ending Effects) on an Epiphany, each a bonus stat or skill level.",
       "lines": [
-        "HP",
-        "HP %",
-        "ATK",
-        "ATK %",
-        "CRIT Rate",
-        "CRIT DMG",
-        "Ultimate Charge Efficiency",
-        "Resonance CRIT Multiplier",
-        "Charged Attack DMG Bonus",
-        "Skill DMG Bonus",
-        "Break DMG Bonus",
-        "Standard Attack level",
-        "Skill level",
-        "Ultimate level",
-        "Tactical Assault level",
-        "All skills level"
+        {
+          "name": "HP",
+          "perDot": "178",
+          "max": "890",
+          "dots": 5
+        },
+        {
+          "name": "ATK",
+          "perDot": "17",
+          "max": "85",
+          "dots": 5
+        },
+        {
+          "name": "DEF",
+          "perDot": "12",
+          "max": "60",
+          "dots": 5
+        },
+        {
+          "name": "HP %",
+          "perDot": "6.8%",
+          "max": "34%",
+          "dots": 5
+        },
+        {
+          "name": "ATK %",
+          "perDot": "6.8%",
+          "max": "34%",
+          "dots": 5
+        },
+        {
+          "name": "DEF %",
+          "perDot": "6.8%",
+          "max": "34%",
+          "dots": 5
+        },
+        {
+          "name": "CRIT Rate",
+          "perDot": "8.16%",
+          "max": "40.8%",
+          "dots": 5
+        },
+        {
+          "name": "CRIT DMG",
+          "perDot": "16.32%",
+          "max": "81.6%",
+          "dots": 5
+        },
+        {
+          "name": "Basic Attack DMG Bonus",
+          "perDot": "9.52%",
+          "max": "47.6%",
+          "dots": 5
+        },
+        {
+          "name": "Charged Attack DMG Bonus",
+          "perDot": "9.52%",
+          "max": "47.6%",
+          "dots": 5
+        },
+        {
+          "name": "Skill DMG Bonus",
+          "perDot": "9.52%",
+          "max": "47.6%",
+          "dots": 5
+        },
+        {
+          "name": "Ultimate DMG Bonus",
+          "perDot": "9.52%",
+          "max": "47.6%",
+          "dots": 5
+        },
+        {
+          "name": "Tactical Assault DMG Bonus",
+          "perDot": "9.52%",
+          "max": "47.6%",
+          "dots": 5
+        },
+        {
+          "name": "Break DMG",
+          "perDot": "6.8%",
+          "max": "34%",
+          "dots": 5
+        },
+        {
+          "name": "Resonance CRIT",
+          "perDot": "8.16%",
+          "max": "40.8%",
+          "dots": 5
+        },
+        {
+          "name": "Resonance CRIT Multiplier",
+          "perDot": "16.32%",
+          "max": "81.6%",
+          "dots": 5
+        },
+        {
+          "name": "Ultimate Charge Efficiency",
+          "perDot": "10.2%",
+          "max": "51%",
+          "dots": 5
+        },
+        {
+          "name": "Standard Attack level",
+          "perDot": "+1",
+          "max": "+3",
+          "dots": 3
+        },
+        {
+          "name": "Skill level",
+          "perDot": "+1",
+          "max": "+3",
+          "dots": 3
+        },
+        {
+          "name": "Ultimate level",
+          "perDot": "+1",
+          "max": "+3",
+          "dots": 3
+        },
+        {
+          "name": "Tactical Assault level",
+          "perDot": "+1",
+          "max": "+3",
+          "dots": 3
+        },
+        {
+          "name": "All Skill Level",
+          "perDot": "+1",
+          "max": "+3",
+          "dots": 3
+        }
       ],
       "inks": {
         "Sketch Ink": "600 Surplus Materials; rolls a random line",
         "Custom Ink": "3,000 plus a Sketch Ink; rolls lines for a chosen character"
       },
-      "upgrades": "A matching roll upgrades a saved line up to 5 times (3 for skill-level lines); overwriting a line wipes its upgrades."
+      "upgrades": "Rolling a line again adds a dot of the same fixed value, up to 5 dots (3 for skill levels); overwriting a line wipes its dots."
     },
     "todo": "One Epiphany missing (30 exist, 29 listed)"
   },

@@ -8,6 +8,10 @@
 //   per slot: character (7), index + 1 in CHAR_ORDER, 0 = empty
 //   per filled slot: weapon (8) · gear set (6) · bonus gear (6) · Psyche (3)
 //                    boost count (2) · boosts (6 each)
+//   optional, added later: 1 marker bit, then per filled slot
+//                    Addendum count (3) · per line: line (5, index + 1 in
+//                    ADDENDUMS) · dots (3). Older codes end in zero padding,
+//                    so the marker reads 0 and they decode with no Addendums.
 //
 // IMPORTANT: the lists below are APPEND-ONLY. A code stores positions in
 // them, so reordering or removing an entry breaks codes already shared.
@@ -24,6 +28,9 @@ const EPI_ORDER = ['bloodline-feud', 'cinderella', 'death-of-a-clerk', 'diamond-
 // prettier-ignore
 const BOOST_ORDER = ['asphaltnium', 'concentrated-nitric-acid', 'fluorescent-uranium', 'green-vitriol', 'lotus-agate', 'wolframite', 'acetic-acid', 'alkali', 'tin', 'aurum-sand', 'hexogen', 'nightshine-pearl', 'refined-tourmaline', 'tourmaline', 'blaze-salts', 'galena', 'galmei', 'heavy-black-lead', 'rhodonite', 'tiger-s-eye', 'golden-topaz', 'limestone', 'starbrite', 'titanite'];
 
+import { ADDENDUMS, cleanAddenda } from './addendums.js';
+
+const ADD_ORDER = ADDENDUMS.map((a) => a.id);
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const PREFIX = 'SP1';
 const SALT = 0x0b;
@@ -77,6 +84,15 @@ export function encodeTeam(file) {
     write(body, boosts.length, 2);
     boosts.forEach((b) => write(body, pos(BOOST_ORDER, b), 6));
   });
+  const filled = file.slots.filter((s) => s.char);
+  if (filled.some((s) => cleanAddenda(s.addenda).length)) {
+    write(body, 1, 1);
+    filled.forEach((s) => {
+      const lines = cleanAddenda(s.addenda);
+      write(body, lines.length, 3);
+      lines.forEach((a) => (write(body, pos(ADD_ORDER, a.id), 5), write(body, a.up, 3)));
+    });
+  }
   while (body.length % 5) body.push(0);
   const bits = [];
   write(bits, check(body), 5);
@@ -111,15 +127,28 @@ export function decodeTeam(text) {
     const onField = r(2);
     const chars = [0, 1, 2, 3].map(() => at(CHAR_ORDER, r(7)) || null);
     const slots = chars.map((char) => {
-      if (!char) return { char: null, motive: '', impl: '', epi: '', psyche: 0, boosts: [] };
+      if (!char) return { char: null, motive: '', impl: '', epi: '', psyche: 0, boosts: [], addenda: [] };
       const motive = at(MOTIVE_ORDER, r(8));
       const impl = at(IMPL_ORDER, r(6));
       const epi = at(EPI_ORDER, r(6));
       const psyche = r(3);
       const n = r(2);
       const boosts = Array.from({ length: n }, () => at(BOOST_ORDER, r(6))).filter(Boolean);
-      return { char, motive, impl, epi, psyche, boosts };
+      return { char, motive, impl, epi, psyche, boosts, addenda: [] };
     });
+    // Addendums, when the code has them
+    try {
+      if (r(1) === 1) {
+        slots.forEach((s) => {
+          if (!s.char) return;
+          const n = r(3);
+          s.addenda = cleanAddenda(Array.from({ length: n }, () => ({ id: at(ADD_ORDER, r(5)), up: r(3) })));
+        });
+      }
+    } catch {
+      /* padding ran out: no Addendums */
+    }
+
     return { onField, slots };
   } catch {
     return null;

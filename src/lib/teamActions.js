@@ -11,7 +11,7 @@ import { autoBoosts, autoGear } from './autoPick.js';
 import { asChosen } from './detective.js';
 
 export const NUM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
-export const emptySlot = () => ({ char: null, motive: '', impl: '', epi: '', psyche: 0, boosts: [] });
+export const emptySlot = () => ({ char: null, motive: '', impl: '', epi: '', psyche: 0, boosts: [], addenda: [] });
 export const newFile = (n) => ({
   id: Date.now().toString(36) + n,
   name: `Team File No. ${NUM[n] ?? n + 1}`,
