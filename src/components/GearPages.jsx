@@ -5,13 +5,16 @@ import { useState } from 'react';
 import { ATTRIBUTES, CATALYSTS, CHARACTER_BY_ID, EPIPHANIES, IDENTITIES, IMPLEMENTS, MOTIVES, PLAYABLE, REACTOR, art } from '../data/game.js';
 import { RECOMMENDED } from '../data/recommended.js';
 import { EPIPHANY_DROPS, MOTIVE_LEVELS, motiveStatsAt } from '../data/gearExtras.js';
-import { MOTIVE_ART, MOTIVE_ART_BY_DETECTIVE } from '../data/motiveArt.js';
+import { MOTIVE_ART, MOTIVE_ART_BY_DETECTIVE, MOTIVE_ART_ENIGMA } from '../data/motiveArt.js';
 import { detective, useDetective } from '../lib/detective.js';
 
 const BASE = import.meta.env.BASE_URL;
 // Some Motives have art for each Detective; `who` defaults to the reader's chosen one.
-export const motiveArt = (id, who = detective()) =>
-  MOTIVE_ART.has(id) ? `${BASE}motives/${MOTIVE_ART_BY_DETECTIVE[id]?.[who] ?? id}.jpg?v=${__ASSET_VERSION__}` : null;
+// Some also have an Enigma Resolution picture, used when `enigma` is set.
+export const motiveArt = (id, who = detective(), enigma = false) =>
+  MOTIVE_ART.has(id)
+    ? `${BASE}motives/${enigma && MOTIVE_ART_ENIGMA.has(id) ? `${id}--enigma` : MOTIVE_ART_BY_DETECTIVE[id]?.[who] ?? id}.jpg?v=${__ASSET_VERSION__}`
+    : null;
 import { load, save } from '../lib/storage.js';
 
 const has = (q, ...s) => !q || s.join(' ').toLowerCase().includes(q.toLowerCase());
@@ -185,9 +188,11 @@ export function WeaponsPage() {
       <div className="cards">
         {list.map((m) => {
           const st = motiveStatsAt(m, s.level);
+          const enigmaArt = s.level.includes('Enigma');
           return (
             <article key={m.id} className={`gcard gcard--r${m.rarity ?? 0}${motiveArt(m.id) ? ' gcard--art' : ''}`}>
-              {motiveArt(m.id) && <img className="gcard__art" src={motiveArt(m.id)} alt="" loading="lazy" width="632" height="338" />}
+              {motiveArt(m.id) && <img className="gcard__art" src={motiveArt(m.id, undefined, enigmaArt)} alt="" loading="lazy" width="632" height="338" />}
+              {enigmaArt && MOTIVE_ART_ENIGMA.has(m.id) && <span className="gcard__arttag">Enigma Resolved art</span>}
               <div className="gcard__head">
                 <img src={art.identity(m.identity)} alt={m.identity} title={m.identity} />
                 <div>

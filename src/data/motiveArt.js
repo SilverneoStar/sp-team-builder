@@ -25,16 +25,20 @@ export const MOTIVE_ART = new Set([
   "the-entwined-fates-mystery",
   "the-fatuity-mystery",
   "the-festival-drinks-mystery",
+  "the-flashbulb-mystery",
   "the-hatching-fledgling-mystery",
   "the-heart-rate-mystery",
+  "the-hunting-eye-mystery",
   "the-little-mermaid-mystery",
   "the-little-red-riding-hood-mystery",
   "the-love-and-death-mystery",
   "the-lucidity-mystery",
   "the-mechanical-creations-mystery",
+  "the-mind-palace-mystery",
   "the-office-mystery",
   "the-ordinance-mystery",
   "the-peter-pan-mystery",
+  "the-primordial-mother-mystery",
   "the-prosperity-mystery",
   "the-protection-mystery",
   "the-resurrection-mystery",
@@ -49,6 +53,7 @@ export const MOTIVE_ART = new Set([
   "the-treasure-casket-mystery",
   "the-undying-flesh-mystery",
   "the-unrecognised-gear-mystery",
+  "the-wingbeats-among-towers-mystery",
   "the-withering-violets-mystery"
 ]);
 
@@ -57,3 +62,13 @@ export const MOTIVE_ART = new Set([
 export const MOTIVE_ART_BY_DETECTIVE = {
   'the-lucidity-mystery': { hugin: 'the-lucidity-mystery--hugin' },
 };
+
+// Motives with a second picture for Enigma Resolution (file <id>--enigma.jpg),
+// shown when the Weapons page is set to the Enigma Resolved level.
+export const MOTIVE_ART_ENIGMA = new Set([
+  "the-flashbulb-mystery",
+  "the-hunting-eye-mystery",
+  "the-mind-palace-mystery",
+  "the-primordial-mother-mystery",
+  "the-wingbeats-among-towers-mystery"
+]);
