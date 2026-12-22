@@ -43,3 +43,9 @@ export const MOTIVE_ART = new Set([
   "the-unrecognised-gear-mystery",
   "the-withering-violets-mystery"
 ]);
+
+// Motives whose art differs by Detective. The default file shows Munin (the
+// female twin); the listed file is shown when the reader plays as Hugin.
+export const MOTIVE_ART_BY_DETECTIVE = {
+  'the-lucidity-mystery': { hugin: 'the-lucidity-mystery--hugin' },
+};
