@@ -561,7 +561,7 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
       ctx.fill();
       const rows = [
         ['MOTIVE', MOTIVE_BY_ID[s.motive]?.name],
-        ['GEAR SET', IMPLEMENT_BY_ID[s.impl]?.name],
+        ['IMPLEMENTS', IMPLEMENT_BY_ID[s.impl]?.name],
         ['EPIPHANY', EPIPHANY_BY_ID[s.epi]?.name],
       ];
       rows.forEach(([k, v], r) => {
@@ -740,7 +740,7 @@ function stamp(ctx, im, x, y, w, h, tilt = 0, label = '') {
     o.fillStyle = '#8A7A5A';
     o.font = 'italic 500 12px "Cormorant Garamond", Georgia, serif';
     o.textAlign = 'center';
-    o.fillText(label ? 'No art yet' : 'No weapon', w / 2, h / 2);
+    o.fillText(label ? 'No art yet' : 'No Motive', w / 2, h / 2);
     o.textAlign = 'left';
   }
   if (label) {
@@ -1309,7 +1309,7 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
     // gear set and bonus gear
     y += 130;
     const rows = [
-      ['GEAR SET', IMPLEMENT_BY_ID[s.impl], im.impl, (g) => (g?.bonus4pc ? `4-pc: ${g.bonus4pc}` : '')],
+      ['IMPLEMENTS', IMPLEMENT_BY_ID[s.impl], im.impl, (g) => (g?.bonus4pc ? `4-pc: ${g.bonus4pc}` : '')],
       ['EPIPHANY', EPIPHANY_BY_ID[s.epi], im.epi, (g) =>
         g?.mainStatMasterwork
           ? `${g.mainStatMasterwork.stat} ${g.mainStatMasterwork.value}${g.substatAtPlus5 ? ` · ${g.substatAtPlus5.stat} ${g.substatAtPlus5.value}` : ''}`

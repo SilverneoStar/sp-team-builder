@@ -188,7 +188,7 @@ export default function TeamFiles() {
                         {!ok && <em className="warn">Skill inactive: Motive is {mot.identity}, {c.name} is {c.identity}.</em>}
                       </label>
                       <label className="field">
-                        <span>Gear Set</span>
+                        <span>Implements</span>
                         <select value={s.impl} onChange={(e) => setSlot(i, { impl: e.target.value })}>
                           <option value="">None</option>
                           {IMPLEMENTS.map((m) => (
@@ -199,7 +199,7 @@ export default function TeamFiles() {
                         </select>
                       </label>
                       <label className="field">
-                        <span>Bonus Gear</span>
+                        <span>Epiphany</span>
                         <select value={s.epi} onChange={(e) => setSlot(i, { epi: e.target.value })}>
                           <option value="">None</option>
                           {EPIPHANIES.map((m) => (

@@ -23,11 +23,11 @@ export function reviewBuild(c, b) {
   else add('ok', `${m.name}'s skill works on ${c.name}${b.attunement > 1 ? ` at T${b.attunement}` : ''}.`);
 
   const auto = autoGear(c);
-  if (!b.impl) add('warn', 'No Gear Set picked.');
+  if (!b.impl) add('warn', 'No Implements picked.');
   else if (b.impl !== auto.impl) add('tip', `${IMPLEMENT_BY_ID[b.impl]?.name} is fine if it suits your team; guides suggest ${IMPLEMENT_BY_ID[auto.impl]?.name}.`);
   else add('ok', `${IMPLEMENT_BY_ID[b.impl]?.name} is the guides' pick.`);
-  if (!b.epi) add('warn', 'No Bonus Gear picked.');
-  else if (b.epi !== auto.epi) add('tip', `Bonus Gear: ${EPIPHANY_BY_ID[b.epi]?.name}; guides suggest ${EPIPHANY_BY_ID[auto.epi]?.name}.`);
+  if (!b.epi) add('warn', 'No Epiphany picked.');
+  else if (b.epi !== auto.epi) add('tip', `Epiphany: ${EPIPHANY_BY_ID[b.epi]?.name}; guides suggest ${EPIPHANY_BY_ID[auto.epi]?.name}.`);
 
   // Method levels: damage dealers want their damage Methods first.
   const ms = b.methods ?? {};
@@ -58,7 +58,7 @@ export function reviewBuild(c, b) {
     if (uce != null) add(uce >= 120 ? 'ok' : 'tip', uce >= 120 ? `Ultimate Charge Efficiency ${uce}%.` : `Ultimate Charge Efficiency ${uce}%: more lets the Ultimate come round faster.`);
   } else if (f === 'Breaker') {
     const be = n(s['Break Exploit']);
-    if (be != null) add(be >= 300 ? 'ok' : 'tip', be >= 300 ? `Break Exploit ${be}.` : `Break Exploit ${be}: some Bonus Gear scales past 300.`);
+    if (be != null) add(be >= 300 ? 'ok' : 'tip', be >= 300 ? `Break Exploit ${be}.` : `Break Exploit ${be}: some Epiphanies scale past 300.`);
   }
   if (b.psyche === 0 && c.rarity === 4) add('tip', '4-star copies are common; Psyche nodes are cheap power for this character.');
   return { out, focus: statFocus(c) };

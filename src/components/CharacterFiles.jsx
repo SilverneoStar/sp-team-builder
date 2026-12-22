@@ -232,7 +232,7 @@ function Stats({ c }) {
         </select>
       </label>
       <p className="muted small">
-        Motive stats are at Lv. 80 with Enigma Resolved. Gear, Bonus Gear and buffs come on top. Stats a {c.role.label ?? 'character'} wants:{' '}
+        Motive stats are at Lv. 80 with Enigma Resolved. Implements, the Epiphany and buffs come on top. Stats a {c.role.label ?? 'character'} wants:{' '}
         {statFocus(c).join(', ')}.
       </p>
     </section>
@@ -247,9 +247,9 @@ function Gear({ c }) {
   const guide = isGuidePick(c);
   const weapons = MOTIVES.filter((m) => m.identity === c.identity).sort((a, b) => (b.rarity ?? 0) - (a.rarity ?? 0));
   const rows = [
-    ['Weapon', 'Motive', MOTIVE_BY_ID[g.motive], (x) => x.effectSummary, (alt.motive ?? []).map((id) => MOTIVE_BY_ID[id]?.name)],
-    ['Gear Set', 'Implement', IMPLEMENT_BY_ID[g.impl], (x) => x.bonus4pc, (alt.impl ?? []).map((id) => IMPLEMENT_BY_ID[id]?.name)],
-    ['Bonus Gear', 'Epiphany', EPIPHANY_BY_ID[g.epi], (x) => x.effectSummary, (alt.epi ?? []).map((id) => EPIPHANY_BY_ID[id]?.name)],
+    ['Motive', 'Weapon', MOTIVE_BY_ID[g.motive], (x) => x.effectSummary, (alt.motive ?? []).map((id) => MOTIVE_BY_ID[id]?.name)],
+    ['Implements', 'Gear set', IMPLEMENT_BY_ID[g.impl], (x) => x.bonus4pc, (alt.impl ?? []).map((id) => IMPLEMENT_BY_ID[id]?.name)],
+    ['Epiphany', 'Bonus gear', EPIPHANY_BY_ID[g.epi], (x) => x.effectSummary, (alt.epi ?? []).map((id) => EPIPHANY_BY_ID[id]?.name)],
   ];
   return (
     <section className="ctab__body">
@@ -259,7 +259,7 @@ function Gear({ c }) {
       <div className="gearpicks">
         {rows.map(([label, game, x, text, alts]) => (
           <article key={label} className="gearpick">
-            {game === 'Motive' && x && motiveArt(x.id) && <img className="gearpick__art" src={motiveArt(x.id, ['munin', 'hugin'].includes(c.id) ? c.id : undefined)} alt="" loading="lazy" />}
+            {label === 'Motive' && x && motiveArt(x.id) && <img className="gearpick__art" src={motiveArt(x.id, ['munin', 'hugin'].includes(c.id) ? c.id : undefined)} alt="" loading="lazy" />}
             <p className="eyebrow">
               {label} <span>{game}</span>
             </p>
@@ -271,7 +271,7 @@ function Gear({ c }) {
       </div>
       <p className="muted small">
         {isPartialGuidePick(c)
-          ? 'Not released yet: the Gear Set comes from a guide; the Motive and Bonus Gear are guessed from tags until guides cover them.'
+          ? 'Not released yet: the Implements come from a guide; the Motive and Epiphany are guessed from tags until guides cover them.'
           : guide
           ? `Picks shared by community guides (${RECOMMENDED_SOURCES.join(', ')}); they change as players test more.`
           : "A starting point from the character's Attribute, style and Identity, not a best-in-slot guide."}
@@ -410,7 +410,7 @@ function MyBuild({ c }) {
           </select>
         </label>
         <label className="field field--wide">
-          <span>Gear Set</span>
+          <span>Implements</span>
           <select value={b.impl} onChange={(e) => set({ impl: e.target.value })}>
             <option value="">None</option>
             {IMPLEMENTS.map((m) => (
@@ -421,7 +421,7 @@ function MyBuild({ c }) {
           </select>
         </label>
         <label className="field field--wide">
-          <span>Bonus Gear</span>
+          <span>Epiphany</span>
           <select value={b.epi} onChange={(e) => set({ epi: e.target.value })}>
             <option value="">None</option>
             {EPIPHANIES.map((m) => (

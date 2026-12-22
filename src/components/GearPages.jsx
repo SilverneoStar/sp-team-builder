@@ -243,11 +243,11 @@ export function GearSetsPage() {
   ).sort({ recommended: by((m) => recFor('impl', m.id).length * 10 + altFor('impl', m.id).length), name: byName }[s.sort] ?? byName);
   return (
     <div>
-      <Toolbar s={s} set={set} label="gear sets" count={list.length} total={IMPLEMENTS.length} sorts={[['recommended', 'Most recommended'], ['name', 'Name A to Z']]}>
+      <Toolbar s={s} set={set} label="Implements" count={list.length} total={IMPLEMENTS.length} sorts={[['recommended', 'Most recommended'], ['name', 'Name A to Z']]}>
         <Chips label="Bonus" options={IMPL_FOCUS.map(([k]) => k)} value={s.focus} onChange={(v) => set({ focus: v })} />
         <Chips label="Attribute" options={[...ATTR, 'Any']} value={s.attr} onChange={(v) => set({ attr: v })} render={(a) => (a === 'Any' ? 'No Attribute needed' : a)} />
       </Toolbar>
-      <p className="muted small">Gear Sets only have a 4-piece bonus; there is no 2-piece bonus. Piece grade and level depend on the copy you farm, so they aren't listed per set.</p>
+      <p className="muted small">Implement sets only have a 4-piece bonus; there is no 2-piece bonus. Piece grade and level depend on the copy you farm, so they aren't listed per set.</p>
       <div className="cards">
         {list.map((m) => (
           <article key={m.id} className="gcard">
@@ -296,7 +296,7 @@ export function BonusGearPage() {
       <Toolbar
         s={s}
         set={set}
-        label="bonus gear"
+        label="Epiphanies"
         count={list.length}
         total={EPIPHANIES.length}
         sorts={[

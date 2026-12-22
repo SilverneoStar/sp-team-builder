@@ -1,5 +1,6 @@
 // A shared team opened from a link (#/share/<code>/<name>): a preview and a
 // button to save it as one of your Team Files.
+import { ADDENDUM_BY_ID, addendumValue, cleanAddenda } from '../lib/addendums.js';
 import { CHARACTER_BY_ID, EPIPHANY_BY_ID, IMPLEMENT_BY_ID, MOTIVE_BY_ID } from '../data/game.js';
 import { decodeTeam } from '../lib/teamCode.js';
 import { teamSynergy } from '../lib/synergy.js';
@@ -50,9 +51,10 @@ export default function SharedTeam({ id, tab }) {
                   </p>
                   <dl className="shared__gear">
                     {[
-                      ['Weapon', MOTIVE_BY_ID[s.motive]?.name],
-                      ['Gear Set', IMPLEMENT_BY_ID[s.impl]?.name],
-                      ['Bonus Gear', EPIPHANY_BY_ID[s.epi]?.name],
+                      ['Motive', MOTIVE_BY_ID[s.motive]?.name],
+                      ['Implements', IMPLEMENT_BY_ID[s.impl]?.name],
+                      ['Epiphany', EPIPHANY_BY_ID[s.epi]?.name],
+                      ['Substats', cleanAddenda(s.addenda).map((a) => `${ADDENDUM_BY_ID[a.id].name} ${addendumValue(a.id, a.up)}`).join(' · ') || undefined],
                     ].map(([k, v]) => (
                       <div key={k}>
                         <dt>{k}</dt>

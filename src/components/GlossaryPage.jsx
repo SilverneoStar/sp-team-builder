@@ -52,7 +52,7 @@ export default function GlossaryPage() {
       </section>
       <section>
         <h2 className="rule">Identities</h2>
-        <p className="muted">A weapon's skill only works on a character with the same Identity.</p>
+        <p className="muted">A Motive's skill only works on a character with the same Identity.</p>
         <div className="styles">
           {IDENTITIES.map((i) => (
             <div key={i.id} className="stylechip">
