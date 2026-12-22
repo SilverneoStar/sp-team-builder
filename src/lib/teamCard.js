@@ -686,14 +686,14 @@ function frameAndHeader(ctx, file, fileNo, kicker) {
   }
 }
 
-function footerAndQR(ctx, file, qrX, qrY, QR, light = true) {
+function footerAndQR(ctx, file, qrX, qrY, QR, light = true, right = CARD_W - 52, fy = CARD_H - 30) {
   const code = encodeTeam(file);
   drawQR(ctx, qrText(code), qrX, qrY, QR);
   ctx.font = F.foot;
-  ctx.fillStyle = light ? '#A9A3B8' : '#5A4E3E';
-  ctx.fillText('Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarneo', 52, CARD_H - 30);
+  ctx.fillStyle = light ? '#B9B3C8' : '#5A4E3E';
+  ctx.fillText('Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarneo', 52, fy);
   ctx.textAlign = 'right';
-  ctx.fillText(`${code} · ${SITE}`, CARD_W - 52, CARD_H - 30);
+  ctx.fillText(`${code} · ${SITE}`, right, fy);
   ctx.textAlign = 'left';
 }
 
@@ -706,6 +706,17 @@ const fmt = (n) => (n == null ? '—' : Math.round(n).toLocaleString('en-US'));
 /* ---------------------------------------------------------------------------
    Build sheet: each member's stats and gear, Motives as stamps
 --------------------------------------------------------------------------- */
+/** Write `text` on one line, shrinking the font (down to `min` px) until it fits `max`. */
+function shrinkFit(ctx, text, x, y, max, size, min, weight, family) {
+  let px = size;
+  ctx.font = `${weight} ${px}px ${family}`;
+  while (px > min && ctx.measureText(text).width > max) {
+    px -= 0.5;
+    ctx.font = `${weight} ${px}px ${family}`;
+  }
+  ctx.fillText(fit(ctx, text, max), x, y);
+}
+
 async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
   await fontsReady();
   const { members, imgs } = await loadMembers(file);
@@ -722,8 +733,8 @@ async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
   const L = 48;
   const gap = 16;
   const colW = (CARD_W - L * 2 - gap * 3) / 4;
-  const top = 112;
-  const colH = 446;
+  const top = 104;
+  const colH = 494;
   members.forEach((c, i) => {
     const x = L + i * (colW + gap);
     const s = file.slots[i];
@@ -792,18 +803,18 @@ async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
     ctx.restore();
     const nx = tx + ps + pf * 2 + 14;
     ctx.fillStyle = '#1A1510';
-    ctx.font = F.name;
-    ctx.fillText(fit(ctx, c.name.toUpperCase(), tr - nx), nx, top + 36);
+    shrinkFit(ctx, c.name.toUpperCase(), nx, top + 34, tr - nx, 16, 11, 400, '"Special Elite", "Courier Prime", monospace');
     ctx.font = F.typeBold;
     ctx.fillStyle = c.rarity === 5 ? '#7A5410' : '#5A3A90';
-    ctx.fillText(stars(c.rarity), nx, top + 54);
+    ctx.fillText(stars(c.rarity), nx, top + 52);
     const sw = ctx.measureText(stars(c.rarity)).width;
     ctx.fillStyle = '#2E271D';
-    ctx.fillText(`  P${s.psyche ?? 0}${file.onField === i ? '  · ON FIELD' : ''}`, nx + sw, top + 54);
-    if (im.style) ctx.drawImage(im.style, nx, top + 62, 16, 16);
-    ctx.font = F.type;
+    ctx.fillText(`  P${s.psyche ?? 0}${file.onField === i ? ' · ON FIELD' : ''}`, nx + sw, top + 52);
+    if (im.style) ctx.drawImage(im.style, nx, top + 59, 15, 15);
     ctx.fillStyle = '#231E16';
-    ctx.fillText(fit(ctx, `${c.role.label ?? '?'} / ${c.identity ?? '?'}`, tr - nx - 20), nx + 20, top + 75);
+    shrinkFit(ctx, c.role.label ?? '?', nx + 19, top + 71, tr - nx - 19, 10.5, 8, 700, '"Courier Prime", monospace');
+    ctx.fillStyle = '#5E4A28';
+    shrinkFit(ctx, `Identity: ${c.identity ?? '?'}`, nx, top + 88, tr - nx, 10.5, 8, 400, '"Courier Prime", monospace');
 
     // stats: Lv 80 base plus the weapon's base stats
     let y = top + 112;
@@ -827,7 +838,7 @@ async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
     const half = (tr - tx) / 2;
     stat.forEach(([k, v], j) => {
       const sx = tx + (j % 2) * half;
-      const sy = y + 24 + Math.floor(j / 2) * 22;
+      const sy = y + 23 + Math.floor(j / 2) * 20;
       ctx.font = F.type;
       ctx.fillStyle = '#5E4A28';
       ctx.fillText(k, sx, sy);
@@ -835,13 +846,14 @@ async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
       ctx.fillStyle = '#1A1510';
       ctx.fillText(v, sx + 36, sy);
     });
-    y += 76;
+    y += 70;
     ctx.font = F.type;
     ctx.fillStyle = '#5E4A28';
     ctx.fillText('FOCUS', tx, y);
     ctx.font = F.typeBold;
     ctx.fillStyle = '#2A241C';
-    ctx.fillText(fit(ctx, statFocus(c).slice(0, 3).join(' · '), tr - tx - 46), tx + 46, y);
+    const fl = wrap(ctx, statFocus(c).slice(0, 3).join(' · '), tx + 46, y, tr - tx - 46, 13, 2);
+    y += (fl - 1) * 13;
 
     // weapon stamp
     y += 16;
@@ -857,24 +869,31 @@ async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
     ctx.font = F.label;
     ctx.fillStyle = '#5A4114';
     spaced(ctx, 'WEAPON', wx, y + 24, 1.2);
-    ctx.font = F.typeBold;
     ctx.fillStyle = mot ? '#1A1510' : '#9A8A6A';
-    const nameLines = wrap(ctx, mot ? mot.name.replace(/^The\s+/, '').replace(/\s+Mystery$/, '') : 'None', wx, y + 40, tr - wx, 13, 2);
+    const wname = mot ? mot.name.replace(/^The\s+/, '').replace(/\s+Mystery$/, '') : 'None';
+    let wpx = 10.5;
+    ctx.font = `700 ${wpx}px "Courier Prime", monospace`;
+    const longest = () => Math.max(...wname.split(' ').map((w) => ctx.measureText(w).width));
+    while (wpx > 8 && (longest() > tr - wx || ctx.measureText(wname).width > (tr - wx) * 2)) {
+      wpx -= 0.5;
+      ctx.font = `700 ${wpx}px "Courier Prime", monospace`;
+    }
+    const nameLines = wrap(ctx, wname, wx, y + 40, tr - wx, 13, 2);
     if (mot) {
       ctx.font = F.type;
       ctx.fillStyle = '#2E271D';
-      ctx.fillText(`ATK ${fmt(mw.atk)} · HP ${fmt(mw.hp)}`, wx, y + 40 + nameLines * 13 + 4);
+      shrinkFit(ctx, `ATK ${fmt(mw.atk)} · HP ${fmt(mw.hp)}`, wx, y + 40 + nameLines * 13 + 4, tr - wx, 10.5, 8, 400, '"Courier Prime", monospace');
     }
 
     // what the weapon does, under the stamp
     if (mot?.effectSummary) {
       ctx.font = 'italic 500 13px "Cormorant Garamond", Georgia, serif';
       ctx.fillStyle = '#2E271D';
-      wrap(ctx, mot.effectSummary, tx, y + 108, tr - tx, 14, 2);
+      y += (wrap(ctx, mot.effectSummary, tx, y + 106, tr - tx, 13.5, 3) - 2) * 13.5;
     }
 
     // gear set and bonus gear
-    y += 136;
+    y += 130;
     const rows = [
       ['GEAR SET', IMPLEMENT_BY_ID[s.impl], im.impl, (g) => (g?.bonus4pc ? `4-pc: ${g.bonus4pc}` : '')],
       ['BONUS', EPIPHANY_BY_ID[s.epi], im.epi, (g) =>
@@ -883,46 +902,48 @@ async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
           : '',
       ],
     ];
-    rows.forEach(([k, g, gi, sub], r) => {
-      const ry = y + r * 50;
+    let ry = y;
+    rows.forEach(([k, g, gi, sub]) => {
       gearIcon(ctx, gi, g?.name, tx, ry, 40);
       const gx = tx + 50;
       ctx.font = F.label;
       ctx.fillStyle = '#5A4114';
       spaced(ctx, k, gx, ry + 10, 1.2);
-      ctx.font = F.typeBold;
       ctx.fillStyle = g ? '#1A1510' : '#9A8A6A';
-      ctx.fillText(fit(ctx, g?.name ?? 'None', tr - gx), gx, ry + 24);
-      ctx.font = F.type;
+      shrinkFit(ctx, g?.name ?? 'None', gx, ry + 24, tr - gx, 10.5, 8, 700, '"Courier Prime", monospace');
+      ctx.font = '400 9.5px "Courier Prime", monospace';
       ctx.fillStyle = '#2E271D';
-      ctx.fillText(fit(ctx, sub(g), tr - gx), gx, ry + 37);
+      const sl = wrap(ctx, sub(g), gx, ry + 36, tr - gx, 11, 5);
+      ry += Math.max(50, 30 + sl * 11 + 6);
     });
   });
 
-  // team boosts
-  const by = top + colH + 12;
-  const QR = 74;
+  // team boosts: one row under the columns, label first
+  const by = top + colH + 10;
+  const QR = 54;
+  const qrX = CARD_W - 52 - QR;
   ctx.font = F.label;
-  ctx.fillStyle = '#C9A86A';
-  spaced(ctx, 'TEAM BOOSTS', L, by + 10, 2);
-  let bx = L;
-  ctx.font = '500 12px Inter, system-ui, sans-serif';
+  ctx.fillStyle = '#E2C78A';
+  spaced(ctx, 'TEAM BOOSTS', L, by + 20, 2);
+  let bx = L + ctx.measureText('TEAM BOOSTS').width + 11 * 2 + 18;
   boostIds.forEach((id, j) => {
     const g = CATALYST_BY_ID[id];
-    const w = 34 + Math.min(150, ctx.measureText(g?.name ?? id).width) + 18;
-    if (bx + w > CARD_W - 52 - QR - 20) return;
-    gearIcon(ctx, boostImgs[j], g?.name, bx, by + 20, 28, '#6E5527');
+    ctx.font = '600 12px Inter, system-ui, sans-serif';
+    const nm = g?.name ?? id;
+    const w = 30 + ctx.measureText(nm).width + 16;
+    if (bx + w > qrX - 16) return;
+    gearIcon(ctx, boostImgs[j], g?.name, bx, by + 2, 24, '#5A4114');
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '600 12px Inter, system-ui, sans-serif';
-    ctx.fillText(fit(ctx, g?.name ?? id, 150), bx + 34, by + 39);
+    ctx.fillText(nm, bx + 30, by + 19);
     bx += w;
   });
   if (!boostIds.length) {
-    ctx.fillStyle = '#A9A3B8';
+    ctx.fillStyle = '#C9C3D6';
     ctx.font = '500 12px Inter, system-ui, sans-serif';
-    ctx.fillText('None', L, by + 39);
+    ctx.fillText('None', bx, by + 19);
   }
-  footerAndQR(ctx, file, CARD_W - 52 - QR, by - 6, QR);
+  footerAndQR(ctx, file, qrX, by - 6, QR, true, qrX - 14, CARD_H - 22);
   return cv;
 }
 
