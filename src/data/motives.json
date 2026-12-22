@@ -246,7 +246,7 @@
       "id": "the-burned-to-cinders-mystery",
       "name": "The Burned to Cinders Mystery",
       "identity": "Outlaw",
-      "rarity": null,
+      "rarity": 4,
       "rarityConfirmed": false,
       "statBand": "special",
       "baseStatsLv80": {
@@ -596,7 +596,7 @@
       "id": "the-resurrection-mystery",
       "name": "The Resurrection Mystery",
       "identity": "Guardian",
-      "rarity": null,
+      "rarity": 4,
       "rarityConfirmed": false,
       "statBand": "special",
       "baseStatsLv80": {

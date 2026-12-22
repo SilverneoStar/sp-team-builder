@@ -29,7 +29,8 @@ export const MOTIVE_ART = new Set([
   "the-sleeping-beauty-mystery",
   "the-snow-white-mystery",
   "the-soft-songs-mystery",
+  "the-stolen-silver-mystery",
   "the-tailbreak-mystery",
   "the-treasure-casket-mystery",
-  "the-unrecognised-gear-mystery"
+  "the-unrecognised-gear-mystery",
 ]);
