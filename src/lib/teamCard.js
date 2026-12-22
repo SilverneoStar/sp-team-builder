@@ -236,7 +236,7 @@ export const LAYOUTS = [
 ];
 
 export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = 'board' } = {}) {
-  if (layout === 'build') return renderBuild(file, { scale, fileNo });
+  if (layout === 'build') return renderBuild(file, { scale, fileNo, style: 'cork' });
   await fontsReady();
   const members = file.slots.map((s) => (s.char ? CHARACTER_BY_ID[s.char] : null));
   const imgs = await Promise.all(
@@ -759,7 +759,205 @@ function shrinkFit(ctx, text, x, y, max, size, min, weight, family) {
   ctx.fillText(fit(ctx, text, max), x, y);
 }
 
-async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
+/** A sheet of paper pinned to the cork board, with a rarity strip along the top. */
+function pinnedSheet(ctx, x, y, w, h, strip) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(40,20,5,0.5)';
+  ctx.shadowBlur = 14;
+  ctx.shadowOffsetY = 6;
+  ctx.fillStyle = '#FBF8F0';
+  ctx.fillRect(x, y, w, h);
+  ctx.restore();
+  paper(ctx, x, y, w, h, '#FBF8F0');
+  ctx.fillStyle = strip;
+  ctx.fillRect(x, y, w, 4);
+  ctx.strokeStyle = 'rgba(120,95,50,0.45)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+}
+
+/** A clipboard: hardboard backing, a cream sheet, and a metal clip at the top. */
+function clipboard(ctx, x, y, w, h, strip) {
+  // board
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.5)';
+  ctx.shadowBlur = 16;
+  ctx.shadowOffsetY = 7;
+  rr(ctx, x, y, w, h, 12);
+  const bd = ctx.createLinearGradient(x, y, x + w, y + h);
+  bd.addColorStop(0, '#8A5A32');
+  bd.addColorStop(0.5, '#6E4524');
+  bd.addColorStop(1, '#5A3619');
+  ctx.fillStyle = bd;
+  ctx.fill();
+  ctx.restore();
+  // faint wood-fibre streaks and a bevelled edge
+  ctx.save();
+  rr(ctx, x, y, w, h, 12);
+  ctx.clip();
+  ctx.globalAlpha = 0.08;
+  ctx.strokeStyle = '#F5D7A8';
+  for (let k = 0; k < 14; k++) {
+    const yy = y + ((k * 37) % h);
+    ctx.beginPath();
+    ctx.moveTo(x, yy);
+    ctx.bezierCurveTo(x + w * 0.3, yy + 6, x + w * 0.7, yy - 5, x + w, yy + 3);
+    ctx.stroke();
+  }
+  ctx.restore();
+  rr(ctx, x + 0.75, y + 0.75, w - 1.5, h - 1.5, 11.5);
+  ctx.strokeStyle = 'rgba(255,220,170,0.35)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  // sheet of paper
+  const px = x + 8;
+  const py = y + 18;
+  const pw = w - 16;
+  const ph = h - 26;
+  ctx.save();
+  ctx.shadowColor = 'rgba(30,15,0,0.35)';
+  ctx.shadowBlur = 4;
+  ctx.shadowOffsetY = 2;
+  ctx.fillStyle = '#FBF8F0';
+  ctx.fillRect(px, py, pw, ph);
+  ctx.restore();
+  paper(ctx, px, py, pw, ph, '#FBF8F0');
+  ctx.fillStyle = strip;
+  ctx.fillRect(px, py, pw, 4);
+  // metal clip
+  const cw = 92;
+  const cx = x + (w - cw) / 2;
+  const cy = y - 8;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.45)';
+  ctx.shadowBlur = 6;
+  ctx.shadowOffsetY = 3;
+  rr(ctx, cx, cy + 10, cw, 26, 5);
+  const mg = ctx.createLinearGradient(0, cy + 10, 0, cy + 36);
+  mg.addColorStop(0, '#F4F5F8');
+  mg.addColorStop(0.45, '#B9BCC6');
+  mg.addColorStop(1, '#7C808C');
+  ctx.fillStyle = mg;
+  ctx.fill();
+  ctx.restore();
+  rr(ctx, cx + 0.5, cy + 10.5, cw - 1, 25, 5);
+  ctx.strokeStyle = '#5E626E';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  // lever ring
+  ctx.beginPath();
+  ctx.ellipse(x + w / 2, cy + 10, 20, 10, 0, Math.PI, 0);
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#8D919C';
+  ctx.stroke();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = '#E8EAF0';
+  ctx.stroke();
+  // rivets
+  [cx + 12, cx + cw - 12].forEach((rx) => {
+    ctx.beginPath();
+    ctx.arc(rx, cy + 23, 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#6A6E7A';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(rx - 0.8, cy + 22.2, 1.1, 0, Math.PI * 2);
+    ctx.fillStyle = '#F4F5F8';
+    ctx.fill();
+  });
+}
+
+/** The cork detective board: dark wooden frame, speckled cork, soft vignette. */
+function corkBoard(ctx) {
+  const fr = ctx.createLinearGradient(0, 0, CARD_W, CARD_H);
+  fr.addColorStop(0, '#4A2C17');
+  fr.addColorStop(0.5, '#3A2211');
+  fr.addColorStop(1, '#2C190B');
+  ctx.fillStyle = fr;
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+  const ix = 16;
+  const iy = 16;
+  const iw = CARD_W - 32;
+  const ih = CARD_H - 34;
+  ctx.fillStyle = '#B9844E';
+  ctx.fillRect(ix, iy, iw, ih);
+  // cork speckles from a fixed seed, so every export looks the same
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let k = 0; k < 4200; k++) {
+    const x = ix + rnd() * iw;
+    const y = iy + rnd() * ih;
+    const r = 0.5 + rnd() * 1.6;
+    ctx.fillStyle = rnd() < 0.55 ? `rgba(90,50,20,${0.18 + rnd() * 0.25})` : `rgba(240,200,150,${0.15 + rnd() * 0.25})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const v = ctx.createRadialGradient(CARD_W / 2, CARD_H / 2, CARD_H * 0.35, CARD_W / 2, CARD_H / 2, CARD_W * 0.7);
+  v.addColorStop(0, 'rgba(0,0,0,0)');
+  v.addColorStop(1, 'rgba(40,20,5,0.4)');
+  ctx.fillStyle = v;
+  ctx.fillRect(ix, iy, iw, ih);
+  // inner shadow under the frame
+  ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(ix + 1.5, iy + 1.5, iw - 3, ih - 3);
+}
+
+/** Header for the cork board: an index card with the title, and a sticky note. */
+function corkHeader(ctx, file, fileNo) {
+  corkBoard(ctx);
+  ctx.font = F.title;
+  const title = file.name || 'Team File';
+  const tw = Math.min(700, ('letterSpacing' in ctx ? title.length * 1.2 : 0) + ctx.measureText(title).width);
+  ctx.font = F.label;
+  const kicker = `SILVER PALACE · BUILD SHEET · TEAM FILE NO. ${fileNo}`;
+  const kw = ctx.measureText(kicker).width + kicker.length * 2.2;
+  ctx.font = F.title;
+  const cw = Math.max(380, tw + 56, kw + 70);
+  ctx.save();
+  ctx.shadowColor = 'rgba(40,20,5,0.45)';
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 4;
+  ctx.fillStyle = '#FBF8F0';
+  ctx.fillRect(36, 24, cw, 68);
+  ctx.restore();
+  ctx.fillStyle = '#B23A36';
+  ctx.fillRect(36, 43, cw, 1.5);
+  ctx.strokeStyle = 'rgba(80,120,190,0.25)';
+  ctx.lineWidth = 1;
+  for (const ly of [62, 80]) {
+    ctx.beginPath();
+    ctx.moveTo(36, ly + 0.5);
+    ctx.lineTo(36 + cw, ly + 0.5);
+    ctx.stroke();
+  }
+  pin(ctx, 36 + cw - 20, 30, false);
+  ctx.fillStyle = '#6E5527';
+  ctx.font = F.label;
+  spaced(ctx, kicker, 54, 37, 2.2);
+  ctx.fillStyle = '#1A1510';
+  ctx.font = F.title;
+  spaced(ctx, fit(ctx, title, cw - 60), 54, 78, 1.2);
+  if (file.note) {
+    ctx.font = F.flavour;
+    const nw = Math.min(380, ctx.measureText(file.note).width + 40);
+    const nx = CARD_W - 40 - nw;
+    ctx.save();
+    ctx.shadowColor = 'rgba(40,20,5,0.4)';
+    ctx.shadowBlur = 6;
+    ctx.shadowOffsetY = 3;
+    ctx.fillStyle = '#F3DE7C';
+    ctx.fillRect(nx, 30, nw, 50);
+    ctx.restore();
+    ctx.fillStyle = 'rgba(0,0,0,0.06)';
+    ctx.fillRect(nx, 30, nw, 10);
+    ctx.fillStyle = '#3A2E10';
+    ctx.fillText(fit(ctx, file.note, nw - 30), nx + 15, 62);
+  }
+}
+
+async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {}) {
+  const cork = style === 'cork';
   await fontsReady();
   const { members, imgs } = await loadMembers(file);
   const boostIds = [...new Set(file.slots.flatMap((sl, i) => (members[i] ? sl.boosts : [])))];
@@ -772,41 +970,27 @@ async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
   ctx.scale(scale, scale);
-  frameAndHeader(ctx, file, fileNo, 'BUILD SHEET');
+  if (cork) corkHeader(ctx, file, fileNo);
+  else frameAndHeader(ctx, file, fileNo, 'BUILD SHEET');
 
-  const L = 48;
-  const gap = 16;
+  const L = 44;
+  const gap = 12;
   const colW = (CARD_W - L * 2 - gap * 3) / 4;
-  const top = 104;
-  const colH = 494;
+  const top = cork ? 104 : 100;
+  const colH = cork ? 512 : 508;
   members.forEach((c, i) => {
     const x = L + i * (colW + gap);
     const s = file.slots[i];
-    ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,0.45)';
-    ctx.shadowBlur = 14;
-    ctx.shadowOffsetY = 6;
-    rr(ctx, x, top, colW, colH, 8);
-    ctx.fillStyle = '#FAF6EC';
-    ctx.fill();
-    ctx.restore();
-    rr(ctx, x, top, colW, colH, 8);
-    ctx.save();
-    ctx.clip();
-    paper(ctx, x, top, colW, colH, '#FAF6EC');
-    ctx.fillStyle = c ? (c.rarity === 5 ? '#C9A04A' : '#8E6BC4') : '#B9A886';
-    ctx.fillRect(x, top, colW, 5);
-    ctx.restore();
-    rr(ctx, x + 0.5, top + 0.5, colW - 1, colH - 1, 8);
-    ctx.strokeStyle = '#9C8350';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    const tx = x + 14;
-    const tr = x + colW - 14;
+    const strip = c ? (c.rarity === 5 ? '#C9A04A' : '#8E6BC4') : '#B9A886';
+    if (cork) pinnedSheet(ctx, x, top, colW, colH, strip);
+    else clipboard(ctx, x, top, colW, colH, strip);
+    const T = top + (cork ? 14 : 24);
+    const tx = x + 20;
+    const tr = x + colW - 20;
     if (!c) {
       ctx.fillStyle = '#8A7A5A';
       ctx.font = F.caption;
-      ctx.fillText('Vacant', tx, top + 40);
+      ctx.fillText('Vacant', tx, T + 40);
       return;
     }
     const im = imgs[i];
@@ -815,7 +999,7 @@ async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
     const pf = 5;
     const pb = 15;
     ctx.save();
-    ctx.translate(tx + (ps + pf * 2) / 2, top + 14 + (ps + pf + pb) / 2);
+    ctx.translate(tx + (ps + pf * 2) / 2, T + 14 + (ps + pf + pb) / 2);
     // kept straight: turning a small picture even slightly resamples it and softens it
     const ox = -(ps + pf * 2) / 2;
     const oy = -(ps + pf + pb) / 2;
@@ -847,21 +1031,21 @@ async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
     ctx.restore();
     const nx = tx + ps + pf * 2 + 14;
     ctx.fillStyle = '#1A1510';
-    shrinkFit(ctx, c.name.toUpperCase(), nx, top + 34, tr - nx, 16, 11, 400, '"Special Elite", "Courier Prime", monospace');
+    shrinkFit(ctx, c.name.toUpperCase(), nx, T + 34, tr - nx, 16, 11, 400, '"Special Elite", "Courier Prime", monospace');
     ctx.font = F.typeBold;
     ctx.fillStyle = c.rarity === 5 ? '#7A5410' : '#5A3A90';
-    ctx.fillText(stars(c.rarity), nx, top + 52);
+    ctx.fillText(stars(c.rarity), nx, T + 52);
     const sw = ctx.measureText(stars(c.rarity)).width;
     ctx.fillStyle = '#2E271D';
-    ctx.fillText(`  P${s.psyche ?? 0}${file.onField === i ? ' · ON FIELD' : ''}`, nx + sw, top + 52);
-    if (im.style) ctx.drawImage(im.style, nx, top + 59, 15, 15);
+    ctx.fillText(`  P${s.psyche ?? 0}${file.onField === i ? ' · ON FIELD' : ''}`, nx + sw, T + 52);
+    if (im.style) ctx.drawImage(im.style, nx, T + 59, 15, 15);
     ctx.fillStyle = '#231E16';
-    shrinkFit(ctx, c.role.label ?? '?', nx + 19, top + 71, tr - nx - 19, 10.5, 8, 700, '"Courier Prime", monospace');
+    shrinkFit(ctx, c.role.label ?? '?', nx + 19, T + 71, tr - nx - 19, 10.5, 8, 700, '"Courier Prime", monospace');
     ctx.fillStyle = '#5E4A28';
-    shrinkFit(ctx, `Identity: ${c.identity ?? '?'}`, nx, top + 88, tr - nx, 10.5, 8, 400, '"Courier Prime", monospace');
+    shrinkFit(ctx, `Identity: ${c.identity ?? '?'}`, nx, T + 88, tr - nx, 10.5, 8, 400, '"Courier Prime", monospace');
 
     // stats: Lv 80 base plus the weapon's base stats
-    let y = top + 112;
+    let y = T + 112;
     const mot = MOTIVE_BY_ID[s.motive];
     const b = c.baseStats?.lv80 ?? {};
     const mw = mot?.baseStatsLv80 ?? {};
@@ -962,32 +1146,68 @@ async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
     });
   });
 
+  if (cork) {
+    const pins = [0, 1, 2, 3].map((i) => [L + i * (colW + gap) + colW / 2, top + 8]);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(150,30,30,0.9)';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(pins[0][0], pins[0][1]);
+    for (let i = 1; i < 4; i++) ctx.quadraticCurveTo((pins[i - 1][0] + pins[i][0]) / 2, pins[i][1] + 22, pins[i][0], pins[i][1]);
+    ctx.stroke();
+    ctx.restore();
+    pins.forEach(([px, py]) => pin(ctx, px, py, false));
+  }
+
   // team boosts: one row under the columns, label first
-  const by = top + colH + 10;
-  const QR = 54;
+  const by = top + colH + (cork ? 8 : 10);
+  const QR = cork ? 42 : 50;
   const qrX = CARD_W - 52 - QR;
+  const bL = cork ? 48 : L + 22;
+  if (cork) {
+    // a paper strip pinned to the board, and the QR on its own little card
+    ctx.save();
+    ctx.shadowColor = 'rgba(40,20,5,0.45)';
+    ctx.shadowBlur = 6;
+    ctx.shadowOffsetY = 3;
+    ctx.fillStyle = '#FBF7EC';
+    ctx.fillRect(bL - 12, by - 2, qrX - 26 - (bL - 12), 32);
+    ctx.fillRect(qrX - 5, by - 9, QR + 10, QR + 10);
+    ctx.restore();
+    pin(ctx, bL - 4, by + 4, true);
+    pin(ctx, qrX - 34, by + 4, true);
+  }
   ctx.font = F.label;
-  ctx.fillStyle = '#E2C78A';
-  spaced(ctx, 'TEAM BOOSTS', L, by + 20, 2);
-  let bx = L + ctx.measureText('TEAM BOOSTS').width + 11 * 2 + 18;
+  ctx.fillStyle = cork ? '#5A4114' : '#E2C78A';
+  spaced(ctx, 'TEAM BOOSTS', bL + (cork ? 10 : 0), by + 20, 2);
+  let bx = bL + (cork ? 10 : 0) + ctx.measureText('TEAM BOOSTS').width + 11 * 2 + 18;
   boostIds.forEach((id, j) => {
     const g = CATALYST_BY_ID[id];
     ctx.font = '600 12px Inter, system-ui, sans-serif';
     const nm = g?.name ?? id;
     const w = 30 + ctx.measureText(nm).width + 16;
-    if (bx + w > qrX - 16) return;
+    if (bx + w > qrX - 44) return;
     gearIcon(ctx, boostImgs[j], g?.name, bx, by + 2, 24, '#5A4114');
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = cork ? '#1A1510' : '#FFFFFF';
     ctx.font = '600 12px Inter, system-ui, sans-serif';
     ctx.fillText(nm, bx + 30, by + 19);
     bx += w;
   });
   if (!boostIds.length) {
-    ctx.fillStyle = '#C9C3D6';
+    ctx.fillStyle = cork ? '#5E4A28' : '#C9C3D6';
     ctx.font = '500 12px Inter, system-ui, sans-serif';
     ctx.fillText('None', bx, by + 19);
   }
-  footerAndQR(ctx, file, qrX, by - 6, QR, true, qrX - 14, CARD_H - 22);
+  if (cork) {
+    const code = encodeTeam(file);
+    drawQR(ctx, qrText(code), qrX, by - 4, QR);
+    ctx.font = F.foot;
+    ctx.fillStyle = '#F1E2C6';
+    ctx.fillText('Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarneo', 40, CARD_H - 6);
+    ctx.textAlign = 'right';
+    ctx.fillText(`${code} · ${SITE}`, qrX - 16, CARD_H - 6);
+    ctx.textAlign = 'left';
+  } else footerAndQR(ctx, file, qrX, by - 6, QR, true, qrX - 14, CARD_H - 22);
   return cv;
 }
 
