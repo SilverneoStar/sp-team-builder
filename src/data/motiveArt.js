@@ -74,6 +74,7 @@ export const MOTIVE_ART_BY_DETECTIVE = {
 // shown when the Weapons page is set to the Enigma Resolved level.
 export const MOTIVE_ART_ENIGMA = new Set([
   "the-adolescence-mystery",
+  "the-buried-coffin-mystery",
   "the-bygone-saint-mystery",
   "the-conjuring-mystery",
   "the-curiosity-mystery",
