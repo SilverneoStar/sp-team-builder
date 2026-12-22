@@ -11,7 +11,8 @@ const SIZES = [
 
 const LAYOUTS = [
   { id: 'board', label: 'Case board', note: 'pinned photos' },
-  { id: 'build', label: 'Build sheet', note: 'stats and gear' },
+  { id: 'build', label: 'Build sheet', note: 'on the cork board' },
+  { id: 'build-clip', label: 'Clipboards', note: 'build sheet on navy' },
 ];
 const LAYOUT_IDS = LAYOUTS.map((l) => l.id);
 
@@ -53,7 +54,7 @@ export default function ExportDialog({ file, fileNo, onClose }) {
     return () => window.removeEventListener('keydown', k);
   }, [onClose]);
 
-  const name = `${safeName(file.name)}${layout === 'build' ? ' - build' : ''} - Silver Palace.png`;
+  const name = `${safeName(file.name)}${layout === 'build' ? ' - build' : layout === 'build-clip' ? ' - clipboards' : ''} - Silver Palace.png`;
   const fileObj = blob ? new File([blob], name, { type: 'image/png' }) : null;
   const canShare = !!(fileObj && navigator.canShare?.({ files: [fileObj] }));
   const canCopy = !!(blob && window.ClipboardItem && navigator.clipboard?.write);

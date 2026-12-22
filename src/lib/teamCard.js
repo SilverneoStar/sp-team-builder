@@ -232,11 +232,13 @@ function luggageTag(ctx, x, y, w, h, title) {
  */
 export const LAYOUTS = [
   { id: 'board', label: 'Case board', hint: 'pinned photos and string' },
-  { id: 'build', label: 'Build sheet', hint: 'stats and gear' },
+  { id: 'build', label: 'Build sheet', hint: 'stats and gear on the cork board' },
+  { id: 'build-clip', label: 'Clipboards', hint: 'stats and gear on clipboards' },
 ];
 
 export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = 'board' } = {}) {
   if (layout === 'build') return renderBuild(file, { scale, fileNo, style: 'cork' });
+  if (layout === 'build-clip') return renderBuild(file, { scale, fileNo, style: 'navy' });
   await fontsReady();
   const members = file.slots.map((s) => (s.char ? CHARACTER_BY_ID[s.char] : null));
   const imgs = await Promise.all(
@@ -759,6 +761,43 @@ function shrinkFit(ctx, text, x, y, max, size, min, weight, family) {
   ctx.fillText(fit(ctx, text, max), x, y);
 }
 
+/** A strip of translucent masking tape with torn ends, centred on (cx, cy). */
+function tape(ctx, cx, cy, w, h, angle) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+  const tooth = (side) => {
+    const pts = [];
+    const n = Math.max(4, Math.round(h / 3));
+    for (let i = 0; i <= n; i++) pts.push([side * (w / 2) + side * ((i % 2) ? -1.6 : 0.6), -h / 2 + (h * i) / n]);
+    return pts;
+  };
+  const left = tooth(-1);
+  const right = tooth(1).reverse();
+  ctx.beginPath();
+  ctx.moveTo(left[0][0], left[0][1]);
+  left.forEach(([x, y]) => ctx.lineTo(x, y));
+  right.forEach(([x, y]) => ctx.lineTo(x, y));
+  ctx.closePath();
+  ctx.shadowColor = 'rgba(40,20,5,0.25)';
+  ctx.shadowBlur = 3;
+  ctx.shadowOffsetY = 1;
+  ctx.fillStyle = 'rgba(236,224,190,0.82)';
+  ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.clip();
+  const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+  g.addColorStop(0, 'rgba(255,255,255,0.28)');
+  g.addColorStop(0.5, 'rgba(255,255,255,0)');
+  g.addColorStop(1, 'rgba(120,95,50,0.12)');
+  ctx.fillStyle = g;
+  ctx.fillRect(-w / 2 - 3, -h / 2, w + 6, h);
+  ctx.strokeStyle = 'rgba(150,125,80,0.35)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.restore();
+}
+
 /** A sheet of paper pinned to the cork board, with a rarity strip along the top. */
 function pinnedSheet(ctx, x, y, w, h, strip) {
   ctx.save();
@@ -913,7 +952,7 @@ function corkHeader(ctx, file, fileNo) {
   const kicker = `SILVER PALACE · BUILD SHEET · TEAM FILE NO. ${fileNo}`;
   const kw = ctx.measureText(kicker).width + kicker.length * 2.2;
   ctx.font = F.title;
-  const cw = Math.max(380, tw + 56, kw + 70);
+  const cw = Math.max(380, tw + 72, kw + 90);
   ctx.save();
   ctx.shadowColor = 'rgba(40,20,5,0.45)';
   ctx.shadowBlur = 8;
@@ -931,13 +970,14 @@ function corkHeader(ctx, file, fileNo) {
     ctx.lineTo(36 + cw, ly + 0.5);
     ctx.stroke();
   }
-  pin(ctx, 36 + cw - 20, 30, false);
   ctx.fillStyle = '#6E5527';
   ctx.font = F.label;
-  spaced(ctx, kicker, 54, 37, 2.2);
+  spaced(ctx, kicker, 70, 37, 2.2);
   ctx.fillStyle = '#1A1510';
   ctx.font = F.title;
-  spaced(ctx, fit(ctx, title, cw - 60), 54, 78, 1.2);
+  spaced(ctx, fit(ctx, title, cw - 76), 70, 78, 1.2);
+  tape(ctx, 48, 36, 54, 18, -0.62);
+  tape(ctx, 36 + cw - 12, 36, 54, 18, 0.62);
   if (file.note) {
     ctx.font = F.flavour;
     const nw = Math.min(380, ctx.measureText(file.note).width + 40);
@@ -1174,8 +1214,6 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
     ctx.fillRect(bL - 12, by - 2, qrX - 26 - (bL - 12), 32);
     ctx.fillRect(qrX - 5, by - 9, QR + 10, QR + 10);
     ctx.restore();
-    pin(ctx, bL - 4, by + 4, true);
-    pin(ctx, qrX - 34, by + 4, true);
   }
   ctx.font = F.label;
   ctx.fillStyle = cork ? '#5A4114' : '#E2C78A';
@@ -1201,6 +1239,9 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
   if (cork) {
     const code = encodeTeam(file);
     drawQR(ctx, qrText(code), qrX, by - 4, QR);
+    tape(ctx, bL - 12, by + 14, 40, 16, 1.42);
+    tape(ctx, qrX - 26, by + 14, 40, 16, -1.42);
+    tape(ctx, qrX + QR / 2, by - 11, 38, 12, -0.08);
     ctx.font = F.foot;
     ctx.fillStyle = '#F1E2C6';
     ctx.fillText('Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarneo', 40, CARD_H - 6);
