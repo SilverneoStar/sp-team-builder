@@ -7,6 +7,7 @@ const SIZES = [
   { id: 1, label: '1×', note: '1200 × 675' },
   { id: 2, label: '2×', note: '2400 × 1350' },
   { id: 3, label: '3×', note: '3600 × 2025' },
+  { id: 4, label: '4×', note: '4800 × 2700, sharpest when zoomed' },
 ];
 
 const LAYOUTS = [
