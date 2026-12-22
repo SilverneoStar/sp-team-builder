@@ -86,12 +86,51 @@ function spaced(ctx, text, x, y, spacing) {
   } else ctx.fillText(text, x, y);
 }
 
+/**
+ * drawImage with good downscaling: big pictures shrunk to a small spot are halved
+ * step by step first (one big jump in a canvas skips pixels and looks jagged),
+ * then drawn with high-quality smoothing at the output's real pixel size.
+ */
+function drawHQ(ctx, im, sx, sy, sw, sh, dx, dy, dw, dh) {
+  const k = Math.abs(ctx.getTransform().a) || 1;
+  const tw = Math.max(1, Math.round(dw * k));
+  const th = Math.max(1, Math.round(dh * k));
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  if (sw <= tw * 2 && sh <= th * 2) {
+    ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+    return;
+  }
+  let src = im;
+  let x = sx;
+  let y = sy;
+  let w = sw;
+  let h = sh;
+  while (w > tw * 2 || h > th * 2) {
+    const nw = Math.max(tw, Math.round(w / 2));
+    const nh = Math.max(th, Math.round(h / 2));
+    const c = document.createElement('canvas');
+    c.width = nw;
+    c.height = nh;
+    const o = c.getContext('2d');
+    o.imageSmoothingEnabled = true;
+    o.imageSmoothingQuality = 'high';
+    o.drawImage(src, x, y, w, h, 0, 0, nw, nh);
+    src = c;
+    x = 0;
+    y = 0;
+    w = nw;
+    h = nh;
+  }
+  ctx.drawImage(src, 0, 0, w, h, dx, dy, dw, dh);
+}
+
 function cover(ctx, im, x, y, w, h) {
   if (!im) return;
   const s = Math.max(w / im.width, h / im.height);
   const sw = w / s;
   const sh = h / s;
-  ctx.drawImage(im, (im.width - sw) / 2, (im.height - sh) * 0.4, sw, sh, x, y, w, h);
+  drawHQ(ctx, im, (im.width - sw) / 2, (im.height - sh) * 0.4, sw, sh, x, y, w, h);
 }
 
 function pin(ctx, x, y, brass) {
@@ -219,6 +258,8 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
   cv.width = CARD_W * scale;
   cv.height = CARD_H * scale;
   const ctx = cv.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.scale(scale, scale);
   ctx.textBaseline = 'alphabetic';
 
@@ -573,7 +614,7 @@ function stamp(ctx, im, x, y, w, h, tilt = 0, label = '') {
     const s = Math.max(iw / sw, ih / sh);
     const cw = iw / s;
     const ch = ih / s;
-    o.drawImage(im, sx + (sw - cw) / 2, sy + (sh - ch) * 0.45, cw, ch, m, m, iw, ih);
+    drawHQ(o, im, sx + (sw - cw) / 2, sy + (sh - ch) * 0.45, cw, ch, m, m, iw, ih);
     o.strokeStyle = 'rgba(60,45,20,0.35)';
     o.lineWidth = 0.8;
     o.strokeRect(m + 0.4, m + 0.4, iw - 0.8, ih - 0.8);
@@ -606,11 +647,12 @@ function stamp(ctx, im, x, y, w, h, tilt = 0, label = '') {
     o.beginPath(); o.arc(w, py, r, 0, Math.PI * 2); o.fill();
   }
   ctx.save();
-  ctx.translate(x + w / 2, y + h / 2);
-  ctx.rotate((tilt * Math.PI) / 180);
+  ctx.translate(Math.round((x + w / 2) * k) / k, Math.round((y + h / 2) * k) / k);
+  if (tilt) ctx.rotate((tilt * Math.PI) / 180);
   ctx.shadowColor = 'rgba(40,30,15,0.35)';
   ctx.shadowBlur = 6;
   ctx.shadowOffsetY = 2;
+  ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(off, -w / 2 - pad, -h / 2 - pad, w + pad * 2, h + pad * 2);
   ctx.restore();
 }
@@ -727,6 +769,8 @@ async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
   cv.width = CARD_W * scale;
   cv.height = CARD_H * scale;
   const ctx = cv.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.scale(scale, scale);
   frameAndHeader(ctx, file, fileNo, 'BUILD SHEET');
 
@@ -772,7 +816,7 @@ async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
     const pb = 15;
     ctx.save();
     ctx.translate(tx + (ps + pf * 2) / 2, top + 14 + (ps + pf + pb) / 2);
-    ctx.rotate(((i % 2 ? 1 : -1) * 2.2 * Math.PI) / 180);
+    // kept straight: turning a small picture even slightly resamples it and softens it
     const ox = -(ps + pf * 2) / 2;
     const oy = -(ps + pf + pb) / 2;
     ctx.shadowColor = 'rgba(30,20,8,0.4)';
@@ -864,7 +908,7 @@ async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
     ctx.stroke();
     const stW = 104;
     const stH = 76;
-    stamp(ctx, im.motive, tx + 2, y + 12, stW, stH, i % 2 ? 2 : -2, mot ? stars(mot.rarity) : '');
+    stamp(ctx, im.motive, tx + 2, y + 12, stW, stH, 0, mot ? stars(mot.rarity) : '');
     const wx = tx + stW + 14;
     ctx.font = F.label;
     ctx.fillStyle = '#5A4114';
