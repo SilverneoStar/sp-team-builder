@@ -3839,3 +3839,7 @@ body::before {
   border: 1px solid rgba(255, 255, 255, 0.35);
   backdrop-filter: blur(2px);
 }
+
+/* Export: layout choice row */
+.export__layouts { margin: 10px 0 4px; flex-wrap: wrap; }
+.export .fchip--on .muted { color: inherit; opacity: 0.75; }

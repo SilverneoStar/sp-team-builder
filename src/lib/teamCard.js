@@ -3,6 +3,9 @@
 // and luggage tags for Team Boosts, Attributes and roles. Drawn on a canvas so
 // it can be saved, copied or shared.
 import { CATALYST_BY_ID, CHARACTER_BY_ID, EPIPHANY_BY_ID, IMPLEMENT_BY_ID, MOTIVE_BY_ID, art, attrColor } from '../data/game.js';
+import { MOTIVE_ART, MOTIVE_ART_BY_DETECTIVE } from '../data/motiveArt.js';
+import { gearArt } from '../data/gearArt.js';
+import { statFocus } from './statFocus.js';
 
 export const CARD_W = 1200;
 export const CARD_H = 675;
@@ -188,7 +191,15 @@ function luggageTag(ctx, x, y, w, h, title) {
  * Renders the team file to a canvas.
  * file: { name, note, onField, slots: [{ char, motive, impl, epi, psyche, boosts }] }
  */
-export async function renderTeamCard(file, { scale = 2, fileNo = 'I' } = {}) {
+export const LAYOUTS = [
+  { id: 'board', label: 'Case board', hint: 'pinned photos and string' },
+  { id: 'build', label: 'Build sheet', hint: 'stats and gear' },
+  { id: 'simple', label: 'Simplified', hint: 'portraits only' },
+];
+
+export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = 'board' } = {}) {
+  if (layout === 'build') return renderBuild(file, { scale, fileNo });
+  if (layout === 'simple') return renderSimple(file, { scale, fileNo });
   await fontsReady();
   const members = file.slots.map((s) => (s.char ? CHARACTER_BY_ID[s.char] : null));
   const imgs = await Promise.all(
@@ -483,6 +494,530 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I' } = {}) {
   ctx.textAlign = 'right';
   ctx.fillText(`${code} · ${SITE}`, R, P.y + P.h - 14);
   ctx.textAlign = 'left';
+  return cv;
+}
+
+
+
+/* ---------------------------------------------------------------------------
+   Shared bits for the Build sheet and Simplified layouts
+--------------------------------------------------------------------------- */
+const BASE_URL = import.meta.env.BASE_URL;
+const motiveArtSrc = (id, who) =>
+  MOTIVE_ART.has(id) ? `${BASE_URL}motives/${MOTIVE_ART_BY_DETECTIVE[id]?.[who] ?? id}.jpg` : null;
+
+function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+const initials = (name) =>
+  (name || '?')
+    .replace(/^The\s+/i, '')
+    .split(/\s+/)
+    .filter((w) => /^[A-Za-z]/.test(w) && !/^(of|and|the|a)$/i.test(w))
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join('');
+
+/** A square gear icon: the picture when the site has it, else a lettered placeholder. */
+function gearIcon(ctx, im, name, x, y, s, tone = '#6E5527') {
+  ctx.save();
+  rr(ctx, x, y, s, s, 6);
+  ctx.fillStyle = im ? '#1E2238' : '#EFE6D2';
+  ctx.fill();
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = im ? '#8A7448' : '#B9A57E';
+  if (!im) ctx.setLineDash([3, 2]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  if (im) {
+    ctx.clip();
+    const k = Math.min(s / im.width, s / im.height) * 0.92;
+    ctx.drawImage(im, x + (s - im.width * k) / 2, y + (s - im.height * k) / 2, im.width * k, im.height * k);
+  } else if (name) {
+    ctx.fillStyle = tone;
+    ctx.font = `700 ${Math.round(s * 0.36)}px Cinzel, Georgia, serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(initials(name), x + s / 2, y + s / 2 + s * 0.13);
+    ctx.textAlign = 'left';
+  }
+  ctx.restore();
+}
+
+/** A postage stamp with perforated edges holding a crop of the Motive's art. */
+function stamp(ctx, im, x, y, w, h, tilt = 0, label = '') {
+  const k = ctx.getTransform().a || 1;
+  const off = document.createElement('canvas');
+  const pad = 10;
+  off.width = Math.ceil((w + pad * 2) * k);
+  off.height = Math.ceil((h + pad * 2) * k);
+  const o = off.getContext('2d');
+  o.scale(k, k);
+  o.translate(pad, pad);
+  // stamp paper
+  o.fillStyle = '#FBF7EC';
+  o.fillRect(0, 0, w, h);
+  // picture, cropped inside the Motive card's silver frame
+  const m = 7;
+  if (im) {
+    const sx = im.width * 0.08;
+    const sy = im.height * 0.08;
+    const sw = im.width * 0.84;
+    const sh = im.height * 0.84;
+    const iw = w - m * 2;
+    const ih = h - m * 2 - (label ? 11 : 0);
+    const s = Math.max(iw / sw, ih / sh);
+    const cw = iw / s;
+    const ch = ih / s;
+    o.drawImage(im, sx + (sw - cw) / 2, sy + (sh - ch) * 0.45, cw, ch, m, m, iw, ih);
+    o.strokeStyle = 'rgba(60,45,20,0.35)';
+    o.lineWidth = 0.8;
+    o.strokeRect(m + 0.4, m + 0.4, iw - 0.8, ih - 0.8);
+  } else {
+    o.fillStyle = '#E3D8BF';
+    o.fillRect(m, m, w - m * 2, h - m * 2 - (label ? 11 : 0));
+    o.fillStyle = '#8A7A5A';
+    o.font = 'italic 500 12px "Cormorant Garamond", Georgia, serif';
+    o.textAlign = 'center';
+    o.fillText(label ? 'No art yet' : 'No weapon', w / 2, h / 2);
+    o.textAlign = 'left';
+  }
+  if (label) {
+    o.fillStyle = '#6E5527';
+    o.font = '700 7.5px Inter, system-ui, sans-serif';
+    o.textAlign = 'right';
+    o.fillText(label, w - m, h - 5);
+    o.textAlign = 'left';
+  }
+  // perforations: punch half-circles along every edge
+  o.globalCompositeOperation = 'destination-out';
+  const r = 2.6;
+  const step = 7.2;
+  for (let px = step / 2; px < w; px += step) {
+    o.beginPath(); o.arc(px, 0, r, 0, Math.PI * 2); o.fill();
+    o.beginPath(); o.arc(px, h, r, 0, Math.PI * 2); o.fill();
+  }
+  for (let py = step / 2; py < h; py += step) {
+    o.beginPath(); o.arc(0, py, r, 0, Math.PI * 2); o.fill();
+    o.beginPath(); o.arc(w, py, r, 0, Math.PI * 2); o.fill();
+  }
+  ctx.save();
+  ctx.translate(x + w / 2, y + h / 2);
+  ctx.rotate((tilt * Math.PI) / 180);
+  ctx.shadowColor = 'rgba(40,30,15,0.35)';
+  ctx.shadowBlur = 6;
+  ctx.shadowOffsetY = 2;
+  ctx.drawImage(off, -w / 2 - pad, -h / 2 - pad, w + pad * 2, h + pad * 2);
+  ctx.restore();
+}
+
+function wrap(ctx, text, x, y, max, lh, lines = 2) {
+  const words = (text || '').split(/\s+/);
+  let line = '';
+  let n = 0;
+  for (let i = 0; i < words.length; i++) {
+    const t = line ? `${line} ${words[i]}` : words[i];
+    if (ctx.measureText(t).width > max && line) {
+      if (n === lines - 1) {
+        ctx.fillText(fit(ctx, `${line} ${words.slice(i).join(' ')}`, max), x, y + n * lh);
+        return n + 1;
+      }
+      ctx.fillText(line, x, y + n * lh);
+      n += 1;
+      line = words[i];
+    } else line = t;
+  }
+  if (line) ctx.fillText(line, x, y + n * lh);
+  return n + 1;
+}
+
+async function loadMembers(file) {
+  const members = file.slots.map((s) => (s.char ? CHARACTER_BY_ID[s.char] : null));
+  const imgs = await Promise.all(
+    members.map(async (c, i) => {
+      if (!c) return null;
+      const s = file.slots[i];
+      const ma = s.motive && motiveArtSrc(s.motive, c.isDetective ? c.id : undefined);
+      const ia = s.impl && gearArt.implement(s.impl);
+      const ea = s.epi && gearArt.epiphany(s.epi);
+      return {
+        photo: await loadImage(art.portrait(c.id)),
+        attr: c.attribute ? await loadImage(art.attribute(c.attribute)) : null,
+        ident: c.identity ? await loadImage(art.identity(c.identity)) : null,
+        style: c.role.label ? await loadImage(art.combatStyle(c.role.label)) : null,
+        motive: ma ? await loadImage(ma) : null,
+        impl: ia ? await loadImage(ia) : null,
+        epi: ea ? await loadImage(ea) : null,
+      };
+    }),
+  );
+  return { members, imgs };
+}
+
+function frameAndHeader(ctx, file, fileNo, kicker) {
+  const bg = ctx.createRadialGradient(600, 260, 50, 600, 300, 700);
+  bg.addColorStop(0, '#18224A');
+  bg.addColorStop(1, '#0A1028');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, CARD_W, CARD_H);
+  ctx.strokeStyle = '#8A7448';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(9.5, 9.5, CARD_W - 19, CARD_H - 19);
+  corner(ctx, 4, 4, 1, 1);
+  corner(ctx, CARD_W - 4, 4, -1, 1);
+  corner(ctx, 4, CARD_H - 4, 1, -1);
+  corner(ctx, CARD_W - 4, CARD_H - 4, -1, -1);
+  ctx.fillStyle = '#C9A86A';
+  ctx.font = F.label;
+  spaced(ctx, `SILVER PALACE · ${kicker} · TEAM FILE NO. ${fileNo}`, 52, 52, 2.4);
+  ctx.fillStyle = '#F4EEDD';
+  ctx.font = F.title;
+  spaced(ctx, fit(ctx, file.name || 'Team File', 700), 52, 88, 1.2);
+  if (file.note) {
+    ctx.font = F.flavour;
+    ctx.fillStyle = '#B9B2C9';
+    ctx.textAlign = 'right';
+    ctx.fillText(fit(ctx, file.note, 360), CARD_W - 52, 86);
+    ctx.textAlign = 'left';
+  }
+}
+
+function footerAndQR(ctx, file, qrX, qrY, QR, light = true) {
+  const code = encodeTeam(file);
+  drawQR(ctx, qrText(code), qrX, qrY, QR);
+  ctx.font = F.foot;
+  ctx.fillStyle = light ? '#A9A3B8' : '#5A4E3E';
+  ctx.fillText('Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarneo', 52, CARD_H - 30);
+  ctx.textAlign = 'right';
+  ctx.fillText(`${code} · ${SITE}`, CARD_W - 52, CARD_H - 30);
+  ctx.textAlign = 'left';
+}
+
+function stars(n) {
+  return n ? '★'.repeat(n) : '';
+}
+
+const fmt = (n) => (n == null ? '—' : Math.round(n).toLocaleString('en-US'));
+
+/* ---------------------------------------------------------------------------
+   Build sheet: each member's stats and gear, Motives as stamps
+--------------------------------------------------------------------------- */
+async function renderBuild(file, { scale = 2, fileNo = 'I' } = {}) {
+  await fontsReady();
+  const { members, imgs } = await loadMembers(file);
+  const boostIds = [...new Set(file.slots.flatMap((sl, i) => (members[i] ? sl.boosts : [])))];
+  const boostImgs = await Promise.all(boostIds.map(async (b) => (gearArt.catalyst(b) ? loadImage(gearArt.catalyst(b)) : null)));
+
+  const cv = document.createElement('canvas');
+  cv.width = CARD_W * scale;
+  cv.height = CARD_H * scale;
+  const ctx = cv.getContext('2d');
+  ctx.scale(scale, scale);
+  frameAndHeader(ctx, file, fileNo, 'BUILD SHEET');
+
+  const L = 48;
+  const gap = 16;
+  const colW = (CARD_W - L * 2 - gap * 3) / 4;
+  const top = 112;
+  const colH = 440;
+  members.forEach((c, i) => {
+    const x = L + i * (colW + gap);
+    const s = file.slots[i];
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 6;
+    rr(ctx, x, top, colW, colH, 8);
+    ctx.fillStyle = '#F1E9D6';
+    ctx.fill();
+    ctx.restore();
+    rr(ctx, x, top, colW, colH, 8);
+    ctx.save();
+    ctx.clip();
+    paper(ctx, x, top, colW, colH, '#F3ECDB');
+    ctx.fillStyle = c ? (c.rarity === 5 ? '#C9A04A' : '#8E6BC4') : '#B9A886';
+    ctx.fillRect(x, top, colW, 4);
+    ctx.restore();
+    rr(ctx, x + 0.5, top + 0.5, colW - 1, colH - 1, 8);
+    ctx.strokeStyle = '#B79E6C';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    const tx = x + 14;
+    const tr = x + colW - 14;
+    if (!c) {
+      ctx.fillStyle = '#8A7A5A';
+      ctx.font = F.caption;
+      ctx.fillText('Vacant', tx, top + 40);
+      return;
+    }
+    const im = imgs[i];
+    // portrait
+    const ps = 70;
+    ctx.save();
+    rr(ctx, tx, top + 16, ps, ps, 6);
+    ctx.clip();
+    cover(ctx, im.photo, tx, top + 16, ps, ps);
+    ctx.restore();
+    rr(ctx, tx, top + 16, ps, ps, 6);
+    ctx.strokeStyle = c.rarity === 5 ? '#C9A04A' : '#8E6BC4';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    if (im.attr) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(tx + ps - 6, top + 16 + ps - 6, 10, 0, Math.PI * 2);
+      ctx.fillStyle = '#0A1028';
+      ctx.fill();
+      ctx.clip();
+      ctx.drawImage(im.attr, tx + ps - 16, top + ps, 20, 20);
+      ctx.restore();
+    }
+    const nx = tx + ps + 12;
+    ctx.fillStyle = '#1A1510';
+    ctx.font = F.name;
+    ctx.fillText(fit(ctx, c.name.toUpperCase(), tr - nx), nx, top + 36);
+    ctx.font = F.typeBold;
+    ctx.fillStyle = c.rarity === 5 ? '#8A6418' : '#6A4A9E';
+    ctx.fillText(stars(c.rarity), nx, top + 54);
+    const sw = ctx.measureText(stars(c.rarity)).width;
+    ctx.fillStyle = '#4A3F30';
+    ctx.fillText(`  P${s.psyche ?? 0}${file.onField === i ? '  · ON FIELD' : ''}`, nx + sw, top + 54);
+    if (im.style) ctx.drawImage(im.style, nx, top + 62, 16, 16);
+    ctx.font = F.type;
+    ctx.fillStyle = '#3A3226';
+    ctx.fillText(fit(ctx, `${c.role.label ?? '?'} / ${c.identity ?? '?'}`, tr - nx - 20), nx + 20, top + 75);
+
+    // stats: Lv 80 base plus the weapon's base stats
+    let y = top + 104;
+    const mot = MOTIVE_BY_ID[s.motive];
+    const b = c.baseStats?.lv80 ?? {};
+    const mw = mot?.baseStatsLv80 ?? {};
+    ctx.strokeStyle = '#C9B48A';
+    ctx.beginPath();
+    ctx.moveTo(tx, y - 8.5);
+    ctx.lineTo(tr, y - 8.5);
+    ctx.stroke();
+    ctx.font = F.label;
+    ctx.fillStyle = '#6E5527';
+    spaced(ctx, 'STATS · LV 80 WITH WEAPON', tx, y + 4, 1.2);
+    const stat = [
+      ['HP', fmt((b.hp ?? 0) + (mw.hp ?? 0))],
+      ['ATK', fmt((b.atk ?? 0) + (mw.atk ?? 0))],
+      ['DEF', fmt(b.def)],
+      ['CRIT', `${c.baseStats?.critRate ?? 5}% / ${c.baseStats?.critDmg ?? 50}%`],
+    ];
+    const half = (tr - tx) / 2;
+    stat.forEach(([k, v], j) => {
+      const sx = tx + (j % 2) * half;
+      const sy = y + 24 + Math.floor(j / 2) * 22;
+      ctx.font = F.type;
+      ctx.fillStyle = '#7A6440';
+      ctx.fillText(k, sx, sy);
+      ctx.font = '700 13px "Courier Prime", monospace';
+      ctx.fillStyle = '#1A1510';
+      ctx.fillText(v, sx + 36, sy);
+    });
+    y += 76;
+    ctx.font = F.type;
+    ctx.fillStyle = '#7A6440';
+    ctx.fillText('FOCUS', tx, y);
+    ctx.font = F.typeBold;
+    ctx.fillStyle = '#2A241C';
+    ctx.fillText(fit(ctx, statFocus(c).slice(0, 3).join(' · '), tr - tx - 46), tx + 46, y);
+
+    // weapon stamp
+    y += 16;
+    ctx.strokeStyle = '#C9B48A';
+    ctx.beginPath();
+    ctx.moveTo(tx, y + 0.5);
+    ctx.lineTo(tr, y + 0.5);
+    ctx.stroke();
+    const stW = 104;
+    const stH = 76;
+    stamp(ctx, im.motive, tx + 2, y + 12, stW, stH, i % 2 ? 2 : -2, mot ? stars(mot.rarity) : '');
+    const wx = tx + stW + 14;
+    ctx.font = F.label;
+    ctx.fillStyle = '#6E5527';
+    spaced(ctx, 'WEAPON', wx, y + 24, 1.2);
+    ctx.font = F.typeBold;
+    ctx.fillStyle = mot ? '#1A1510' : '#9A8A6A';
+    const nameLines = wrap(ctx, mot ? mot.name.replace(/^The\s+/, '').replace(/\s+Mystery$/, '') : 'None', wx, y + 40, tr - wx, 13, 2);
+    if (mot) {
+      ctx.font = F.type;
+      ctx.fillStyle = '#4A3F30';
+      ctx.fillText(`ATK ${fmt(mw.atk)} · HP ${fmt(mw.hp)}`, wx, y + 40 + nameLines * 13 + 4);
+    }
+
+    // what the weapon does, under the stamp
+    if (mot?.effectSummary) {
+      ctx.font = 'italic 500 13px "Cormorant Garamond", Georgia, serif';
+      ctx.fillStyle = '#4A3F30';
+      wrap(ctx, mot.effectSummary, tx, y + 108, tr - tx, 14, 2);
+    }
+
+    // gear set and bonus gear
+    y += 136;
+    const rows = [
+      ['GEAR SET', IMPLEMENT_BY_ID[s.impl], im.impl, (g) => (g?.bonus4pc ? `4-pc: ${g.bonus4pc}` : '')],
+      ['BONUS', EPIPHANY_BY_ID[s.epi], im.epi, (g) =>
+        g?.mainStatMasterwork
+          ? `${g.mainStatMasterwork.stat} ${g.mainStatMasterwork.value}${g.substatAtPlus5 ? ` · ${g.substatAtPlus5.stat} ${g.substatAtPlus5.value}` : ''}`
+          : '',
+      ],
+    ];
+    rows.forEach(([k, g, gi, sub], r) => {
+      const ry = y + r * 50;
+      gearIcon(ctx, gi, g?.name, tx, ry, 40);
+      const gx = tx + 50;
+      ctx.font = F.label;
+      ctx.fillStyle = '#6E5527';
+      spaced(ctx, k, gx, ry + 10, 1.2);
+      ctx.font = F.typeBold;
+      ctx.fillStyle = g ? '#1A1510' : '#9A8A6A';
+      ctx.fillText(fit(ctx, g?.name ?? 'None', tr - gx), gx, ry + 24);
+      ctx.font = F.type;
+      ctx.fillStyle = '#4A3F30';
+      ctx.fillText(fit(ctx, sub(g), tr - gx), gx, ry + 37);
+    });
+  });
+
+  // team boosts
+  const by = top + colH + 16;
+  const QR = 74;
+  ctx.font = F.label;
+  ctx.fillStyle = '#C9A86A';
+  spaced(ctx, 'TEAM BOOSTS', L, by + 10, 2);
+  let bx = L;
+  ctx.font = '500 12px Inter, system-ui, sans-serif';
+  boostIds.forEach((id, j) => {
+    const g = CATALYST_BY_ID[id];
+    const w = 34 + Math.min(150, ctx.measureText(g?.name ?? id).width) + 18;
+    if (bx + w > CARD_W - 52 - QR - 20) return;
+    gearIcon(ctx, boostImgs[j], g?.name, bx, by + 20, 28, '#6E5527');
+    ctx.fillStyle = '#E9E3D3';
+    ctx.font = '500 12px Inter, system-ui, sans-serif';
+    ctx.fillText(fit(ctx, g?.name ?? id, 150), bx + 34, by + 39);
+    bx += w;
+  });
+  if (!boostIds.length) {
+    ctx.fillStyle = '#A9A3B8';
+    ctx.font = '500 12px Inter, system-ui, sans-serif';
+    ctx.fillText('None', L, by + 39);
+  }
+  footerAndQR(ctx, file, CARD_W - 52 - QR, by - 6, QR);
+  return cv;
+}
+
+/* ---------------------------------------------------------------------------
+   Simplified: four framed portraits with name, level of Psyche and weapon
+--------------------------------------------------------------------------- */
+async function renderSimple(file, { scale = 2, fileNo = 'I' } = {}) {
+  await fontsReady();
+  const { members, imgs } = await loadMembers(file);
+  const cv = document.createElement('canvas');
+  cv.width = CARD_W * scale;
+  cv.height = CARD_H * scale;
+  const ctx = cv.getContext('2d');
+  ctx.scale(scale, scale);
+  frameAndHeader(ctx, file, fileNo, 'CASE FILE');
+
+  const L = 52;
+  const gap = 22;
+  const w = (CARD_W - L * 2 - gap * 3) / 4;
+  const top = 116;
+  const h = 430;
+  members.forEach((c, i) => {
+    const x = L + i * (w + gap);
+    const s = file.slots[i];
+    // silver frame
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 8;
+    rr(ctx, x, top, w, h, 10);
+    const fr = ctx.createLinearGradient(x, top, x + w, top + h);
+    fr.addColorStop(0, '#E9ECF2');
+    fr.addColorStop(0.45, '#9EA4B2');
+    fr.addColorStop(1, '#D6DAE2');
+    ctx.fillStyle = fr;
+    ctx.fill();
+    ctx.restore();
+    const ix = x + 6;
+    const iy = top + 6;
+    const iw = w - 12;
+    const ih = h - 12;
+    ctx.save();
+    rr(ctx, ix, iy, iw, ih, 7);
+    ctx.clip();
+    ctx.fillStyle = '#141A36';
+    ctx.fillRect(ix, iy, iw, ih);
+    if (c) {
+      cover(ctx, imgs[i].photo, ix, iy, iw, ih);
+      const g = ctx.createLinearGradient(0, iy + ih * 0.5, 0, iy + ih);
+      g.addColorStop(0, 'rgba(10,16,40,0)');
+      g.addColorStop(1, 'rgba(10,16,40,0.95)');
+      ctx.fillStyle = g;
+      ctx.fillRect(ix, iy, iw, ih);
+    }
+    ctx.restore();
+    if (!c) {
+      ctx.fillStyle = '#8F93A8';
+      ctx.font = F.caption;
+      ctx.textAlign = 'center';
+      ctx.fillText('Vacant', x + w / 2, top + h / 2);
+      ctx.textAlign = 'left';
+      return;
+    }
+    const im = imgs[i];
+    // icons top-left
+    [im.attr, im.ident].forEach((ic, j) => {
+      if (!ic) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(ix + 20, iy + 20 + j * 30, 12, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(10,16,40,0.75)';
+      ctx.fill();
+      ctx.clip();
+      ctx.drawImage(ic, ix + 8, iy + 8 + j * 30, 24, 24);
+      ctx.restore();
+    });
+    if (file.onField === i) {
+      ctx.save();
+      ctx.font = '700 10px Cinzel, serif';
+      const t = 'ON FIELD';
+      const tw = ctx.measureText(t).width + t.length * 1.4 + 20;
+      rr(ctx, ix + iw - tw - 8, iy + 10, tw, 20, 10);
+      ctx.fillStyle = 'rgba(158,42,43,0.9)';
+      ctx.fill();
+      ctx.fillStyle = '#FBF7EC';
+      spaced(ctx, t, ix + iw - tw + 1, iy + 24, 1.4);
+      ctx.restore();
+    }
+    const bx = ix + 14;
+    let by = iy + ih - 66;
+    ctx.fillStyle = c.rarity === 5 ? '#F0D58A' : '#C9B2F0';
+    ctx.font = '700 12px Inter, system-ui, sans-serif';
+    ctx.fillText(`${stars(c.rarity)}  P${s.psyche ?? 0}`, bx, by);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '400 20px "Special Elite", "Courier Prime", monospace';
+    ctx.fillText(fit(ctx, c.name.toUpperCase(), iw - 28), bx, by + 26);
+    const mot = MOTIVE_BY_ID[s.motive];
+    ctx.fillStyle = '#C9CDDA';
+    ctx.font = 'italic 500 15px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText(fit(ctx, mot ? mot.name : `${c.role.label ?? ''}`, iw - 28), bx, by + 48);
+  });
+  const QR = 64;
+  footerAndQR(ctx, file, CARD_W - 52 - QR, top + h + 14, QR);
+  ctx.font = '500 13px Inter, system-ui, sans-serif';
+  ctx.fillStyle = '#E9E3D3';
+  const roles = members.filter(Boolean).map((c) => c.role.function ?? '?').join(' · ');
+  ctx.fillText(fit(ctx, roles ? `Roles: ${roles}` : '', 900), 52, top + h + 40);
   return cv;
 }
 

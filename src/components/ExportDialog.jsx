@@ -9,22 +9,31 @@ const SIZES = [
   { id: 3, label: '3×', note: '3600 × 2025' },
 ];
 
+const LAYOUTS = [
+  { id: 'board', label: 'Case board', note: 'pinned photos' },
+  { id: 'build', label: 'Build sheet', note: 'stats and gear' },
+  { id: 'simple', label: 'Simplified', note: 'portraits' },
+];
+const LAYOUT_IDS = LAYOUTS.map((l) => l.id);
+
 const safeName = (s) => (s || 'Team File').replace(/[^A-Za-z0-9 _.-]+/g, '').trim() || 'Team File';
 
 export default function ExportDialog({ file, fileNo, onClose }) {
   const [scale, setScale] = useState(() => load('exportScale', 2));
+  const [layout, setLayout] = useState(() => (LAYOUT_IDS.includes(load('exportLayout', 'board')) ? load('exportLayout', 'board') : 'board'));
   const [url, setUrl] = useState(null);
   const [blob, setBlob] = useState(null);
   const [msg, setMsg] = useState('');
 
   useEffect(() => save('exportScale', scale), [scale]);
+  useEffect(() => save('exportLayout', layout), [layout]);
   useEffect(() => {
     let alive = true;
     let made = null;
     setUrl(null);
     import('../lib/teamCard.js')
       .then(async (m) => {
-        const cv = await m.renderTeamCard(file, { scale, fileNo });
+        const cv = await m.renderTeamCard(file, { scale, fileNo, layout });
         const [{ withCode }, { encodeTeam }] = await Promise.all([import('../lib/pngText.js'), import('../lib/teamCode.js')]);
         const b = await withCode(await m.canvasToBlob(cv), encodeTeam(file));
         if (!alive) return;
@@ -37,7 +46,7 @@ export default function ExportDialog({ file, fileNo, onClose }) {
       alive = false;
       if (made) URL.revokeObjectURL(made);
     };
-  }, [file, fileNo, scale]);
+  }, [file, fileNo, scale, layout]);
 
   useEffect(() => {
     const k = (e) => e.key === 'Escape' && onClose();
@@ -45,7 +54,7 @@ export default function ExportDialog({ file, fileNo, onClose }) {
     return () => window.removeEventListener('keydown', k);
   }, [onClose]);
 
-  const name = `${safeName(file.name)} - Silver Palace.png`;
+  const name = `${safeName(file.name)}${layout === 'board' ? '' : layout === 'build' ? ' - build' : ' - simple'} - Silver Palace.png`;
   const fileObj = blob ? new File([blob], name, { type: 'image/png' }) : null;
   const canShare = !!(fileObj && navigator.canShare?.({ files: [fileObj] }));
   const canCopy = !!(blob && window.ClipboardItem && navigator.clipboard?.write);
@@ -84,6 +93,13 @@ export default function ExportDialog({ file, fileNo, onClose }) {
         </div>
         <div className="export__preview">
           {url ? <img src={url} alt={`${file.name} team image`} /> : <p className="muted">Drawing the case file…</p>}
+        </div>
+        <div className="export__sizes export__layouts" role="radiogroup" aria-label="Layout">
+          {LAYOUTS.map((l) => (
+            <button key={l.id} role="radio" aria-checked={layout === l.id} className={`fchip ${layout === l.id ? 'fchip--on' : ''}`} onClick={() => setLayout(l.id)}>
+              {l.label} <span className="muted small">{l.note}</span>
+            </button>
+          ))}
         </div>
         <div className="export__row">
           <div className="export__sizes" role="radiogroup" aria-label="Image size">
