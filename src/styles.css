@@ -3805,3 +3805,20 @@ table.stats td .bar {
 .casefile .det-pick {
   grid-column: 1 / -1;
 }
+
+/* ---- Argent Strand sky (the user's in-game screenshots, see SOURCES.md).
+   Dark: the night sky, dimmed so cards stay readable, with the case-board
+   doodles on top. Light: a pale, misty version of the same sky. */
+body::before {
+  background:
+    url('/bg/case-board.svg') center / cover no-repeat,
+    linear-gradient(180deg, rgba(10, 16, 40, 0.3) 0%, rgba(10, 16, 40, 0.45) 55%, rgba(10, 16, 40, 0.7) 100%),
+    url('/bg/argent-strand-dark.webp') 50% 20% / cover no-repeat;
+}
+:root[data-theme='light'] body::before {
+  filter: none;
+  opacity: 1;
+  background:
+    linear-gradient(180deg, rgba(243, 244, 248, 0.1) 0%, rgba(240, 241, 246, 0.3) 60%, rgba(228, 231, 238, 0.6) 100%),
+    url('/bg/argent-strand-light.webp') 50% 30% / cover no-repeat;
+}

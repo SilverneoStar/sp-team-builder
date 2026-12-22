@@ -17,6 +17,7 @@ Collected December 2026 for game version 1.0.
 | Official in-game icons | Attribute and Identity icons (redrawn as vectors) | `public/icons/attribute-*.svg`, `public/icons/identity-*.svg` |
 | Official Motive card art, as shown on [Game8](https://game8.co/games/Silver-Palace)'s Motive pages (pictures shared by the project owner; names confirmed with Game8's Motive list thumbnails, which are not published here) | Card art for Motives (27 so far) | `public/motives/`, `src/data/motiveArt.js` |
 | Official Motive card art for The Bloodbath Mystery, as shown on [silverpalace.gg](https://silverpalace.gg/motives/the-bloodbath-mystery/) (shared by the project owner; it came without the card frame, so the same silver frame as the other cards was laid over it) | Card art for The Bloodbath Mystery; its page also confirmed the Motive's stats | `public/motives/the-bloodbath-mystery.jpg`, `src/data/motiveArt.js` |
+| In-game screenshots of the Argent Strand flowing over the city at night (taken and shared by the project owner; cropped to remove the UID, ping and subtitles) | Site background in both themes (dark: the night sky; light: a pale, misted version of the same picture) | `public/bg/argent-strand-dark.webp`, `public/bg/argent-strand-light.webp`, `src/styles.css` (Argent Strand sky block) |
 | The 13 teams the game suggests on its Partners screen (as listed by allthings.how, below) | Ready-made teams marked "Suggested by the game" | `src/data/presets.js` |
 
 ## Community sites
