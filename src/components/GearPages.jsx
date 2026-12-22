@@ -5,10 +5,13 @@ import { useState } from 'react';
 import { ATTRIBUTES, CATALYSTS, CHARACTER_BY_ID, EPIPHANIES, IDENTITIES, IMPLEMENTS, MOTIVES, PLAYABLE, REACTOR, art } from '../data/game.js';
 import { RECOMMENDED } from '../data/recommended.js';
 import { EPIPHANY_DROPS, MOTIVE_LEVELS, motiveStatsAt } from '../data/gearExtras.js';
-import { MOTIVE_ART } from '../data/motiveArt.js';
+import { MOTIVE_ART, MOTIVE_ART_BY_DETECTIVE } from '../data/motiveArt.js';
+import { detective, useDetective } from '../lib/detective.js';
 
 const BASE = import.meta.env.BASE_URL;
-export const motiveArt = (id) => (MOTIVE_ART.has(id) ? `${BASE}motives/${id}.jpg?v=${__ASSET_VERSION__}` : null);
+// Some Motives have art for each Detective; `who` defaults to the reader's chosen one.
+export const motiveArt = (id, who = detective()) =>
+  MOTIVE_ART.has(id) ? `${BASE}motives/${MOTIVE_ART_BY_DETECTIVE[id]?.[who] ?? id}.jpg?v=${__ASSET_VERSION__}` : null;
 import { load, save } from '../lib/storage.js';
 
 const has = (q, ...s) => !q || s.join(' ').toLowerCase().includes(q.toLowerCase());
@@ -105,6 +108,7 @@ const by = (f, dir = -1) => (a, b) => dir * ((f(a) ?? -Infinity) - (f(b) ?? -Inf
 const byName = (a, b) => a.name.localeCompare(b.name);
 
 export function WeaponsPage() {
+  useDetective(); // redraw the art when the Detective changes
   const [s, set] = useGearState('weapons', { ident: null, grade: null, char: null, art: null, level: '80 · Enigma Resolved', sort: 'grade' });
   const charIdent = s.char ? CHARACTER_BY_ID[s.char]?.identity : null;
   const list = MOTIVES.filter(

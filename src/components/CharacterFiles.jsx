@@ -241,6 +241,7 @@ function Stats({ c }) {
 
 
 function Gear({ c }) {
+  useDetective();
   const g = autoGear(c);
   const alt = RECOMMENDED[c.id]?.alt ?? {};
   const guide = isGuidePick(c);
@@ -258,7 +259,7 @@ function Gear({ c }) {
       <div className="gearpicks">
         {rows.map(([label, game, x, text, alts]) => (
           <article key={label} className="gearpick">
-            {game === 'Motive' && x && motiveArt(x.id) && <img className="gearpick__art" src={motiveArt(x.id)} alt="" loading="lazy" />}
+            {game === 'Motive' && x && motiveArt(x.id) && <img className="gearpick__art" src={motiveArt(x.id, ['munin', 'hugin'].includes(c.id) ? c.id : undefined)} alt="" loading="lazy" />}
             <p className="eyebrow">
               {label} <span>{game}</span>
             </p>
