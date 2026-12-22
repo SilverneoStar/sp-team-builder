@@ -13,7 +13,7 @@ const BASE = import.meta.env.BASE_URL;
 // Some also have an Enigma Resolution picture, used when `enigma` is set.
 export const motiveArt = (id, who = detective(), enigma = false) =>
   MOTIVE_ART.has(id)
-    ? `${BASE}motives/${enigma && MOTIVE_ART_ENIGMA.has(id) ? `${id}--enigma` : MOTIVE_ART_BY_DETECTIVE[id]?.[who] ?? id}.jpg?v=${__ASSET_VERSION__}`
+    ? `${BASE}motives/${MOTIVE_ART_BY_DETECTIVE[id]?.[who] ?? id}${enigma && MOTIVE_ART_ENIGMA.has(id) ? '--enigma' : ''}.jpg?v=${__ASSET_VERSION__}`
     : null;
 import { load, save } from '../lib/storage.js';
 

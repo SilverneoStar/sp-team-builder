@@ -66,9 +66,24 @@ export const MOTIVE_ART_BY_DETECTIVE = {
 // Motives with a second picture for Enigma Resolution (file <id>--enigma.jpg),
 // shown when the Weapons page is set to the Enigma Resolved level.
 export const MOTIVE_ART_ENIGMA = new Set([
+  "the-adolescence-mystery",
+  "the-bygone-saint-mystery",
+  "the-curiosity-mystery",
+  "the-duplicity-mystery",
+  "the-empty-armour-mystery",
+  "the-festival-drinks-mystery",
   "the-flashbulb-mystery",
+  "the-hatching-fledgling-mystery",
   "the-hunting-eye-mystery",
+  "the-lucidity-mystery",
+  "the-mechanical-creations-mystery",
   "the-mind-palace-mystery",
+  "the-office-mystery",
   "the-primordial-mother-mystery",
-  "the-wingbeats-among-towers-mystery"
+  "the-prosperity-mystery",
+  "the-stolen-silver-mystery",
+  "the-toiling-bees-mystery",
+  "the-undying-flesh-mystery",
+  "the-wingbeats-among-towers-mystery",
+  "the-withering-violets-mystery"
 ]);
