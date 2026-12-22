@@ -1,3 +1,7 @@
+/** Longest team name and note the editor accepts: the most that fits on every export layout. */
+export const NAME_MAX = 40;
+export const NOTE_MAX = 100;
+
 // Shared actions on the saved Team Files, usable from any page: open a
 // ready-made team or a shared code as a new file, then go to Team Files.
 import { CHARACTER_BY_ID } from '../data/game.js';

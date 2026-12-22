@@ -77,6 +77,91 @@ function fit(ctx, text, max) {
   return `${t}…`;
 }
 
+/** Team names and notes are capped in the editor (NAME_MAX, NOTE_MAX in teamActions.js); these keep any length inside the card. */
+const TITLE_W = 620;
+
+const spacedWidth = (ctx, text, spacing) => ctx.measureText(text).width + ('letterSpacing' in ctx ? text.length * spacing : 0);
+
+/** The team name on one line: the title font, shrunk until it fits maxW. Returns the width used. */
+function titleFit(ctx, text, x, y, maxW = TITLE_W, spacing = 1.2) {
+  let px = 30;
+  const set = () => (ctx.font = `700 ${px}px Cinzel, Georgia, serif`);
+  set();
+  while (px > 12 && spacedWidth(ctx, text, spacing) > maxW) {
+    px -= 0.5;
+    set();
+  }
+  const t = spacedWidth(ctx, text, spacing) > maxW ? fit(ctx, text, maxW - text.length * spacing) : text;
+  spaced(ctx, t, x, y, spacing);
+  const w = spacedWidth(ctx, t, spacing);
+  ctx.font = F.title;
+  return w;
+}
+
+const titleWidth = (ctx, text, maxW = TITLE_W) => {
+  const o = ctx.font;
+  let px = 30;
+  ctx.font = `700 ${px}px Cinzel, Georgia, serif`;
+  while (px > 12 && spacedWidth(ctx, text, 1.2) > maxW) ctx.font = `700 ${(px -= 0.5)}px Cinzel, Georgia, serif`;
+  const w = Math.min(maxW, spacedWidth(ctx, text, 1.2));
+  ctx.font = o;
+  return w;
+};
+
+/** Break text into lines no wider than maxW, splitting long words if needed. */
+function lineBreak(ctx, text, maxW) {
+  const out = [];
+  let line = '';
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    let w = word;
+    while (ctx.measureText(w).width > maxW) {
+      let k = w.length;
+      while (k > 1 && ctx.measureText(w.slice(0, k)).width > maxW) k--;
+      if (line) (out.push(line), (line = ''));
+      out.push(w.slice(0, k));
+      w = w.slice(k);
+    }
+    const t = line ? `${line} ${w}` : w;
+    if (line && ctx.measureText(t).width > maxW) (out.push(line), (line = w));
+    else line = t;
+  }
+  if (line) out.push(line);
+  return out;
+}
+
+/**
+ * The team note in italics, wrapped into the box (maxW × maxH) and shrunk until it fits.
+ * The last line sits on baseline y; align 'left' or 'right' at x. Returns the widest line.
+ */
+function noteFit(ctx, text, x, y, maxW, maxH, align = 'right') {
+  let px = 17;
+  let lines;
+  for (; ; px -= 0.5) {
+    ctx.font = `italic 500 ${px}px "Cormorant Garamond", Georgia, serif`;
+    lines = lineBreak(ctx, text, maxW);
+    if (px <= 11 || (lines.length - 1) * px * 1.12 + px <= maxH) break;
+  }
+  const lh = px * 1.12;
+  const fitsLines = Math.max(1, Math.floor((maxH - px) / lh) + 1);
+  if (lines.length > fitsLines) {
+    lines = lines.slice(0, fitsLines);
+    lines[fitsLines - 1] = fit(ctx, lines[fitsLines - 1], maxW);
+  }
+  ctx.textAlign = align;
+  lines.forEach((l, i) => ctx.fillText(l, x, y - (lines.length - 1 - i) * lh));
+  ctx.textAlign = 'left';
+  return Math.max(...lines.map((l) => ctx.measureText(l).width));
+}
+
+/** Width the note needs on one line at full size (for sizing the sticky note). */
+const noteWidth = (ctx, text) => {
+  const o = ctx.font;
+  ctx.font = F.flavour;
+  const w = ctx.measureText(text).width;
+  ctx.font = o;
+  return w;
+};
+
 function spaced(ctx, text, x, y, spacing) {
   // letter-spaced text (canvas letterSpacing where supported)
   if ('letterSpacing' in ctx) {
@@ -295,13 +380,10 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
   spaced(ctx, `SILVER PALACE · S.T.A.T.S. CASE FILE · TEAM FILE NO. ${fileNo}`, L, P.y + 30, 2.4);
   ctx.fillStyle = '#1A1510';
   ctx.font = F.title;
-  spaced(ctx, fit(ctx, file.name || 'Team File', 640), L, P.y + 66, 1.2);
+  const usedT = titleFit(ctx, file.name || 'Team File', L, P.y + 66);
   if (file.note) {
-    ctx.font = F.flavour;
     ctx.fillStyle = '#5A4E3E';
-    ctx.textAlign = 'right';
-    ctx.fillText(fit(ctx, file.note, 440), R, P.y + 64);
-    ctx.textAlign = 'left';
+    noteFit(ctx, file.note, R, P.y + 68, Math.min(460, R - L - usedT - 40), 40);
   }
   ctx.strokeStyle = '#B8A57E';
   ctx.beginPath();
@@ -720,13 +802,10 @@ function frameAndHeader(ctx, file, fileNo, kicker) {
   spaced(ctx, `SILVER PALACE · ${kicker} · TEAM FILE NO. ${fileNo}`, 52, 52, 2.4);
   ctx.fillStyle = '#F4EEDD';
   ctx.font = F.title;
-  spaced(ctx, fit(ctx, file.name || 'Team File', 700), 52, 88, 1.2);
+  const usedT = titleFit(ctx, file.name || 'Team File', 52, 88);
   if (file.note) {
-    ctx.font = F.flavour;
     ctx.fillStyle = '#B9B2C9';
-    ctx.textAlign = 'right';
-    ctx.fillText(fit(ctx, file.note, 360), CARD_W - 52, 86);
-    ctx.textAlign = 'left';
+    noteFit(ctx, file.note, CARD_W - 52, 88, Math.min(460, CARD_W - 104 - usedT - 40), 34);
   }
 }
 
@@ -945,9 +1024,8 @@ function corkBoard(ctx) {
 /** Header for the cork board: an index card with the title, and a sticky note. */
 function corkHeader(ctx, file, fileNo) {
   corkBoard(ctx);
-  ctx.font = F.title;
   const title = file.name || 'Team File';
-  const tw = Math.min(700, ('letterSpacing' in ctx ? title.length * 1.2 : 0) + ctx.measureText(title).width);
+  const tw = titleWidth(ctx, title);
   ctx.font = F.label;
   const kicker = `SILVER PALACE · BUILD SHEET · TEAM FILE NO. ${fileNo}`;
   const kw = ctx.measureText(kicker).width + kicker.length * 2.2;
@@ -975,24 +1053,24 @@ function corkHeader(ctx, file, fileNo) {
   spaced(ctx, kicker, 70, 37, 2.2);
   ctx.fillStyle = '#1A1510';
   ctx.font = F.title;
-  spaced(ctx, fit(ctx, title, cw - 76), 70, 78, 1.2);
+  titleFit(ctx, title, 70, 78);
   tape(ctx, 48, 36, 54, 18, -0.62);
   tape(ctx, 36 + cw - 12, 36, 54, 18, 0.62);
   if (file.note) {
-    ctx.font = F.flavour;
-    const nw = Math.min(380, ctx.measureText(file.note).width + 40);
+    const room = CARD_W - 40 - (36 + cw + 30);
+    const nw = Math.min(room, Math.max(200, noteWidth(ctx, file.note) + 34));
     const nx = CARD_W - 40 - nw;
     ctx.save();
     ctx.shadowColor = 'rgba(40,20,5,0.4)';
     ctx.shadowBlur = 6;
     ctx.shadowOffsetY = 3;
     ctx.fillStyle = '#F3DE7C';
-    ctx.fillRect(nx, 30, nw, 50);
+    ctx.fillRect(nx, 24, nw, 68);
     ctx.restore();
     ctx.fillStyle = 'rgba(0,0,0,0.06)';
-    ctx.fillRect(nx, 30, nw, 10);
+    ctx.fillRect(nx, 24, nw, 9);
     ctx.fillStyle = '#3A2E10';
-    ctx.fillText(fit(ctx, file.note, nw - 30), nx + 15, 62);
+    noteFit(ctx, file.note, nx + 15, 82, nw - 30, 44, 'left');
   }
 }
 

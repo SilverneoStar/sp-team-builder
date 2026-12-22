@@ -25,7 +25,7 @@ import { autoBoosts, autoGear } from '../lib/autoPick.js';
 import { lazy, Suspense } from 'react';
 const ExportDialog = lazy(() => import('./ExportDialog.jsx'));
 
-import { FILES_EVENT, NUM, emptySlot, newFile } from '../lib/teamActions.js';
+import { FILES_EVENT, NAME_MAX, NOTE_MAX, NUM, emptySlot, newFile } from '../lib/teamActions.js';
 import { teamSynergy } from '../lib/synergy.js';
 import SynergyPanel from './SynergyPanel.jsx';
 import PresetsPanel from './PresetsPanel.jsx';
@@ -85,10 +85,11 @@ export default function TeamFiles() {
       <div className="teamfiles__grid">
         <section aria-label="Team" className="teamfiles__main">
           <div className="filehead">
-            <input className="filehead__name" value={file.name} aria-label="Team name" onChange={(e) => update((f) => ((f.name = e.target.value), f))} />
+            <input className="filehead__name" value={file.name} maxLength={NAME_MAX} aria-label="Team name" onChange={(e) => update((f) => ((f.name = e.target.value), f))} />
             <input
               className="filehead__note"
               value={file.note}
+              maxLength={NOTE_MAX}
               placeholder="What is this team for? A boss, a mode, a Resonance plan."
               aria-label="Team note"
               onChange={(e) => update((f) => ((f.note = e.target.value), f))}
