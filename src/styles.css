@@ -4379,6 +4379,7 @@ body::before {
   font-size: 13px;
 }
 
+
 /* A case folder with overlapping file tabs (components/FileTabs.jsx) */
 .folder {
   --folder: #c9a96a;
@@ -4411,6 +4412,8 @@ body::before {
   text-align: center;
   color: var(--folder-type);
   text-decoration: none;
+  /* no grey flash over the tab when it's tapped */
+  -webkit-tap-highlight-color: transparent;
 }
 .folder__tab::before {
   content: '';
@@ -4424,8 +4427,10 @@ body::before {
   transform: perspective(60px) rotateX(14deg);
   transform-origin: bottom;
 }
-.folder__tab:hover::before {
-  filter: brightness(1.1);
+@media (hover: hover) {
+  .folder__tab:hover::before {
+    filter: brightness(1.1);
+  }
 }
 .folder__tab--on {
   min-height: 46px;
@@ -4459,21 +4464,67 @@ body::before {
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
 }
 .folder__sheet {
-  padding: 16px 18px;
+  /* Paper: ink-on-parchment versions of the theme's colours for everything inside */
+  --white: #2a2218;
+  --silver: #3d3325;
+  --dim: #67573e;
+  --gold: #79500e;
+  --brass: #79561c;
+  --rule: #d3c5a5;
+  --rule-2: #b5a279;
+  --slate: #f7f1e3;
+  --slate-2: #e6dbc2;
+  --paper: #ede5d2;
+  position: relative;
+  /* Always tall enough that a shorter tab doesn't make the page jump */
+  min-height: 72vh;
+  padding: 18px 20px;
+  color: var(--silver);
+  background:
+    radial-gradient(circle at 12% 4%, rgba(255, 255, 255, 0.55), transparent 42%),
+    radial-gradient(circle at 92% 98%, rgba(140, 105, 50, 0.16), transparent 50%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.016) 0 1px, transparent 1px 3px),
+    var(--paper);
+  /* the edges of the sheets underneath */
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.3),
+    3px 3px 0 -1px #e2d8c0,
+    3px 3px 2px rgba(0, 0, 0, 0.28);
+  color-scheme: light;
+}
+:root[data-theme='light'] .folder__sheet {
+  --white: #1d1b33;
+  --silver: #34324a;
+  --dim: #5f5d76;
+  --gold: #5a3fa0;
+  --brass: #5f4a9a;
+  --rule: #d8d9e6;
+  --rule-2: #b4b6cc;
+  --slate: #ffffff;
+  --slate-2: #eceef6;
+  --paper: #f8f7f3;
+}
+.folder__sheet .shelf__track {
+  align-items: start;
+}
+.folder__sheet .shelf__title,
+.folder__sheet .rule {
+  font: 400 21px/1.2 'Special Elite', var(--font-mono);
+  letter-spacing: 0.05em;
+}
+.folder__sheet .rule::after {
+  background: var(--rule-2);
+}
+.folder__sheet .gcard,
+.folder__sheet .terms div,
+.folder__sheet .tl__banner,
+.folder__sheet .stylechip {
   background: var(--slate);
-  border: 1px solid var(--rule);
-  animation: sheet-in 0.22s ease-out;
+  box-shadow: 0 1px 2px rgba(60, 40, 10, 0.14);
 }
-@keyframes sheet-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .folder__sheet {
-    animation: none;
-  }
+/* Attribute names are light colours: darken them on paper */
+.folder__sheet .gcard__head h3[style] {
+  filter: brightness(0.55) saturate(1.3);
 }
 .folder__sheet > .box {
   margin: 0;
@@ -4484,6 +4535,11 @@ body::before {
 }
 .folder__sheet > .box + .box {
   margin-top: 22px;
+}
+@media (min-width: 701px) {
+  .folder__sheet {
+    min-height: min(72vh, 480px);
+  }
 }
 @media (max-width: 700px) {
   .folder__tabs {
@@ -4511,6 +4567,6 @@ body::before {
     padding: 6px;
   }
   .folder__sheet {
-    padding: 12px;
+    padding: 14px 12px;
   }
 }

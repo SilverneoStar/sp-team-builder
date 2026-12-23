@@ -24,9 +24,7 @@ export default function FileTabs({ view, label, tabs, active }) {
         ))}
       </nav>
       <div className="folder__body">
-        <div className="folder__sheet" key={open.id}>
-          {open.body}
-        </div>
+        <div className="folder__sheet">{open.body}</div>
       </div>
     </div>
   );
