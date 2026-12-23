@@ -45,6 +45,19 @@ Collected December 2026 for game version 1.0.
 | [Prydwen](https://www.prydwen.gg/silver-palace/guides/character-progression-guide) | Methods level cap of 10 (cross-check of silverpalacebuild.com) | `src/data/characters.json` (`skillLevelCap`), `src/data/progression.json` |
 | [tooltip.gg](https://tooltip.gg) | Identities by character, used only to check the data (image kept privately as a reference, not published) | `src/data/characters.json` (`identity`, checked) |
 
+### Social post images
+
+Guides used for the free 5-star selector posts (December 2026). They feed the post images only, not the site's data; wording and the final ranking are our own.
+
+| Source | What it gave | Used in |
+| --- | --- | --- |
+| [silverpalacebuild.com](https://www.silverpalacebuild.com/news/free-selectors-30-pulls-soft-pity) | Reasons for each character and Motive pick, Motive effects at one copy, 180-day claim limit | All four images |
+| [silverpalacemeta.com](https://www.silverpalacemeta.com/blog/silver-palace-apology-letter-free-5-star-selector) | Item names, who qualifies, how to claim; its own pick (Rex) | Images 1, 2 and 3 |
+| [kaiden.gg](https://www.kaiden.gg/silver-palace/guides/free-5-star-selector-guide/) | Reasons for and against each character and Motive | Images 2 and 4 |
+| [genshin-builds.com](https://genshin-builds.com/en/silver-palace/selector-guide) | Ranking and when to take each character | Images 1 and 2 |
+| [NerdsChalk](https://nerdschalk.com/free-5-star-selector-which-character-pick-silver-palace) | Sign-in days for Cynthia II (3) and The Daydream Mystery (14) | Images 1, 2 and 4 |
+| [Game8](https://game8.co/games/Silver-Palace/archives/653175), [allthings.how](https://allthings.how/silver-palace-free-5-star-selector-and-who-to-pick/), [gurugamer.com](https://gurugamer.com/pc-console/silver-palace-free-standard-5-star-characters-and-motives-tier-list-guide-27734), [setsunaepic.com](https://setsunaepic.com/silver-palace-5-star-selector/), [rosenberryrooms.com](https://www.rosenberryrooms.com/silver-palace-free-rewards-guide) | Their overall pick, compared to see where guides agree | Image 2 ("Most guides pick Tinsley") |
+
 The Epiphany checker's line weights, the synergy score, build review targets and the "Worth pulling" verdicts are this site's own rules of thumb, not taken from a source.
 
 ## Software and services
