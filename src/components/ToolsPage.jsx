@@ -3,7 +3,7 @@
 import { ADDENDUMS, addendumValue } from '../lib/addendums.js';
 import { useMemo, useState } from 'react';
 import { CHARACTERS, CHARACTER_BY_ID, EPIPHANIES, METHOD_ORDER, MOTIVES, MOTIVE_BY_ID, PLAYABLE } from '../data/game.js';
-import { BANNERS, CRYSTALS_PER_PULL, averagePulls, chanceOfCopies, pullOnce, worstCase } from '../lib/gacha.js';
+import { BANNERS, CRYSTALS_PER_PULL, SOFT_FROM, averagePulls, chanceOfCopies, pullOnce, worstCase } from '../lib/gacha.js';
 import { load, save } from '../lib/storage.js';
 import { statFocus } from '../lib/statFocus.js';
 import { Portrait, TagIcons } from './Tags.jsx';
@@ -102,8 +102,8 @@ function PullCalculator() {
       </table>
       <p className="muted small">
         Average {averagePulls(s.banner).toFixed(0)} pulls each. {b.label}: {(b.featured * 100).toFixed(1)}% base for the featured {b.item}
-        {b.other5 ? `, plus ${(b.other5 * 100).toFixed(1)}% for another 5-star` : ''}, guaranteed by pull {b.hard}; no soft pity. Rates as reported by guides; check the
-        banner's View Details in game.
+        {b.other5 ? `, plus ${(b.other5 * 100).toFixed(1)}% for another 5-star` : ''}, rising from pull {SOFT_FROM} to {(b.top * 100).toFixed(1)}% on pull {b.hard - 1}, guaranteed by pull {b.hard}. Rates from
+        Silver Studio's letter of 19 December 2026; how fast they rise in between is our estimate, matched to the official overall rate.
       </p>
     </section>
   );

@@ -2,22 +2,36 @@
 // rate pages as reported by guides (Dec 2026):
 //   Limited character (Limited-Time Repertoire): 0.8% 5-star, half of it the
 //     featured character; the featured one is guaranteed by the 100th pull
-//     since the last one. No soft pity. Counter carries to the next banner.
+//     since the last one. Counter carries to the next banner.
 //   Limited Motive (Limited-Time Monologue): 0.4% featured Motive, guaranteed
 //     within 80 pulls.
 //   Standard (Repertoire or Monologue): 0.8% 5-star, guaranteed within 80.
 //   Every 10 pulls hold at least one 4-star or better.
+// Soft pity, from Silver Studio's letter of 19 Dec 2026 (in place since launch):
+//   the rate rises from the 66th pull on every banner, to 30% on the 99th
+//   (limited character), 14.4% on the 79th (limited Motive) and 35.8% on the
+//   79th (standard). The letter gives only those end points, so the steps in
+//   between are ours: even steps for Motives and standard, which come out at the
+//   official overall rates (1.5% and 1.8%), and a slower start for the limited
+//   character (`curve`), fitted to the official 1.4%.
 // One pull costs 160 Reactor Crystals or one Shot of the banner's type.
 export const CRYSTALS_PER_PULL = 160;
 
 export const BANNERS = {
-  character: { label: 'Limited character', shot: 'Judgement Shots', featured: 0.004, other5: 0.004, hard: 100, four: 0.06, item: 'character' },
-  motive: { label: 'Limited Motive', shot: 'Deduction Shots', featured: 0.004, other5: 0.004, hard: 80, four: 0.06, item: 'Motive' },
-  standard: { label: 'Standard character', shot: 'Standard Shots', featured: 0.008, other5: 0, hard: 80, four: 0.06, item: '5-star character' },
+  character: { label: 'Limited character', shot: 'Judgement Shots', featured: 0.004, other5: 0.004, hard: 100, top: 0.3, curve: 1.8, four: 0.06, item: 'character' },
+  motive: { label: 'Limited Motive', shot: 'Deduction Shots', featured: 0.004, other5: 0.004, hard: 80, top: 0.144, curve: 1, four: 0.06, item: 'Motive' },
+  standard: { label: 'Standard character', shot: 'Standard Shots', featured: 0.008, other5: 0, hard: 80, top: 0.358, curve: 1, four: 0.06, item: '5-star character' },
 };
 
+export const SOFT_FROM = 66;
+
 /** Chance of the featured item on one pull after `k` pulls without it. */
-const hit = (b, k) => (k + 1 >= b.hard ? 1 : b.featured);
+export function hit(b, k) {
+  const n = k + 1;
+  if (n >= b.hard) return 1;
+  if (n < SOFT_FROM) return b.featured;
+  return b.featured + (b.top - b.featured) * ((n - SOFT_FROM + 1) / (b.hard - SOFT_FROM)) ** b.curve;
+}
 
 /**
  * Probability of getting at least 1..maxCopies featured copies within `pulls`,

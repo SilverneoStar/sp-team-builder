@@ -38,14 +38,28 @@ Collected December 2026 for game version 1.0.
 | [dtgre.com](https://www.dtgre.com) | Catalyst Reactor Power rules | `src/data/catalysts.json` (`_meta.reactor`) |
 | [gmtreks.com](https://gmtreks.com/silver-palace/) | Identity rule for Motives; banner rules (featured split, carry-over) | `src/data/motives.json` (`_meta`), `src/lib/gacha.js` |
 | [oslink.io](https://www.oslink.io) | Identity rule for Motives | `src/data/motives.json` (`_meta`) |
+| Silver Studio's letter of 19 December 2026, as reported by [silverpalacebuild.com](https://www.silverpalacebuild.com/news/free-selectors-30-pulls-soft-pity), [Animon Life](https://www.animonlifeofficial.com/animon-hub/silver-palace-developer-letter-december-2026) and [silverpalacemeta.com](https://www.silverpalacemeta.com/blog/silver-palace-apology-letter-free-5-star-selector) | Official banner rates, soft pity from pull 66, overall rates | `src/lib/gacha.js`, `src/components/ToolsPage.jsx` |
 | [Dot Esports](https://dotesports.com/silver-palace/guides/silver-palace-gacha-explained) | Banner base and overall 5-star rates, 100-pull guarantee | `src/lib/gacha.js` |
 | [NerdsChalk](https://nerdschalk.com/pull-rates-limited-standard-banners-silver-palace/) | Banner base and overall 5-star rates | `src/lib/gacha.js` |
 | [dotgg.gg](https://dotgg.gg/silver-palace/) | Limited Motive banner rates (0.4% featured, 80-pull guarantee) | `src/lib/gacha.js` |
 | [Of Zen and Computing](https://www.ofzenandcomputing.com/silver-palace-banner-schedule/) | Reactor Crystals per pull (16,000 for 100 pulls) | `src/lib/gacha.js` (`CRYSTALS_PER_PULL`) |
 | [Prydwen](https://www.prydwen.gg/silver-palace/guides/character-progression-guide) | Methods level cap of 10 (cross-check of silverpalacebuild.com) | `src/data/characters.json` (`skillLevelCap`), `src/data/progression.json` |
-| Prydwen character pages ([Morgane](https://www.prydwen.gg/silver-palace/characters/morgane), [Gucia](https://www.prydwen.gg/silver-palace/characters/gucia), [Cynthia II](https://www.prydwen.gg/silver-palace/characters/cynthia-ii), [Gratia](https://www.prydwen.gg/silver-palace/characters/gratia), [Rex](https://www.prydwen.gg/silver-palace/characters/rex), [Tinsley](https://www.prydwen.gg/silver-palace/characters/tinsley), [Susan](https://www.prydwen.gg/silver-palace/characters/susan), [Grimm](https://www.prydwen.gg/silver-palace/characters/grimm), [Argos](https://www.prydwen.gg/silver-palace/characters/argos), [Feys](https://www.prydwen.gg/silver-palace/characters/feys)) | How much each Psyche node is worth (`grade` and `pct`) for these ten characters; the other characters' grades are this site's own | `src/data/psycheValue.js` |
+| Prydwen character pages (Morgane, Gucia, Cynthia II, Gratia, Rex, Tinsley, Susan, Grimm, Argos, Feys) | Cross-check of the Psyche ratings only; no figures or text used | `src/data/psycheValue.js` (checked) |
 | [silverpalacebuild.com selector guide](https://www.silverpalacebuild.com/news/silver-palace-standard-banner-selector-which-5-star) | Which standard 5-star's first extra copy is worth it, and for which teams (cross-check); how strong the standard 5-stars are with one copy | `src/data/psycheValue.js`, `src/components/MyCharacters.jsx` (`FIRST_COPY`) |
 | [tooltip.gg](https://tooltip.gg) | Identities by character, used only to check the data (image kept privately as a reference, not published) | `src/data/characters.json` (`identity`, checked) |
+
+### Psyche ratings
+
+The grades in `src/data/psycheValue.js` are this site's own, drawn from each node's effect and these guides.
+
+| Source | What it gave |
+| --- | --- |
+| [silverpalacebuild.com](https://www.silverpalacebuild.com/news/silver-palace-standard-banner-selector-which-5-star) | Which copies of the five standard 5-stars are worth it |
+| [slyraf.com tier list](https://slyraf.com/en/silver-palace/tierlist/) | Which copies matter for the Detective, Susan, Argos, Grimm, Gucia, Feys, Cordelia, Captain Kaboom, Lorin and Skink |
+| [showgamer.com](https://showgamer.com/en/guides/9523-luchshiy-bild-na-guchu-v-silver-palace-oruzhie-i-otryady), [Game8](https://game8.co/games/Silver-Palace/archives/649926) | Gucia: P1 first, then P2 and P5 |
+| [games.gg](https://games.gg/silver-palace/guides/silver-palace-morgane-build/) | Morgane: stop at P1, then P2 and P5 |
+| [rosenberryrooms.com](https://www.rosenberryrooms.com/silver-palace-alf-build-guide) | Alf: P1, then P5 |
+| [silverpalacemeta.com](https://www.silverpalacemeta.com/guides/tier-list) | Team buffs on Cordelia's, Alf's and Gucia's nodes |
 
 ### Social post images
 

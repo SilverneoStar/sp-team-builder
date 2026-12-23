@@ -22,7 +22,7 @@ import Shelf from './Shelf.jsx';
 import BuildReview from './BuildReview.jsx';
 import { motiveArt } from './GearPages.jsx';
 import { statFocus } from '../lib/statFocus.js';
-import { GRADE_LABEL, isRated } from '../data/psycheValue.js';
+import { GRADE_LABEL } from '../data/psycheValue.js';
 import { nodeAt, nodesOf, psycheOf, sameBuff } from '../lib/psyche.js';
 import DetectivePicker from './DetectivePicker.jsx';
 import { asChosen, oneDetective, useDetective } from '../lib/detective.js';
@@ -249,7 +249,11 @@ function Psyche({ c }) {
       <p className="muted small">Each node needs one extra copy, so 7 copies unlock all six.</p>
       {nodesOf(c.id).length > 0 && (
         <p className="note">
-          {stops.length ? (
+          {stops.length && +stops[0][1] >= 5 ? (
+            <>
+              <strong>P0 is a fine place to stop.</strong> {stops.join(' and ')} {stops.length > 1 ? 'are' : 'is'} the big step, but {stops[0][1]} extra copies away.
+            </>
+          ) : stops.length ? (
             <>
               <strong>Good places to stop: {stops.join(', ')}.</strong> The other nodes add less.
             </>
@@ -271,7 +275,7 @@ function Psyche({ c }) {
         ))}
       </div>
       <p className="muted small">
-        {isRated(c.id) ? 'Ratings and team damage figures follow Prydwen’s Psyche tables; the figures depend on the team they tested.' : 'Ratings here are this site’s own estimate from what each node does.'}
+        Ratings are this site’s own: what each node does, checked against community build guides.
       </p>
     </section>
   );
@@ -286,7 +290,7 @@ function NodeValue({ c, p }) {
     <p className="nodeval">
       <span className={`nodeval__tag nodeval__tag--${v.grade}`}>{GRADE_LABEL[v.grade]}</span>{' '}
       <span className="muted small">
-        {[v.team ? `whole team${fits ? `, for ${fits} damage` : ''}` : v.grade === 'comfort' ? 'safer or smoother play' : `${c.name}’s own damage`, v.pct >= 1 ? `about +${Math.round(v.pct)}% team damage` : null, same ? `same buff as ${same.c.name} P${same.p} (+${same.amt}%)` : null]
+        {[v.team ? `whole team${fits ? `, for ${fits} damage` : ''}` : v.grade === 'comfort' ? 'safer or smoother play' : `${c.name}’s own damage`, same ? `same buff as ${same.c.name} P${same.p} (+${same.amt}%)` : null]
           .filter(Boolean)
           .join(' · ')}
       </span>
