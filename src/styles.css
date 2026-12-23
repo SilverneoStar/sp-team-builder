@@ -4337,3 +4337,58 @@ body::before {
 .node:not(.node--on) {
   opacity: 0.88;
 }
+
+/* What's New sections */
+.news__jump {
+  margin-bottom: 14px;
+}
+.news__jump .chip {
+  min-height: 36px;
+  color: var(--white);
+}
+.news [id^='news-'] {
+  scroll-margin-top: 90px;
+  outline: none;
+}
+.news__sub {
+  margin: 10px 0 6px;
+  font: 600 14px var(--font-title);
+  color: var(--gold);
+}
+.onnow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 4px 20px;
+}
+.onnow .simple,
+.update .simple {
+  margin: 0;
+}
+.codes {
+  list-style: none;
+  margin: 10px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 10px;
+}
+.code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 10px;
+  align-items: center;
+  align-content: start;
+  padding: 12px 14px;
+}
+.code code {
+  font: 700 16px var(--font-mono);
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+.code__text {
+  grid-column: 1 / -1;
+  font-size: 13px;
+}
+.calendar .shelf__track {
+  align-items: start;
+}

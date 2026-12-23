@@ -67,6 +67,12 @@ The grades in `src/data/psycheValue.js` are this site's own, drawn from each nod
 | --- | --- | --- |
 | [Icy Veins item page](https://www.icy-veins.com/silver-palace/items/munins-trait), [tooltip.gg](https://tooltip.gg/silver-palace/characters/detective/), [showgamer.com](https://showgamer.com/en/guides/9943-epilog-v-silver-palace-prohozhdenie-i-zavershenie-syuzheta) | Munin's and Hugin's Traits come from the main quests All Aboard and Epilogue, one each | `src/lib/psyche.js` (`STORY_TRAITS`), `src/data/progression.json` |
 
+### Redeem codes
+
+| Source | What it gave | Files |
+| --- | --- | --- |
+| [silverpalacegame.wiki](https://silverpalacegame.wiki/codes/), [gamingonphone.com](https://gamingonphone.com/guides/silver-palace-redeem-codes-and-how-to-use-them/), [silverpalacebuild.com](https://www.silverpalacebuild.com/codes), [silverpalacemeta.com](https://www.silverpalacemeta.com/codes) | Codes, rewards, dates and how to redeem | `src/data/codes.js`, `src/components/NewsPage.jsx` |
+
 ### Social post images
 
 Guides used for the free 5-star selector posts (December 2026). They feed the post images only, not the site's data; wording and the final ranking are our own.

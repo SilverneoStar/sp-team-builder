@@ -1,0 +1,69 @@
+// What changed on this site, newest first, for What's New. Each day has up to
+// three lists: added, improved, fixed.
+export const SITE_UPDATES = [
+  {
+    date: '2026-12-23',
+    added: [
+      'What’s New is the second tab, with redeem codes, what’s on now and coming dates each in their own section.',
+      'Export card on every character page: Build, Farming, Skills, Teams and your own saved build, as images to share.',
+      'New Farming tab: every material a character needs from Lv. 1 to fully built, and where to get it.',
+    ],
+    improved: [
+      'My build now keeps your Epiphany substats.',
+    ],
+    fixed: [
+      'The Detective’s Psyche comes from the main story, not copies: their pages now say where to get each Trait.',
+      'Pull calculator and simulator fixed: the rate now rises from pull 66, as Silver Studio confirmed on 19 December, so your real chances are better than it showed before.',
+      'Pull and build advice now counts Psyche levels: what your next copy really does, who you own that can use it, and when another character already brings the same buff.',
+      'Character and Motive pictures keep the original faces and brushwork better after sharpening.',
+    ],
+  },
+  {
+    date: '2026-12-22',
+    added: [
+      'New export layouts: Build sheet, a detective cork board with each member’s stats and gear on a pinned sheet, and Clipboards, the same details on clipboards over navy. Motives show as stamps. Pick either under Export image.',
+      'Pick up to four Epiphany substats per character in Team Files, with their exact values; they show on the exported cards and travel with team codes.',
+      'Argent Strand night sky behind the site, in dark and light themes.',
+      'Card art for 61 of the 71 Motives. 35 also show their Enigma Resolution art when the level is set to Enigma Resolved, and Lucidity follows your Detective pick.',
+    ],
+    improved: [
+      'Sharper character and Motive pictures at every screen size.',
+      'Long lists are carousels now, with a Show all button, and every section has its own panel.',
+      'Gear now goes by its in-game names: Motives (weapons), Implements (gear sets), Epiphanies (bonus gear) and Catalysts (team boosts).',
+      'The Epiphany checker now knows all 22 substats.',
+    ],
+    fixed: [
+      'The Burned to Cinders and The Resurrection Mysteries are listed as 4-star.',
+    ],
+  },
+  {
+    date: '2026-12-21',
+    added: [
+      'Recommended gear for every character from community build guides.',
+      'Ready-made teams (13 from the game, 3 from guides) and a synergy score on Team Files.',
+      'Share links and codes; exported images carry a QR code you can read back in.',
+      'Tools: pull calculator and simulator, compare, Epiphany checker.',
+      'My Characters with "Worth pulling", What’s New, Endgame and a light theme.',
+      'Gear pages: filters and sorting by grade, level, stats and guide picks; weapon stats at any level.',
+      'Light theme in silver and purple.',
+      'Bunsen’s revealed kit and HD portrait; card art on 27 weapons.',
+    ],
+    improved: [
+      'Character pages split into tabs: Overview, Methods, Psyche, Stats, Gear, Teammates, Teams and My build.',
+      'Character pages open as case files.',
+    ],
+  },
+  {
+    date: '2026-12-20',
+    added: [
+      'Export Team Files as case-board images.',
+      'Auto-pick gear and team boosts.',
+    ],
+  },
+  {
+    date: '2026-12-19',
+    added: [
+      'Site opens: Team Files, Character Files, gear pages, Glossary and Reset Clock.',
+    ],
+  },
+];
