@@ -4247,3 +4247,54 @@ body::before {
     scrollbar-width: none;
   }
 }
+
+/* Character page: export button and Farming tab */
+.cpage__export {
+  float: right;
+}
+.casefile {
+  clear: both;
+}
+.mats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 10px;
+}
+.mat {
+  padding: 12px 14px;
+  border: 1px solid var(--rule-2);
+  background: var(--slate-2);
+}
+.mat h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mat h3 b {
+  color: var(--brass);
+  white-space: nowrap;
+}
+.mat p {
+  margin: 0;
+}
+.mat ul {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.mat li {
+  padding: 4px 6px;
+  font-size: 12px;
+  text-align: center;
+  border-bottom: 3px solid;
+  background: color-mix(in srgb, var(--slate) 70%, transparent);
+}
+.mat li b {
+  display: block;
+  font-size: 14px;
+}

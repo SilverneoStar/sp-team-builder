@@ -1,4 +1,4 @@
-// Export a Team File as a 1200×675 case-board image: preview, pick a size,
+// Export a Team File, or a character card (the `card` prop), as a 1200×675 case-board image: preview, pick a size,
 // then save, copy or share it (sharing opens the phone's share sheet).
 import { useEffect, useState } from 'react';
 import { load, save } from '../lib/storage.js';
@@ -15,25 +15,36 @@ const LAYOUTS = [
   { id: 'build', label: 'Build sheet', note: 'on the cork board' },
   { id: 'build-clip', label: 'Clipboards', note: 'build sheet on navy' },
 ];
-const LAYOUT_IDS = LAYOUTS.map((l) => l.id);
 
 const safeName = (s) => (s || 'Team File').replace(/[^A-Za-z0-9 _.-]+/g, '').trim() || 'Team File';
 
-export default function ExportDialog({ file, fileNo, onClose }) {
+/** card: { title, name, types: [{ id, label, note }], render(type, scale) → canvas } */
+export default function ExportDialog({ file, fileNo, card, initial, onClose }) {
   const [scale, setScale] = useState(() => load('exportScale', 2));
-  const [layout, setLayout] = useState(() => (LAYOUT_IDS.includes(load('exportLayout', 'board')) ? load('exportLayout', 'board') : 'board'));
+  const options = card ? card.types : LAYOUTS;
+  const key = card ? 'exportCard' : 'exportLayout';
+  const [layout, setLayout] = useState(() => [initial, load(key, null)].find((x) => options.some((o) => o.id === x)) ?? options[0].id);
   const [url, setUrl] = useState(null);
   const [blob, setBlob] = useState(null);
   const [msg, setMsg] = useState('');
 
   useEffect(() => save('exportScale', scale), [scale]);
-  useEffect(() => save('exportLayout', layout), [layout]);
+  useEffect(() => save(key, layout), [key, layout]);
   useEffect(() => {
     let alive = true;
     let made = null;
     setUrl(null);
+    setMsg('');
     import('../lib/teamCard.js')
       .then(async (m) => {
+        if (card) {
+          const cb = await m.canvasToBlob(await card.render(layout, scale));
+          if (!alive) return;
+          made = URL.createObjectURL(cb);
+          setBlob(cb);
+          setUrl(made);
+          return;
+        }
         const cv = await m.renderTeamCard(file, { scale, fileNo, layout });
         const [{ withCode }, { encodeTeam }] = await Promise.all([import('../lib/pngText.js'), import('../lib/teamCode.js')]);
         const b = await withCode(await m.canvasToBlob(cv), encodeTeam(file));
@@ -47,7 +58,7 @@ export default function ExportDialog({ file, fileNo, onClose }) {
       alive = false;
       if (made) URL.revokeObjectURL(made);
     };
-  }, [file, fileNo, scale, layout]);
+  }, [file, fileNo, scale, layout]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const k = (e) => e.key === 'Escape' && onClose();
@@ -55,7 +66,10 @@ export default function ExportDialog({ file, fileNo, onClose }) {
     return () => window.removeEventListener('keydown', k);
   }, [onClose]);
 
-  const name = `${safeName(file.name)}${layout === 'build' ? ' - build' : layout === 'build-clip' ? ' - clipboards' : ''} - Silver Palace.png`;
+  const what = card ? card.name : file.name;
+  const name = card
+    ? `${safeName(card.name)} - ${options.find((o) => o.id === layout).label} - Silver Palace.png`
+    : `${safeName(file.name)}${layout === 'build' ? ' - build' : layout === 'build-clip' ? ' - clipboards' : ''} - Silver Palace.png`;
   const fileObj = blob ? new File([blob], name, { type: 'image/png' }) : null;
   const canShare = !!(fileObj && navigator.canShare?.({ files: [fileObj] }));
   const canCopy = !!(blob && window.ClipboardItem && navigator.clipboard?.write);
@@ -77,26 +91,26 @@ export default function ExportDialog({ file, fileNo, onClose }) {
   };
   const share = async () => {
     try {
-      await navigator.share({ files: [fileObj], title: file.name });
+      await navigator.share({ files: [fileObj], title: what });
     } catch {
       /* closed the share sheet */
     }
   };
 
   return (
-    <div className="sheet" role="dialog" aria-modal="true" aria-label="Export team image" onClick={onClose}>
+    <div className="sheet" role="dialog" aria-modal="true" aria-label={card ? card.title : 'Export team image'} onClick={onClose}>
       <div className="sheet__card export" onClick={(e) => e.stopPropagation()}>
         <div className="sheet__head">
-          <h2>Export Team File</h2>
+          <h2>{card ? card.title : 'Export Team File'}</h2>
           <button className="btn btn--ghost" onClick={onClose}>
             Close
           </button>
         </div>
         <div className="export__preview">
-          {url ? <img src={url} alt={`${file.name} team image`} /> : <p className="muted">Drawing the case file…</p>}
+          {url ? <img src={url} alt={`${what} ${card ? 'card' : 'team image'}`} /> : <p className="muted">Drawing the card…</p>}
         </div>
-        <div className="export__sizes export__layouts" role="radiogroup" aria-label="Layout">
-          {LAYOUTS.map((l) => (
+        <div className="export__sizes export__layouts" role="radiogroup" aria-label={card ? 'Card type' : 'Layout'}>
+          {options.map((l) => (
             <button key={l.id} role="radio" aria-checked={layout === l.id} className={`fchip ${layout === l.id ? 'fchip--on' : ''}`} onClick={() => setLayout(l.id)}>
               {l.label} <span className="muted small">{l.note}</span>
             </button>

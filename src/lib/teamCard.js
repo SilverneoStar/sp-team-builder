@@ -1399,3 +1399,6 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
 }
 
 export const canvasToBlob = (cv) => new Promise((res) => cv.toBlob(res, 'image/png'));
+
+// shared with characterCard.js
+export { corkBoard, cover, drawQR, endingsWindow, fontsReady, footerLine, gearIcon, lineBreak, loadImage, motiveArtSrc, pin, pinnedSheet, rr, shrinkFit, spaced, stamp, tape };

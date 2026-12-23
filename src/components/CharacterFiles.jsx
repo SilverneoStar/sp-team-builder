@@ -2,7 +2,11 @@
 // (#/character-files/<id>/<tab>): Overview, Methods, Psyche, Stats, Gear,
 // Teammates, Teams and My build.
 import Pic from './Pic.jsx';
-import { useState } from 'react';
+
+import SubstatPicker from './SubstatPicker.jsx';
+import { OUNCE, OUNCE_TOTAL, TIER_COLORS, farmingFor } from '../data/farming.js';
+import { cardTypesFor } from '../lib/cardTypes.js';
+import { Suspense, lazy, useState } from 'react';
 import { CHARACTER_BY_ID, CHARACTERS, EPIPHANIES, IMPLEMENTS, METHOD_ORDER, MOTIVES, MOTIVE_BY_ID, IMPLEMENT_BY_ID, EPIPHANY_BY_ID, art } from '../data/game.js';
 import { navigate } from '../lib/route.js';
 import { Portrait, TagIcons } from './Tags.jsx';
@@ -21,12 +25,15 @@ import { statFocus } from '../lib/statFocus.js';
 import DetectivePicker from './DetectivePicker.jsx';
 import { asChosen, oneDetective, useDetective } from '../lib/detective.js';
 
+const ExportDialog = lazy(() => import('./ExportDialog.jsx'));
+
 export const CHAR_TABS = [
   ['overview', 'Overview'],
   ['methods', 'Methods'],
   ['psyche', 'Psyche'],
   ['stats', 'Stats'],
   ['gear', 'Gear'],
+  ['farming', 'Farming'],
   ['teammates', 'Teammates'],
   ['teams', 'Teams'],
   ['mine', 'My build'],
@@ -59,11 +66,15 @@ function Roster() {
 function CharacterPage({ c, tab }) {
   const store = useStore();
   const mine = store.builds[c.id];
-  const Body = { overview: Overview, methods: Methods, psyche: Psyche, stats: Stats, gear: Gear, teammates: Teammates, teams: Teams, mine: MyBuild }[tab];
+  const [card, setCard] = useState(null); // null: closed; otherwise the card type to open on
+  const Body = { overview: Overview, methods: Methods, psyche: Psyche, stats: Stats, gear: Gear, farming: Farming, teammates: Teammates, teams: Teams, mine: MyBuild }[tab];
   return (
     <div className="cpage">
       <button className="btn btn--ghost back" onClick={() => navigate('character-files')}>
         ← All characters
+      </button>
+      <button className="btn cpage__export" onClick={() => setCard('')}>
+        Export card
       </button>
       <CaseFile c={c} mine={mine} />
       <div className="cpage__body">
@@ -75,10 +86,80 @@ function CharacterPage({ c, tab }) {
               </a>
             ))}
           </nav>
-          <Body c={c} />
+          <Body c={c} onExport={setCard} />
         </div>
       </div>
+      {card !== null && <CardExport c={c} mine={mine} initial={card || TAB_CARD[tab]} onClose={() => setCard(null)} />}
     </div>
+  );
+}
+
+// the card that matches the tab the reader is on
+const TAB_CARD = { methods: 'skills', psyche: 'skills', stats: 'build', gear: 'build', farming: 'farming', teammates: 'teams', teams: 'teams', mine: 'mine' };
+
+function CardExport({ c, mine, initial, onClose }) {
+  const [card] = useState(() => ({
+    title: `Export ${c.name}'s card`,
+    name: c.name,
+    types: cardTypesFor(c, mine),
+    render: async (type, scale) => (await import('../lib/characterCard.js')).renderCharacterCard(c, { type, scale, mine: { ...emptyBuild(), ...mine } }),
+  }));
+  return (
+    <Suspense fallback={null}>
+      <ExportDialog card={card} initial={initial} onClose={onClose} />
+    </Suspense>
+  );
+}
+
+function Farming({ c, onExport }) {
+  const f = farmingFor(c.id);
+  if (!f) return <section className="ctab__body box"><p className="muted">Materials not known yet.</p></section>;
+  const group = (title, note, list) => (
+    <>
+      <h2 className="rule">
+        {title} <small>{note}</small>
+      </h2>
+      <div className="mats">
+        {list.map((it) => (
+          <article key={it.name} className="mat">
+            <h3>
+              {it.name} {it.qty && <b>×{it.qty}</b>}
+            </h3>
+            {it.tiers && (
+              <ul>
+                {it.tiers.map(([t, n], i) => (
+                  <li key={t} style={{ borderBottomColor: TIER_COLORS[i] }}>
+                    <b>×{n}</b> {t}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="small muted">{it.from}</p>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+  return (
+    <section className="ctab__body box">
+      {group('Level up', 'Lv. 1 to 80, all six Potential Breaks', f.level)}
+      {group('Methods', 'all four to Lv. 10, the passive and the 12 bonus nodes', f.methods)}
+      <h2 className="rule">
+        Ounce <small>{OUNCE_TOTAL.toLocaleString()} in all</small>
+      </h2>
+      <dl className="facts">
+        {OUNCE.map(([k, n]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{n.toLocaleString()}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="muted small">Spare materials craft up 3 to 1. Amounts from silverpalacemeta.com; Motives and gear are extra.</p>
+      <button className="btn btn--ghost" onClick={() => onExport('farming')}>
+        Export farming card
+      </button>
+    </section>
   );
 }
 
@@ -371,7 +452,7 @@ function Teams({ c }) {
 const METHOD_KEYS = METHOD_ORDER.filter(([k]) => k !== 'passive');
 const STAT_FIELDS = ['HP', 'ATK', 'DEF', 'CRIT Rate', 'CRIT DMG', 'Resonance CRIT', 'Resonance CRIT Multiplier', 'Ultimate Charge Efficiency', 'Break DMG', 'Break Exploit', 'Healing Efficiency', 'Attribute DMG'];
 
-function MyBuild({ c }) {
+function MyBuild({ c, onExport }) {
   const store = useStore();
   const b = { ...emptyBuild(), ...(store.builds[c.id] ?? {}) };
   const saved = !!store.builds[c.id];
@@ -442,6 +523,8 @@ function MyBuild({ c }) {
         </label>
       </div>
 
+      <SubstatPicker value={b.addenda} onChange={(addenda) => set({ addenda })} />
+
       <h3 className="subhead">Method levels</h3>
       <div className="mybuild__grid">
         {METHOD_KEYS.map(([k, label]) => (
@@ -484,6 +567,11 @@ function MyBuild({ c }) {
         <button className="btn" onClick={() => set(autoGear(c))}>
           Fill gear with the recommended picks
         </button>
+        {saved && (
+          <button className="btn btn--ghost" onClick={() => onExport('mine')}>
+            Export my build
+          </button>
+        )}
         {saved && (
           <button className="btn btn--ghost" onClick={() => window.confirm(`Clear your ${c.name} build?`) && clearBuild(c.id)}>
             Clear build

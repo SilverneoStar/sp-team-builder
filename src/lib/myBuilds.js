@@ -1,5 +1,5 @@
 // The reader's own builds and collection, saved in this browser.
-//   builds:     { [charId]: { level, psyche, motive, attunement, impl, epi, methods: {standardAttack..}, stats: {...}, note } }
+//   builds:     { [charId]: { level, psyche, motive, attunement, impl, epi, addenda, methods: {standardAttack..}, stats: {...}, note } }
 //   collection: { chars: { [id]: { psyche } }, motives: { [id]: { attunement } } }
 import { useEffect, useState } from 'react';
 import { load, save } from './storage.js';
@@ -11,6 +11,7 @@ export const emptyBuild = () => ({
   attunement: 1,
   impl: '',
   epi: '',
+  addenda: [],
   methods: { standardAttack: 1, skill: 1, ultimate: 1, tacticalAssault: 1 },
   stats: {},
   note: '',
