@@ -1,10 +1,11 @@
 // What's New: the countdown, what's on now, redeem codes, coming dates and what
-// changed on this site, each in its own section with links to jump to it.
+// changed on this site, one file tab each.
 import { useState } from 'react';
 import calendarJson from '../data/calendar.json';
 import { CODES } from '../data/codes.js';
 import { CHARACTER_BY_ID } from '../data/game.js';
 import { SITE_UPDATES } from '../data/siteUpdates.js';
+import FileTabs from './FileTabs.jsx';
 import Shelf from './Shelf.jsx';
 import Countdown from './Countdown.jsx';
 import { Portrait } from './Tags.jsx';
@@ -17,12 +18,6 @@ const started = (x) => new Date(at(x.start)).getTime() <= Date.now();
 const day = (d, year) =>
   new Date(`${d}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', ...(year && { year: 'numeric' }) });
 
-const SECTIONS = [
-  ['on-now', 'On now'],
-  ['codes', 'Redeem codes'],
-  ['coming', 'Coming up'],
-  ['updates', 'Site updates'],
-];
 const EVENT_GROUPS = [
   ['Limited-time events', ['Limited-Time Event']],
   ['Story', ['Story Quest']],
@@ -58,7 +53,7 @@ function OnNow() {
   const latest = limited.map((b) => b.start).sort().at(-1);
   const events = CAL.events.filter((e) => started(e) && e.start >= (version?.start ?? ''));
   return (
-    <section className="box" id="news-on-now" tabIndex={-1}>
+    <section className="box">
       <h2 className="rule">
         On now {version && <small>Version {version.version}: {version.name}</small>}
       </h2>
@@ -114,7 +109,7 @@ function Code({ c }) {
       </button>
       <span className="code__text">{c.rewards}</span>
       <span className="code__text muted small">
-        Since {day(c.since)} · no end date announced{c.note && `. ${c.note}`}
+        Since {day(c.since)} · no end date announced
       </span>
     </li>
   );
@@ -122,7 +117,7 @@ function Code({ c }) {
 
 function Codes() {
   return (
-    <section className="box" id="news-codes" tabIndex={-1}>
+    <section className="box">
       <h2 className="rule">
         Redeem codes <small>checked {day(CODES.checked)}</small>
       </h2>
@@ -132,7 +127,7 @@ function Codes() {
           <Code key={c.code} c={c} />
         ))}
       </ul>
-      <p className="muted small">Ended: {CODES.ended.map((c) => `${c.code} (${c.when})`).join(', ')}</p>
+      <p className="muted small">Ended: {CODES.ended.map((c) => (c.when ? `${c.code} (${c.when})` : c.code)).join(', ')}</p>
     </section>
   );
 }
@@ -141,8 +136,7 @@ function ComingUp() {
   const coming = [...CAL.banners, ...CAL.events].filter((x) => !x.permanent && !started(x));
   const dates = [...new Set(coming.map((x) => x.start))].sort();
   return (
-    <div id="news-coming" tabIndex={-1}>
-      <Shelf
+    <Shelf
         id="calendar"
         title="Coming up"
         note="official version calendar · start dates"
@@ -179,18 +173,17 @@ function ComingUp() {
           );
         }}
       />
-    </div>
   );
 }
 
 function SiteUpdates() {
   return (
-    <section className="box" id="news-updates" tabIndex={-1}>
+    <section className="box">
       <h2 className="rule">Site updates</h2>
       {SITE_UPDATES.map((u, n) => {
         const total = CHANGE_GROUPS.reduce((t, [k]) => t + (u[k]?.length ?? 0), 0);
         return (
-          <details key={u.date} className="update" open={n === 0}>
+          <details key={u.date} name="updates" className="update" open={n === 0}>
             <summary className="tl__date">
               {day(u.date, true)} <span className="muted small">{total} {total === 1 ? 'change' : 'changes'}</span>
             </summary>
@@ -211,33 +204,27 @@ function SiteUpdates() {
   );
 }
 
-export default function NewsPage() {
+export default function NewsPage({ id }) {
   const milestones = [
     ...CAL.versions.map((v) => ({ label: `Version ${v.version}: ${v.name}`, at: at(v.start), expected: true })),
     ...CAL.banners
       .filter((b) => b.featured && b.type === 'Limited-Time Repertoire')
       .map((b) => ({ label: `${CHARACTER_BY_ID[b.featured]?.name ?? b.featured} banner`, detail: b.name, at: at(b.start), expected: true })),
   ];
-  // Buttons, not links: the address after # already picks the page.
-  const jump = (id) => {
-    const el = document.getElementById(`news-${id}`);
-    el?.scrollIntoView({ block: 'start' });
-    el?.focus({ preventScroll: true });
-  };
   return (
     <div className="news">
-      <div className="chips news__jump" role="group" aria-label="Jump to">
-        {SECTIONS.map(([id, label]) => (
-          <button key={id} type="button" className="chip" onClick={() => jump(id)}>
-            {label}
-          </button>
-        ))}
-      </div>
       <Countdown milestones={milestones} />
-      <OnNow />
-      <Codes />
-      <ComingUp />
-      <SiteUpdates />
+      <FileTabs
+        view="news"
+        label="What’s New sections"
+        active={id}
+        tabs={[
+          { id: 'on-now', label: 'On now', body: <OnNow /> },
+          { id: 'codes', label: 'Codes', count: CODES.list.length, body: <Codes /> },
+          { id: 'coming', label: 'Coming up', body: <ComingUp /> },
+          { id: 'updates', label: 'Updates', body: <SiteUpdates /> },
+        ]}
+      />
     </div>
   );
 }

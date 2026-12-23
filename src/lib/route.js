@@ -18,6 +18,9 @@ export const VIEWS = [
   { id: 'reset-clock', label: 'Reset Clock', about: 'Daily and weekly reset countdowns on your clock, the weekly checklist, and how to unlock each activity.' },
 ];
 
+// Pages whose second part is a file tab (components/FileTabs.jsx).
+const FOLDERS = new Set(['news', 'glossary', 'reset-clock']);
+
 function parse() {
   const [view, sub, tab] = window.location.hash.replace(/^#\/?/, '').split('/');
   return { view: VIEWS.some((v) => v.id === view) ? view : 'team-files', sub: sub || null, tab: tab || null };
@@ -29,8 +32,8 @@ export function useHashRoute() {
     let last = parse();
     const on = () => {
       const next = parse();
-      // Switching tabs inside one character keeps the scroll position.
-      if (next.view !== last.view || next.sub !== last.sub) window.scrollTo(0, 0);
+      // Switching tabs inside one character or one folder keeps the scroll position.
+      if (next.view !== last.view || (next.sub !== last.sub && !FOLDERS.has(next.view))) window.scrollTo(0, 0);
       last = next;
       setRoute(next);
     };

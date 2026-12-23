@@ -4338,18 +4338,7 @@ body::before {
   opacity: 0.88;
 }
 
-/* What's New sections */
-.news__jump {
-  margin-bottom: 14px;
-}
-.news__jump .chip {
-  min-height: 36px;
-  color: var(--white);
-}
-.news [id^='news-'] {
-  scroll-margin-top: 90px;
-  outline: none;
-}
+/* What's New */
 .news__sub {
   margin: 10px 0 6px;
   font: 600 14px var(--font-title);
@@ -4389,6 +4378,139 @@ body::before {
   grid-column: 1 / -1;
   font-size: 13px;
 }
-.calendar .shelf__track {
-  align-items: start;
+
+/* A case folder with overlapping file tabs (components/FileTabs.jsx) */
+.folder {
+  --folder: #c9a96a;
+  --folder-low: #b08d4c;
+  --folder-back: #8d7040;
+  --folder-type: #3b2c12;
+  margin: 26px 0;
+}
+:root[data-theme='light'] .folder {
+  --folder: #d9dce6;
+  --folder-low: #bfc4d3;
+  --folder-back: #aab0c2;
+  --folder-type: #2c2a4a;
+}
+.folder__tabs {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 14px;
+}
+.folder__tab {
+  position: relative;
+  min-width: 128px;
+  min-height: 38px;
+  margin-right: -10px;
+  padding: 5px 20px 0;
+  display: grid;
+  place-items: center;
+  font: 700 13px var(--font-mono);
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--folder-type);
+  text-decoration: none;
+}
+.folder__tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--folder-low), var(--folder-back));
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  box-shadow: 3px 0 6px rgba(0, 0, 0, 0.3);
+  transform: perspective(60px) rotateX(14deg);
+  transform-origin: bottom;
+}
+.folder__tab:hover::before {
+  filter: brightness(1.1);
+}
+.folder__tab--on {
+  min-height: 46px;
+}
+.folder__tab--on::before {
+  background: var(--folder);
+  border-color: transparent;
+}
+.folder__tab:focus-visible {
+  outline: none;
+}
+.folder__tab:focus-visible::before {
+  outline: 2px solid var(--white);
+  outline-offset: -4px;
+}
+.folder__tab span {
+  position: relative;
+}
+.folder__tab small {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.16);
+  font-size: 11px;
+}
+.folder__body {
+  position: relative;
+  padding: 9px;
+  background: linear-gradient(180deg, var(--folder), var(--folder-low));
+  border-radius: 4px 8px 6px 6px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+}
+.folder__sheet {
+  padding: 16px 18px;
+  background: var(--slate);
+  border: 1px solid var(--rule);
+  animation: sheet-in 0.22s ease-out;
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folder__sheet {
+    animation: none;
+  }
+}
+.folder__sheet > .box {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.folder__sheet > .box + .box {
+  margin-top: 22px;
+}
+@media (max-width: 700px) {
+  .folder__tabs {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    padding: 0 10px 0 4px;
+  }
+  .folder__tab {
+    min-width: 0;
+    min-height: 44px;
+    margin-right: -7px;
+    padding: 5px 6px 0;
+    font-size: 11.5px;
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+  .folder__tab--on {
+    min-height: 50px;
+  }
+  .folder__tab small {
+    margin-left: 4px;
+    padding: 1px 5px;
+  }
+  .folder__body {
+    padding: 6px;
+  }
+  .folder__sheet {
+    padding: 12px;
+  }
 }

@@ -71,6 +71,7 @@ The grades in `src/data/psycheValue.js` are this site's own, drawn from each nod
 
 | Source | What it gave | Files |
 | --- | --- | --- |
+| [Game8](https://game8.co/games/Silver-Palace)'s redeem code page (screenshot shared by the project owner, updated 21 December 2026) | Which codes are active or expired, rewards and dates | `src/data/codes.js` |
 | [silverpalacegame.wiki](https://silverpalacegame.wiki/codes/), [gamingonphone.com](https://gamingonphone.com/guides/silver-palace-redeem-codes-and-how-to-use-them/), [silverpalacebuild.com](https://www.silverpalacebuild.com/codes), [silverpalacemeta.com](https://www.silverpalacemeta.com/codes) | Codes, rewards, dates and how to redeem | `src/data/codes.js`, `src/components/NewsPage.jsx` |
 
 ### Social post images

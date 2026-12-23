@@ -4,7 +4,7 @@ export const SITE_UPDATES = [
   {
     date: '2026-12-23',
     added: [
-      'What’s New is the second tab, with redeem codes, what’s on now and coming dates each in their own section.',
+      'What’s New is the second tab, with redeem codes added. It, the Glossary and the Reset Clock open as case folders with file tabs, so there’s less to scroll.',
       'Export card on every character page: Build, Farming, Skills, Teams and your own saved build, as images to share.',
       'New Farming tab: every material a character needs from Lv. 1 to fully built, and where to get it.',
     ],

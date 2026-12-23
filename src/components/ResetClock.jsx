@@ -2,6 +2,7 @@
 // clock, a server picker, the weekly checklist (saved on this device and
 // cleared at each weekly reset) and how to unlock and reach each activity.
 import { useEffect, useMemo, useState } from 'react';
+import FileTabs from './FileTabs.jsx';
 import { ACTIVITIES } from '../data/game.js';
 import { load, save } from '../lib/storage.js';
 
@@ -44,7 +45,7 @@ const TASKS = [
   { id: 'warrant', name: "Truthfinder's Warrant", detail: 'Finish the Weekly Records: 8 tasks worth 7,200 Journal EXP (weekly cap 12,000).' },
 ].map((t) => ({ ...t, unlock: mode(t.name).unlock, route: mode(t.name).access }));
 
-export default function ResetClock() {
+export default function ResetClock({ id }) {
   const [server, setServer] = useState(() => load('server', 'auto'));
   const [now, setNow] = useState(Date.now());
   const sv = SERVERS.find((s) => s.id === server) ?? SERVERS[0];
@@ -75,6 +76,57 @@ export default function ResetClock() {
     return `${DAYS[d.getUTCDay()]} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} (UTC+${sv.offset})`;
   };
 
+  const servers = (
+    <section aria-label="Server" className="box">
+      <h2 className="rule">Server</h2>
+      <div className="servers" role="radiogroup">
+        {SERVERS.map((s) => (
+          <button key={s.id} role="radio" aria-checked={s.id === sv.id} className={`server ${s.id === sv.id ? 'server--on' : ''}`} onClick={() => setServer(s.id)}>
+            <strong>{s.name}</strong>
+            <span>{s.sub}</span>
+          </button>
+        ))}
+      </div>
+      <p className="muted small">
+        {sv.id === 'auto'
+          ? 'Auto uses the UTC+8 server clock that guides report, shown in your device time.'
+          : `${sv.name}: guides report UTC+8 server time. If your in-game clock differs, let us know.`}
+      </p>
+    </section>
+  );
+  const checklist = (
+    <section className="box">
+      <div className="reset__head">
+        <h2>Before the weekly reset</h2>
+        <span className="muted small">
+          {TASKS.filter((t) => ticks[t.id]).length} of {TASKS.length} done
+        </span>
+      </div>
+      {TASKS.map((t) => (
+        <div key={t.id} className="task">
+          <label className="task__check">
+            <input type="checkbox" checked={!!ticks[t.id]} onChange={() => setDone({ week, ticks: { ...ticks, [t.id]: !ticks[t.id] } })} />
+            <span className={ticks[t.id] ? 'muted' : ''}>
+              <strong>{t.name}</strong>
+              <span className="small">{t.detail}</span>
+            </span>
+          </label>
+          {t.unlock && (
+            <p className="small">
+              <span className="label">Unlock</span> {t.unlock}
+            </p>
+          )}
+          {t.route && (
+            <p className="small">
+              <span className="label">Go</span> <span className="mono">{t.route}</span>
+            </p>
+          )}
+        </div>
+      ))}
+      <p className="muted small">Ticks are kept on this device and clear at the weekly reset.</p>
+    </section>
+  );
+
   return (
     <div className="clock">
       <div className="clock__device panel">
@@ -82,23 +134,6 @@ export default function ResetClock() {
         <p className="mono">{tz}</p>
         <p className="mono">{new Date(now).toLocaleString(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' })}</p>
       </div>
-
-      <section aria-label="Server" className="box">
-        <h2 className="rule">Server</h2>
-        <div className="servers" role="radiogroup">
-          {SERVERS.map((s) => (
-            <button key={s.id} role="radio" aria-checked={s.id === sv.id} className={`server ${s.id === sv.id ? 'server--on' : ''}`} onClick={() => setServer(s.id)}>
-              <strong>{s.name}</strong>
-              <span>{s.sub}</span>
-            </button>
-          ))}
-        </div>
-        <p className="muted small">
-          {sv.id === 'auto'
-            ? 'Auto uses the UTC+8 server clock that guides report, shown in your device time.'
-            : `${sv.name}: guides report UTC+8 server time. If your in-game clock differs, let us know.`}
-        </p>
-      </section>
 
       <div className="resets">
         {[
@@ -119,36 +154,15 @@ export default function ResetClock() {
         ))}
       </div>
 
-      <section className="panel">
-        <div className="reset__head">
-          <h2>Before the weekly reset</h2>
-          <span className="muted small">
-            {TASKS.filter((t) => ticks[t.id]).length} of {TASKS.length} done
-          </span>
-        </div>
-        {TASKS.map((t) => (
-          <div key={t.id} className="task">
-            <label className="task__check">
-              <input type="checkbox" checked={!!ticks[t.id]} onChange={() => setDone({ week, ticks: { ...ticks, [t.id]: !ticks[t.id] } })} />
-              <span className={ticks[t.id] ? 'muted' : ''}>
-                <strong>{t.name}</strong>
-                <span className="small">{t.detail}</span>
-              </span>
-            </label>
-            {t.unlock && (
-              <p className="small">
-                <span className="label">Unlock</span> {t.unlock}
-              </p>
-            )}
-            {t.route && (
-              <p className="small">
-                <span className="label">Go</span> <span className="mono">{t.route}</span>
-              </p>
-            )}
-          </div>
-        ))}
-        <p className="muted small">Ticks are kept on this device and clear at the weekly reset.</p>
-      </section>
+      <FileTabs
+        view="reset-clock"
+        label="Reset Clock sections"
+        active={id}
+        tabs={[
+          { id: 'week', label: 'This week', count: `${TASKS.filter((t) => ticks[t.id]).length}/${TASKS.length}`, body: checklist },
+          { id: 'server', label: 'Server', body: servers },
+        ]}
+      />
     </div>
   );
 }
