@@ -85,7 +85,7 @@ export default function TeamFiles() {
 
       <div className="teamfiles__grid">
         <section aria-label="Team" className="teamfiles__main">
-          <div className="filehead">
+          <div className="filehead box">
             <input className="filehead__name" value={file.name} maxLength={NAME_MAX} aria-label="Team name" onChange={(e) => update((f) => ((f.name = e.target.value), f))} />
             <input
               className="filehead__note"
@@ -284,7 +284,7 @@ export default function TeamFiles() {
               );
             })}
           </div>
-          <p className="muted small autonote">
+          <p className="note autonote">
             Auto picks use the gear community build guides recommend for each character (Motives always match the Identity, so their skill
             works). Catalysts are still picked from tags.
           </p>

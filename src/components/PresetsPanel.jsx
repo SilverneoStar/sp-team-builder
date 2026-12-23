@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { PRESETS } from '../data/presets.js';
 import { useStore } from '../lib/myBuilds.js';
+import Shelf from './Shelf.jsx';
 import { PresetCard } from './CharacterFiles.jsx';
 
 const FREE = ['munin', 'hugin'];
@@ -14,7 +15,7 @@ export default function PresetsPanel() {
   const hasCollection = Object.keys(collection.chars).length > 0;
   const list = PRESETS.filter((p) => !ownedOnly || p.members.every(owns));
   return (
-    <section className="presets">
+    <section className="presets box">
       <div className="rulebar">
         <h2 className="rule">
           Ready-made teams <small>{PRESETS.length} from the game and guides</small>
@@ -30,9 +31,7 @@ export default function PresetsPanel() {
             {!hasCollection && <span className="muted small"> (mark who you own on My Characters first)</span>}
           </label>
           <div className="presets__list">
-            {list.map((p) => (
-              <PresetCard key={p.id} p={p} />
-            ))}
+            <Shelf id="presets" title="Teams" items={list} width={300} rows={2} className="shelf--in" render={(p) => <PresetCard key={p.id} p={p} />} />
             {!list.length && <p className="muted">None of the ready-made teams are fully in your collection yet.</p>}
           </div>
         </>

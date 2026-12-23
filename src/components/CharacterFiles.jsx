@@ -13,6 +13,7 @@ import { teammatesFor } from '../lib/synergy.js';
 import { PRESETS, PRESET_SOURCES, presetsWith } from '../data/presets.js';
 import { openPreset } from '../lib/teamActions.js';
 import { buildOf, clearBuild, emptyBuild, setBuild, useStore } from '../lib/myBuilds.js';
+import Shelf from './Shelf.jsx';
 import BuildReview from './BuildReview.jsx';
 import { motiveArt } from './GearPages.jsx';
 import { statFocus } from '../lib/statFocus.js';
@@ -42,7 +43,7 @@ function Roster() {
   return (
     <div>
       <Filters f={f} />
-      <p className="muted">{list.length} characters</p>
+      <p className="note">{list.length} characters</p>
       <div className="roster">
         {list.map((c) => (
           <a key={c.id} className={`rcard ${c.isDetective ? 'rcard--det' : ''}`} href={`#/character-files/${c.id}`}>
@@ -83,7 +84,7 @@ function CharacterPage({ c, tab }) {
 function Overview({ c }) {
   const p = c.profile ?? {};
   return (
-    <section className="ctab__body">
+    <section className="ctab__body box">
       {c.kitSummary && (
         <>
           <h2 className="rule">In one line</h2>
@@ -123,7 +124,7 @@ function Overview({ c }) {
 
 function Methods({ c }) {
   return (
-    <section className="ctab__body">
+    <section className="ctab__body box">
       <h2 className="rule">
         Methods <small>the game's word for skills · levels 1 to {c.skillLevelCap ?? 10}</small>
       </h2>
@@ -148,7 +149,7 @@ function Psyche({ c }) {
   const [p, setP] = useState(() => buildOf(c.id)?.psyche ?? 0);
   if (!c.psyche?.length) return <p className="muted">Psyche nodes not revealed yet.</p>;
   return (
-    <section className="ctab__body">
+    <section className="ctab__body box">
       <div className="rulebar">
         <h2 className="rule">Psyche</h2>
         <div className="pbar" role="radiogroup" aria-label="Psyche level">
@@ -184,7 +185,7 @@ function Stats({ c }) {
   const b = c.baseStats;
   if (!b) return <p className="muted">Stats not revealed yet.</p>;
   return (
-    <section className="ctab__body">
+    <section className="ctab__body box">
       <h2 className="rule">
         Base stats <small>before gear</small>
       </h2>
@@ -252,7 +253,7 @@ function Gear({ c }) {
     ['Epiphany', 'Bonus gear', EPIPHANY_BY_ID[g.epi], (x) => x.effectSummary, (alt.epi ?? []).map((id) => EPIPHANY_BY_ID[id]?.name)],
   ];
   return (
-    <section className="ctab__body">
+    <section className="ctab__body box">
       <h2 className="rule">
         {guide ? 'Recommended gear' : 'Suggested gear'} <small>{guide ? 'from community build guides' : 'guessed from tags until guides cover this character'}</small>
       </h2>
@@ -276,18 +277,25 @@ function Gear({ c }) {
           ? `Picks shared by community guides (${RECOMMENDED_SOURCES.join(', ')}); they change as players test more.`
           : "A starting point from the character's Attribute, style and Identity, not a best-in-slot guide."}
       </p>
-      <h2 className="rule">
-        {c.identity} Motives <small>their skill works on {c.name}</small>
-      </h2>
-      <ul className="simple">
-        {weapons.map((m) => (
-          <li key={m.id}>
-            <strong>{m.name}</strong> {m.rarity ? <span className="muted">★{m.rarity}</span> : null}
-            {m.baseStatsLv80 && <span className="muted"> · {m.baseStatsLv80.atk} ATK</span>}
-            <span className="muted"> · {m.effectSummary}</span>
-          </li>
-        ))}
-      </ul>
+      <Shelf
+        id="char-motives"
+        title={`${c.identity} Motives`}
+        note={`their skill works on ${c.name}`}
+        items={weapons}
+        width={230}
+        className="shelf--in"
+        render={(m) => (
+          <article key={m.id} className={`gcard gcard--r${m.rarity ?? 0}${motiveArt(m.id) ? ' gcard--art' : ''}`}>
+            {motiveArt(m.id) && <img className="gcard__art" src={motiveArt(m.id, ['munin', 'hugin'].includes(c.id) ? c.id : undefined)} alt="" loading="lazy" width="632" height="338" />}
+            <h3>{m.name}</h3>
+            <p className="muted small">
+              {m.rarity ? <span className={`gstars gstars--${m.rarity}`}>{'★'.repeat(m.rarity)}</span> : null}
+              {m.baseStatsLv80 && ` · ${m.baseStatsLv80.atk} ATK`}
+            </p>
+            <p className="small">{m.effectSummary}</p>
+          </article>
+        )}
+      />
     </section>
   );
 }
@@ -295,7 +303,7 @@ function Gear({ c }) {
 function Teammates({ c }) {
   const list = teammatesFor(c);
   return (
-    <section className="ctab__body">
+    <section className="ctab__body box">
       <h2 className="rule">
         Good teammates <small>from tags and suggested teams</small>
       </h2>
@@ -348,7 +356,7 @@ export function PresetCard({ p }) {
 function Teams({ c }) {
   const list = presetsWith(c.id);
   return (
-    <section className="ctab__body">
+    <section className="ctab__body box">
       <h2 className="rule">
         Teams with {c.name} <small>{list.length} found</small>
       </h2>
@@ -369,7 +377,7 @@ function MyBuild({ c }) {
   const set = (patch) => setBuild(c.id, patch);
   const num = (v, lo, hi) => Math.max(lo, Math.min(hi, Number(v) || lo));
   return (
-    <section className="ctab__body mybuild">
+    <section className="ctab__body box mybuild">
       <h2 className="rule">
         My build <small>saved in this browser</small>
       </h2>

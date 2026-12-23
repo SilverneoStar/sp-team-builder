@@ -58,7 +58,7 @@ function PullCalculator() {
   const chances = useMemo(() => chanceOfCopies(s.banner, pulls, Math.min(s.pity, b.hard - 1), maxCopies), [s.banner, pulls, s.pity]);
   const label = (n) => (s.banner === 'character' ? `P${n - 1}` : s.banner === 'motive' ? `T${n}` : `${n}×`);
   return (
-    <section className="tool">
+    <section className="tool box">
       <div className="pbar" role="radiogroup" aria-label="Banner">
         {Object.entries(BANNERS).map(([k, x]) => (
           <button key={k} role="radio" aria-checked={k === s.banner} className={k === s.banner ? 'on' : ''} onClick={() => set({ banner: k })}>
@@ -145,7 +145,7 @@ function PullSimulator() {
   };
   const fives = log.filter((x) => x.rarity === 5);
   return (
-    <section className="tool">
+    <section className="tool box">
       <div className="pbar" role="radiogroup" aria-label="Banner">
         {Object.entries(BANNERS).map(([k, x]) => (
           <button key={k} role="radio" aria-checked={k === banner} className={k === banner ? 'on' : ''} onClick={() => (setBanner(k), reset())}>
@@ -199,7 +199,7 @@ function Compare() {
   const [ma, setMa] = useState('the-ordinance-mystery');
   const [mb, setMb] = useState('');
   return (
-    <section className="tool">
+    <section className="tool box">
       <div className="pbar" role="radiogroup" aria-label="Compare">
         {[
           ['characters', 'Characters'],
@@ -379,7 +379,7 @@ function EpiphanyChecker() {
   const grade = total >= 0.75 ? 'S' : total >= 0.55 ? 'A' : total >= 0.35 ? 'B' : total >= 0.2 ? 'C' : 'D';
   const mainFits = e && c && (e.substatAtPlus5?.stat === `${c.attribute} DMG` || statFocus(c).some((s) => e.mainStatMasterwork?.stat && s.startsWith(e.mainStatMasterwork.stat)));
   return (
-    <section className="tool">
+    <section className="tool box">
       <div className="mybuild__grid">
         <label className="field field--wide">
           <span>Character</span>

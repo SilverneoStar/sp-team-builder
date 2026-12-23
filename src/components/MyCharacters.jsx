@@ -39,7 +39,7 @@ export default function MyCharacters({ id }) {
           </a>
         ))}
       </nav>
-      <p className="muted small">
+      <p className="note">
         {owned} of {ROSTER.length} characters marked (the Detective counts once). Saved in this browser only.
       </p>
       {tab === 'characters' && <CharGrid collection={collection} />}
@@ -54,7 +54,7 @@ function CharGrid({ collection }) {
   const det = useDetective();
   const list = oneDetective(PLAYABLE, det).filter((c) => (filter === 'all' ? true : filter === 'owned' ? collection.chars[c.id] : !collection.chars[c.id]));
   return (
-    <>
+    <section className="box" aria-label="Your characters">
       <div className="pbar pbar--wide" role="radiogroup" aria-label="Show">
         {[
           ['all', 'All'],
@@ -92,7 +92,7 @@ function CharGrid({ collection }) {
           );
         })}
       </div>
-    </>
+    </section>
   );
 }
 
@@ -100,9 +100,9 @@ function WeaponList({ collection }) {
   return (
     <div className="ownweapons">
       {[5, 4].map((r) => (
-        <section key={r}>
+        <section key={r} className="box">
           <h2 className="rule">{r}-star Motives</h2>
-          <ul className="simple">
+          <ul className="owntiles">
             {MOTIVES.filter((m) => m.rarity === r).map((m) => {
               const own = collection.motives[m.id];
               const users = ROSTER.filter((c) => c.identity === m.identity && collection.chars[c.id]);
@@ -177,7 +177,7 @@ function WorthPulling({ collection }) {
     .sort((a, b) => b.v.score - a.v.score);
   const verdict = (s) => (s == null ? 'Wait and see' : s >= 8 ? 'Strong pull' : s >= 5 ? 'Good pull' : s >= 2 ? 'Optional' : 'Skip');
   return (
-    <section>
+    <section className="box">
       {!Object.keys(collection.chars).length && <p className="warn small">Mark who you own on the Characters tab first, or every banner looks like a new character.</p>}
       <h2 className="rule">Limited banners</h2>
       {rows.map(({ b, c, v }) =>

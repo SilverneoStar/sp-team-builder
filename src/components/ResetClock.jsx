@@ -83,7 +83,7 @@ export default function ResetClock() {
         <p className="mono">{new Date(now).toLocaleString(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' })}</p>
       </div>
 
-      <section aria-label="Server">
+      <section aria-label="Server" className="box">
         <h2 className="rule">Server</h2>
         <div className="servers" role="radiogroup">
           {SERVERS.map((s) => (

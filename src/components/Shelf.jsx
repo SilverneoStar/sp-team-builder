@@ -1,0 +1,95 @@
+// A titled container for a long list: a swipeable carousel by default, with a
+// button to open the whole list as a grid. Short lists that fit show as they are.
+import { useEffect, useRef, useState } from 'react';
+import { load, save } from '../lib/storage.js';
+
+/**
+ * id: remembers "Show all" for this list. rows / phoneRows: rows in the carousel.
+ * width: card width on wide screens. start: index of the card to open on.
+ */
+export default function Shelf({ id, title, note, items, render, rows = 1, phoneRows = 1, width = 270, start = 0, className = '' }) {
+  const [all, setAll] = useState(() => load(`shelf:${id}`, false));
+  const [pos, setPos] = useState({ from: 1, to: 1, prev: false, next: false });
+  const track = useRef(null);
+  const sig = items.map((x) => x.id ?? x.name ?? x).join('|');
+
+  const measure = () => {
+    const t = track.current;
+    if (!t) return;
+    const box = t.getBoundingClientRect();
+    const seen = [...t.children].map((el, i) => [i + 1, el.getBoundingClientRect()]).filter(([, r]) => r.left > box.left - r.width / 2 && r.right < box.right + r.width / 2);
+    setPos({
+      from: seen[0]?.[0] ?? 1,
+      to: seen[seen.length - 1]?.[0] ?? 1,
+      prev: t.scrollLeft > 4,
+      next: t.scrollLeft + t.clientWidth < t.scrollWidth - 4,
+    });
+  };
+
+  useEffect(() => {
+    if (all) return undefined;
+    const t = track.current;
+    if (!t) return undefined;
+    const first = t.children[start];
+    t.scrollLeft = start && first ? first.offsetLeft - t.offsetLeft : 0;
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(t);
+    return () => ro.disconnect();
+  }, [sig, all]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const go = (dir) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.92, behavior: 'smooth' });
+  const toggle = () => (save(`shelf:${id}`, !all), setAll(!all));
+  if (!items.length) return null;
+  const moves = pos.prev || pos.next;
+
+  return (
+    <section className={`box shelf ${className}`} aria-label={typeof title === 'string' ? title : undefined}>
+      <div className="shelf__head">
+        <h2 className="shelf__title">
+          {title} <small>{note ?? items.length}</small>
+        </h2>
+        {(moves || all) && (
+          <div className="shelf__tools">
+            {!all && (
+              <>
+                <span className="shelf__pos" aria-live="polite">
+                  {pos.from === pos.to ? pos.from : `${pos.from}–${pos.to}`} / {items.length}
+                </span>
+                <button className="shelf__btn" aria-label="Previous" disabled={!pos.prev} onClick={() => go(-1)}>
+                  ‹
+                </button>
+                <button className="shelf__btn" aria-label="Next" disabled={!pos.next} onClick={() => go(1)}>
+                  ›
+                </button>
+              </>
+            )}
+            <button className="shelf__all" aria-pressed={all} onClick={toggle}>
+              {all ? 'Carousel' : 'Show all'}
+            </button>
+          </div>
+        )}
+      </div>
+      <div
+        ref={track}
+        className={all ? 'shelf__grid' : 'shelf__track'}
+        style={{ '--w': `${width}px`, '--rows': Math.min(rows, Math.ceil(items.length / 4)), '--prows': Math.min(phoneRows, Math.ceil(items.length / 2)) }}
+        tabIndex={!all && moves ? 0 : undefined}
+        onScroll={all ? undefined : measure}
+      >
+        {items.map(render)}
+      </div>
+    </section>
+  );
+}
+
+/** One shelf per group, in the order the groups first appear. */
+export function Shelves({ id, items, groupBy, title, ...rest }) {
+  if (!groupBy) return <Shelf id={id} title={title} items={items} {...rest} />;
+  const groups = new Map();
+  items.forEach((x) => {
+    const k = groupBy(x);
+    groups.set(k, [...(groups.get(k) ?? []), x]);
+  });
+  return [...groups].map(([k, list]) => <Shelf key={k} id={`${id}:${k}`} title={k} items={list} {...rest} />);
+}

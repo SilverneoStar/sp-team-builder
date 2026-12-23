@@ -36,11 +36,12 @@ export default function EndgamePage() {
   const reset = nextWeekly();
   return (
     <div className="endgame">
-      <p className="small">
+      <p className="note">
         Weekly modes reset <b className="gold">Monday 04:00 server time (UTC+8)</b>, next in {left(reset)} (
         {reset.toLocaleString(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit' })} your time). Full countdowns are on{' '}
         <a href="#/reset-clock">Reset Clock</a>.
       </p>
+      <div className="modes">
       {MODES.map((m) => {
         const file = files.find((f) => f.id === assigned[m.name]);
         return (
@@ -126,6 +127,7 @@ export default function EndgamePage() {
           <p className="muted small">Floor and boss details will be added once guides cover them.</p>
         </article>
       )}
+      </div>
     </div>
   );
 }

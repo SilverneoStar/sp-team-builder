@@ -1,6 +1,7 @@
 // The four gear lists: Weapons (Motives), Gear Sets (Implements),
 // Bonus Gear (Epiphanies) and Team Boosts (Catalysts), each with search,
 // filters and sorting. Filter and sort choices are kept in this browser.
+import { Shelves } from './Shelf.jsx';
 import { useState } from 'react';
 import { ATTRIBUTES, CATALYSTS, CHARACTER_BY_ID, EPIPHANIES, IDENTITIES, IMPLEMENTS, MOTIVES, PLAYABLE, REACTOR, art } from '../data/game.js';
 import { RECOMMENDED } from '../data/recommended.js';
@@ -184,9 +185,14 @@ export function WeaponsPage() {
           </label>
         </div>
       </Toolbar>
-      <p className="muted small">A Motive's skill only works on a character with the same Identity; its stats work on anyone. "T" is the ascension tier.</p>
-      <div className="cards">
-        {list.map((m) => {
+      <p className="note">A Motive's skill only works on a character with the same Identity; its stats work on anyone. "T" is the ascension tier.</p>
+      <Shelves
+        id="motives"
+        title="Motives"
+        items={list}
+        groupBy={s.sort === 'grade' ? (m) => (m.rarity ? `${m.rarity}-star Motives` : 'Grade unknown') : null}
+        rows={2}
+        render={(m) => {
           const st = motiveStatsAt(m, s.level);
           const enigmaArt = s.level.includes('Enigma');
           return (
@@ -218,8 +224,8 @@ export function WeaponsPage() {
               <p className="muted small">Works on: {PLAYABLE.filter((c) => c.identity === m.identity).map((c) => c.name).join(', ') || 'no one yet'}</p>
             </article>
           );
-        })}
-      </div>
+        }}
+      />
     </div>
   );
 }
@@ -247,9 +253,14 @@ export function GearSetsPage() {
         <Chips label="Bonus" options={IMPL_FOCUS.map(([k]) => k)} value={s.focus} onChange={(v) => set({ focus: v })} />
         <Chips label="Attribute" options={[...ATTR, 'Any']} value={s.attr} onChange={(v) => set({ attr: v })} render={(a) => (a === 'Any' ? 'No Attribute needed' : a)} />
       </Toolbar>
-      <p className="muted small">Implement sets only have a 4-piece bonus; there is no 2-piece bonus. Piece grade and level depend on the copy you farm, so they aren't listed per set.</p>
-      <div className="cards">
-        {list.map((m) => (
+      <p className="note">Implement sets only have a 4-piece bonus; there is no 2-piece bonus. Piece grade and level depend on the copy you farm, so they aren't listed per set.</p>
+      <Shelves
+        id="implements"
+        title="Implement sets"
+        items={list}
+        rows={2}
+        phoneRows={2}
+        render={(m) => (
           <article key={m.id} className="gcard">
             <h3>{m.name}</h3>
             <p className="gcard__tags">
@@ -262,8 +273,8 @@ export function GearSetsPage() {
             <p>{m.bonus4pc}</p>
             <RecLine field="impl" id={m.id} />
           </article>
-        ))}
-      </div>
+        )}
+      />
     </div>
   );
 }
@@ -312,12 +323,17 @@ export function BonusGearPage() {
         <Chips label="Main stat" options={EPI_MAIN} value={s.main} onChange={(v) => set({ main: v })} />
         <Chips label="Fixed line" options={EPI_SUB} value={s.sub} onChange={(v) => set({ sub: v })} />
       </Toolbar>
-      <p className="muted small">
+      <p className="note">
         Drop level is the Implement Overhaul box an Epiphany comes from. Each copy also rolls a grade from 1 to 5 stars; a higher grade raises its stats but not its
         effect, so grade is per copy rather than per title. Any title can also be bought from the Epiphany Archive.
       </p>
-      <div className="cards">
-        {list.map((m) => {
+      <Shelves
+        id="epiphanies"
+        title="Epiphanies"
+        items={list}
+        groupBy={/^level/.test(s.sort) ? (m) => (lv(m) ? `Drops from Lv. ${lv(m)}` : 'Other') : null}
+        rows={2}
+        render={(m) => {
           const d = EPIPHANY_DROPS[m.id];
           return (
             <article key={m.id} className="gcard">
@@ -334,8 +350,8 @@ export function BonusGearPage() {
               {d && <p className="muted small">Drops from: {d.from.join(', ')}</p>}
             </article>
           );
-        })}
-      </div>
+        }}
+      />
     </div>
   );
 }
@@ -358,12 +374,18 @@ export function TeamBoostsPage() {
         <Chips label="Attribute" options={BOOST_TYPES} value={s.type} onChange={(v) => set({ type: v })} render={(t) => (t === 'Omni' ? 'Omni (any team)' : t)} />
         <Chips label="Category" options={BOOST_CATS} value={s.cat} onChange={(v) => set({ cat: v })} />
       </Toolbar>
-      <p className="muted small">
+      <p className="note">
         Up to {REACTOR.maxCatalystsPerCharacter} per character, each once per team. Slots cost 1, 2 and 4 Reactor Power; the team has up to {REACTOR.teamPowerMax}, raised with
         Crisis Level. Effects trigger after the holder's Tactical Assault.
       </p>
-      <div className="cards">
-        {list.map((m) => (
+      <Shelves
+        id="catalysts"
+        title="Catalysts"
+        items={list}
+        groupBy={s.sort === 'type' ? (m) => (m.type === 'Omni' ? 'Omni (any team)' : m.type) : s.sort === 'category' ? (m) => m.category : null}
+        rows={2}
+        phoneRows={2}
+        render={(m) => (
           <article key={m.id} className="gcard">
             <h3>{m.name}</h3>
             <p className="muted small">
@@ -372,8 +394,8 @@ export function TeamBoostsPage() {
             </p>
             <p>{m.tacticalAssaultEffect}</p>
           </article>
-        ))}
-      </div>
+        )}
+      />
     </div>
   );
 }
