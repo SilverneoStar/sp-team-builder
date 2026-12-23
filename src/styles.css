@@ -4227,3 +4227,23 @@ body::before {
 :root[data-theme='light'] .gcard__head h3[style] {
   filter: brightness(0.6) saturate(1.3);
 }
+
+/* Top menu: every page name visible. One row on desktop, wrapping where there
+   is less room, and a swipeable row on phones. */
+@media (min-width: 701px) {
+  .tabs {
+    flex-wrap: wrap;
+    overflow: visible;
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    gap: 0;
+  }
+  .tab {
+    padding: 8px 9px;
+  }
+}
+@media (max-width: 700px) {
+  .tabs {
+    scrollbar-width: none;
+  }
+}
