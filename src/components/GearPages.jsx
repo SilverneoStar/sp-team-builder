@@ -1,6 +1,7 @@
 // The four gear lists: Weapons (Motives), Gear Sets (Implements),
 // Bonus Gear (Epiphanies) and Team Boosts (Catalysts), each with search,
 // filters and sorting. Filter and sort choices are kept in this browser.
+import Pic from './Pic.jsx';
 import { Shelves } from './Shelf.jsx';
 import { useState } from 'react';
 import { ATTRIBUTES, CATALYSTS, CHARACTER_BY_ID, EPIPHANIES, IDENTITIES, IMPLEMENTS, MOTIVES, PLAYABLE, REACTOR, art } from '../data/game.js';
@@ -197,7 +198,7 @@ export function WeaponsPage() {
           const enigmaArt = s.level.includes('Enigma');
           return (
             <article key={m.id} className={`gcard gcard--r${m.rarity ?? 0}${motiveArt(m.id) ? ' gcard--art' : ''}`}>
-              {motiveArt(m.id) && <img className="gcard__art" src={motiveArt(m.id, undefined, enigmaArt)} alt="" loading="lazy" width="632" height="338" />}
+              {motiveArt(m.id) && <Pic className="gcard__art" src={motiveArt(m.id, undefined, enigmaArt)} alt="" loading="lazy" width="632" height="338" />}
               {enigmaArt && MOTIVE_ART_ENIGMA.has(m.id) && <span className="gcard__arttag">Enigma Resolved art</span>}
               <div className="gcard__head">
                 <img src={art.identity(m.identity)} alt={m.identity} title={m.identity} />

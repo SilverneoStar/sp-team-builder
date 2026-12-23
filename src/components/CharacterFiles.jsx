@@ -1,6 +1,7 @@
 // Character Files: the roster, and one page per character split into tabs
 // (#/character-files/<id>/<tab>): Overview, Methods, Psyche, Stats, Gear,
 // Teammates, Teams and My build.
+import Pic from './Pic.jsx';
 import { useState } from 'react';
 import { CHARACTER_BY_ID, CHARACTERS, EPIPHANIES, IMPLEMENTS, METHOD_ORDER, MOTIVES, MOTIVE_BY_ID, IMPLEMENT_BY_ID, EPIPHANY_BY_ID, art } from '../data/game.js';
 import { navigate } from '../lib/route.js';
@@ -260,7 +261,7 @@ function Gear({ c }) {
       <div className="gearpicks">
         {rows.map(([label, game, x, text, alts]) => (
           <article key={label} className="gearpick">
-            {label === 'Motive' && x && motiveArt(x.id) && <img className="gearpick__art" src={motiveArt(x.id, ['munin', 'hugin'].includes(c.id) ? c.id : undefined)} alt="" loading="lazy" />}
+            {label === 'Motive' && x && motiveArt(x.id) && <Pic className="gearpick__art" src={motiveArt(x.id, ['munin', 'hugin'].includes(c.id) ? c.id : undefined)} alt="" loading="lazy" />}
             <p className="eyebrow">
               {label} <span>{game}</span>
             </p>
@@ -286,7 +287,7 @@ function Gear({ c }) {
         className="shelf--in"
         render={(m) => (
           <article key={m.id} className={`gcard gcard--r${m.rarity ?? 0}${motiveArt(m.id) ? ' gcard--art' : ''}`}>
-            {motiveArt(m.id) && <img className="gcard__art" src={motiveArt(m.id, ['munin', 'hugin'].includes(c.id) ? c.id : undefined)} alt="" loading="lazy" width="632" height="338" />}
+            {motiveArt(m.id) && <Pic className="gcard__art" src={motiveArt(m.id, ['munin', 'hugin'].includes(c.id) ? c.id : undefined)} alt="" loading="lazy" width="632" height="338" />}
             <h3>{m.name}</h3>
             <p className="muted small">
               {m.rarity ? <span className={`gstars gstars--${m.rarity}`}>{'★'.repeat(m.rarity)}</span> : null}

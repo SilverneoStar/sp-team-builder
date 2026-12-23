@@ -1,4 +1,5 @@
 // "Play as": choose Munin or Hugin as your Detective.
+import Pic from './Pic.jsx';
 import { CHARACTER_BY_ID, art } from '../data/game.js';
 import { DETECTIVES, setDetective, useDetective } from '../lib/detective.js';
 
@@ -22,7 +23,7 @@ export default function DetectivePicker({ onPick, compact = false }) {
               onPick?.(id);
             }}
           >
-            <img src={art.portrait(id)} alt="" width={22} height={22} loading="lazy" />
+            <Pic src={art.portrait(id)} alt="" width={22} height={22} loading="lazy" />
             {c.name}
           </button>
         );

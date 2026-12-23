@@ -1,5 +1,6 @@
 // Small shared pieces: a character's three tags (Attribute, combat style,
 // Identity) as icons, and the portrait with its badges.
+import Pic from './Pic.jsx';
 import { art, attrColor } from '../data/game.js';
 
 export function TagIcons({ c, size = 22 }) {
@@ -29,7 +30,7 @@ export function TagText({ c }) {
 export function Portrait({ c, children, className = '' }) {
   return (
     <div className={`portrait portrait--r${c.rarity ?? 4} ${className}`}>
-      <img src={art.portrait(c.id)} alt="" loading="lazy" />
+      <Pic src={art.portrait(c.id)} alt="" loading="lazy" />
       <div className="portrait__badges">
         {c.attribute && <img src={art.attribute(c.attribute)} alt={c.attribute} title={c.attribute} />}
         {c.identity && <img src={art.identity(c.identity)} alt={c.identity} title={c.identity} />}
