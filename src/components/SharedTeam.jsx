@@ -67,7 +67,7 @@ export default function SharedTeam({ id, tab }) {
             ) : null,
           )}
         </div>
-        <SynergyPanel result={teamSynergy(members, team.onField)} />
+        <SynergyPanel result={teamSynergy(members, team.onField, team.slots.map((s) => s?.psyche))} />
       </div>
       <button className="btn" onClick={() => openDecoded(team, name)}>
         Save to my Team Files

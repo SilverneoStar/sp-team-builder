@@ -245,7 +245,7 @@ export default function TeamFiles() {
         </section>
 
         <aside className="teamfiles__side">
-          <SynergyPanel result={teamSynergy(members, file.onField)} />
+          <SynergyPanel result={teamSynergy(members, file.onField, file.slots.map((s) => s.psyche))} />
           <SharePanel file={file} />
           <section className="panel">
             <h2>

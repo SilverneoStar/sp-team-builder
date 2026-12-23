@@ -8,6 +8,7 @@ import { setOwned, useStore } from '../lib/myBuilds.js';
 import { Portrait } from './Tags.jsx';
 import DetectivePicker from './DetectivePicker.jsx';
 import { oneDetective, useDetective } from '../lib/detective.js';
+import { nextCopy, nodeAt, psycheOf, sameBuff } from '../lib/psyche.js';
 
 const FREE = ['munin', 'hugin'];
 // The Detective (the main character) is one character played as Munin or Hugin,
@@ -134,32 +135,49 @@ function WeaponList({ collection }) {
 
 const ownsFn = (collection) => (id) => FREE.includes(id) || !!collection.chars[id];
 
+// How much a first copy alone brings, from the selector guides listed in SOURCES.md.
+const FIRST_COPY = {
+  tinsley: [3, 'Strong with a single copy and fits most teams.'],
+  gratia: [2, 'Shields the whole team with a single copy.'],
+  rex: [2, 'A main damage dealer with a single copy, best in a Resonance team.'],
+};
+
 /** Score a character as a pull: teams it completes, roles it fills, and copies you already have. */
 export function pullValue(c, collection) {
   const owns = ownsFn(collection);
   const why = [];
   let score = 0;
   const own = collection.chars[c.id];
+  const ownedChars = ROSTER.filter((x) => owns(x.id));
   if (own) {
-    if (own.psyche >= 6) return { score: -1, why: ['You already have every Psyche node.'] };
-    score += 1;
-    why.push(`You have it at P${own.psyche}; another copy adds P${own.psyche + 1}.`);
-  } else {
-    score += 3;
-    why.push('New character for your roster.');
+    // An extra copy is only worth what its next Psyche node does for this account.
+    const p = psycheOf(c.id, collection);
+    if (p >= 6) return { score: -1, why: ['You already have every Psyche node.'] };
+    const next = nextCopy(c, p, ownedChars, collection);
+    if (!next) return { score: 1, why: [`You have ${c.name} at P${p}; what the next copy does isn’t known yet.`] };
+    return { score: next.score + (c.rarity === 5 ? 1 : 0), why: [`You have ${c.name} at P${p}.`, ...next.why] };
   }
+  score += 3;
+  why.push('New character for your roster.');
+  if (FIRST_COPY[c.id]) (score += FIRST_COPY[c.id][0]), why.push(FIRST_COPY[c.id][1]);
+  else if (/limited/i.test(c.obtain ?? '')) (score += 2), why.push('Limited, so the standard selectors never offer this one.');
   const completes = PRESETS.filter((p) => p.members.includes(c.id) && p.members.every((m) => m === c.id || owns(m)));
-  if (completes.length && !own) {
+  if (completes.length) {
     score += 3 * completes.length;
     why.push(`Completes ${completes.length} ready-made team${completes.length > 1 ? 's' : ''}: ${completes.map((p) => p.name).join(', ')}.`);
   }
   const fn = c.role?.function;
-  const ownedChars = ROSTER.filter((x) => owns(x.id));
   const sameRole = ownedChars.filter((x) => x.role?.function === fn).length;
-  if (!own && fn && sameRole === 0) (score += 3), why.push(`You have no ${fn} yet.`);
-  else if (!own && fn === 'Healer' && sameRole < 2) (score += 1), why.push('A second Healer lets you run two teams.');
+  if (fn && sameRole === 0) (score += 3), why.push(`You have no ${fn} yet.`);
+  else if (fn === 'Healer' && sameRole < 2) (score += 1), why.push('A second Healer lets you run two teams.');
   const mates = ownedChars.filter((x) => x.attribute === c.attribute && x.id !== c.id).length;
-  if (mates) (score += Math.min(2, mates)), why.push(`${mates} of your characters share its ${c.attribute} Attribute.`);
+  if (mates) (score += Math.min(2, mates)), why.push(`${mates} of your characters ${mates > 1 ? 'share' : 'shares'} its ${c.attribute} Attribute.`);
+  // Some characters only take off with their first extra copy: say so before the pull.
+  const first = nodeAt(c.id, 1);
+  if (first?.team && first.grade === 'key') {
+    const same = sameBuff(c.id, 1).find((s) => owns(s.c.id) && psycheOf(s.c.id, collection) >= s.p);
+    why.push(`Gets much better at P1: ${c.psyche[0].effect}${same ? ` Your ${same.c.name} P${same.p} already brings the same buff at +${same.amt}%.` : ''}`);
+  }
   if (c.rarity === 5) score += 1;
   return { score, why };
 }
@@ -175,6 +193,12 @@ function WorthPulling({ collection }) {
   const standard = PLAYABLE.filter((c) => c.rarity === 5 && /^Standard/.test(c.obtain ?? ''))
     .map((c) => ({ c, v: pullValue(c, collection) }))
     .sort((a, b) => b.v.score - a.v.score);
+  // The most useful next copy of anyone you own, 4-stars included.
+  const copies = ROSTER.filter((c) => collection.chars[c.id] && !c.isDetective && !c.upcoming)
+    .map((c) => ({ c, p: psycheOf(c.id, collection), v: pullValue(c, collection) }))
+    .filter((x) => x.p < 6 && x.v.score >= 2)
+    .sort((a, b) => b.v.score - a.v.score)
+    .slice(0, 6);
   const verdict = (s) => (s == null ? 'Wait and see' : s >= 8 ? 'Strong pull' : s >= 5 ? 'Good pull' : s >= 2 ? 'Optional' : 'Skip');
   return (
     <section className="box">
@@ -219,6 +243,29 @@ function WorthPulling({ collection }) {
           <span className={`verdict verdict--${verdict(v.score).split(' ')[0].toLowerCase()}`}>{verdict(v.score)}</span>
         </article>
       ))}
+      {copies.length > 0 && (
+        <>
+          <h2 className="rule">Best next copies for you</h2>
+          <p className="muted small">Who gains the most from one more copy, by what the next Psyche node does and who you own to use it.</p>
+          {copies.map(({ c, p, v }) => (
+            <article key={c.id} className="preset">
+              <div className="preset__faces">
+                <Portrait c={c} />
+              </div>
+              <div className="preset__text">
+                <h3>
+                  {c.name}{' '}
+                  <span className="muted small">
+                    · P{p} to P{p + 1}
+                  </span>
+                </h3>
+                <p className="small">{v.why.slice(1).join(' ')}</p>
+              </div>
+              <span className={`verdict verdict--${verdict(v.score).split(' ')[0].toLowerCase()}`}>{verdict(v.score)}</span>
+            </article>
+          ))}
+        </>
+      )}
     </section>
   );
 }

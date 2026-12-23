@@ -4,6 +4,7 @@
 // damage simulation.
 import { CHARACTER_BY_ID, PLAYABLE } from '../data/game.js';
 import { PRESETS } from '../data/presets.js';
+import { activeTeamNodes, buffText, canUse, nodesOf } from './psyche.js';
 
 const fn = (c) => c?.role?.function;
 const pre = (c) => c?.role?.prefix;
@@ -22,10 +23,10 @@ export function carryOf(members, onField = 0) {
 }
 
 /**
- * Score a team. members: array of character objects or null.
+ * Score a team. members: array of character objects or null; psyches: each one's Psyche level.
  * Returns { score, grade, checks: [{ ok, warn?, text }] }.
  */
-export function teamSynergy(members, onField = 0) {
+export function teamSynergy(members, onField = 0, psyches = []) {
   const ms = members.filter(Boolean);
   if (!ms.length) return { score: 0, grade: '–', checks: [] };
   const carry = carryOf(members, onField);
@@ -76,14 +77,32 @@ export function teamSynergy(members, onField = 0) {
     if (pairs) checks.push({ ok: true, text: `${pairs} teammate${pairs > 1 ? 's appear' : ' appears'} with ${carry.name} in suggested teams.` });
   }
 
+  // Team buffs switched on by Psyche levels, and doubled-up ones.
+  if (carry) {
+    const on = members.flatMap((c, i) => (c && c !== carry ? activeTeamNodes(c, psyches[i] ?? 0) : [])).filter((x) => canUse(carry, x.node) && x.node.grade !== 'minor');
+    if (on.length) {
+      score += Math.min(12, on.reduce((n, x) => n + (x.node.grade === 'key' ? 4 : 2), 0));
+      checks.push({ ok: true, text: `Psyche buffs for ${carry.name}: ${on.map((x) => `${x.c.name} P${x.p} (${buffText(x.node)})`).join(', ')}.` });
+    }
+    const rcm = on.filter((x) => x.node.buff === 'Resonance CRIT Multiplier');
+    if (new Set(rcm.map((x) => x.c.id)).size > 1)
+      checks.push({ ok: false, warn: true, text: `${[...new Set(rcm.map((x) => x.c.name))].join(' and ')} bring the same buff, Resonance CRIT Multiplier. A different kind of support may add more.` });
+    // A strong first node still locked on a Support who fits.
+    members.forEach((c, i) => {
+      const n = nodesOf(c?.id)[0];
+      if (c && fn(c) === 'Support' && !(psyches[i] ?? 0) && n?.team && n.grade === 'key' && canUse(carry, n))
+        checks.push({ ok: false, warn: true, text: `${c.name} is much stronger from P1 (${buffText(n)}).` });
+    });
+  }
+
   if (ms.length < 4) checks.push({ ok: false, text: `${4 - ms.length} slot${ms.length === 3 ? '' : 's'} still open.` });
-  score = Math.round(score * (ms.length / 4) ** 0.5);
+  score = Math.min(100, Math.round(score * (ms.length / 4) ** 0.5));
   const grade = score >= 85 ? 'S' : score >= 70 ? 'A' : score >= 55 ? 'B' : score >= 40 ? 'C' : 'D';
   return { score, grade, checks };
 }
 
-/** Teammate suggestions for one character, best first: [{ c, score, why: [] }]. */
-export function teammatesFor(c, limit = 8) {
+/** Teammate suggestions for one character, best first: [{ c, score, why: [] }]. psycheFor(id) adds the reader's own Psyche levels. */
+export function teammatesFor(c, limit = 8, psycheFor = null) {
   return PLAYABLE.filter((o) => o.id !== c.id && !(c.isDetective && o.isDetective))
     .map((o) => {
       let s = 0;
@@ -99,6 +118,12 @@ export function teammatesFor(c, limit = 8) {
       } else if (fn(o) === 'Striker') {
         if (fn(c) === 'Support' && (pre(c) === 'Universal' || pre(c) === pre(o))) (s += 4), why.push(`${c.name} boosts ${pre(o)} damage`);
         else (s += 2), why.push('a damage dealer to support');
+      }
+      const p = psycheFor?.(o.id) ?? 0;
+      const buffs = p ? activeTeamNodes(o, p).filter((x) => canUse(c, x.node) && x.node.grade !== 'minor') : [];
+      if (buffs.length) {
+        s += Math.min(5, buffs.reduce((n, x) => n + (x.node.grade === 'key' ? 2 : 1), 0));
+        why.push(`yours at P${p} gives ${buffs.map((x) => buffText(x.node)).join(', ')}`);
       }
       return { c: o, score: s, why };
     })
