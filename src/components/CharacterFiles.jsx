@@ -23,7 +23,7 @@ import BuildReview from './BuildReview.jsx';
 import { motiveArt } from './GearPages.jsx';
 import { statFocus } from '../lib/statFocus.js';
 import { GRADE_LABEL } from '../data/psycheValue.js';
-import { nodeAt, nodesOf, psycheOf, sameBuff } from '../lib/psyche.js';
+import { STORY_TRAITS, nodeAt, nodesOf, psycheOf, sameBuff, traitName } from '../lib/psyche.js';
 import DetectivePicker from './DetectivePicker.jsx';
 import { asChosen, oneDetective, useDetective } from '../lib/detective.js';
 
@@ -246,8 +246,18 @@ function Psyche({ c }) {
           ))}
         </div>
       </div>
-      <p className="muted small">Each node needs one extra copy, so 7 copies unlock all six.</p>
-      {nodesOf(c.id).length > 0 && (
+      <p className="muted small">
+        {c.isDetective
+          ? `The Detective isn’t on any banner, so there are no copies to pull. Each node takes one ${traitName(c)}, a main story reward.`
+          : 'Each node needs one extra copy, so 7 copies unlock all six.'}
+      </p>
+      {c.isDetective && (
+        <p className="note">
+          <strong>Free up to P{STORY_TRAITS.length} so far.</strong> You get one Trait from the main quest All Aboard and one from Epilogue, at the end of the version 1.0 story
+          (Reputation Level 34). We haven’t found a source for the rest yet; later story chapters may add more.
+        </p>
+      )}
+      {!c.isDetective && nodesOf(c.id).length > 0 && (
         <p className="note">
           {stops.length && +stops[0][1] >= 5 ? (
             <>
@@ -288,7 +298,7 @@ function NodeValue({ c, p }) {
   const same = sameBuff(c.id, p)[0];
   return (
     <p className="nodeval">
-      <span className={`nodeval__tag nodeval__tag--${v.grade}`}>{GRADE_LABEL[v.grade]}</span>{' '}
+      <span className={`nodeval__tag nodeval__tag--${v.grade}`}>{c.isDetective && v.grade === 'key' ? 'Big step' : GRADE_LABEL[v.grade]}</span>{' '}
       <span className="muted small">
         {[v.team ? `whole team${fits ? `, for ${fits} damage` : ''}` : v.grade === 'comfort' ? 'safer or smoother play' : `${c.name}’s own damage`, same ? `same buff as ${same.c.name} P${same.p} (+${same.amt}%)` : null]
           .filter(Boolean)

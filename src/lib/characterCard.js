@@ -395,7 +395,7 @@ function drawSkills(ctx, c) {
     });
   };
   rowsOf(ms.map(([k, l]) => [l, c.methods[k].name, c.methods[k].summary]), X, 'Methods', "the game's word for skills");
-  if (ps.length) rowsOf(ps.map((p, i) => [`Node ${['I', 'II', 'III', 'IV', 'V', 'VI'][i]} · P${p.node}`, p.name, p.effect]), X + cw + GAP, 'Psyche', 'one extra copy each');
+  if (ps.length) rowsOf(ps.map((p, i) => [`Node ${['I', 'II', 'III', 'IV', 'V', 'VI'][i]} · P${p.node}`, p.name, p.effect]), X + cw + GAP, 'Psyche', c.isDetective ? 'Traits from the main story' : 'one extra copy each');
 }
 
 async function drawTeams(ctx, c) {

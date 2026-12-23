@@ -61,6 +61,12 @@ The grades in `src/data/psycheValue.js` are this site's own, drawn from each nod
 | [rosenberryrooms.com](https://www.rosenberryrooms.com/silver-palace-alf-build-guide) | Alf: P1, then P5 |
 | [silverpalacemeta.com](https://www.silverpalacemeta.com/guides/tier-list) | Team buffs on Cordelia's, Alf's and Gucia's nodes |
 
+### The Detective's Psyche
+
+| Source | What it gave | Files |
+| --- | --- | --- |
+| [Icy Veins item page](https://www.icy-veins.com/silver-palace/items/munins-trait), [tooltip.gg](https://tooltip.gg/silver-palace/characters/detective/), [showgamer.com](https://showgamer.com/en/guides/9943-epilog-v-silver-palace-prohozhdenie-i-zavershenie-syuzheta) | Munin's and Hugin's Traits come from the main quests All Aboard and Epilogue, one each | `src/lib/psyche.js` (`STORY_TRAITS`), `src/data/progression.json` |
+
 ### Social post images
 
 Guides used for the free 5-star selector posts (December 2026). They feed the post images only, not the site's data; wording and the final ranking are our own.

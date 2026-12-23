@@ -4,7 +4,7 @@ import { EPIPHANY_BY_ID, IMPLEMENT_BY_ID, MOTIVE_BY_ID } from '../data/game.js';
 import { autoGear } from '../lib/autoPick.js';
 import { statFocus } from '../lib/statFocus.js';
 import { RECOMMENDED } from '../data/recommended.js';
-import { nodeAt, nextStop } from '../lib/psyche.js';
+import { STORY_TRAITS, nodeAt, nextStop, traitName } from '../lib/psyche.js';
 
 // Resonance CRIT a character gains in battle from their own Psyche nodes, which the character screen doesn't show.
 const OWN_RESO_CRIT = { rex: [5, 18], alf: [4, 7] };
@@ -83,7 +83,12 @@ export function reviewBuild(c, b) {
   const un = UCE_NODE[c.id];
   if (un && b.psyche >= un[0]) add('ok', `P${un[0]} gives +${un[1]}% Ultimate Charge Efficiency, so more substats can go elsewhere.`);
   const stop = nextStop(c.id, b.psyche ?? 0);
-  if (stop) {
+  if (c.isDetective) {
+    // Story rewards, not copies: say where the next one is instead of what to pull for.
+    if ((b.psyche ?? 0) < STORY_TRAITS.length)
+      add('tip', `Free Psyche waiting: the main quests ${STORY_TRAITS.join(' and ')} each give one ${traitName(c)}, enough for P${STORY_TRAITS.length}.`);
+    else if ((b.psyche ?? 0) < 6) add('ok', `P${b.psyche}: you have the Traits the main story gives so far.`);
+  } else if (stop) {
     const own = nodeAt(c.id, stop.p);
     add('tip', `Next Psyche worth getting: P${stop.p}${stop.copies > 1 ? `, ${stop.copies} copies away` : ''}. ${c.psyche?.[stop.p - 1]?.effect ?? ''}${own.fits?.style ? ` Only for ${own.fits.style} teams.` : ''}`);
   } else if ((b.psyche ?? 0) < 6 && c.psyche?.length) add('ok', `P${b.psyche ?? 0} is a fine place to stop; later nodes add less.`);

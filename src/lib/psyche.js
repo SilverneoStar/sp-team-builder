@@ -77,3 +77,8 @@ export function nextCopy(c, p, owned, collection) {
 
 /** Team buffs that a team's Psyche levels switch on: [{ c, p, node }]. */
 export const activeTeamNodes = (c, psyche) => nodesOf(c?.id).map((node, i) => ({ c, p: i + 1, node })).filter((x) => x.node.team && x.p <= psyche);
+
+// The Detective is never on a banner: their nodes take Munin's or Hugin's Trait, which main
+// quests give. Version 1.0 has two of them, so P2 is as far as the known sources go.
+export const STORY_TRAITS = ['All Aboard', 'Epilogue'];
+export const traitName = (c) => `${c.name}’s Trait`;

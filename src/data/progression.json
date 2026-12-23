@@ -23,7 +23,7 @@
     },
     "psyche": {
       "nodes": 6,
-      "rule": "Each node is unlocked by one extra copy, so 7 copies max a character."
+      "rule": "Each node is unlocked by one extra copy, so 7 copies max a character. The Detective is the exception: each node takes one Munin's or Hugin's Trait, a main story reward (All Aboard and Epilogue give one each in 1.0)."
     },
     "mindShards": {
       "summary": "Paid out for duplicates",
