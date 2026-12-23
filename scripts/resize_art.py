@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent / 'public'
-SETS = {'characters': (48, 66, 98, 112, 143, 185, 194, 228, 294, 400), 'motives': (228, 268, 300, 400)}
+SETS = {'characters': (48, 66, 98, 112, 143, 185, 194, 228, 294, 400, 600), 'motives': (228, 268, 300, 400, 540, 800)}
 
 made = 0
 for folder, widths in SETS.items():
@@ -24,7 +24,7 @@ for folder, widths in SETS.items():
                 continue
             out.parent.mkdir(exist_ok=True)
             small = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS, reducing_gap=None)
-            small = small.filter(ImageFilter.UnsharpMask(radius=0.6, percent=80, threshold=2))
+            small = small.filter(ImageFilter.UnsharpMask(radius=0.6, percent=60, threshold=2))
             portrait = folder == 'characters'
             small.save(out, quality=92 if portrait else 88, subsampling=0 if portrait else 1, optimize=True, progressive=True)
             made += 1
