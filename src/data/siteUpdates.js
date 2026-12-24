@@ -2,6 +2,11 @@
 // three lists: added, improved, fixed.
 export const SITE_UPDATES = [
   {
+    date: '2026-12-24',
+    added: ['The Gear tab names the best 5★, 4★ and 3★ Motive for every character, so you know what to use until you get the top one.'],
+    improved: ['Main Motive picks for Argos, Grimm, Gucia and Skink follow what most guides now agree on.'],
+  },
+  {
     date: '2026-12-23',
     added: [
       'What’s New is the second tab, with redeem codes added. It, the Glossary and the Reset Clock open as case folders with file tabs, so there’s less to scroll. The pages inside are paper.',

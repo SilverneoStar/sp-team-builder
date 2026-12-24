@@ -4570,3 +4570,10 @@ body::before {
     padding: 14px 12px;
   }
 }
+
+/* Best Motive at each rarity (Gear tab) */
+.tiers__title {
+  margin: 20px 0 10px;
+  font: 600 16px var(--font-title);
+  color: var(--gold);
+}

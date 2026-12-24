@@ -13,7 +13,7 @@ import { Portrait, TagIcons } from './Tags.jsx';
 import { Filters, useFilters } from './Filters.jsx';
 import { Dossier, stampFor, fileNo } from './Dossier.jsx';
 import { autoGear, isGuidePick, isPartialGuidePick } from '../lib/autoPick.js';
-import { RECOMMENDED, RECOMMENDED_SOURCES } from '../data/recommended.js';
+import { MOTIVE_TIERS, RECOMMENDED, RECOMMENDED_SOURCES } from '../data/recommended.js';
 import { teammatesFor } from '../lib/synergy.js';
 import { PRESETS, PRESET_SOURCES, presetsWith } from '../data/presets.js';
 import { openPreset } from '../lib/teamActions.js';
@@ -373,6 +373,35 @@ function Stats({ c }) {
 }
 
 
+// The Motive to use at each rarity, for players who don't own the 5★ yet.
+function MotiveTiers({ c }) {
+  const tiers = MOTIVE_TIERS[c.id];
+  if (!tiers) return null;
+  const version = ['munin', 'hugin'].includes(c.id) ? c.id : undefined;
+  return (
+    <>
+      <h3 className="tiers__title">Best Motive at each rarity</h3>
+      <div className="gearpicks">
+        {[5, 4, 3].map((r) => {
+          const [first, ...rest] = tiers[r].map((id) => MOTIVE_BY_ID[id]);
+          return (
+            <article key={r} className="gearpick">
+              {motiveArt(first.id) && <Pic className="gearpick__art" src={motiveArt(first.id, version)} alt="" loading="lazy" />}
+              <p className={`gstars gstars--${r}`} role="img" aria-label={`${r} star`}>
+                {'★'.repeat(r)}
+              </p>
+              <h3>{first.name}</h3>
+              <p className="small">{first.effectSummary}</p>
+              {rest.length > 0 && <p className="tiny muted">Next: {rest.map((m) => m.name).join(', ')}</p>}
+              {tiers.own?.includes(r) && <p className="tiny muted">Our pick from its effect: no guide covers this rarity for {c.name} yet.</p>}
+            </article>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
 function Gear({ c }) {
   useDetective();
   const g = autoGear(c);
@@ -402,6 +431,7 @@ function Gear({ c }) {
           </article>
         ))}
       </div>
+      <MotiveTiers c={c} />
       <p className="muted small">
         {isPartialGuidePick(c)
           ? 'Not released yet: the Implements come from a guide; the Motive and Epiphany are guessed from tags until guides cover them.'
