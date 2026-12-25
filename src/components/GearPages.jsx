@@ -76,16 +76,22 @@ function Toolbar({ s, set, label, sorts, children, count, total }) {
   );
 }
 
-/** Characters the build guides recommend an item for. */
-const recFor = (field, id) =>
-  Object.entries(RECOMMENDED)
-    .filter(([cid, r]) => r[field] === id && cid !== 'hugin')
-    .map(([cid]) => (cid === 'munin' ? 'Detective' : CHARACTER_BY_ID[cid]?.name))
-    .filter(Boolean);
-const altFor = (field, id) =>
-  Object.entries(RECOMMENDED)
-    .filter(([cid, r]) => (r.alt?.[field] ?? []).includes(id) && cid !== 'hugin')
-    .map(([cid]) => (cid === 'munin' ? 'Detective' : CHARACTER_BY_ID[cid]?.name));
+// Who the build guides recommend each item for, worked out once per kind of gear.
+const recIndex = {};
+const index = (field) => {
+  if (recIndex[field]) return recIndex[field];
+  const out = { best: {}, alt: {} };
+  Object.entries(RECOMMENDED).forEach(([cid, r]) => {
+    const name = cid === 'munin' ? 'Detective' : CHARACTER_BY_ID[cid]?.name;
+    if (cid === 'hugin' || !name) return;
+    if (r[field]) (out.best[r[field]] ??= []).push(name);
+    (r.alt?.[field] ?? []).forEach((id) => (out.alt[id] ??= []).push(name));
+  });
+  return (recIndex[field] = out);
+};
+const NONE = [];
+const recFor = (field, id) => index(field).best[id] ?? NONE;
+const altFor = (field, id) => index(field).alt[id] ?? NONE;
 
 function RecLine({ field, id }) {
   const best = recFor(field, id);

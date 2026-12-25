@@ -85,6 +85,7 @@ The grades in `src/data/psycheValue.js` are this site's own, drawn from each nod
 | --- | --- | --- |
 | [Game8](https://game8.co/games/Silver-Palace)'s redeem code page (screenshot shared by the project owner, updated 21 December 2026) | Which codes are active or expired, rewards and dates | `src/data/codes.js` |
 | [silverpalacegame.wiki](https://silverpalacegame.wiki/codes/), [gamingonphone.com](https://gamingonphone.com/guides/silver-palace-redeem-codes-and-how-to-use-them/), [silverpalacebuild.com](https://www.silverpalacebuild.com/codes), [silverpalacemeta.com](https://www.silverpalacemeta.com/codes) | Codes, rewards, dates and how to redeem | `src/data/codes.js`, `src/components/NewsPage.jsx` |
+| [NMIA Gaming code list](https://nmiagaming.com/posts/silver-palace-all-global-redeem-codes-update) (25 Dec 2026), and the project owner's in-game reward mail | The SHIBUYA code, when players first reported it, and its rewards | `src/data/codes.js` (`SHIBUYA`) |
 
 ### Social post images
 

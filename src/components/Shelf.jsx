@@ -1,16 +1,26 @@
 // A titled container for a long list: a swipeable carousel by default, with a
 // button to open the whole list as a grid. Short lists that fit show as they are.
-import { useEffect, useRef, useState } from 'react';
+import { startTransition, useEffect, useMemo, useRef, useState } from 'react';
 import { load, save } from '../lib/storage.js';
+
+// Cards drawn at once; the rest follow without blocking the page.
+const FIRST = 8;
 
 /**
  * id: remembers "Show all" for this list. rows / phoneRows: rows in the carousel.
  * width: card width on wide screens. start: index of the card to open on.
  */
-export default function Shelf({ id, title, note, items, render, rows = 1, phoneRows = 1, width = 270, start = 0, className = '' }) {
+export default function Shelf({ id, title, note, items, render, rows = 1, phoneRows = 1, width = 270, start = 0, first = FIRST, className = '' }) {
   const [all, setAll] = useState(() => load(`shelf:${id}`, false));
   const [pos, setPos] = useState({ from: 1, to: 1, prev: false, next: false });
   const track = useRef(null);
+  const frame = useRef(0);
+  const [full, setFull] = useState(start > 0 || items.length <= first);
+  useEffect(() => {
+    if (!full) startTransition(() => setFull(true));
+  }, [full]);
+  // Kept while only the position changes, so swiping never redraws the cards.
+  const cards = useMemo(() => (full ? items : items.slice(0, first)).map(render), [items, render, full, first]);
   const sig = items.map((x) => x.id ?? x.name ?? x).join('|');
 
   const measure = () => {
@@ -18,13 +28,20 @@ export default function Shelf({ id, title, note, items, render, rows = 1, phoneR
     if (!t) return;
     const box = t.getBoundingClientRect();
     const seen = [...t.children].map((el, i) => [i + 1, el.getBoundingClientRect()]).filter(([, r]) => r.left > box.left - r.width / 2 && r.right < box.right + r.width / 2);
-    setPos({
+    const now = {
       from: seen[0]?.[0] ?? 1,
       to: seen[seen.length - 1]?.[0] ?? 1,
       prev: t.scrollLeft > 4,
       next: t.scrollLeft + t.clientWidth < t.scrollWidth - 4,
-    });
+    };
+    setPos((old) => (Object.keys(now).every((k) => old[k] === now[k]) ? old : now));
   };
+  // at most once per frame while swiping
+  const onScroll = () => {
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(measure);
+  };
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
   useEffect(() => {
     if (all) return undefined;
@@ -37,6 +54,10 @@ export default function Shelf({ id, title, note, items, render, rows = 1, phoneR
     ro.observe(t);
     return () => ro.disconnect();
   }, [sig, all]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (full && !all) measure();
+  }, [full]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const go = (dir) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.92, behavior: 'smooth' });
   const toggle = () => (save(`shelf:${id}`, !all), setAll(!all));
@@ -75,9 +96,9 @@ export default function Shelf({ id, title, note, items, render, rows = 1, phoneR
         className={all ? 'shelf__grid' : 'shelf__track'}
         style={{ '--w': `${width}px`, '--rows': Math.min(rows, Math.ceil(items.length / 4)), '--prows': Math.min(phoneRows, Math.ceil(items.length / 2)) }}
         tabIndex={!all && moves ? 0 : undefined}
-        onScroll={all ? undefined : measure}
+        onScroll={all ? undefined : onScroll}
       >
-        {items.map(render)}
+        {cards}
       </div>
     </section>
   );
@@ -91,5 +112,5 @@ export function Shelves({ id, items, groupBy, title, ...rest }) {
     const k = groupBy(x);
     groups.set(k, [...(groups.get(k) ?? []), x]);
   });
-  return [...groups].map(([k, list]) => <Shelf key={k} id={`${id}:${k}`} title={k} items={list} {...rest} />);
+  return [...groups].map(([k, list], i) => <Shelf key={k} first={i ? 2 : FIRST} id={`${id}:${k}`} title={k} items={list} {...rest} />);
 }

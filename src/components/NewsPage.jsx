@@ -6,7 +6,6 @@ import { CODES } from '../data/codes.js';
 import { CHARACTER_BY_ID } from '../data/game.js';
 import { SITE_UPDATES } from '../data/siteUpdates.js';
 import FileTabs from './FileTabs.jsx';
-import Shelf from './Shelf.jsx';
 import Countdown from './Countdown.jsx';
 import { Portrait } from './Tags.jsx';
 
@@ -132,47 +131,61 @@ function Codes() {
   );
 }
 
+const daysTo = (d) => {
+  const n = Math.ceil((new Date(at(d)) - Date.now()) / 864e5);
+  return n <= 1 ? 'within a day' : `in ${n} days`;
+};
+
+// One row per date, under the version it belongs to.
 function ComingUp() {
   const coming = [...CAL.banners, ...CAL.events].filter((x) => !x.permanent && !started(x));
   const dates = [...new Set(coming.map((x) => x.start))].sort();
+  const groups = CAL.versions
+    .map((v, i) => ({ v, dates: dates.filter((d) => d >= v.start && (!CAL.versions[i + 1] || d < CAL.versions[i + 1].start)) }))
+    .filter((g) => g.dates.length);
   return (
-    <Shelf
-        id="calendar"
-        title="Coming up"
-        note="official version calendar · start dates"
-        items={dates}
-        width={300}
-        className="calendar"
-        render={(d) => {
-          const banners = CAL.banners.filter((b) => b.start === d && !b.permanent);
-          const events = CAL.events.filter((e) => e.start === d);
-          const version = CAL.versions.find((v) => v.start === d);
-          return (
-            <article key={d} className="tl gcard">
-              <p className="tl__date">
-                {day(d, true)}
-                {version && <span className="gold"> · Version {version.version}: {version.name}</span>}
-              </p>
-              {banners.length > 0 && (
-                <div className="tl__banners">
-                  {banners.map((b) => (
-                    <Banner key={b.name} b={b} />
-                  ))}
-                </div>
-              )}
-              {events.length > 0 && (
-                <ul className="simple">
-                  {events.map((e) => (
-                    <li key={e.name}>
-                      <strong>{e.name}</strong> <span className="muted">· {e.type}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </article>
-          );
-        }}
-      />
+    <section className="box">
+      <h2 className="rule">
+        Coming up <small>official version calendar</small>
+      </h2>
+      {!groups.length && <p>Nothing announced yet.</p>}
+      {groups.map(({ v, dates: list }) => (
+        <div key={v.version} className="soon">
+          <h3 className="news__sub">
+            Version {v.version}: {v.name}
+          </h3>
+          <ol className="soon__list">
+            {list.map((d) => {
+              const banners = CAL.banners.filter((b) => b.start === d && !b.permanent);
+              const events = CAL.events.filter((e) => e.start === d);
+              return (
+                <li key={d} className="soon__row">
+                  <p className="soon__date">
+                    <time dateTime={d}>{day(d)}</time>
+                    <span className="muted small">{daysTo(d)}</span>
+                  </p>
+                  <div className="soon__what">
+                    {banners.length > 0 && (
+                      <div className="tl__banners">
+                        {banners.map((b) => (
+                          <Banner key={b.name} b={b} />
+                        ))}
+                      </div>
+                    )}
+                    {events.map((e) => (
+                      <p key={e.name}>
+                        <strong>{e.name}</strong> <span className="muted small">{e.type}</span>
+                      </p>
+                    ))}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      ))}
+      <p className="muted small">The calendar gives start dates only, and they can still change.</p>
+    </section>
   );
 }
 
