@@ -297,7 +297,7 @@ async function drawMine(ctx, c, b) {
   } else statTable(ctx, rows, x2 + 18, y + 66, cw - 36, 28);
 }
 
-function material(ctx, it, x, y, w, h, im) {
+function material(ctx, it, x, y, w, h, im, icons) {
   ctx.fillStyle = '#F1E6CC';
   rr(ctx, x, y, w, h, 6);
   ctx.fill();
@@ -307,12 +307,12 @@ function material(ctx, it, x, y, w, h, im) {
     rr(ctx, x + 8, y + (h - s) / 2, s, s, 5);
     ctx.clip();
     const g = ctx.createLinearGradient(0, y + (h - s) / 2, 0, y + (h + s) / 2);
-    g.addColorStop(0, '#422812');
-    g.addColorStop(1, TIER_COLORS[3]);
+    g.addColorStop(0, it.stars === 4 ? '#2C1A44' : '#422812');
+    g.addColorStop(1, TIER_COLORS[it.stars === 4 ? 2 : 3]);
     ctx.fillStyle = g;
     ctx.fillRect(x + 8, y + (h - s) / 2, s, s);
     ctx.drawImage(im, x + 8, y + (h - s) / 2, s, s);
-    ctx.fillStyle = '#E8BF62';
+    ctx.fillStyle = it.stars === 4 ? '#B98BE8' : '#E8BF62';
     ctx.fillRect(x + 8, y + (h + s) / 2 - 3, s, 3);
     ctx.restore();
     x += s + 6;
@@ -329,26 +329,38 @@ function material(ctx, it, x, y, w, h, im) {
   let ty = y + 13 + used;
   if (it.tiers) {
     const tw = (w - 24 - 18) / 4;
-    it.tiers.forEach(([t, n], i) => {
+    it.tiers.forEach(([t, n, pic], i) => {
       const bx = x + 12 + i * (tw + 6);
+      ctx.save();
+      rr(ctx, bx, ty, tw, 60, 4);
+      ctx.clip();
       ctx.fillStyle = '#FBF8F0';
-      rr(ctx, bx, ty, tw, 34, 4);
-      ctx.fill();
+      ctx.fillRect(bx, ty, tw, 60);
       ctx.globalAlpha = 0.3;
       ctx.fillStyle = TIER_COLORS[i];
-      ctx.fill();
+      ctx.fillRect(bx, ty, tw, 60);
       ctx.globalAlpha = 1;
-      ctx.fillStyle = TIER_COLORS[i];
-      ctx.fillRect(bx, ty + 31, tw, 3);
+      const g = ctx.createLinearGradient(0, ty, 0, ty + 32);
+      g.addColorStop(0, ['#1F3C28', '#1B3350', '#2C1A44', '#422812'][i]);
+      g.addColorStop(1, TIER_COLORS[i]);
+      ctx.fillStyle = g;
+      ctx.fillRect(bx, ty, tw, 32);
+      ctx.restore();
       ctx.textAlign = 'center';
-      ctx.font = `700 14px ${MONO}`;
+      if (pic && icons[pic]) ctx.drawImage(icons[pic], bx + tw / 2 - 16, ty, 32, 32);
+      else {
+        ctx.font = `700 11px ${SANS}`;
+        ctx.fillStyle = 'rgba(255,255,255,0.8)';
+        ctx.fillText(`${i + 2}★`, bx + tw / 2, ty + 20);
+      }
+      ctx.font = `700 13px ${MONO}`;
       ctx.fillStyle = INK;
-      ctx.fillText(`×${n}`, bx + tw / 2, ty + 14);
+      ctx.fillText(`×${n}`, bx + tw / 2, ty + 45);
       ctx.fillStyle = BROWN;
-      shrinkFit(ctx, t, bx + tw / 2, ty + 26, tw - 6, 9.5, 6, 500, SANS);
+      shrinkFit(ctx, t, bx + tw / 2, ty + 56, tw - 6, 9.5, 6, 500, SANS);
       ctx.textAlign = 'left';
     });
-    ty += 39;
+    ty += 65;
   }
   block(ctx, it.from, x + 12, ty, w - 24, y + h - ty - 5, { size: 11.5, min: 7.5, color: BROWN });
 }
@@ -356,19 +368,19 @@ function material(ctx, it, x, y, w, h, im) {
 async function drawFarming(ctx, c) {
   const f = farmingFor(c.id);
   const icons = {};
-  await Promise.all([...f.level, ...f.methods].filter((it) => it.icon).map(async (it) => (icons[it.icon] = await loadImage(itemArt(it.icon)))));
+  await Promise.all([...f.level, ...f.methods].flatMap((it) => [it.icon, ...(it.tiers ?? []).map((t) => t[2])]).filter(Boolean).map(async (k) => (icons[k] = await loadImage(itemArt(k)))));
   const cw = (W - GAP) / 2;
   const h = 386;
   const col = (list, x, title, note) => {
     sheet(ctx, x, Y, cw, h, stripOf(c));
     heading(ctx, title, x + 18, Y + 32, cw - 36, note);
-    const tall = 98;
+    const tall = 122;
     const free = h - 50 - 14 - (list.length - 1) * 8 - tall;
     const rh = Math.min(72, free / (list.length - 1));
     let y = Y + 50;
     list.forEach((it) => {
       const ih = it.tiers ? tall : rh;
-      material(ctx, it, x + 18, y, cw - 36, ih, icons[it.icon]);
+      material(ctx, it, x + 18, y, cw - 36, ih, icons[it.icon], icons);
       y += ih + 8;
     });
     return y;

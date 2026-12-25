@@ -3,7 +3,10 @@
 // names change with Attribute, Identity and the character.
 // Source: silverpalacemeta.com character planner and materials pages, checked
 // against silverpalacebuild.com. See SOURCES.md.
+import activities from './activities.json';
 import { CHARACTER_BY_ID } from './game.js';
+
+const RIDING = activities.activities.detectiveTalents.equestrianSkills;
 
 const CONCENTRATE = { Ignis: 'High-Temp', Glacies: 'Condensate', Fulmen: 'Conductive', Gravitas: 'Darkmatter', Radiatio: 'Decay', Alba: 'Essence', Ferrugo: 'Ferrugo' };
 const STAGE = { Hero: "Hero's Path", Guardian: "Guardian's Resilience", Outlaw: "Outlaw's Determination", Victim: "Victim's Decree", Saviour: "Saviour's Aid", Witness: "Witness's Verdict" };
@@ -53,9 +56,18 @@ export const OUNCE = [
 export const OUNCE_TOTAL = OUNCE.reduce((t, [, n]) => t + n, 0);
 // A 5-star Motive, Lv. 1 to 80 with every breakthrough: 3,790,750 EXP (16,000 a bookmark).
 export const MOTIVE_OUNCE = 909780 + 236000;
-/** 5-star material pictures: public/items/<icon>.webp */
+// A 4-star one: 2,843,600 EXP (8,000 a Gold Bookmark).
+export const MOTIVE4_OUNCE = 682500 + 177000;
+/** Material pictures: public/items/<icon>.webp */
 export const itemArt = (icon) => (icon ? `${import.meta.env.BASE_URL}items/${icon}.webp` : null);
 export const TIER_COLORS = ['#4E9A5B', '#3F7FC4', '#8E5CC4', '#C9912B'];
+
+// Tier boxes: [name, amount, picture or null], from 2 to 5 stars.
+const crystals = (c, amounts) => {
+  const who = c.identity.toLowerCase();
+  const pics = [null, null, `gauntlet-${who}`, `legacy-${who}`];
+  return { name: `${c.identity}'s crystals`, tiers: ['Instinct', 'Insight', 'Gauntlet', 'Legacy'].map((t, i) => [t, amounts[i], pics[i]]), from: `${STAGE[c.identity]} stage` };
+};
 
 /** The full shopping list for a character, or null when it isn't known yet. */
 export function farmingFor(id) {
@@ -66,20 +78,32 @@ export function farmingFor(id) {
   const boss = BOSS[w[2]];
   return {
     level: [
-      { name: `Rectified ${CONCENTRATE[c.attribute]} Concentrate`, qty: 47, from: `Potential Exploration: ${c.attribute}` },
+      { name: `Rectified ${CONCENTRATE[c.attribute]} Concentrate`, icon: `concentrate-${c.attribute.toLowerCase()}`, stars: 4, qty: 47, from: `Potential Exploration: ${c.attribute}` },
       { name: GATHER[w[0]], qty: 93, from: 'Gathered around the city · Curio Exchange' },
-      { name: drop.name, icon: `drop-${w[1]}`, tiers: drop.tiers.map((t, i) => [t, [3, 8, 13, 5][i]]), from: `${drop.from} · Curio Exchange` },
-      { name: 'The Science of All Things: Volume IV', icon: 'science-iv', qty: 239, from: 'Daily Routine: Combat Training · 4,771,400 EXP in all' },
+      { name: drop.name, tiers: drop.tiers.map((t, i) => [t, [3, 8, 13, 5][i], [null, null, `drop4-${w[1]}`, `drop-${w[1]}`][i]]), from: `${drop.from} · Curio Exchange` },
+      { name: 'The Science of All Things: Volume IV', icon: 'science-iv', stars: 5, qty: 239, from: 'Daily Routine: Combat Training · 4,771,400 EXP in all' },
     ],
     methods: [
-      { name: `${c.identity}'s crystals`, icon: `legacy-${c.identity.toLowerCase()}`, tiers: ['Instinct', 'Insight', 'Gauntlet', 'Legacy'].map((t, i) => [t, [41, 38, 46, 66][i]]), from: `${STAGE[c.identity]} stage` },
-      { name: boss.name, icon: boss.icon, qty: 50, from: `${boss.from} (weekly)` },
-      { name: 'Twin Argent Strands', icon: 'twin-argent-strands', qty: 4, from: 'Curio Exchange · Mind Shard Exchange' },
+      crystals(c, [41, 38, 46, 66]),
+      { name: boss.name, icon: boss.icon, stars: 5, qty: 50, from: `${boss.from} (weekly)` },
+      { name: 'Twin Argent Strands', icon: 'twin-argent-strands', stars: 5, qty: 4, from: 'Curio Exchange · Mind Shard Exchange' },
     ],
-    motive: [
-      { name: 'Crystal Bookmark of Provenance', icon: 'crystal-bookmark', qty: 237, from: 'Daily Routine: Motive Analysis · Mind Shard Exchange · 3,790,750 EXP in all' },
-      { name: `${c.identity}'s crystals`, icon: `legacy-${c.identity.toLowerCase()}`, tiers: ['Instinct', 'Insight', 'Gauntlet', 'Legacy'].map((t, i) => [t, [8, 8, 15, 15][i]]), from: `${STAGE[c.identity]} stage` },
-      { name: 'Gold Key of Enlightenment', icon: 'gold-key', qty: 1, from: 'Curio Exchange · for the last breakthrough at Lv. 80' },
+    motive5: [
+      { name: 'Crystal Bookmark of Provenance', icon: 'crystal-bookmark', stars: 5, qty: 237, from: 'Daily Routine: Motive Analysis · Mind Shard Exchange · 3,790,750 EXP in all' },
+      crystals(c, [8, 8, 15, 15]),
+      { name: 'Gold Key of Enlightenment', icon: 'gold-key', stars: 5, qty: 1, from: 'Curio Exchange · for the last breakthrough at Lv. 80' },
     ],
+    motive4: [
+      { name: 'Gold Bookmark of Simulation', icon: 'gold-bookmark', stars: 4, qty: 356, from: 'Or 178 Crystal Bookmarks · Daily Routine: Motive Analysis · 2,843,600 EXP in all' },
+      crystals(c, [6, 6, 9, 10]),
+      { name: 'Silver Key of Perception', icon: 'silver-key', stars: 4, qty: 1, from: 'Curio Exchange · for the last breakthrough at Lv. 80' },
+    ],
+    standIns: [
+      { name: 'The Science of All Things: Volume III', icon: 'science-iii', stars: 4, from: '10,000 EXP: two are worth one Volume IV' },
+      { name: 'Threads of the Narrative', icon: 'narrative-threads', stars: 4, from: `Replaces missing ${c.identity}'s crystals · City Roaming, Curio Exchange` },
+      { name: 'Standard Polymerised Solution', icon: 'polymerised-solution', stars: 4, from: 'Replaces a missing Concentrate · City Roaming' },
+    ],
+    // Riding skills belong to the Detective.
+    riding: c.isDetective ? RIDING.known.map((k) => ({ name: k.name, icon: 'bridle-set', stars: 4, from: `${k.cost} · ${k.effect}` })) : null,
   };
 }
