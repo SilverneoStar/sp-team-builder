@@ -3,7 +3,7 @@
 export const SITE_UPDATES = [
   {
     date: '2026-12-25',
-    added: ['Every 4★ Motive now has card art: Would-Be Adult and Fine Stitches joined, both with their Enigma versions.', 'Card art for seven more 3★ Motives: Pincers, Unsung Merit, Bellowing, Furious Speed, Coin, Aberrant and Sealed Fortune.'],
+    added: ['All 71 Motives now have card art. Would-Be Adult and Fine Stitches joined, both with their Enigma versions.', 'Card art for eight more 3★ Motives: Rich Fragrance, Pincers, Unsung Merit, Bellowing, Furious Speed, Coin, Aberrant and Sealed Fortune.'],
     improved: ['Sharper pictures for eight 3★ Motives, including Bullet, Blade Wind and Treasure Casket.', '3★ Motives show a shimmering border at the Enigma Resolved level, since only 4★ and 5★ ones get new art.'],
   },
   {

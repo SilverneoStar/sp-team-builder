@@ -55,6 +55,7 @@ export const MOTIVE_ART = new Set([
   "the-protection-mystery",
   "the-remembered-figure-mystery",
   "the-resurrection-mystery",
+  "the-rich-fragrance-mystery",
   "the-richness-mystery",
   "the-rite-of-awakening-mystery",
   "the-scaled-sojourner-mystery",
