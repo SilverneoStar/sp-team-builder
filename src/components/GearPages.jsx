@@ -186,7 +186,7 @@ export function WeaponsPage() {
           </label>
         </div>
       </Toolbar>
-      <p className="note">A Motive's skill only works on a character with the same Identity; its stats work on anyone. "T" is the ascension tier.</p>
+      <p className="note">A Motive's skill only works on a character with the same Identity; its stats work on anyone. "T" is the ascension tier. Enigma Resolution gives 4★ and 5★ Motives new card art; 3★ ones keep their art and change border.</p>
       <Shelves
         id="motives"
         title="Motives"
@@ -196,9 +196,10 @@ export function WeaponsPage() {
         render={(m) => {
           const st = motiveStatsAt(m, s.level);
           const enigmaArt = s.level.includes('Enigma');
+          const enigmaBorder = enigmaArt && m.rarity === 3; // 3★: same art, new border
           return (
             <article key={m.id} className={`gcard gcard--r${m.rarity ?? 0}${motiveArt(m.id) ? ' gcard--art' : ''}`}>
-              {motiveArt(m.id) && <Pic className="gcard__art" src={motiveArt(m.id, undefined, enigmaArt)} alt="" loading="lazy" width="632" height="338" />}
+              {motiveArt(m.id) && <Pic className={`gcard__art${enigmaBorder ? ' gcard__art--enigma' : ''}`} src={motiveArt(m.id, undefined, enigmaArt)} alt="" loading="lazy" width="632" height="338" />}
               {enigmaArt && MOTIVE_ART_ENIGMA.has(m.id) && <span className="gcard__arttag">Enigma Resolved art</span>}
               <div className="gcard__head">
                 <img src={art.identity(m.identity)} alt={m.identity} title={m.identity} />

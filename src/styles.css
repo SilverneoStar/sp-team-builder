@@ -4577,3 +4577,10 @@ body::before {
   font: 600 16px var(--font-title);
   color: var(--gold);
 }
+
+/* 3-star Motives at Enigma Resolved keep their art and gain a shimmering border */
+.gcard__art--enigma {
+  box-sizing: border-box;
+  border: 6px solid;
+  border-image: linear-gradient(125deg, #7f9df2, #cfe4ff 22%, #b9a6f0 45%, #f3f0ff 60%, #8fc6f5 78%, #a88ff0) 1;
+}

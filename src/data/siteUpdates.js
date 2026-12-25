@@ -2,6 +2,11 @@
 // three lists: added, improved, fixed.
 export const SITE_UPDATES = [
   {
+    date: '2026-12-25',
+    added: ['Card art for The Pincers Mystery, and a sharper picture for The Treasure Casket Mystery.'],
+    improved: ['3★ Motives show a shimmering border at the Enigma Resolved level, since only 4★ and 5★ ones get new art.'],
+  },
+  {
     date: '2026-12-24',
     added: ['The Gear tab names the best 5★, 4★ and 3★ Motive for every character, so you know what to use until you get the top one.'],
     improved: ['Main Motive picks for Argos, Grimm, Gucia and Skink follow what most guides now agree on.'],

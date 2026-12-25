@@ -3,7 +3,8 @@
 // shared by the project owner; each was matched to its name with Game8's
 // Motive list thumbnails. More are added as they come in. See SOURCES.md.
 // The Bloodbath Mystery's picture is from silverpalace.gg; it came without the in-game card frame, so the
-// site's own copy of that frame (taken from the other cards) was laid over it.
+// site's own copy of that frame (taken from the other cards) was laid over it. The same goes for
+// The Pincers Mystery and The Treasure Casket Mystery.
 export const MOTIVE_ART = new Set([
   "the-adolescence-mystery",
   "the-blade-wind-mystery",
@@ -43,6 +44,7 @@ export const MOTIVE_ART = new Set([
   "the-office-mystery",
   "the-ordinance-mystery",
   "the-peter-pan-mystery",
+  "the-pincers-mystery",
   "the-primordial-mother-mystery",
   "the-prosperity-mystery",
   "the-protection-mystery",
@@ -75,7 +77,8 @@ export const MOTIVE_ART_BY_DETECTIVE = {
 };
 
 // Motives with a second picture for Enigma Resolution (file <id>--enigma.jpg),
-// shown when the Weapons page is set to the Enigma Resolved level.
+// shown when the Weapons page is set to the Enigma Resolved level. Only 4-star and
+// 5-star Motives get new art; 3-star ones keep theirs and change border instead.
 export const MOTIVE_ART_ENIGMA = new Set([
   "the-adolescence-mystery",
   "the-buried-coffin-mystery",
