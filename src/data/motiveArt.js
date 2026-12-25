@@ -4,9 +4,11 @@
 // Motive list thumbnails. More are added as they come in. See SOURCES.md.
 // The Bloodbath Mystery's picture is from silverpalace.gg; it came without the in-game card frame, so the
 // site's own copy of that frame (taken from the other cards) was laid over it. The same goes for
-// The Pincers, Treasure Casket, Would-Be Adult and Fine Stitches Mysteries.
+// every picture shared unframed later (listed in SOURCES.md).
 export const MOTIVE_ART = new Set([
+  "the-aberrant-mystery",
   "the-adolescence-mystery",
+  "the-bellowing-mystery",
   "the-blade-wind-mystery",
   "the-bloodbath-mystery",
   "the-bullet-mystery",
@@ -18,6 +20,7 @@ export const MOTIVE_ART = new Set([
   "the-chivalry-mystery",
   "the-cinderella-mystery",
   "the-clever-tricks-mystery",
+  "the-coin-mystery",
   "the-conjuring-mystery",
   "the-curiosity-mystery",
   "the-daydream-mystery",
@@ -31,6 +34,7 @@ export const MOTIVE_ART = new Set([
   "the-fine-stitches-mystery",
   "the-flashbulb-mystery",
   "the-formalism-mystery",
+  "the-furious-speed-mystery",
   "the-hatching-fledgling-mystery",
   "the-heart-rate-mystery",
   "the-hunted-hunter-mystery",
@@ -54,6 +58,7 @@ export const MOTIVE_ART = new Set([
   "the-richness-mystery",
   "the-rite-of-awakening-mystery",
   "the-scaled-sojourner-mystery",
+  "the-sealed-fortune-mystery",
   "the-shadowed-cult-mystery",
   "the-silent-rain-mystery",
   "the-sleeping-beauty-mystery",
@@ -66,6 +71,7 @@ export const MOTIVE_ART = new Set([
   "the-treasure-casket-mystery",
   "the-undying-flesh-mystery",
   "the-unrecognised-gear-mystery",
+  "the-unsung-merit-mystery",
   "the-wild-ones-mystery",
   "the-wingbeats-among-towers-mystery",
   "the-withering-violets-mystery",
