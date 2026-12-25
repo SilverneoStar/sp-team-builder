@@ -3825,20 +3825,6 @@ body::before {
 
 /* Motive cards: label for the Enigma Resolution picture */
 .gcard--art { position: relative; }
-.gcard__arttag {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #fff;
-  background: rgba(20, 16, 36, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(2px);
-}
 
 /* Export: layout choice row */
 .export__layouts { margin: 10px 0 4px; flex-wrap: wrap; }
@@ -4579,8 +4565,65 @@ body::before {
 }
 
 /* 3-star Motives at Enigma Resolved keep their art and gain a shimmering border */
-.gcard__art--enigma {
+.art--enigma {
   box-sizing: border-box;
   border: 6px solid;
   border-image: linear-gradient(125deg, #7f9df2, #cfe4ff 22%, #b9a6f0 45%, #f3f0ff 60%, #8fc6f5 78%, #a88ff0) 1;
+}
+
+/* Normal / Enigma switch under a Motive's picture (components/MotivePicture.jsx) */
+.artswitch {
+  display: inline-flex;
+  gap: 2px;
+  margin: 0 0 10px;
+  padding: 3px;
+  border: 1px solid var(--rule-2);
+  background: transparent;
+  font: 600 12px var(--font-body, inherit);
+  color: var(--dim);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.artswitch span {
+  min-height: 28px;
+  padding: 0 12px;
+  display: grid;
+  place-items: center;
+}
+.artswitch .is-on {
+  background: var(--gold);
+  color: #1a1408;
+}
+:root[data-theme='light'] .artswitch .is-on {
+  color: #fff;
+}
+.artswitch:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+
+/* Epiphany book covers and the real book each seems based on */
+.gearpick__art {
+  height: auto;
+}
+.gcard__book {
+  display: block;
+  width: calc(100% + 2 * var(--gcard-pad, 16px));
+  max-width: none;
+  height: 190px;
+  margin: calc(-1 * var(--gcard-pad, 16px)) calc(-1 * var(--gcard-pad, 16px)) 12px;
+  object-fit: contain;
+  background: #161327;
+  border-bottom: 2px solid var(--gold);
+}
+.gcard__book--pick {
+  width: 100%;
+  margin: 0 0 10px;
+}
+.gcard__inspired {
+  font-size: 13px;
+  color: var(--dim);
+}
+.gcard__inspired cite {
+  color: var(--white);
 }

@@ -20,7 +20,9 @@ import { openPreset } from '../lib/teamActions.js';
 import { buildOf, clearBuild, emptyBuild, setBuild, useStore } from '../lib/myBuilds.js';
 import Shelf from './Shelf.jsx';
 import BuildReview from './BuildReview.jsx';
-import { motiveArt } from './GearPages.jsx';
+import { MOTIVE_ART } from '../data/motiveArt.js';
+import { gearArt } from '../data/gearArt.js';
+import MotivePicture from './MotivePicture.jsx';
 import { statFocus } from '../lib/statFocus.js';
 import { GRADE_LABEL } from '../data/psycheValue.js';
 import { STORY_TRAITS, nodeAt, nodesOf, psycheOf, sameBuff, traitName } from '../lib/psyche.js';
@@ -386,7 +388,7 @@ function MotiveTiers({ c }) {
           const [first, ...rest] = tiers[r].map((id) => MOTIVE_BY_ID[id]);
           return (
             <article key={r} className="gearpick">
-              {motiveArt(first.id) && <Pic className="gearpick__art" src={motiveArt(first.id, version)} alt="" loading="lazy" />}
+              <MotivePicture m={first} who={version} className="gearpick__art" />
               <p className={`gstars gstars--${r}`} role="img" aria-label={`${r} star`}>
                 {'★'.repeat(r)}
               </p>
@@ -421,7 +423,8 @@ function Gear({ c }) {
       <div className="gearpicks">
         {rows.map(([label, game, x, text, alts]) => (
           <article key={label} className="gearpick">
-            {label === 'Motive' && x && motiveArt(x.id) && <Pic className="gearpick__art" src={motiveArt(x.id, ['munin', 'hugin'].includes(c.id) ? c.id : undefined)} alt="" loading="lazy" />}
+            {label === 'Motive' && x && <MotivePicture key={x.id} m={x} who={['munin', 'hugin'].includes(c.id) ? c.id : undefined} className="gearpick__art" />}
+            {label === 'Epiphany' && x && gearArt.epiphany(x.id) && <img className="gcard__book gcard__book--pick" src={gearArt.epiphany(x.id)} alt="" loading="lazy" width="328" height="318" />}
             <p className="eyebrow">
               {label} <span>{game}</span>
             </p>
@@ -447,8 +450,8 @@ function Gear({ c }) {
         width={230}
         className="shelf--in"
         render={(m) => (
-          <article key={m.id} className={`gcard gcard--r${m.rarity ?? 0}${motiveArt(m.id) ? ' gcard--art' : ''}`}>
-            {motiveArt(m.id) && <Pic className="gcard__art" src={motiveArt(m.id, ['munin', 'hugin'].includes(c.id) ? c.id : undefined)} alt="" loading="lazy" width="632" height="338" />}
+          <article key={m.id} className={`gcard gcard--r${m.rarity ?? 0}${MOTIVE_ART.has(m.id) ? ' gcard--art' : ''}`}>
+            <MotivePicture m={m} who={['munin', 'hugin'].includes(c.id) ? c.id : undefined} />
             <h3>{m.name}</h3>
             <p className="muted small">
               {m.rarity ? <span className={`gstars gstars--${m.rarity}`}>{'★'.repeat(m.rarity)}</span> : null}

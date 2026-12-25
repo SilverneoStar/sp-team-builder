@@ -1,22 +1,17 @@
 // The four gear lists: Weapons (Motives), Gear Sets (Implements),
 // Bonus Gear (Epiphanies) and Team Boosts (Catalysts), each with search,
 // filters and sorting. Filter and sort choices are kept in this browser.
-import Pic from './Pic.jsx';
+import { EPIPHANY_BOOKS } from '../data/epiphanyBooks.js';
+import { gearArt } from '../data/gearArt.js';
+import MotivePicture from './MotivePicture.jsx';
 import { Shelves } from './Shelf.jsx';
 import { useState } from 'react';
 import { ATTRIBUTES, CATALYSTS, CHARACTER_BY_ID, EPIPHANIES, IDENTITIES, IMPLEMENTS, MOTIVES, PLAYABLE, REACTOR, art } from '../data/game.js';
 import { RECOMMENDED } from '../data/recommended.js';
 import { EPIPHANY_DROPS, MOTIVE_LEVELS, motiveStatsAt } from '../data/gearExtras.js';
-import { MOTIVE_ART, MOTIVE_ART_BY_DETECTIVE, MOTIVE_ART_ENIGMA, MOTIVE_ENIGMA_PENDING } from '../data/motiveArt.js';
-import { detective, useDetective } from '../lib/detective.js';
+import { MOTIVE_ART } from '../data/motiveArt.js';
+import { useDetective } from '../lib/detective.js';
 
-const BASE = import.meta.env.BASE_URL;
-// Some Motives have art for each Detective; `who` defaults to the reader's chosen one.
-// Some also have an Enigma Resolution picture, used when `enigma` is set.
-export const motiveArt = (id, who = detective(), enigma = false) =>
-  MOTIVE_ART.has(id)
-    ? `${BASE}motives/${MOTIVE_ART_BY_DETECTIVE[id]?.[who] ?? id}${enigma && MOTIVE_ART_ENIGMA.has(id) ? '--enigma' : ''}.jpg?v=${__ASSET_VERSION__}`
-    : null;
 import { load, save } from '../lib/storage.js';
 
 const has = (q, ...s) => !q || s.join(' ').toLowerCase().includes(q.toLowerCase());
@@ -196,11 +191,9 @@ export function WeaponsPage() {
         render={(m) => {
           const st = motiveStatsAt(m, s.level);
           const enigmaArt = s.level.includes('Enigma');
-          const enigmaBorder = enigmaArt && (m.rarity === 3 || MOTIVE_ENIGMA_PENDING.has(m.id)); // 3★: same art, new border
           return (
-            <article key={m.id} className={`gcard gcard--r${m.rarity ?? 0}${motiveArt(m.id) ? ' gcard--art' : ''}`}>
-              {motiveArt(m.id) && <Pic className={`gcard__art${enigmaBorder ? ' gcard__art--enigma' : ''}`} src={motiveArt(m.id, undefined, enigmaArt)} alt="" loading="lazy" width="632" height="338" />}
-              {enigmaArt && MOTIVE_ART_ENIGMA.has(m.id) && <span className="gcard__arttag">Enigma Resolved art</span>}
+            <article key={m.id} className={`gcard gcard--r${m.rarity ?? 0}${MOTIVE_ART.has(m.id) ? ' gcard--art' : ''}`}>
+              <MotivePicture m={m} startEnigma={enigmaArt} />
               <div className="gcard__head">
                 <img src={art.identity(m.identity)} alt={m.identity} title={m.identity} />
                 <div>
@@ -221,7 +214,6 @@ export function WeaponsPage() {
                   <span className="muted">Lv. {s.level}</span>
                 </p>
               )}
-              {enigmaArt && MOTIVE_ENIGMA_PENDING.has(m.id) && <p className="muted small">Enigma art not found yet, so a border stands in for it.</p>}
               <p>{m.effectSummary}</p>
               <RecLine field="motive" id={m.id} />
               <p className="muted small">Works on: {PLAYABLE.filter((c) => c.identity === m.identity).map((c) => c.name).join(', ') || 'no one yet'}</p>
@@ -291,7 +283,7 @@ export function BonusGearPage() {
   const lv = (m) => EPIPHANY_DROPS[m.id]?.level;
   const list = EPIPHANIES.filter(
     (m) =>
-      has(s.q, m.name, m.effectSummary) &&
+      has(s.q, m.name, m.effectSummary, EPIPHANY_BOOKS[m.id]?.join(' ')) &&
       (!s.level || lv(m) === s.level) &&
       (!s.main || m.mainStatMasterwork?.stat === s.main) &&
       (!s.sub || m.substatAtPlus5?.stat === s.sub),
@@ -329,6 +321,7 @@ export function BonusGearPage() {
       <p className="note">
         Drop level is the Implement Overhaul box an Epiphany comes from. Each copy also rolls a grade from 1 to 5 stars; a higher grade raises its stats but not its
         effect, so grade is per copy rather than per title. Any title can also be bought from the Epiphany Archive.
+        The real books are matches by <a href="https://x.com/cinnacali/status/2136087170272436432" target="_blank" rel="noreferrer">@cinnacali</a>, not official.
       </p>
       <Shelves
         id="epiphanies"
@@ -339,7 +332,8 @@ export function BonusGearPage() {
         render={(m) => {
           const d = EPIPHANY_DROPS[m.id];
           return (
-            <article key={m.id} className="gcard">
+            <article key={m.id} className={`gcard${gearArt.epiphany(m.id) ? ' gcard--book' : ''}`}>
+              {gearArt.epiphany(m.id) && <img className="gcard__book" src={gearArt.epiphany(m.id)} alt="" loading="lazy" width="328" height="318" />}
               <div className="gcard__head gcard__head--text">
                 <h3>{m.name}</h3>
                 {d && <span className="gcard__lv">Lv. {d.level}</span>}
@@ -349,6 +343,11 @@ export function BonusGearPage() {
                 {m.substatAtPlus5 && ` · Fixed line at +5: ${m.substatAtPlus5.stat} ${m.substatAtPlus5.value}`}
               </p>
               <p>{m.effectSummary}</p>
+              {EPIPHANY_BOOKS[m.id] && (
+                <p className="gcard__inspired">
+                  Seems based on <cite>{EPIPHANY_BOOKS[m.id][0]}</cite> ({EPIPHANY_BOOKS[m.id][1]})
+                </p>
+              )}
               <RecLine field="epi" id={m.id} />
               {d && <p className="muted small">Drops from: {d.from.join(', ')}</p>}
             </article>
