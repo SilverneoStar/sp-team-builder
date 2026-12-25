@@ -4277,8 +4277,8 @@ body::before {
   padding: 4px 6px;
   font-size: 12px;
   text-align: center;
-  border-bottom: 3px solid;
-  background: color-mix(in srgb, var(--slate) 70%, transparent);
+  border-bottom: 3px solid var(--tier);
+  background: color-mix(in srgb, var(--tier) 34%, var(--slate));
 }
 .mat li b {
   display: block;
@@ -4645,8 +4645,8 @@ body::before {
 .mat__icon {
   width: 64px;
   height: 64px;
-  background: #000;
-  border-bottom: 3px solid #c9912b;
+  background: linear-gradient(#422812, #c9912b); /* 5-star gold */
+  border-bottom: 3px solid #e8bf62;
 }
 .mat--icon > ul {
   grid-column: 1 / -1;

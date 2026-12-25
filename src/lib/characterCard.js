@@ -306,8 +306,13 @@ function material(ctx, it, x, y, w, h, im) {
     ctx.save();
     rr(ctx, x + 8, y + (h - s) / 2, s, s, 5);
     ctx.clip();
+    const g = ctx.createLinearGradient(0, y + (h - s) / 2, 0, y + (h + s) / 2);
+    g.addColorStop(0, '#422812');
+    g.addColorStop(1, TIER_COLORS[3]);
+    ctx.fillStyle = g;
+    ctx.fillRect(x + 8, y + (h - s) / 2, s, s);
     ctx.drawImage(im, x + 8, y + (h - s) / 2, s, s);
-    ctx.fillStyle = TIER_COLORS[3];
+    ctx.fillStyle = '#E8BF62';
     ctx.fillRect(x + 8, y + (h + s) / 2 - 3, s, 3);
     ctx.restore();
     x += s + 6;
@@ -329,6 +334,10 @@ function material(ctx, it, x, y, w, h, im) {
       ctx.fillStyle = '#FBF8F0';
       rr(ctx, bx, ty, tw, 34, 4);
       ctx.fill();
+      ctx.globalAlpha = 0.3;
+      ctx.fillStyle = TIER_COLORS[i];
+      ctx.fill();
+      ctx.globalAlpha = 1;
       ctx.fillStyle = TIER_COLORS[i];
       ctx.fillRect(bx, ty + 31, tw, 3);
       ctx.textAlign = 'center';

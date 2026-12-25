@@ -133,7 +133,7 @@ function Farming({ c, onExport }) {
             {it.tiers && (
               <ul>
                 {it.tiers.map(([t, n], i) => (
-                  <li key={t} style={{ borderBottomColor: TIER_COLORS[i] }}>
+                  <li key={t} style={{ '--tier': TIER_COLORS[i] }}>
                     <b>×{n}</b> {t}
                   </li>
                 ))}

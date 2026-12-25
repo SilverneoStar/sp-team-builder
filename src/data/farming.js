@@ -53,8 +53,8 @@ export const OUNCE = [
 export const OUNCE_TOTAL = OUNCE.reduce((t, [, n]) => t + n, 0);
 // A 5-star Motive, Lv. 1 to 80 with every breakthrough: 3,790,750 EXP (16,000 a bookmark).
 export const MOTIVE_OUNCE = 909780 + 236000;
-/** 5-star material pictures: public/items/<icon>.jpg */
-export const itemArt = (icon) => (icon ? `${import.meta.env.BASE_URL}items/${icon}.jpg` : null);
+/** 5-star material pictures: public/items/<icon>.webp */
+export const itemArt = (icon) => (icon ? `${import.meta.env.BASE_URL}items/${icon}.webp` : null);
 export const TIER_COLORS = ['#4E9A5B', '#3F7FC4', '#8E5CC4', '#C9912B'];
 
 /** The full shopping list for a character, or null when it isn't known yet. */
