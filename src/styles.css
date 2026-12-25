@@ -4627,3 +4627,41 @@ body::before {
 .gcard__inspired cite {
   color: var(--white);
 }
+
+/* 5-star material pictures on the Farming tab */
+.mat--icon {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 12px;
+  align-content: start;
+}
+.mat--icon > * {
+  grid-column: 2;
+}
+.mat--icon > .mat__icon {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+}
+.mat__icon {
+  width: 64px;
+  height: 64px;
+  background: #000;
+  border-bottom: 3px solid #c9912b;
+}
+.mat--icon > ul {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+}
+.mat--icon:has(ul) > .mat__icon {
+  grid-row: 1;
+}
+.mat--icon:has(ul) > h3 {
+  align-self: center;
+}
+.mat--icon:has(ul) > p {
+  grid-column: 1 / -1;
+}
+.mat--icon li {
+  padding-inline: 2px;
+  font-size: 12px;
+}

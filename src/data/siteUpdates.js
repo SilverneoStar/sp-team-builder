@@ -3,7 +3,8 @@
 export const SITE_UPDATES = [
   {
     date: '2026-12-25',
-    added: ['Epiphanies: 18 book covers, and the real book each of the 29 seems to be based on.', 'A Normal / Enigma button under every Motive picture switches between the two versions, on the Motives page and character Gear tabs.', 'All 14 5★ Motives show their Enigma Resolution art when the level is set to Enigma Resolved.', 'All 71 Motives now have card art. Would-Be Adult and Fine Stitches joined, both with their Enigma versions.', 'Card art for eight more 3★ Motives: Rich Fragrance, Pincers, Unsung Merit, Bellowing, Furious Speed, Coin, Aberrant and Sealed Fortune.'],
+    fixed: ['The Farming tab called the Identity crystals (Instinct, Insight, Gauntlet, Legacy) books.'],
+    added: ['Farming tab: pictures for the 5★ materials and enemy drops, plus what a 5★ Motive costs from Lv. 1 to 80.', 'Epiphanies: 18 book covers, and the real book each of the 29 seems to be based on.', 'A Normal / Enigma button under every Motive picture switches between the two versions, on the Motives page and character Gear tabs.', 'All 14 5★ Motives show their Enigma Resolution art when the level is set to Enigma Resolved.', 'All 71 Motives now have card art. Would-Be Adult and Fine Stitches joined, both with their Enigma versions.', 'Card art for eight more 3★ Motives: Rich Fragrance, Pincers, Unsung Merit, Bellowing, Furious Speed, Coin, Aberrant and Sealed Fortune.'],
     improved: ['Sharper pictures for eight 3★ Motives, including Bullet, Blade Wind and Treasure Casket.', '3★ Motives show a shimmering border at the Enigma Resolved level, since only 4★ and 5★ ones get new art.'],
   },
   {

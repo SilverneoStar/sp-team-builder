@@ -16,8 +16,8 @@ const DROPS = {
   power: { name: 'Power Core', tiers: ['Damaged', 'Short-Circuited', 'Complete', 'Custom'], from: 'Automata' },
 };
 const BOSS = {
-  chainsword: { name: 'Everburning Chainsword', from: 'Case Review: Farewells and Cinders' },
-  embryo: { name: 'Embryo in a Bottle', from: 'Case Review: The Eternal and the Ephemeral' },
+  chainsword: { name: 'Everburning Chainsword', icon: 'chainsword', from: 'Case Review: Farewells and Cinders' },
+  embryo: { name: 'Embryo in a Bottle', icon: 'embryo', from: 'Case Review: The Eternal and the Ephemeral' },
 };
 // character: [gathered, enemy drop, weekly boss]
 const WHO = {
@@ -51,6 +51,10 @@ export const OUNCE = [
   ['12 bonus nodes', 335750],
 ];
 export const OUNCE_TOTAL = OUNCE.reduce((t, [, n]) => t + n, 0);
+// A 5-star Motive, Lv. 1 to 80 with every breakthrough: 3,790,750 EXP (16,000 a bookmark).
+export const MOTIVE_OUNCE = 909780 + 236000;
+/** 5-star material pictures: public/items/<icon>.jpg */
+export const itemArt = (icon) => (icon ? `${import.meta.env.BASE_URL}items/${icon}.jpg` : null);
 export const TIER_COLORS = ['#4E9A5B', '#3F7FC4', '#8E5CC4', '#C9912B'];
 
 /** The full shopping list for a character, or null when it isn't known yet. */
@@ -64,13 +68,18 @@ export function farmingFor(id) {
     level: [
       { name: `Rectified ${CONCENTRATE[c.attribute]} Concentrate`, qty: 47, from: `Potential Exploration: ${c.attribute}` },
       { name: GATHER[w[0]], qty: 93, from: 'Gathered around the city · Curio Exchange' },
-      { name: drop.name, tiers: drop.tiers.map((t, i) => [t, [3, 8, 13, 5][i]]), from: `${drop.from} · Curio Exchange` },
-      { name: 'The Science of All Things: Volume IV', qty: 239, from: 'Daily Routine: Combat Training · 4,771,400 EXP in all' },
+      { name: drop.name, icon: `drop-${w[1]}`, tiers: drop.tiers.map((t, i) => [t, [3, 8, 13, 5][i]]), from: `${drop.from} · Curio Exchange` },
+      { name: 'The Science of All Things: Volume IV', icon: 'science-iv', qty: 239, from: 'Daily Routine: Combat Training · 4,771,400 EXP in all' },
     ],
     methods: [
-      { name: `${c.identity}'s books`, tiers: ['Instinct', 'Insight', 'Gauntlet', 'Legacy'].map((t, i) => [t, [41, 38, 46, 66][i]]), from: `${STAGE[c.identity]} stage` },
-      { name: boss.name, qty: 50, from: `${boss.from} (weekly)` },
-      { name: 'Twin Argent Strands', qty: 4, from: 'Curio Exchange · Mind Shard Exchange' },
+      { name: `${c.identity}'s crystals`, icon: `legacy-${c.identity.toLowerCase()}`, tiers: ['Instinct', 'Insight', 'Gauntlet', 'Legacy'].map((t, i) => [t, [41, 38, 46, 66][i]]), from: `${STAGE[c.identity]} stage` },
+      { name: boss.name, icon: boss.icon, qty: 50, from: `${boss.from} (weekly)` },
+      { name: 'Twin Argent Strands', icon: 'twin-argent-strands', qty: 4, from: 'Curio Exchange · Mind Shard Exchange' },
+    ],
+    motive: [
+      { name: 'Crystal Bookmark of Provenance', icon: 'crystal-bookmark', qty: 237, from: 'Daily Routine: Motive Analysis · Mind Shard Exchange · 3,790,750 EXP in all' },
+      { name: `${c.identity}'s crystals`, icon: `legacy-${c.identity.toLowerCase()}`, tiers: ['Instinct', 'Insight', 'Gauntlet', 'Legacy'].map((t, i) => [t, [8, 8, 15, 15][i]]), from: `${STAGE[c.identity]} stage` },
+      { name: 'Gold Key of Enlightenment', icon: 'gold-key', qty: 1, from: 'Curio Exchange · for the last breakthrough at Lv. 80' },
     ],
   };
 }

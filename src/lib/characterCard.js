@@ -5,7 +5,7 @@ import { CHARACTER_BY_ID, EPIPHANY_BY_ID, IMPLEMENT_BY_ID, METHOD_ORDER, MOTIVE_
 import { RECOMMENDED } from '../data/recommended.js';
 import { gearArt } from '../data/gearArt.js';
 import { presetsWith } from '../data/presets.js';
-import { OUNCE, OUNCE_TOTAL, TIER_COLORS, farmingFor } from '../data/farming.js';
+import { OUNCE, OUNCE_TOTAL, TIER_COLORS, farmingFor, itemArt } from '../data/farming.js';
 import { CARD_TYPES } from './cardTypes.js';
 import { cleanAddenda } from './addendums.js';
 import { autoGear, isGuidePick, isPartialGuidePick } from './autoPick.js';
@@ -297,10 +297,22 @@ async function drawMine(ctx, c, b) {
   } else statTable(ctx, rows, x2 + 18, y + 66, cw - 36, 28);
 }
 
-function material(ctx, it, x, y, w, h) {
+function material(ctx, it, x, y, w, h, im) {
   ctx.fillStyle = '#F1E6CC';
   rr(ctx, x, y, w, h, 6);
   ctx.fill();
+  if (im) {
+    const s = Math.min(h - 12, 58);
+    ctx.save();
+    rr(ctx, x + 8, y + (h - s) / 2, s, s, 5);
+    ctx.clip();
+    ctx.drawImage(im, x + 8, y + (h - s) / 2, s, s);
+    ctx.fillStyle = TIER_COLORS[3];
+    ctx.fillRect(x + 8, y + (h + s) / 2 - 3, s, 3);
+    ctx.restore();
+    x += s + 6;
+    w -= s + 6;
+  }
   const q = it.qty ? `×${it.qty}` : '';
   ctx.font = `700 21px ${MONO}`;
   const qw = q ? ctx.measureText(q).width + 10 : 0;
@@ -332,8 +344,10 @@ function material(ctx, it, x, y, w, h) {
   block(ctx, it.from, x + 12, ty, w - 24, y + h - ty - 5, { size: 11.5, min: 7.5, color: BROWN });
 }
 
-function drawFarming(ctx, c) {
+async function drawFarming(ctx, c) {
   const f = farmingFor(c.id);
+  const icons = {};
+  await Promise.all([...f.level, ...f.methods].filter((it) => it.icon).map(async (it) => (icons[it.icon] = await loadImage(itemArt(it.icon)))));
   const cw = (W - GAP) / 2;
   const h = 386;
   const col = (list, x, title, note) => {
@@ -345,7 +359,7 @@ function drawFarming(ctx, c) {
     let y = Y + 50;
     list.forEach((it) => {
       const ih = it.tiers ? tall : rh;
-      material(ctx, it, x + 18, y, cw - 36, ih);
+      material(ctx, it, x + 18, y, cw - 36, ih, icons[it.icon]);
       y += ih + 8;
     });
     return y;
@@ -467,7 +481,7 @@ export async function renderCharacterCard(c, { type = 'build', scale = 2, mine }
   ctx.scale(scale, scale);
   ctx.imageSmoothingQuality = 'high';
   await frame(ctx, c, type);
-  if (type === 'farming') drawFarming(ctx, c);
+  if (type === 'farming') await drawFarming(ctx, c);
   else if (type === 'skills') drawSkills(ctx, c);
   else if (type === 'teams') await drawTeams(ctx, c);
   else if (type === 'mine') await drawMine(ctx, c, mine);

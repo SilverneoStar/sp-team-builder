@@ -4,7 +4,7 @@
 import Pic from './Pic.jsx';
 
 import SubstatPicker from './SubstatPicker.jsx';
-import { OUNCE, OUNCE_TOTAL, TIER_COLORS, farmingFor } from '../data/farming.js';
+import { MOTIVE_OUNCE, OUNCE, OUNCE_TOTAL, TIER_COLORS, farmingFor, itemArt } from '../data/farming.js';
 import { cardTypesFor } from '../lib/cardTypes.js';
 import { Suspense, lazy, useState } from 'react';
 import { CHARACTER_BY_ID, CHARACTERS, EPIPHANIES, IMPLEMENTS, METHOD_ORDER, MOTIVES, MOTIVE_BY_ID, IMPLEMENT_BY_ID, EPIPHANY_BY_ID, art } from '../data/game.js';
@@ -125,7 +125,8 @@ function Farming({ c, onExport }) {
       </h2>
       <div className="mats">
         {list.map((it) => (
-          <article key={it.name} className="mat">
+          <article key={it.name} className={`mat${it.icon ? ' mat--icon' : ''}`}>
+            {it.icon && <img className="mat__icon" src={itemArt(it.icon)} alt="" loading="lazy" width="208" height="208" />}
             <h3>
               {it.name} {it.qty && <b>×{it.qty}</b>}
             </h3>
@@ -148,8 +149,9 @@ function Farming({ c, onExport }) {
     <section className="ctab__body box">
       {group('Level up', 'Lv. 1 to 80, all six Potential Breaks', f.level)}
       {group('Methods', 'all four to Lv. 10, the passive and the 12 bonus nodes', f.methods)}
+      {group('5★\u00a0Motive', `Lv. 1 to 80, for a Motive of the same Identity · ${MOTIVE_OUNCE.toLocaleString()} Ounce`, f.motive)}
       <h2 className="rule">
-        Ounce <small>{OUNCE_TOTAL.toLocaleString()} in all</small>
+        Ounce <small>{OUNCE_TOTAL.toLocaleString()} in all for the character</small>
       </h2>
       <dl className="facts">
         {OUNCE.map(([k, n]) => (
@@ -159,7 +161,7 @@ function Farming({ c, onExport }) {
           </div>
         ))}
       </dl>
-      <p className="muted small">Spare materials craft up 3 to 1. Amounts from silverpalacemeta.com; Motives and gear are extra.</p>
+      <p className="muted small">Spare materials craft up 3 to 1. Amounts from silverpalacemeta.com; gear is extra.</p>
       <button className="btn btn--ghost" onClick={() => onExport('farming')}>
         Export farming card
       </button>
