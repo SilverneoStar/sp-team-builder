@@ -127,3 +127,8 @@ export const MOTIVE_ART_ENIGMA = new Set([
   "the-withering-violets-mystery",
   "the-would-be-adult-mystery"
 ]);
+
+// 4-star Motives whose Enigma Resolution picture hasn't been found yet. They borrow the
+// 3-star Enigma border until it is; then add the --enigma file, list the id in
+// MOTIVE_ART_ENIGMA above and remove it here.
+export const MOTIVE_ENIGMA_PENDING = new Set(["the-burned-to-cinders-mystery", "the-resurrection-mystery"]);

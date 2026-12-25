@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { ATTRIBUTES, CATALYSTS, CHARACTER_BY_ID, EPIPHANIES, IDENTITIES, IMPLEMENTS, MOTIVES, PLAYABLE, REACTOR, art } from '../data/game.js';
 import { RECOMMENDED } from '../data/recommended.js';
 import { EPIPHANY_DROPS, MOTIVE_LEVELS, motiveStatsAt } from '../data/gearExtras.js';
-import { MOTIVE_ART, MOTIVE_ART_BY_DETECTIVE, MOTIVE_ART_ENIGMA } from '../data/motiveArt.js';
+import { MOTIVE_ART, MOTIVE_ART_BY_DETECTIVE, MOTIVE_ART_ENIGMA, MOTIVE_ENIGMA_PENDING } from '../data/motiveArt.js';
 import { detective, useDetective } from '../lib/detective.js';
 
 const BASE = import.meta.env.BASE_URL;
@@ -196,7 +196,7 @@ export function WeaponsPage() {
         render={(m) => {
           const st = motiveStatsAt(m, s.level);
           const enigmaArt = s.level.includes('Enigma');
-          const enigmaBorder = enigmaArt && m.rarity === 3; // 3★: same art, new border
+          const enigmaBorder = enigmaArt && (m.rarity === 3 || MOTIVE_ENIGMA_PENDING.has(m.id)); // 3★: same art, new border
           return (
             <article key={m.id} className={`gcard gcard--r${m.rarity ?? 0}${motiveArt(m.id) ? ' gcard--art' : ''}`}>
               {motiveArt(m.id) && <Pic className={`gcard__art${enigmaBorder ? ' gcard__art--enigma' : ''}`} src={motiveArt(m.id, undefined, enigmaArt)} alt="" loading="lazy" width="632" height="338" />}
@@ -221,6 +221,7 @@ export function WeaponsPage() {
                   <span className="muted">Lv. {s.level}</span>
                 </p>
               )}
+              {enigmaArt && MOTIVE_ENIGMA_PENDING.has(m.id) && <p className="muted small">Enigma art not found yet, so a border stands in for it.</p>}
               <p>{m.effectSummary}</p>
               <RecLine field="motive" id={m.id} />
               <p className="muted small">Works on: {PLAYABLE.filter((c) => c.identity === m.identity).map((c) => c.name).join(', ') || 'no one yet'}</p>
