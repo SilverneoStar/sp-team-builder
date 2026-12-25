@@ -13,6 +13,7 @@ import ToolsPage from './components/ToolsPage.jsx';
 import MyCharacters from './components/MyCharacters.jsx';
 import NewsPage from './components/NewsPage.jsx';
 import EndgamePage from './components/EndgamePage.jsx';
+import PageGuard from './components/PageGuard.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
 
 const PAGES = {
@@ -66,7 +67,9 @@ export default function App() {
         </p>
       </div>
       <main id="main" className="main">
-        <Page id={sub} tab={tab} />
+        <PageGuard key={view}>
+          <Page id={sub} tab={tab} />
+        </PageGuard>
       </main>
       <footer className="foot">
         <SocialLinks>

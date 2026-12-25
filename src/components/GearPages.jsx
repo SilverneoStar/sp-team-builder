@@ -19,10 +19,13 @@ const ATTR = ATTRIBUTES.map((a) => a.name);
 
 /** Filter state for one page, remembered per page. */
 function useGearState(page, initial) {
-  const [s, setS] = useState(() => ({ ...initial, ...load(`gear:${page}`, {}) , q: '' }));
+  // A choice that always needs a value (the level) falls back to its default, so
+  // clearing the filters, or an old saved blank, can't leave it empty.
+  const filled = (x) => Object.fromEntries(Object.entries(x).map(([k, v]) => [k, v ?? initial[k] ?? null]));
+  const [s, setS] = useState(() => filled({ ...initial, ...load(`gear:${page}`, {}), q: '' }));
   const set = (patch) =>
     setS((cur) => {
-      const next = { ...cur, ...patch };
+      const next = filled({ ...cur, ...patch });
       const { q, ...keep } = next;
       save(`gear:${page}`, keep);
       return next;
@@ -72,6 +75,7 @@ function Toolbar({ s, set, label, sorts, children, count, total }) {
           </button>
         )}
       </p>
+      {count === 0 && <p className="gear__none">Nothing matches these filters. Clear them, or pick fewer.</p>}
     </div>
   );
 }
