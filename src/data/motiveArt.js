@@ -4,7 +4,7 @@
 // Motive list thumbnails. More are added as they come in. See SOURCES.md.
 // The Bloodbath Mystery's picture is from silverpalace.gg; it came without the in-game card frame, so the
 // site's own copy of that frame (taken from the other cards) was laid over it. The same goes for
-// The Pincers Mystery and The Treasure Casket Mystery.
+// The Pincers, Treasure Casket, Would-Be Adult and Fine Stitches Mysteries.
 export const MOTIVE_ART = new Set([
   "the-adolescence-mystery",
   "the-blade-wind-mystery",
@@ -28,6 +28,7 @@ export const MOTIVE_ART = new Set([
   "the-evermore-mystery",
   "the-fatuity-mystery",
   "the-festival-drinks-mystery",
+  "the-fine-stitches-mystery",
   "the-flashbulb-mystery",
   "the-formalism-mystery",
   "the-hatching-fledgling-mystery",
@@ -67,7 +68,8 @@ export const MOTIVE_ART = new Set([
   "the-unrecognised-gear-mystery",
   "the-wild-ones-mystery",
   "the-wingbeats-among-towers-mystery",
-  "the-withering-violets-mystery"
+  "the-withering-violets-mystery",
+  "the-would-be-adult-mystery"
 ]);
 
 // Motives whose art differs by Detective. The default file shows Munin (the
@@ -91,6 +93,7 @@ export const MOTIVE_ART_ENIGMA = new Set([
   "the-entwined-fates-mystery",
   "the-evermore-mystery",
   "the-festival-drinks-mystery",
+  "the-fine-stitches-mystery",
   "the-flashbulb-mystery",
   "the-formalism-mystery",
   "the-hatching-fledgling-mystery",
@@ -114,5 +117,6 @@ export const MOTIVE_ART_ENIGMA = new Set([
   "the-undying-flesh-mystery",
   "the-wild-ones-mystery",
   "the-wingbeats-among-towers-mystery",
-  "the-withering-violets-mystery"
+  "the-withering-violets-mystery",
+  "the-would-be-adult-mystery"
 ]);
