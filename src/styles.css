@@ -4733,3 +4733,85 @@ body::before {
   height: 20px;
   vertical-align: -5px;
 }
+
+/* Glossary: a tutorial picture beside its explanation */
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.lesson img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--gold);
+}
+.lesson ul,
+.guide__tips {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+@media (max-width: 700px) {
+  .lesson {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Character > Guide */
+.guide__play {
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.guide__play li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule-2);
+}
+.guide__play li::before {
+  content: counter(step);
+  color: var(--gold);
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .guide__play li {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 2px 8px;
+  }
+  .guide__play li span {
+    grid-column: 2;
+  }
+}
+.guide__tips li {
+  margin: 6px 0;
+}
+.guide__two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+.guide__cats {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+}
+.guide__cats li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 0;
+}
+.guide__cats img {
+  width: 34px;
+  height: 34px;
+}
+.ctab__body .mates + .rule,
+.guide__two + p + .rule,
+.guide__tips + .rule {
+  margin-top: 22px;
+}

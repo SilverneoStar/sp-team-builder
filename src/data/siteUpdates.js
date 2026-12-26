@@ -4,7 +4,8 @@ export const SITE_UPDATES = [
   {
     date: '2026-12-26',
     fixed: ['Acetic Acid, Alkali and Tin are gone: they came from pre-launch lists and aren’t in the game. Auto-pick no longer uses them, and saved teams and share codes drop them.'],
-    added: ['Where to get each of the 21 Catalysts.', 'Catalyst icons, on the Catalysts page, in Team Files and on the team card.'],
+    improved: ['Alf: P5 is now her key copy instead of P1, and auto-pick uses her guide’s Catalysts.'],
+    added: ['A Guide tab for Alf: how to play her, Catalysts, teammates and copies, from Flamberk and BlueYoshi’s guide.', 'Glossary: what Vulnerability does.', 'Where to get each of the 21 Catalysts.', 'Catalyst icons, on the Catalysts page, in Team Files and on the team card.'],
   },
   {
     date: '2026-12-25',

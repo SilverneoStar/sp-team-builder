@@ -3,7 +3,8 @@
 // Each item's effect text is scored for its Attribute, combat role and
 // Skill/Resonance lean; weapons must share the character's Identity so their
 // skill works. These are suggestions to start from, not best-in-slot claims.
-import { ATTRIBUTES, CATALYSTS, EPIPHANIES, IMPLEMENTS, MOTIVES, MOTIVE_BY_ID, REACTOR } from '../data/game.js';
+import { GUIDES } from '../data/guides.js';
+import { ATTRIBUTES, CATALYSTS, CATALYST_BY_ID, EPIPHANIES, IMPLEMENTS, MOTIVES, MOTIVE_BY_ID, REACTOR } from '../data/game.js';
 import { RECOMMENDED } from '../data/recommended.js';
 
 const ATTR_NAMES = ATTRIBUTES.map((a) => a.name);
@@ -94,6 +95,16 @@ export function autoBoosts(members, onField) {
   if (carrier < 0) carrier = idx(() => true);
   if (carrier < 0) return out;
   const main = members[carrier];
+  // A guide's own Catalysts come first: its set on the main damage dealer, and
+  // its support set on one teammate (a Support, or else the Healer).
+  const guide = GUIDES[main.id]?.catalysts;
+  if (guide) {
+    guide.main.forEach((id) => give(carrier, CATALYST_BY_ID[id]));
+    let helper = idx((c, i) => i !== carrier && c.role.function === 'Support');
+    if (helper < 0) helper = idx((c, i) => i !== carrier && c.role.function === 'Healer');
+    guide.support.forEach((id) => give(helper, CATALYST_BY_ID[id]));
+    return out;
+  }
   const set = SETS[main.attribute];
   if (set) CATALYSTS.filter((x) => x.type === main.attribute && x.category === set).forEach((x) => give(carrier, x));
   else ['Concentrated Nitric Acid', 'Asphaltnium', 'Fluorescent Uranium'].forEach((n) => give(carrier, byName(n)));

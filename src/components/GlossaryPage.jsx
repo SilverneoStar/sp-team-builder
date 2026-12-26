@@ -5,6 +5,7 @@ import Shelf from './Shelf.jsx';
 import { ATTRIBUTES, COMBAT_STYLES, GLOSSARY, IDENTITIES, art } from '../data/game.js';
 
 const Terms = () => (
+  <>
   <section className="box">
     <h2 className="rule">Terms</h2>
     <dl className="terms">
@@ -16,6 +17,27 @@ const Terms = () => (
       ))}
     </dl>
   </section>
+  <section className="box">
+    <h2 className="rule">
+      Vulnerability <small>from the game’s own tutorial</small>
+    </h2>
+    <div className="lesson">
+      <img src={`${import.meta.env.BASE_URL}glossary/vulnerability.webp`} alt="In a fight, a glowing stunned enemy with x101% shown beside its gauge" loading="lazy" width="1126" height="623" />
+      <div>
+        <p>When an enemy becomes Vulnerable, two things go up:</p>
+        <ul>
+          <li>
+            <strong>DEF Reduction:</strong> your hits do more damage.
+          </li>
+          <li>
+            <strong>Resonance Accumulation:</strong> Resonance Effects trigger sooner.
+          </li>
+        </ul>
+        <p>Each one can rise to 150% at most.</p>
+      </div>
+    </div>
+  </section>
+  </>
 );
 
 const Attributes = () => (

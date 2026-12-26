@@ -31,7 +31,8 @@ export const PSYCHE_VALUE = {
   hugin: detective,
   cinderella: [self('key'), self('good'), self('good'), self('good'), team('good', 'Ignis DMG', 15, el('Ignis')), self('good')],
   'red-rose': [self('good'), team('good', 'DEF ignored', 10), self('good'), self('good'), team('good', 'CRIT Rate', 18), team('good', 'Ignis DMG', 18, el('Ignis'))],
-  alf: [self('key'), M, M, M, team('good', 'Ignis DMG', 15, el('Ignis')), self('good')],
+  // P1 only lifts her Tactical Assault, which does little of her damage (Extended Alf guide).
+  alf: [M, M, M, M, team('key', 'Ignis DMG', 15, el('Ignis')), self('good')],
   bentham: [self('good'), M, M, M, team('good', 'Glacies DMG', 15, el('Glacies')), self('good')],
   'captain-kaboom': [self('good'), M, M, M, team('good', 'Radiatio DMG', 10, el('Radiatio')), self('good')],
   cordelia: [comfort, self('good'), M, M, team('good', 'Ignis DMG', 15, el('Ignis')), M],

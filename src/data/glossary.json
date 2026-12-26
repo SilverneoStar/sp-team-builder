@@ -37,6 +37,11 @@
       "plain": "Team boost in the shared Reactor"
     },
     {
+      "id": "vulnerability",
+      "term": "Vulnerability",
+      "plain": "A state that makes an enemy take more damage and trigger Resonance Effects sooner"
+    },
+    {
       "id": "methods",
       "term": "Methods",
       "plain": "A character's skills"

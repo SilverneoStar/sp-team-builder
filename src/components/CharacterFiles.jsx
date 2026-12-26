@@ -22,6 +22,8 @@ import Shelf from './Shelf.jsx';
 import BuildReview from './BuildReview.jsx';
 import { MOTIVE_ART } from '../data/motiveArt.js';
 import { gearArt } from '../data/gearArt.js';
+import { GUIDES } from '../data/guides.js';
+import GuideTab from './GuideTab.jsx';
 import MotivePicture from './MotivePicture.jsx';
 import { statFocus } from '../lib/statFocus.js';
 import { GRADE_LABEL } from '../data/psycheValue.js';
@@ -34,6 +36,7 @@ const ExportDialog = lazy(() => import('./ExportDialog.jsx'));
 export const CHAR_TABS = [
   ['overview', 'Overview'],
   ['methods', 'Methods'],
+  ['guide', 'Guide'], // only for characters in data/guides.js
   ['psyche', 'Psyche'],
   ['stats', 'Stats'],
   ['gear', 'Gear'],
@@ -43,9 +46,11 @@ export const CHAR_TABS = [
   ['mine', 'My build'],
 ];
 
+const tabsFor = (c) => CHAR_TABS.filter(([k]) => k !== 'guide' || GUIDES[c.id]);
+
 export default function CharacterFiles({ id, tab }) {
   const c = id && CHARACTER_BY_ID[id];
-  return c ? <CharacterPage c={c} tab={CHAR_TABS.some(([k]) => k === tab) ? tab : 'overview'} /> : <Roster />;
+  return c ? <CharacterPage c={c} tab={tabsFor(c).some(([k]) => k === tab) ? tab : 'overview'} /> : <Roster />;
 }
 
 function Roster() {
@@ -71,7 +76,7 @@ function CharacterPage({ c, tab }) {
   const store = useStore();
   const mine = store.builds[c.id];
   const [card, setCard] = useState(null); // null: closed; otherwise the card type to open on
-  const Body = { overview: Overview, methods: Methods, psyche: Psyche, stats: Stats, gear: Gear, farming: Farming, teammates: Teammates, teams: Teams, mine: MyBuild }[tab];
+  const Body = { overview: Overview, methods: Methods, guide: GuideTab, psyche: Psyche, stats: Stats, gear: Gear, farming: Farming, teammates: Teammates, teams: Teams, mine: MyBuild }[tab];
   return (
     <div className="cpage">
       <button className="btn btn--ghost back" onClick={() => navigate('character-files')}>
@@ -84,7 +89,7 @@ function CharacterPage({ c, tab }) {
       <div className="cpage__body">
         <div className="cpage__main">
           <nav className="ctabs" aria-label={`${c.name} sections`}>
-            {CHAR_TABS.map(([k, label]) => (
+            {tabsFor(c).map(([k, label]) => (
               <a key={k} href={`#/character-files/${c.id}/${k}`} className={`ctab ${k === tab ? 'ctab--on' : ''}`} aria-current={k === tab ? 'page' : undefined}>
                 {label}
               </a>
