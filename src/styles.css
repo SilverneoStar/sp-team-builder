@@ -4625,8 +4625,9 @@ body::before {
   max-width: none;
   height: 190px;
   margin: calc(-1 * var(--gcard-pad, 16px)) calc(-1 * var(--gcard-pad, 16px)) 12px;
+  padding: 8px 0;
   object-fit: contain;
-  background: #161327;
+  background: linear-gradient(#422812, #c9912b); /* Masterwork gold, as in the game */
   border-bottom: 2px solid var(--gold);
 }
 .gcard__book--pick {

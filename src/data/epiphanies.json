@@ -190,7 +190,7 @@
         "stat": "Ignis DMG",
         "value": "16%"
       },
-      "effectSummary": "Ultimate DMG applies Miracle Fade; CRITs on affected enemies add Ignis DMG"
+      "effectSummary": "Ultimate DMG applies Miracle Fade for 15s; CRITs on affected enemies give +24% Ignis DMG"
     },
     {
       "id": "death-of-a-clerk",
@@ -216,7 +216,7 @@
         "stat": "UCE",
         "value": "24%"
       },
-      "effectSummary": "Tactical Assault gives the team +10% UCE; shields grant +10% ATK"
+      "effectSummary": "Tactical Assault gives the team +10% UCE for 50s; shields give the team +10% ATK for 50s"
     },
     {
       "id": "farewell-chivalrous-age",
@@ -229,7 +229,7 @@
         "stat": "UCE",
         "value": "24%"
       },
-      "effectSummary": "Shields give the team +10% ATK; Kite Shield restores Ultimate Energy"
+      "effectSummary": "Shields give the team +10% ATK for 50s; Kite Shield restores 5 Ultimate Energy"
     },
     {
       "id": "flattery-and-honesty",
@@ -242,7 +242,7 @@
         "stat": "Ignis DMG",
         "value": "16%"
       },
-      "effectSummary": "Spending Stamina boosts Ignis DMG for 16s"
+      "effectSummary": "Spending Stamina gives +24% Ignis DMG for 16s"
     },
     {
       "id": "frustrations-of-youth",
@@ -255,7 +255,7 @@
         "stat": "ATK",
         "value": "16%"
       },
-      "effectSummary": "Team Gravitas DMG rises with the holder's ATK gained, max 12%"
+      "effectSummary": "Team Gravitas characters get +1% Gravitas DMG per 100 ATK the holder gains, max 12%"
     },
     {
       "id": "killing-that-which-you-love",
@@ -268,7 +268,7 @@
         "stat": "UCE",
         "value": "24%"
       },
-      "effectSummary": "Veil Dance stacks boost Glacies DMG; full stacks grant Pomegranate Kiss"
+      "effectSummary": "Basic Attacks and Skills stack +3% Glacies DMG for 16s (max 5); each full set of stacks adds +8% DMG for 16s"
     },
     {
       "id": "resurrected-monstrosity",
@@ -294,7 +294,7 @@
         "stat": "UCE",
         "value": "24%"
       },
-      "effectSummary": "Tactical Assault gives the team +15% UCE; healing grants ATK stacks"
+      "effectSummary": "Tactical Assault gives the team +15% UCE for 50s; healing gives its target +2% ATK stacks (max 5)"
     },
     {
       "id": "song-of-the-paladin",
@@ -307,7 +307,7 @@
         "stat": "Alba DMG",
         "value": "16%"
       },
-      "effectSummary": "Charged Attack applies Anticipated Weakness; hits stack Alba DMG"
+      "effectSummary": "Charged Attacks mark the target for 20s; each skill hit on it stacks +3% Alba DMG for 10s (max 8)"
     },
     {
       "id": "the-barber-of-meadow",
@@ -320,7 +320,7 @@
         "stat": "UCE",
         "value": "24%"
       },
-      "effectSummary": "Glacies DMG while off the field grants Aria stacks for team ATK"
+      "effectSummary": "Glacies DMG while off the field gives the team +4% ATK stacks for 50s (max 3)"
     },
     {
       "id": "the-castaway-s-tale",
@@ -333,7 +333,7 @@
         "stat": "Radiatio DMG",
         "value": "16%"
       },
-      "effectSummary": "Tactical Assault applies Fatal Shadow; Charged Attacks stack Radiatio DMG"
+      "effectSummary": "Tactical Assault marks the target for 20s; Charged Attacks on it stack +4% Radiatio DMG for 5s (max 6)"
     },
     {
       "id": "the-count-of-the-cavern",
@@ -372,7 +372,7 @@
         "stat": "UCE",
         "value": "24%"
       },
-      "effectSummary": "Ferrugo Ultimate DMG gives team ATK stacks, up to 6"
+      "effectSummary": "Ferrugo Ultimate DMG gives the team +2% ATK stacks for 50s (max 6)"
     },
     {
       "id": "the-hero-s-shoulder-blades",
@@ -411,7 +411,7 @@
         "stat": "UCE",
         "value": "24%"
       },
-      "effectSummary": "Builds Testing Records stacks; Alba DMG spends them for team ATK"
+      "effectSummary": "Skill, Tactical Assault and Ultimate build stacks (max 3); Alba DMG spends them, each giving the team +4% ATK for 50s"
     },
     {
       "id": "the-murders-in-morgue-street",
@@ -424,7 +424,7 @@
         "stat": "Gravitas DMG",
         "value": "16%"
       },
-      "effectSummary": "Black Cat and Crimson Mask stacks raise Ultimate DMG, up to 15%"
+      "effectSummary": "Tactical Assault gives +10% Gravitas DMG; every 3 Skills give +7% Skill DMG (max 2); those stacks raise Ultimate DMG, up to 15%"
     },
     {
       "id": "the-price-of-safe-passage",
@@ -463,7 +463,7 @@
         "stat": "UCE",
         "value": "24%"
       },
-      "effectSummary": "Ultimate Ignis DMG grants team Sanguine Step stacks, up to 3"
+      "effectSummary": "Ultimate Ignis DMG gives the team +4% Ignis DMG stacks for 50s (max 3)"
     },
     {
       "id": "the-sword-in-silvernia",
@@ -502,7 +502,7 @@
         "stat": "Fulmen DMG",
         "value": "16%"
       },
-      "effectSummary": "Basic Attacks build Chivalrous Dream; full stacks trigger a Fulmen DMG boost"
+      "effectSummary": "5 Basic Attack hits, or one Dodge or Parry, give +24% Fulmen DMG for 8s"
     },
     {
       "id": "till-death-do-us-part",
@@ -515,7 +515,7 @@
         "stat": "Ignis DMG",
         "value": "16%"
       },
-      "effectSummary": "Each Skill use boosts Ignis DMG, up to 3 stacks"
+      "effectSummary": "Each Skill use stacks +8% Ignis DMG for 16s (max 3)"
     },
     {
       "id": "villainous-crown",
@@ -528,7 +528,7 @@
         "stat": "UCE",
         "value": "24%"
       },
-      "effectSummary": "Each Radiatio character boosts Radiatio DMG of Radiatio characters"
+      "effectSummary": "Each Radiatio character in the team gives Radiatio characters +3% Radiatio DMG"
     },
     {
       "id": "white-beast-of-the-deep",
@@ -541,7 +541,7 @@
         "stat": "UCE",
         "value": "18%"
       },
-      "effectSummary": "Ultimate gives ATK per 1% CRIT Rate, up to 16%"
+      "effectSummary": "Ultimate gives +1% ATK per 1% CRIT Rate for 16s, up to 16%"
     }
   ]
 }
