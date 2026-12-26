@@ -33,5 +33,5 @@ const base = import.meta.env.BASE_URL;
 export const gearArt = {
   implement: (id) => (IMPLEMENT_ART.has(id) ? `${base}gear/implements/${id}.png` : null),
   epiphany: (id) => (EPIPHANY_ART.has(id) ? `${base}gear/epiphanies/${id}.jpg` : null),
-  catalyst: (id) => (CATALYST_ICON[id] ? `${base}gear/catalysts/${CATALYST_ICON[id]}.webp` : null),
+  catalyst: (id) => (CATALYST_ICON[id] ? `${base}gear/catalysts/${CATALYST_ICON[id]}.webp?v=${__ASSET_VERSION__}` : null),
 };
