@@ -1374,7 +1374,9 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
   };
   while (z > 0.45 && bx + catW() > qrX - 40) z -= 0.02;
   names.forEach((nm, j) => {
-    gearIcon(ctx, boostImgs[j], nm, bx, by + 14 - 12 * z, 24 * z, '#5A4114');
+    // the icons are round medallions, so they need no tile behind them
+    if (boostImgs[j]) ctx.drawImage(boostImgs[j], bx - z, by + 14 - 13.5 * z, 27 * z, 27 * z);
+    else gearIcon(ctx, null, nm, bx, by + 14 - 12 * z, 24 * z, '#5A4114');
     ctx.fillStyle = cork ? '#1A1510' : '#FFFFFF';
     ctx.font = `600 ${12 * z}px Inter, system-ui, sans-serif`;
     ctx.fillText(nm, bx + 30 * z, by + 14 + 4.5 * z);

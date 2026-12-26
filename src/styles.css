@@ -4711,3 +4711,25 @@ body::before {
     font-size: 17px;
   }
 }
+
+/* Catalyst icons */
+.gcard__cat {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.gcard__cat img {
+  width: 52px;
+  height: 52px;
+}
+.gcard__cat h3,
+.gcard__cat p {
+  margin: 0;
+}
+.chip__cat {
+  width: 20px;
+  height: 20px;
+  vertical-align: -5px;
+}

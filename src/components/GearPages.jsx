@@ -399,11 +399,16 @@ export function TeamBoostsPage() {
         phoneRows={2}
         render={(m) => (
           <article key={m.id} className="gcard">
-            <h3>{m.name}</h3>
-            <p className="muted small">
-              {m.type}
-              {m.category ? ` · ${m.category}` : ''}
-            </p>
+            <div className="gcard__cat">
+              <img src={gearArt.catalyst(m.id)} alt="" loading="lazy" width="144" height="144" />
+              <div>
+                <h3>{m.name}</h3>
+                <p className="muted small">
+                  {m.type}
+                  {m.category ? ` · ${m.category}` : ''}
+                </p>
+              </div>
+            </div>
             <p>{m.tacticalAssaultEffect}</p>
           </article>
         )}

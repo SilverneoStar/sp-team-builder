@@ -2,6 +2,10 @@
 // three lists: added, improved, fixed.
 export const SITE_UPDATES = [
   {
+    date: '2026-12-26',
+    added: ['Catalyst icons, on the Catalysts page, in Team Files and on the team card.'],
+  },
+  {
     date: '2026-12-25',
     fixed: ['The Motives page went blank after pressing Clear filters, and stayed blank.', 'The Farming tab called the Identity crystals (Instinct, Insight, Gauntlet, Legacy) books.'],
     added: ['New code: SHIBUYA.', 'Farming tab: pictures for the 5★ and 4★ materials and enemy drops, what 5★ and 4★ Motives cost from Lv. 1 to 80, and what can stand in when you run short.', 'Epiphanies: 18 book covers, and the real book each of the 29 seems to be based on.', 'A Normal / Enigma button under every Motive picture switches between the two versions, on the Motives page and character Gear tabs.', 'All 14 5★ Motives show their Enigma Resolution art when the level is set to Enigma Resolved.', 'All 71 Motives now have card art. Would-Be Adult and Fine Stitches joined, both with their Enigma versions.', 'Card art for eight more 3★ Motives: Rich Fragrance, Pincers, Unsung Merit, Bellowing, Furious Speed, Coin, Aberrant and Sealed Fortune.'],

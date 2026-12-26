@@ -16,6 +16,7 @@ import {
   REACTOR,
   attrColor,
 } from '../data/game.js';
+import { gearArt } from '../data/gearArt.js';
 import { load, save } from '../lib/storage.js';
 import { navigate } from '../lib/route.js';
 import { Portrait, Stars, TagIcons } from './Tags.jsx';
@@ -280,7 +281,7 @@ export default function TeamFiles() {
                   <div className="chips">
                     {s.boosts.map((b) => (
                       <button key={b} className="chip" onClick={() => setSlot(i, { boosts: s.boosts.filter((x) => x !== b) })} title="Remove">
-                        {CATALYST_BY_ID[b]?.name} ×
+                        <img className="chip__cat" src={gearArt.catalyst(b)} alt="" width="20" height="20" /> {CATALYST_BY_ID[b]?.name} ×
                       </button>
                     ))}
                     {s.boosts.length < REACTOR.maxCatalystsPerCharacter && (
