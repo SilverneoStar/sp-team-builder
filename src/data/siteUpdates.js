@@ -3,7 +3,8 @@
 export const SITE_UPDATES = [
   {
     date: '2026-12-26',
-    added: ['Catalyst icons, on the Catalysts page, in Team Files and on the team card.'],
+    fixed: ['Acetic Acid, Alkali and Tin are gone: they came from pre-launch lists and aren’t in the game. Auto-pick no longer uses them, and saved teams and share codes drop them.'],
+    added: ['Where to get each of the 21 Catalysts.', 'Catalyst icons, on the Catalysts page, in Team Files and on the team card.'],
   },
   {
     date: '2026-12-25',

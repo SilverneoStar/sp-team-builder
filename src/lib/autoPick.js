@@ -77,8 +77,8 @@ const byName = (n) => CATALYSTS.find((x) => x.name === n);
 
 /**
  * Team Boosts for a whole team: the attribute's 3-piece set on the main
- * damage dealer (on field, or the first Striker), a heal boost on the
- * Healer, and a CRIT or RES boost on one more teammate, within the Reactor cap.
+ * damage dealer (on field, or the first Striker), Asphaltnium (Trauma) on the
+ * Healer, and a CRIT or Resonance boost on one more teammate, within the Reactor cap.
  * Returns an array of Catalyst id lists, one per slot.
  */
 export function autoBoosts(members, onField) {
@@ -96,15 +96,15 @@ export function autoBoosts(members, onField) {
   const main = members[carrier];
   const set = SETS[main.attribute];
   if (set) CATALYSTS.filter((x) => x.type === main.attribute && x.category === set).forEach((x) => give(carrier, x));
-  else ['Concentrated Nitric Acid', 'Alkali', 'Asphaltnium'].forEach((n) => give(carrier, byName(n)));
+  else ['Concentrated Nitric Acid', 'Asphaltnium', 'Fluorescent Uranium'].forEach((n) => give(carrier, byName(n)));
 
   const healer = idx((c) => c.role.function === 'Healer');
-  give(healer, byName('Tin'));
+  give(healer, byName('Asphaltnium'));
 
   const second = idx((c, i) => i !== carrier && i !== healer && ['Striker', 'Breaker'].includes(c.role.function));
   if (second >= 0) {
     const crit = CATALYSTS.find((x) => x.type === members[second].attribute && x.category === 'CRIT Bonus' && !used.has(x.id));
-    give(second, crit ?? byName('Alkali'));
+    give(second, crit ?? byName('Concentrated Nitric Acid'));
   }
   return out;
 }

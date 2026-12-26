@@ -2,9 +2,9 @@
   "_meta": {
     "game": "Silver Palace",
     "gameVersion": "1.0 (launch, 14 Dec 2026)",
-    "collected": "2026-12-19",
+    "collected": "2026-12-26",
     "note": "Fan data, unofficial. Effect texts are short summaries, not in-game wording; check against the game before publishing.",
-    "count": 24,
+    "count": 21,
     "reactor": {
       "maxCatalystsPerCharacter": 3,
       "eachCatalystOncePerTeam": true,
@@ -20,18 +20,22 @@
       },
       "teamPowerFrom": "Crisis Level",
       "teamPowerMax": 14,
-      "teamPowerByCrisisLevelKnown": {
+      "teamPowerByCrisisLevel": {
         "1": 1,
         "2": 3,
-        "3": 7
+        "3": 7,
+        "4": 14,
+        "5": 14,
+        "6": 14,
+        "7": 14
       }
     },
     "rules": [
       "Catalysts sit in a shared team Reactor, not on gear.",
       "Effects trigger after the holder's Tactical Assault.",
-      "Earned from Uncover the Perilous Personage and by raising Crisis Level."
+      "All 21 are one-time rewards: 12 Powerful Adversaries, 6 Mental Breakthrough tests (8 Catalysts) and Chapter I of the story."
     ],
-    "todo": "Confirm the full Crisis Level to Reactor Power table; rarities; whether more Catalysts exist (sources list 17 to 24)"
+    "todo": "Confirm rarities. Acetic Acid, Alkali and Tin came from pre-launch lists and are not among the 21 in the live game."
   },
   "catalysts": [
     {
@@ -40,7 +44,8 @@
       "type": "Omni",
       "category": "Trauma",
       "tacticalAssaultEffect": "Applies Trauma to the target when a Tactical Assault hits.",
-      "rarity": null
+      "rarity": null,
+      "from": "Story: Chapter I, All Becomes Clear"
     },
     {
       "id": "concentrated-nitric-acid",
@@ -48,7 +53,8 @@
       "type": "Omni",
       "category": "Resonance Effect",
       "tacticalAssaultEffect": "For 20s, grants Nitric Acid (+7.2% Resonance CRIT), which turns into Volatilisation (-15% DEF) below 80% HP.",
-      "rarity": null
+      "rarity": null,
+      "from": "Powerful Adversary: Sentinel Quarter"
     },
     {
       "id": "fluorescent-uranium",
@@ -56,7 +62,8 @@
       "type": "Omni",
       "category": "Trauma",
       "tacticalAssaultEffect": "No Tactical Assault effect; extends Trauma to 50s when used with a Trauma Catalyst.",
-      "rarity": null
+      "rarity": null,
+      "from": "Mental Breakthrough I (Reputation 20)"
     },
     {
       "id": "green-vitriol",
@@ -64,7 +71,8 @@
       "type": "Omni",
       "category": "Bleed",
       "tacticalAssaultEffect": "Turns Bleed gained into Blood Sacrifice (team-wide HP loss); extra Devotion stacks.",
-      "rarity": null
+      "rarity": null,
+      "from": "Powerful Adversary: UMI Branch Quarter"
     },
     {
       "id": "lotus-agate",
@@ -72,7 +80,8 @@
       "type": "Omni",
       "category": "Bleed",
       "tacticalAssaultEffect": "After a Tactical Assault, the team gets Baptism for 50s, turning Bleed and Blood Sacrifice HP loss into healing.",
-      "rarity": null
+      "rarity": null,
+      "from": "Powerful Adversary: Toroid Spine Quarter"
     },
     {
       "id": "wolframite",
@@ -80,31 +89,8 @@
       "type": "Omni",
       "category": "Bleed",
       "tacticalAssaultEffect": "Applies Bleed for 10s; Devotion stacks grant team ATK after leaving the field.",
-      "rarity": null
-    },
-    {
-      "id": "acetic-acid",
-      "name": "Acetic Acid",
-      "type": "Omni",
-      "category": "Healer",
-      "tacticalAssaultEffect": "For 12s after the holder's Tactical Assault, Healing Efficiency +25%.",
-      "rarity": null
-    },
-    {
-      "id": "alkali",
-      "name": "Alkali",
-      "type": "Omni",
-      "category": "RES Reduction",
-      "tacticalAssaultEffect": "For 12s after the holder's Tactical Assault, their Execution lowers enemy DEF by 12% for 16s.",
-      "rarity": null
-    },
-    {
-      "id": "tin",
-      "name": "Tin",
-      "type": "Omni",
-      "category": "Healer",
-      "tacticalAssaultEffect": "The holder's Tactical Assault heals the whole team for 18% of the holder's HP.",
-      "rarity": null
+      "rarity": null,
+      "from": "Powerful Adversary: First Crown Quarter"
     },
     {
       "id": "aurum-sand",
@@ -112,7 +98,8 @@
       "type": "Fulmen",
       "category": "Thundercall",
       "tacticalAssaultEffect": "For the rest of the battle, each Lightning Strike gives the team +3% DMG for 50s.",
-      "rarity": null
+      "rarity": null,
+      "from": "Mental Breakthrough VI (Reputation 70)"
     },
     {
       "id": "hexogen",
@@ -120,7 +107,8 @@
       "type": "Fulmen",
       "category": "CRIT Bonus",
       "tacticalAssaultEffect": "For 20s, Detonator (+7.2% CRIT Rate), which turns into Misfire (-15% DEF) below 80% HP.",
-      "rarity": null
+      "rarity": null,
+      "from": "Powerful Adversary: Bridgehead Quarter"
     },
     {
       "id": "nightshine-pearl",
@@ -128,7 +116,8 @@
       "type": "Fulmen",
       "category": "Resonance Effect",
       "tacticalAssaultEffect": "Gains Polymorphic, Composite and Mimetic States, each adding Resonance CRIT Multiplier to a skill type.",
-      "rarity": null
+      "rarity": null,
+      "from": "Powerful Adversary: Felix Quarter"
     },
     {
       "id": "refined-tourmaline",
@@ -136,7 +125,8 @@
       "type": "Fulmen",
       "category": "Thundercall",
       "tacticalAssaultEffect": "Halves the Conductivity needed for Lightning Strike with Thundercall; a trigger resets Thundercall's duration.",
-      "rarity": 4
+      "rarity": 4,
+      "from": "Mental Breakthrough VI (Reputation 70)"
     },
     {
       "id": "tourmaline",
@@ -144,7 +134,8 @@
       "type": "Fulmen",
       "category": "Thundercall",
       "tacticalAssaultEffect": "Grants Thundercall for 20s; Basic Attacks build Conductivity into a Lightning Strike with a Fulmen DMG Bonus.",
-      "rarity": null
+      "rarity": null,
+      "from": "Powerful Adversary: South Church Quarter"
     },
     {
       "id": "blaze-salts",
@@ -152,7 +143,8 @@
       "type": "Ignis",
       "category": "Scorch",
       "tacticalAssaultEffect": "Grants Scorch for 20s; parries and dodges build Anticipation to trigger Flame Burst (Ignis DMG Bonus).",
-      "rarity": null
+      "rarity": null,
+      "from": "Mental Breakthrough II (Reputation 30)"
     },
     {
       "id": "galena",
@@ -160,7 +152,8 @@
       "type": "Ignis",
       "category": "Resonance Effect",
       "tacticalAssaultEffect": "Dodges during 20s build Anticipation; at 6 stacks the team gets Resonance CRIT Multiplier for 50s.",
-      "rarity": null
+      "rarity": null,
+      "from": "Powerful Adversary: Finance Quarter"
     },
     {
       "id": "galmei",
@@ -168,7 +161,8 @@
       "type": "Ignis",
       "category": "Scorch",
       "tacticalAssaultEffect": "With Scorch, Anticipation gain doubles; Flame Burst resets Scorch's duration.",
-      "rarity": null
+      "rarity": null,
+      "from": "Mental Breakthrough III (Reputation 40)"
     },
     {
       "id": "heavy-black-lead",
@@ -176,7 +170,8 @@
       "type": "Ignis",
       "category": "CRIT Bonus",
       "tacticalAssaultEffect": "Parries during 20s build Anticipation; at 6 stacks the team gets CRIT DMG for 50s.",
-      "rarity": null
+      "rarity": null,
+      "from": "Powerful Adversary: Boutique Quarter"
     },
     {
       "id": "rhodonite",
@@ -184,7 +179,8 @@
       "type": "Ignis",
       "category": "Scorch",
       "tacticalAssaultEffect": "For the rest of the battle, each Flame Burst gives the team a DMG Bonus.",
-      "rarity": null
+      "rarity": null,
+      "from": "Mental Breakthrough IV (Reputation 50)"
     },
     {
       "id": "tiger-s-eye",
@@ -192,7 +188,8 @@
       "type": "Ignis",
       "category": "CRIT Bonus",
       "tacticalAssaultEffect": "For 20s, Skill hits build up to 20 Predation stacks, each adding Charged Attack CRIT DMG.",
-      "rarity": null
+      "rarity": null,
+      "from": "Powerful Adversary: Riverside Quarter"
     },
     {
       "id": "golden-topaz",
@@ -200,7 +197,8 @@
       "type": "Gravitas",
       "category": "Jovian",
       "tacticalAssaultEffect": "Grants Jupiter for 12s, building Stardust that triggers Comet Impact (Gravitas DMG Bonus) when it ends.",
-      "rarity": null
+      "rarity": null,
+      "from": "Powerful Adversary: North Church Quarter"
     },
     {
       "id": "limestone",
@@ -208,7 +206,8 @@
       "type": "Gravitas",
       "category": "CRIT Bonus",
       "tacticalAssaultEffect": "Grants Compression for 20s; after 8 Skill uses, switches to Internal Combustion (Ultimate DMG up).",
-      "rarity": null
+      "rarity": null,
+      "from": "Powerful Adversary: Meadow Quarter"
     },
     {
       "id": "starbrite",
@@ -216,7 +215,8 @@
       "type": "Gravitas",
       "category": "Jovian",
       "tacticalAssaultEffect": "For the rest of the battle, Comet Impact at 12 Stardust gives the team a DMG Bonus.",
-      "rarity": null
+      "rarity": null,
+      "from": "Mental Breakthrough V (Reputation 60)"
     },
     {
       "id": "titanite",
@@ -224,7 +224,8 @@
       "type": "Gravitas",
       "category": "Jovian",
       "tacticalAssaultEffect": "With Jupiter, adds extra Stardust per second; can regain Jupiter stacks.",
-      "rarity": null
+      "rarity": null,
+      "from": "Mental Breakthrough V (Reputation 60)"
     }
   ]
 }

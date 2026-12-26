@@ -373,28 +373,29 @@ const BOOST_CATS = [...new Set(CATALYSTS.map((c) => c.category).filter(Boolean))
 
 export function TeamBoostsPage() {
   const [s, set] = useGearState('team-boosts', { type: null, cat: null, sort: 'type' });
-  const list = CATALYSTS.filter((m) => has(s.q, m.name, m.type, m.category, m.tacticalAssaultEffect) && (!s.type || m.type === s.type) && (!s.cat || m.category === s.cat)).sort(
+  const list = CATALYSTS.filter((m) => has(s.q, m.name, m.type, m.category, m.tacticalAssaultEffect, m.from) && (!s.type || m.type === s.type) && (!s.cat || m.category === s.cat)).sort(
     {
       type: (a, b) => (a.type === 'Omni' ? -1 : 0) - (b.type === 'Omni' ? -1 : 0) || String(a.type).localeCompare(String(b.type)) || String(a.category).localeCompare(String(b.category)) || byName(a, b),
       category: (a, b) => String(a.category).localeCompare(String(b.category)) || byName(a, b),
       name: byName,
+      from: (a, b) => String(a.from).localeCompare(String(b.from)) || byName(a, b),
     }[s.sort] ?? byName,
   );
   return (
     <div>
-      <Toolbar s={s} set={set} label="Catalysts" count={list.length} total={CATALYSTS.length} sorts={[['type', 'Attribute (Omni first)'], ['category', 'Category'], ['name', 'Name A to Z']]}>
+      <Toolbar s={s} set={set} label="Catalysts" count={list.length} total={CATALYSTS.length} sorts={[['type', 'Attribute (Omni first)'], ['category', 'Category'], ['from', 'Where to get it'], ['name', 'Name A to Z']]}>
         <Chips label="Attribute" options={BOOST_TYPES} value={s.type} onChange={(v) => set({ type: v })} render={(t) => (t === 'Omni' ? 'Omni (any team)' : t)} />
         <Chips label="Category" options={BOOST_CATS} value={s.cat} onChange={(v) => set({ cat: v })} />
       </Toolbar>
       <p className="note">
         Up to {REACTOR.maxCatalystsPerCharacter} per character, each once per team. Slots cost 1, 2 and 4 Reactor Power; the team has up to {REACTOR.teamPowerMax}, raised with
-        Crisis Level. Effects trigger after the holder's Tactical Assault.
+        Crisis Level (1, 3, 7, then 14 from Crisis Level 4). Effects trigger after the holder's Tactical Assault. All {CATALYSTS.length} are one-time rewards, so none need farming.
       </p>
       <Shelves
         id="catalysts"
         title="Catalysts"
         items={list}
-        groupBy={s.sort === 'type' ? (m) => (m.type === 'Omni' ? 'Omni (any team)' : m.type) : s.sort === 'category' ? (m) => m.category : null}
+        groupBy={s.sort === 'type' ? (m) => (m.type === 'Omni' ? 'Omni (any team)' : m.type) : s.sort === 'category' ? (m) => m.category : s.sort === 'from' ? (m) => m.from.split(/:| [IV]+ /)[0] : null}
         rows={2}
         phoneRows={2}
         render={(m) => (
@@ -410,6 +411,7 @@ export function TeamBoostsPage() {
               </div>
             </div>
             <p>{m.tacticalAssaultEffect}</p>
+            <p className="gcard__meta muted small">From: {m.from}</p>
           </article>
         )}
       />

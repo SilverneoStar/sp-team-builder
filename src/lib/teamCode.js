@@ -28,6 +28,7 @@ const EPI_ORDER = ['bloodline-feud', 'cinderella', 'death-of-a-clerk', 'diamond-
 // prettier-ignore
 const BOOST_ORDER = ['asphaltnium', 'concentrated-nitric-acid', 'fluorescent-uranium', 'green-vitriol', 'lotus-agate', 'wolframite', 'acetic-acid', 'alkali', 'tin', 'aurum-sand', 'hexogen', 'nightshine-pearl', 'refined-tourmaline', 'tourmaline', 'blaze-salts', 'galena', 'galmei', 'heavy-black-lead', 'rhodonite', 'tiger-s-eye', 'golden-topaz', 'limestone', 'starbrite', 'titanite'];
 
+import { CATALYST_BY_ID } from '../data/game.js';
 import { ADDENDUMS, cleanAddenda } from './addendums.js';
 
 const ADD_ORDER = ADDENDUMS.map((a) => a.id);
@@ -133,7 +134,7 @@ export function decodeTeam(text) {
       const epi = at(EPI_ORDER, r(6));
       const psyche = r(3);
       const n = r(2);
-      const boosts = Array.from({ length: n }, () => at(BOOST_ORDER, r(6))).filter(Boolean);
+      const boosts = Array.from({ length: n }, () => at(BOOST_ORDER, r(6))).filter((b) => CATALYST_BY_ID[b]);
       return { char, motive, impl, epi, psyche, boosts, addenda: [] };
     });
     // Addendums, when the code has them

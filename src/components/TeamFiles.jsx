@@ -26,7 +26,7 @@ import { autoBoosts, autoGear } from '../lib/autoPick.js';
 import { lazy, Suspense } from 'react';
 const ExportDialog = lazy(() => import('./ExportDialog.jsx'));
 
-import { FILES_EVENT, NAME_MAX, NOTE_MAX, NUM, emptySlot, newFile } from '../lib/teamActions.js';
+import { loadFiles, FILES_EVENT, NAME_MAX, NOTE_MAX, NUM, emptySlot, newFile } from '../lib/teamActions.js';
 import { teamSynergy } from '../lib/synergy.js';
 import SubstatPicker from './SubstatPicker.jsx';
 import SynergyPanel from './SynergyPanel.jsx';
@@ -37,7 +37,7 @@ import SharePanel from './SharePanel.jsx';
 const costFor = (n) => REACTOR.costByCount?.[String(n)] ?? [0, 1, 3, 7][n] ?? 0;
 
 export default function TeamFiles() {
-  const [files, setFiles] = useState(() => load('files', [newFile(0)]));
+  const [files, setFiles] = useState(() => loadFiles([newFile(0)]));
   const [active, setActive] = useState(() => load('activeFile', 0));
   const [picking, setPicking] = useState(null); // slot index
   const [exporting, setExporting] = useState(false);
@@ -46,7 +46,7 @@ export default function TeamFiles() {
   // Another page (a ready-made team, a shared code) added a file: reload.
   useEffect(() => {
     const on = () => {
-      setFiles(load('files', [newFile(0)]));
+      setFiles(loadFiles([newFile(0)]));
       setActive(load('activeFile', 0));
     };
     window.addEventListener(FILES_EVENT, on);
