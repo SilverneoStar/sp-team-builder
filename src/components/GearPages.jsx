@@ -3,6 +3,7 @@
 // filters and sorting. Filter and sort choices are kept in this browser.
 import { EPIPHANY_BOOKS } from '../data/epiphanyBooks.js';
 import { gearArt } from '../data/gearArt.js';
+import ImplementPieces from './ImplementPieces.jsx';
 import MotivePicture from './MotivePicture.jsx';
 import { Shelves } from './Shelf.jsx';
 import { useState } from 'react';
@@ -250,7 +251,7 @@ const attrOf = (text) => ATTR.filter((a) => text.includes(a));
 export function GearSetsPage() {
   const [s, set] = useGearState('gear-sets', { focus: null, attr: null, sort: 'recommended' });
   const list = IMPLEMENTS.filter(
-    (m) => has(s.q, m.name, m.bonus4pc) && (!s.focus || focusOf(m.bonus4pc).includes(s.focus)) && (!s.attr || attrOf(m.bonus4pc).includes(s.attr) || (s.attr === 'Any' && !attrOf(m.bonus4pc).length)),
+    (m) => has(s.q, m.name, m.bonus4pc, m.pieces.join(' ')) && (!s.focus || focusOf(m.bonus4pc).includes(s.focus)) && (!s.attr || attrOf(m.bonus4pc).includes(s.attr) || (s.attr === 'Any' && !attrOf(m.bonus4pc).length)),
   ).sort({ recommended: by((m) => recFor('impl', m.id).length * 10 + altFor('impl', m.id).length), name: byName }[s.sort] ?? byName);
   return (
     <div>
@@ -276,6 +277,7 @@ export function GearSetsPage() {
               ))}
             </p>
             <p>{m.bonus4pc}</p>
+            <ImplementPieces set={m} />
             <RecLine field="impl" id={m.id} />
           </article>
         )}

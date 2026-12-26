@@ -23,6 +23,7 @@ import BuildReview from './BuildReview.jsx';
 import { MOTIVE_ART } from '../data/motiveArt.js';
 import { gearArt } from '../data/gearArt.js';
 import { GUIDES } from '../data/guides.js';
+import ImplementPieces from './ImplementPieces.jsx';
 import GuideTab from './GuideTab.jsx';
 import MotivePicture from './MotivePicture.jsx';
 import { statFocus } from '../lib/statFocus.js';
@@ -441,6 +442,7 @@ function Gear({ c }) {
             </p>
             <h3>{x?.name ?? 'No pick'}</h3>
             {x && <p className="small">{text(x)}</p>}
+            {label === 'Implements' && x && <ImplementPieces set={x} />}
             {alts.length > 0 && <p className="tiny muted">Also suggested: {alts.join(', ')}</p>}
           </article>
         ))}

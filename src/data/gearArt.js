@@ -1,12 +1,18 @@
 // Gear pictures that are in the site, by id. Files go in public/gear/:
-//   implements/<id>.png   Gear Sets (Implements)
+//   implements/<id>--<slot>.webp  Gear Sets (Implements), one per piece: head, neck, weapon, accessory
 //   epiphanies/<id>.jpg   Bonus Gear (Epiphanies)
 //   catalysts/<type>.webp Team Boosts (Catalysts): one icon per Attribute, plus Omni
 // Add an id here once its file is in place (and register its source in SOURCES.md);
 // until then the export cards draw a lettered placeholder in the same spot.
 import catalysts from './catalysts.json';
 
-export const IMPLEMENT_ART = new Set([]);
+export const IMPLEMENT_ART = new Set(['queen-s-divine-right', 'to-serve-and-protect', 'retainer-s-code', 'the-pre-argent-light', 'hippocratic-oath', 'cogs-of-the-city', 'illusion-of-life']);
+export const IMPLEMENT_SLOTS = [
+  ['head', 'Head'],
+  ['neck', 'Neck'],
+  ['weapon', 'Secondary Weapon'],
+  ['accessory', 'Accessory'],
+];
 export const EPIPHANY_ART = new Set([
   'bloodline-feud',
   'cinderella',
@@ -31,7 +37,8 @@ const CATALYST_ICON = Object.fromEntries(catalysts.catalysts.map((c) => [c.id, c
 
 const base = import.meta.env.BASE_URL;
 export const gearArt = {
-  implement: (id) => (IMPLEMENT_ART.has(id) ? `${base}gear/implements/${id}.png` : null),
+  // the Head piece stands for the whole set where there is room for one picture
+  implement: (id, slot = 'head') => (IMPLEMENT_ART.has(id) ? `${base}gear/implements/${id}--${slot}.webp` : null),
   epiphany: (id) => (EPIPHANY_ART.has(id) ? `${base}gear/epiphanies/${id}.jpg` : null),
   catalyst: (id) => (CATALYST_ICON[id] ? `${base}gear/catalysts/${CATALYST_ICON[id]}.webp?v=${__ASSET_VERSION__}` : null),
 };
