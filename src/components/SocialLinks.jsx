@@ -81,11 +81,13 @@ const SISTER_SITES = [
     url: 'https://silverneostar.github.io/nte-team-builder/',
     name: 'NTE Team Builder',
     about: 'Teams, builds and farming for Neverness to Everness',
+    icon: 'matcha/link-tophat.webp',
   },
   {
     url: 'https://silverneostar.github.io/zzz-team-builder/',
     name: 'ZZZ Team Builder',
     about: 'Teams, builds and farming for Zenless Zone Zero',
+    icon: 'matcha/link-fedora.webp',
   },
 ];
 
@@ -129,10 +131,10 @@ export default function SocialLinks({ children }) {
           <a key={site.url} className="sister" href={site.url} target="_blank" rel="noopener noreferrer">
             <img
               className="sister__icon"
-              src={`${import.meta.env.BASE_URL}matcha/link.webp`}
+              src={`${import.meta.env.BASE_URL}${site.icon}`}
               alt=""
               width="52"
-              height="50"
+              height="54"
               loading="lazy"
             />
             <span className="sister__text">

@@ -6,7 +6,7 @@ Cortado, the mascot of the NTE Team Builder, ZZZ Team Builder and Silver Palace 
 
 ## What this covers
 
-- The mascot files in `public/` (`mascot.svg`, `mascot-beanie.svg`, `mascot-beret.svg`, `mascot-lid.svg`) and the site icons made from them (`favicon.ico`, `icon-*.png`, `apple-touch-icon.png`)
+- The mascot files in `public/` (`mascot.svg`, `mascot-beanie.svg`, `mascot-beret.svg`, `mascot-lid.svg`, `mascot-detective.svg`, `mascot-tophat.svg`, `mascot-fedora.svg`) and the site icons made from them (`favicon.ico`, `icon-*.png`, `apple-touch-icon.png`)
 - The Cortado drawing in `src/components/Mascot.jsx` and its emotes
 - Every Cortado sticker, emote and social media image published by SilverStarneo-Cortado, wherever it is posted
 

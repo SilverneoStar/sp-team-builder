@@ -5,6 +5,7 @@ export const SITE_UPDATES = [
     date: '2026-12-27',
     fixed: ['Sliding rows (Motives, Epiphanies, Implements, teams and more) now show only whole cards; none is cut off at the edge.'],
     improved: ['Matcha, Cortado’s sister, now introduces the other team builders in the footer.'],
+    added: ['Detective hats: click Cortado at the top to see his detective hat, top hat and fedora. Matcha wears matching ones in the footer.', 'A deduction emote for Cortado, with a magnifying glass.'],
   },
   {
     date: '2026-12-26',

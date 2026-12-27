@@ -11,23 +11,31 @@ import { useEffect, useRef, useState } from 'react';
 // and its hi-vis belt is an inflatable layer of its own that puffs up into a
 // float ring by itself in water.
 //
-// Clicking Cortado plays the next emote. One of them swaps its headwear.
+// Clicking Cortado plays the next emote. Every few clicks it swaps its headwear.
 export const MASCOT_HATS = [
   { file: 'mascot.svg', label: 'Hard hat' },
+  { file: 'mascot-detective.svg', label: 'Detective hat' },
+  { file: 'mascot-tophat.svg', label: 'Top hat' },
+  { file: 'mascot-fedora.svg', label: 'Fedora' },
   { file: 'mascot-beanie.svg', label: 'Knit beanie' },
   { file: 'mascot-beret.svg', label: 'Barista beret' },
   { file: 'mascot-lid.svg', label: 'Coffee cup lid' },
 ];
 const HAT_KEY = 'sp-team-builder:mascotHat';
+// Before the detective hats the choice was saved as a position in this list.
+const OLD_HATS = ['mascot.svg', 'mascot-beanie.svg', 'mascot-beret.svg', 'mascot-lid.svg'];
 
 // Played in this order, one per click. `ms` matches the CSS animation length.
 const EMOTES = [
   { id: 'wag', label: 'wags its tail', ms: 1200 },
-  { id: 'hop', label: 'hops', ms: 900 },
   { id: 'hat', label: 'swaps its headwear', ms: 800 },
+  { id: 'deduce', label: 'makes a deduction', ms: 3000 },
+  { id: 'hop', label: 'hops', ms: 900 },
   { id: 'dash', label: 'dashes on its wheels', ms: 1100 },
+  { id: 'hat', label: 'swaps its headwear', ms: 800 },
   { id: 'swim', label: 'inflates its float belt', ms: 1600 },
   { id: 'sparkle', label: 'sparkles after a refill', ms: 1200 },
+  { id: 'hat', label: 'swaps its headwear', ms: 800 },
   { id: 'charge', label: 'goes into charging mode', ms: 2600 },
   { id: 'dice', label: 'rolls dice eyes', ms: 2000 },
 ];
@@ -101,8 +109,9 @@ const HAT_SWAP_AT = 300;
 
 const loadHat = () => {
   try {
-    const n = Number(localStorage.getItem(HAT_KEY));
-    return Number.isInteger(n) && n >= 0 && n < MASCOT_HATS.length ? n : 0;
+    const saved = localStorage.getItem(HAT_KEY);
+    const file = OLD_HATS[saved] ?? saved;
+    return Math.max(0, MASCOT_HATS.findIndex((h) => h.file === file));
   } catch {
     return 0;
   }
@@ -125,9 +134,44 @@ const BROWS = {
   happy: 'M24.2 28.3 Q28 27 32 27.9 Q36 27 39.8 28.3',
   sparkle: 'M24.2 28.3 Q28 27 32 27.9 Q36 27 39.8 28.3',
   focused: 'M24 28.2 Q28 28.6 32 30.2 Q36 28.6 40 28.2',
+  deduce: 'M24 29.4 Q28 29.8 32 28.8 Q36 26.9 40 27.9',
   dice: 'M23.8 28.2 Q27.6 26.6 32 27.6 Q36.4 26.6 40.2 28.2',
   battery: 'M24.2 28.6 Q28 29.2 32 28.8 Q36 29.2 39.8 28.6',
 };
+
+// Round, wide-open eyes, drawn once on the face and again, larger, in the lens.
+const Eyes = ({ style }) => (
+  <g style={style}>
+    <ellipse cx="27" cy="33.8" rx="2.3" ry="2.8" fill="#FFE2B0" />
+    <ellipse cx="37" cy="33.8" rx="2.3" ry="2.8" fill="#FFE2B0" />
+    <circle cx="26.2" cy="32.7" r="0.75" fill="#FFF9F0" />
+    <circle cx="36.2" cy="32.7" r="0.75" fill="#FFF9F0" />
+  </g>
+);
+
+// The magnifying glass, drawn around 0,0 and moved by CSS. What the lens shows
+// moves the other way at 1.7 times the speed, so it really magnifies the face.
+const Magnifier = () => (
+  <g className="mascot__glass" transform="translate(37 34)">
+    <path d="M5.2 5.2 L12.4 12.4" stroke="#2B1D16" strokeWidth="4.6" strokeLinecap="round" />
+    <path d="M7 7 L12.2 12.2" stroke="#E8833A" strokeWidth="2.8" strokeLinecap="round" />
+    <path d="M5.4 5.4 L6.8 6.8" stroke="#D5DBE3" strokeWidth="2.6" />
+    <clipPath id="cortado-lens">
+      <circle r="6.6" />
+    </clipPath>
+    <circle r="7.4" fill="#CFE0E6" stroke="#2B1D16" strokeWidth="3" />
+    <g clipPath="url(#cortado-lens)">
+      <g className="mascot__view" transform="translate(-62.9 -57.8)">
+        <g transform="scale(1.7)">
+          <rect x="18" y="24" width="28" height="19.5" rx="8" fill="#2E1F17" />
+          <Eyes />
+        </g>
+      </g>
+      <path d="M-6 0 A6 6 0 0 1 0 -6 L2.6 -5.4 A6 6 0 0 0 -5.4 2.6 Z" fill="#ffffff" opacity="0.4" />
+    </g>
+    <circle r="7" fill="none" stroke="#D5DBE3" strokeWidth="1.4" />
+  </g>
+);
 
 // A face-screen patch drawn over the mascot's own eyes and unibrow (same 64×64 grid as mascot.svg).
 function Face({ kind, dice }) {
@@ -157,6 +201,7 @@ function Face({ kind, dice }) {
           <path d="M39.7 31.4 L34.3 33.2 L34.3 36.6 L39.7 36.6 Z" />
         </g>
       )}
+      {kind === 'deduce' && <Eyes style={glow} />}
       {kind === 'battery' && (
         <g>
           {/* Both eyes merge into one battery; coffee fills it from the base toward the tip */}
@@ -237,7 +282,7 @@ export default function Mascot() {
     setHat((h) => {
       const n = (h + 1) % MASCOT_HATS.length;
       try {
-        localStorage.setItem(HAT_KEY, String(n));
+        localStorage.setItem(HAT_KEY, MASCOT_HATS[n].file);
       } catch {
         /* storage unavailable */
       }
@@ -277,6 +322,7 @@ export default function Mascot() {
     swim: 'happy',
     sparkle: 'sparkle',
     charge: 'battery',
+    deduce: 'deduce',
     dice: 'dice',
   }[id];
 
@@ -344,6 +390,15 @@ export default function Mascot() {
           {(face || id === 'sparkle' || id === 'swim') && (
             <svg className="mascot__layer mascot__layer--front" viewBox="0 0 64 64" aria-hidden="true">
               {face && <Face kind={face} dice={dice} />}
+              {id === 'deduce' && (
+                <>
+                  <Magnifier />
+                  <g className="mascot__aha" fill="#FFE2B0" stroke="#2B1D16" strokeWidth="0.9" strokeLinejoin="round">
+                    <path d="M55.6 7.6 Q57.6 6.6 59.6 7.6 L58.6 16 L56.6 16 Z" />
+                    <circle cx="57.6" cy="19.2" r="1.6" />
+                  </g>
+                </>
+              )}
               {id === 'charge' && (
                 <g className="mascot__bolt" fill="#FFE2B0" stroke="#2B1D16" strokeWidth="0.5" strokeLinejoin="round">
                   <path d="M53.4 9.6 L50.2 15 L52.6 15 L51 19.8 L55 13.6 L52.4 13.6 Z" />
