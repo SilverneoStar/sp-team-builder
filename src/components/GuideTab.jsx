@@ -14,7 +14,7 @@ const Cats = ({ ids }) => (
   </ul>
 );
 
-export default function GuideTab({ c }) {
+export default function GuideTab({ c, onExport }) {
   const g = GUIDES[c.id];
   if (!g) return null;
   return (
@@ -73,6 +73,9 @@ export default function GuideTab({ c }) {
         </a>{' '}
         by {g.by}, read {g.checked}. The full guide has more detail. Its authors are still working on it: {g.unfinished} aren’t written yet.
       </p>
+      <button className="btn btn--ghost" onClick={() => onExport('guide')}>
+        Export guide card
+      </button>
     </section>
   );
 }

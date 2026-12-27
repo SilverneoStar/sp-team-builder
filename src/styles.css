@@ -4662,6 +4662,14 @@ body::before {
   background: linear-gradient(#422812, #c9912b); /* 5-star gold */
   border-bottom: 3px solid #e8bf62;
 }
+.mat__icon--3 {
+  background: linear-gradient(#1b3350, #3f7fc4); /* 3-star blue */
+  border-bottom-color: #7fb2ee;
+}
+.mat__icon--2 {
+  background: linear-gradient(#1f3c28, #4e9a5b); /* 2-star green */
+  border-bottom-color: #7fca8c;
+}
 .mat__icon--4 {
   background: linear-gradient(#2c1a44, #8e5cc4); /* 4-star purple */
   border-bottom-color: #b98be8;
@@ -4845,4 +4853,9 @@ body::before {
 .pieces__none {
   background: transparent;
   border: 1px dashed var(--rule-2);
+}
+.cardbtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }

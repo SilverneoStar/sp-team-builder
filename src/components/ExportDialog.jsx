@@ -18,12 +18,12 @@ const LAYOUTS = [
 
 const safeName = (s) => (s || 'Team File').replace(/[^A-Za-z0-9 _.-]+/g, '').trim() || 'Team File';
 
-/** card: { title, name, types: [{ id, label, note }], render(type, scale) → canvas } */
+/** card: { title, name, types: [{ id, label, note, go }] (go: a page to open instead of a card), render(type, scale) → canvas } */
 export default function ExportDialog({ file, fileNo, card, initial, onClose }) {
   const [scale, setScale] = useState(() => load('exportScale', 2));
   const options = card ? card.types : LAYOUTS;
   const key = card ? 'exportCard' : 'exportLayout';
-  const [layout, setLayout] = useState(() => [initial, load(key, null)].find((x) => options.some((o) => o.id === x)) ?? options[0].id);
+  const [layout, setLayout] = useState(() => [initial, load(key, null)].find((x) => options.some((o) => o.id === x && !o.go)) ?? options[0].id);
   const [url, setUrl] = useState(null);
   const [blob, setBlob] = useState(null);
   const [msg, setMsg] = useState('');
@@ -111,7 +111,7 @@ export default function ExportDialog({ file, fileNo, card, initial, onClose }) {
         </div>
         <div className="export__sizes export__layouts" role="radiogroup" aria-label={card ? 'Card type' : 'Layout'}>
           {options.map((l) => (
-            <button key={l.id} role="radio" aria-checked={layout === l.id} className={`fchip ${layout === l.id ? 'fchip--on' : ''}`} onClick={() => setLayout(l.id)}>
+            <button key={l.id} role="radio" aria-checked={layout === l.id} className={`fchip ${layout === l.id ? 'fchip--on' : ''}`} onClick={() => (l.go ? (onClose(), (window.location.hash = l.go)) : setLayout(l.id))}>
               {l.label} <span className="muted small">{l.note}</span>
             </button>
           ))}

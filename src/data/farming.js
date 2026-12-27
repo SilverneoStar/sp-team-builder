@@ -65,7 +65,7 @@ export const TIER_COLORS = ['#4E9A5B', '#3F7FC4', '#8E5CC4', '#C9912B'];
 // Tier boxes: [name, amount, picture or null], from 2 to 5 stars.
 const crystals = (c, amounts) => {
   const who = c.identity.toLowerCase();
-  const pics = [null, null, `gauntlet-${who}`, `legacy-${who}`];
+  const pics = [`instinct-${who}`, `insight-${who}`, `gauntlet-${who}`, `legacy-${who}`];
   return { name: `${c.identity}'s crystals`, tiers: ['Instinct', 'Insight', 'Gauntlet', 'Legacy'].map((t, i) => [t, amounts[i], pics[i]]), from: `${STAGE[c.identity]} stage` };
 };
 
@@ -80,7 +80,7 @@ export function farmingFor(id) {
     level: [
       { name: `Rectified ${CONCENTRATE[c.attribute]} Concentrate`, icon: `concentrate-${c.attribute.toLowerCase()}`, stars: 4, qty: 47, from: `Potential Exploration: ${c.attribute}` },
       { name: GATHER[w[0]], qty: 93, from: 'Gathered around the city · Curio Exchange' },
-      { name: drop.name, tiers: drop.tiers.map((t, i) => [t, [3, 8, 13, 5][i], [null, null, `drop4-${w[1]}`, `drop-${w[1]}`][i]]), from: `${drop.from} · Curio Exchange` },
+      { name: drop.name, tiers: drop.tiers.map((t, i) => [t, [3, 8, 13, 5][i], [`drop2-${w[1]}`, null, `drop4-${w[1]}`, `drop-${w[1]}`][i]]), from: `${drop.from} · Curio Exchange` },
       { name: 'The Science of All Things: Volume IV', icon: 'science-iv', stars: 5, qty: 239, from: 'Daily Routine: Combat Training · 4,771,400 EXP in all' },
     ],
     methods: [
@@ -102,6 +102,16 @@ export function farmingFor(id) {
       { name: 'The Science of All Things: Volume III', icon: 'science-iii', stars: 4, from: '10,000 EXP: two are worth one Volume IV' },
       { name: 'Threads of the Narrative', icon: 'narrative-threads', stars: 4, from: `Replaces missing ${c.identity}'s crystals · City Roaming, Curio Exchange` },
       { name: 'Standard Polymerised Solution', icon: 'polymerised-solution', stars: 4, from: 'Replaces a missing Concentrate · City Roaming' },
+    ],
+    // The 2-star and 3-star versions, worth using up first.
+    small: [
+      { name: `Filtered ${CONCENTRATE[c.attribute]} Concentrate`, icon: `filtered-${c.attribute.toLowerCase()}`, stars: 3, from: 'One step below the Rectified one' },
+      { name: `Basic ${CONCENTRATE[c.attribute]} Concentrate`, icon: `basic-${c.attribute.toLowerCase()}`, stars: 2, from: 'Two steps below the Rectified one' },
+      { name: 'The Science of All Things: Volume II', icon: 'science-ii', stars: 3, from: 'Less character EXP than Volume III' },
+      { name: 'The Science of All Things: Volume I', icon: 'science-i', stars: 2, from: 'The lowest character EXP book' },
+      { name: 'Steel Bookmark of Deceit', icon: 'steel-bookmark', stars: 3, from: 'Less Motive EXP than a Gold Bookmark' },
+      { name: 'Paper Bookmark of Conspiracy', icon: 'paper-bookmark', stars: 2, from: 'The lowest Motive EXP item' },
+      { name: 'Bronze Key of Acquaintance', icon: 'bronze-key', stars: 3, from: 'The 3★ key, below Silver and Gold' },
     ],
     // Riding skills belong to the Detective.
     riding: c.isDetective ? RIDING.known.map((k) => ({ name: k.name, icon: 'bridle-set', stars: 4, from: `${k.cost} · ${k.effect}` })) : null,

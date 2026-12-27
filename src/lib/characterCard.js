@@ -1,8 +1,10 @@
 // Shareable cards for one character (1200×675 at 1×), on the same cork board as
-// the Build sheet: Build, Farming, Skills, Teams and My build. The case file is
+// the Build sheet: Guide, Build, Farming, Skills, Teams and My build. The case file is
 // pinned on the left with a QR code to the character's page.
-import { CHARACTER_BY_ID, EPIPHANY_BY_ID, IMPLEMENT_BY_ID, METHOD_ORDER, MOTIVE_BY_ID, art } from '../data/game.js';
-import { RECOMMENDED } from '../data/recommended.js';
+import { CATALYST_BY_ID, CHARACTER_BY_ID, EPIPHANY_BY_ID, IMPLEMENT_BY_ID, METHOD_ORDER, MOTIVE_BY_ID, art } from '../data/game.js';
+import { MOTIVE_TIERS, RECOMMENDED } from '../data/recommended.js';
+import { GUIDES } from '../data/guides.js';
+import { GRADE_LABEL } from '../data/psycheValue.js';
 import { gearArt } from '../data/gearArt.js';
 import { presetsWith } from '../data/presets.js';
 import { OUNCE, OUNCE_TOTAL, TIER_COLORS, farmingFor, itemArt } from '../data/farming.js';
@@ -11,6 +13,7 @@ import { cleanAddenda } from './addendums.js';
 import { autoGear, isGuidePick, isPartialGuidePick } from './autoPick.js';
 import { DETECTIVES, asChosen, detective } from './detective.js';
 import { statFocus } from './statFocus.js';
+import { STORY_TRAITS, nodesOf } from './psyche.js';
 import { teammatesFor } from './synergy.js';
 import { SITE } from './teamCode.js';
 import {
@@ -227,6 +230,134 @@ const baseRows = (c, m) => {
     ['CRIT DMG', `${b.critDmg ?? 50}%`],
   ];
 };
+
+// The whole character on one page: how to play, a Motive for every budget, gear
+// and stats, which copies matter and who to bring. Characters with an in-depth
+// guide (data/guides.js) get its turn-by-turn advice and Catalysts too.
+async function drawGuide(ctx, c) {
+  const g = GUIDES[c.id];
+  const auto = autoGear(c);
+  const cw = (W - GAP) / 2;
+  const x2 = X + cw + GAP;
+  const hA = g ? 222 : 92;
+  const hC = g ? 116 : 168;
+  const hB = H - hA - hC - GAP * 2;
+
+  sheet(ctx, X, Y, W, hA, stripOf(c));
+  heading(ctx, 'How to play', X + 18, Y + 32, W - 36, g ? `from the ${g.title}` : 'in one line');
+  const used = block(ctx, g?.idea ?? c.kitSummary, X + 18, Y + 46, W - 36, g ? 34 : hA - 54, { size: 14, min: 9, weight: 700 });
+  if (g) {
+    const top = Y + 52 + used;
+    const rows = Math.ceil(g.play.length / 2);
+    const rh = (Y + hA - 8 - top) / rows;
+    g.play.forEach(([when, what], i) => {
+      const x = i % 2 ? x2 + 6 : X + 18;
+      const y = top + Math.floor(i / 2) * rh;
+      const wide = i === g.play.length - 1 && !(i % 2) ? W - 36 : cw - 24;
+      const uh = block(ctx, when, x, y, wide, 15, { size: 12, min: 8, weight: 700, color: '#7D1F2C', family: SANS });
+      block(ctx, what, x, y + uh, wide, rh - uh - 3, { size: 11.5, min: 8, family: SANS });
+    });
+  }
+
+  // Motives for each budget, and the gear
+  const yB = Y + hA + GAP;
+  const tiers = MOTIVE_TIERS[c.id];
+  const picks = tiers ? [5, 4, 3].filter((r) => tiers[r]?.length).map((r) => [r, tiers[r]]) : auto.motive ? [[MOTIVE_BY_ID[auto.motive].rarity, [auto.motive]]] : [];
+  sheet(ctx, X, yB, cw, hB, '#C9A04A', false);
+  heading(ctx, 'Motive', X + 18, yB + 32, cw - 36, tiers ? 'best at each rarity' : 'a guess for now');
+  const mh = Math.min(66, (hB - 54) / 3);
+  const arts = await Promise.all(picks.map(([, ids]) => (motiveArtSrc(ids[0], c.id) ? loadImage(motiveArtSrc(ids[0], c.id)) : null)));
+  picks.forEach(([r, ids], i) => {
+    const y = yB + 48 + i * mh;
+    const th = mh - 7;
+    const tw = th * 1.62;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(X + 18, y, tw, th);
+    if (arts[i]) cover(ctx, arts[i], X + 20, y + 2, tw - 4, th - 4);
+    const tx = X + 28 + tw;
+    const lw = cw - 46 - tw;
+    const stars = '★'.repeat(r);
+    ctx.font = `400 11px ${SANS}`;
+    ctx.fillStyle = r === 5 ? '#9A6A08' : r === 4 ? '#6B3FA8' : '#2F67A8';
+    ctx.fillText(stars, tx, y + 10);
+    const alt = names(ids.slice(1), MOTIVE_BY_ID);
+    const nh = block(ctx, MOTIVE_BY_ID[ids[0]].name, tx, y + 13, lw, alt && mh > 48 ? 18 : 16, { size: 13.5, min: 9, weight: 700 });
+    if (alt && mh > 40) block(ctx, `or ${alt}`, tx, y + 14 + nh, lw, th - 14 - nh, { size: 10.5, min: 7, color: BROWN });
+  });
+
+  sheet(ctx, x2, yB, cw, hB, '#B9A886', false);
+  heading(ctx, 'Gear and stats', x2 + 18, yB + 32, cw - 36, isGuidePick(c) ? '' : 'a guess for now');
+  const im = IMPLEMENT_BY_ID[auto.impl];
+  const ep = EPIPHANY_BY_ID[auto.epi];
+  const alt = RECOMMENDED[c.id]?.alt ?? {};
+  const [ii, ei] = await Promise.all([im && gearArt.implement(im.id) ? loadImage(gearArt.implement(im.id)) : null, ep && gearArt.epiphany(ep.id) ? loadImage(gearArt.epiphany(ep.id)) : null]);
+  const low = g ? 42 : 40; // stats (and Catalysts) under the two rows
+  const gh = Math.min(64, (hB - 48 - low) / 2);
+  [
+    ['4 IMPLEMENTS', im, ii, names(alt.impl, IMPLEMENT_BY_ID)],
+    ['EPIPHANY', ep, ei, names(alt.epi, EPIPHANY_BY_ID)],
+  ].forEach(([label, it, pic, or], i) => {
+    const y = yB + 46 + i * gh;
+    const s = gh - 7;
+    gearIcon(ctx, pic, it?.name ?? '', x2 + 18, y, s);
+    const tx = x2 + 30 + s;
+    ctx.font = `500 8.5px ${SANS}`;
+    ctx.fillStyle = GOLD;
+    spaced(ctx, label, tx, y + 8, 1.2);
+    const nh = block(ctx, it?.name ?? 'Not known yet', tx, y + 10, cw - 48 - s, 17, { size: 13.5, min: 9, weight: 700 });
+    if (or && gh > 40) block(ctx, `or ${or}`, tx, y + 11 + nh, cw - 48 - s, s - 11 - nh, { size: 10.5, min: 7, color: BROWN });
+  });
+  const ys = yB + 46 + gh * 2 + 2;
+  const sh = block(ctx, `Stats: ${statFocus(c).join(' > ')}`, x2 + 18, ys, cw - 36, g ? 15 : yB + hB - ys - 6, { size: 12.5, min: 7.5, weight: 700, color: '#7D1F2C' });
+  if (g) block(ctx, `Catalysts: ${names(g.catalysts.main, CATALYST_BY_ID)}`, x2 + 18, ys + sh + 2, cw - 36, yB + hB - ys - sh - 8, { size: 11.5, min: 7.5 });
+
+  // Copies worth pulling, and teammates
+  const yC = yB + hB + GAP;
+  const nodes = nodesOf(c.id);
+  sheet(ctx, X, yC, cw, hC, '#B9A886', false);
+  heading(ctx, c.isDetective ? 'Psyche' : 'Extra copies', X + 18, yC + 32, cw - 36, nodes.length ? "this site's ratings" : '');
+  if (nodes.length) {
+    const COLORS = { key: ['#C9912B', '#1A1510'], good: ['#3F7FC4', '#FFFFFF'], comfort: ['#4E9A5B', '#FFFFFF'], minor: ['#E4D8BC', BROWN] };
+    const bw = (cw - 36 - 5 * 6) / 6;
+    nodes.forEach((n, i) => {
+      const bx = X + 18 + i * (bw + 6);
+      ctx.fillStyle = COLORS[n.grade][0];
+      rr(ctx, bx, yC + 46, bw, 34, 5);
+      ctx.fill();
+      ctx.fillStyle = COLORS[n.grade][1];
+      ctx.textAlign = 'center';
+      ctx.font = `700 15px ${MONO}`;
+      ctx.fillText(`P${i + 1}`, bx + bw / 2, yC + 61);
+      shrinkFit(ctx, n.grade === 'key' ? 'Big' : GRADE_LABEL[n.grade], bx + bw / 2, yC + 74, bw - 4, 9.5, 6.5, 600, SANS);
+      ctx.textAlign = 'left';
+    });
+    const stops = nodes.map((n, i) => (n.grade === 'key' ? i + 1 : 0)).filter(Boolean);
+    const list = stops.map((n) => `P${n}`).join(', ');
+    const text = c.isDetective
+      ? `Copies aren't pulled: each node takes a story reward. Free up to P${STORY_TRAITS.length} so far.`
+      : (!stops.length ? 'No single copy stands out, so P0 is a fine place to stop.' : stops[0] >= 5 ? `P0 is a fine place to stop. ${list} ${stops.length > 1 ? 'are' : 'is'} the big step, but far away.` : `Good places to stop: ${list}. The other copies add less.`);
+    block(ctx, text, X + 18, yC + 86, cw - 36, hC - 94, { size: 12.5, min: 7.5 });
+  } else block(ctx, 'Not revealed yet.', X + 18, yC + 50, cw - 36, 20, { size: 13, color: BROWN });
+
+  sheet(ctx, x2, yC, cw, hC, '#C9A04A', false);
+  heading(ctx, 'Teammates', x2 + 18, yC + 32, cw - 36, 'best first');
+  const mates = (g ? g.mates.map(([id]) => CHARACTER_BY_ID[id]) : teammatesFor(c).map((t) => t.c)).filter((o) => !DETECTIVES.includes(o.id) || o.id === detective()).slice(0, 5);
+  const faces = await Promise.all(mates.map((o) => loadImage(art.portrait(o.id))));
+  const slot = (cw - 36) / 5;
+  const pw = Math.min(slot - 12, hC - 64);
+  mates.forEach((o, i) => {
+    const mx = x2 + 18 + i * slot + (slot - pw) / 2;
+    polaroid(ctx, faces[i], mx, yC + 44, pw, pw * 1.06, o.rarity);
+    ctx.fillStyle = INK;
+    ctx.textAlign = 'center';
+    shrinkFit(ctx, o.name, mx + pw / 2, yC + 44 + pw * 1.06 + 13, slot - 4, 11, 6.5, 700, MONO);
+    if (hC > 150) {
+      ctx.fillStyle = BROWN;
+      shrinkFit(ctx, o.role.function ?? '', mx + pw / 2, yC + 44 + pw * 1.06 + 26, slot - 4, 9.5, 6.5, 400, MONO);
+    }
+    ctx.textAlign = 'left';
+  });
+}
 
 async function drawBuild(ctx, c) {
   const g = autoGear(c);
@@ -503,6 +634,7 @@ export async function renderCharacterCard(c, { type = 'build', scale = 2, mine }
   ctx.imageSmoothingQuality = 'high';
   await frame(ctx, c, type);
   if (type === 'farming') await drawFarming(ctx, c);
+  else if (type === 'guide') await drawGuide(ctx, c);
   else if (type === 'skills') drawSkills(ctx, c);
   else if (type === 'teams') await drawTeams(ctx, c);
   else if (type === 'mine') await drawMine(ctx, c, mine);

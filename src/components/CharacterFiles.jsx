@@ -105,7 +105,7 @@ function CharacterPage({ c, tab }) {
 }
 
 // the card that matches the tab the reader is on
-const TAB_CARD = { methods: 'skills', psyche: 'skills', stats: 'build', gear: 'build', farming: 'farming', teammates: 'teams', teams: 'teams', mine: 'mine' };
+const TAB_CARD = { guide: 'guide', methods: 'skills', psyche: 'skills', stats: 'build', gear: 'build', farming: 'farming', teammates: 'teams', teams: 'teams', mine: 'mine' };
 
 function CardExport({ c, mine, initial, onClose }) {
   const [card] = useState(() => ({
@@ -159,6 +159,7 @@ function Farming({ c, onExport }) {
       {group('5★\u00a0Motive', `Lv. 1 to 80, for a Motive of the same Identity · ${MOTIVE_OUNCE.toLocaleString()} Ounce`, f.motive5)}
       {group('4★\u00a0Motive', `Lv. 1 to 80, for a Motive of the same Identity · ${MOTIVE4_OUNCE.toLocaleString()} Ounce`, f.motive4)}
       {group('Stand-ins', 'when you run short', f.standIns)}
+      {group('2★ and 3★\u00a0versions', 'use these up first', f.small)}
       {f.riding && group('Riding skills', 'the Detective only · 39 in all, these are the key ones', f.riding)}
       <h2 className="rule">
         Ounce <small>{OUNCE_TOTAL.toLocaleString()} in all for the character</small>
@@ -416,7 +417,7 @@ function MotiveTiers({ c }) {
   );
 }
 
-function Gear({ c }) {
+function Gear({ c, onExport }) {
   useDetective();
   const g = autoGear(c);
   const alt = RECOMMENDED[c.id]?.alt ?? {};
@@ -455,6 +456,14 @@ function Gear({ c }) {
           ? `Picks shared by community guides (${RECOMMENDED_SOURCES.join(', ')}); they change as players test more.`
           : "A starting point from the character's Attribute, style and Identity, not a best-in-slot guide."}
       </p>
+      <div className="cardbtns">
+        <button className="btn btn--ghost" onClick={() => onExport('build')}>
+          Export build card
+        </button>
+        <button className="btn btn--ghost" onClick={() => onExport('guide')}>
+          Export guide card
+        </button>
+      </div>
       <Shelf
         id="char-motives"
         title={`${c.identity} Motives`}
