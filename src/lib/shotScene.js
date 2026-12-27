@@ -224,3 +224,47 @@ export function drawShot(c, w, h, t, tier, seed) {
     c.globalAlpha = 1;
   }
 }
+
+// The way into the results: a sheet of violet glass with a hole in the middle
+// that opens past the edges of the picture.
+export const RIFT_MS = 850;
+export function drawRift(c, w, h, t, seed) {
+  const r = rng(seed + 3);
+  const p = clamp(t / RIFT_MS);
+  c.clearRect(0, 0, w, h);
+  if (p >= 1) return;
+  const N = 34;
+  const open = 0.72 + 0.1 * clamp(p / 0.4) + 0.75 * clamp((p - 0.4) / 0.6) ** 2;
+  const fade = clamp(p / 0.12) * (1 - clamp((p - 0.75) / 0.25));
+  const u = Math.min(w, h * 1.8) / 1000;
+  const at = (a, k) => [w / 2 + Math.cos(a) * k * w * 0.5, h / 2 + Math.sin(a) * k * h * 0.5];
+  const rays = Array.from({ length: N }, (_, i) => ({ a: ((i + (r() - 0.5) * 0.8) / N) * Math.PI * 2, k: open * (0.86 + r() * 0.4), m: 1.12 + r() * 0.35, tint: r() }));
+  c.globalAlpha = fade;
+  for (let i = 0; i < N; i += 1) {
+    const A = rays[i];
+    const B = rays[(i + 1) % N];
+    const inner = [at(A.a, A.k), at((A.a + (i === N - 1 ? B.a + Math.PI * 2 : B.a)) / 2, Math.min(A.k, B.k) * (0.82 + A.tint * 0.12)), at(B.a, B.k)];
+    const far = [at(B.a, 3), at(A.a, 3)];
+    const [x0, y0] = at(A.a, A.k * 0.85);
+    const [x1, y1] = at(A.a, A.k * 1.7);
+    const g = c.createLinearGradient(x0, y0, x1, y1);
+    g.addColorStop(0, `rgba(150,140,255,${0.5 + A.tint * 0.4})`);
+    g.addColorStop(0.35, `rgba(70,62,150,${0.55 + A.tint * 0.3})`);
+    g.addColorStop(1, 'rgba(20,18,60,.9)');
+    c.beginPath();
+    [...inner, ...far].forEach((v) => c.lineTo(...v));
+    c.closePath();
+    c.fillStyle = g;
+    c.fill();
+    c.strokeStyle = `rgba(206,200,255,${0.35 + A.tint * 0.6})`;
+    c.lineWidth = (0.8 + A.tint * 2.2) * u;
+    c.beginPath();
+    inner.forEach((v) => c.lineTo(...v));
+    c.stroke();
+    c.beginPath();
+    c.moveTo(...at(A.a, A.k));
+    c.lineTo(...at(A.a + (A.tint - 0.5) * 0.12, A.k * A.m * 1.3));
+    c.stroke();
+  }
+  c.globalAlpha = 1;
+}

@@ -156,6 +156,53 @@
   }
 }
 
+/* Quick results: the fan takes the picture's place and the text becomes a bar
+   under it, with the pull buttons where the thumb already is. */
+.simban--results {
+  min-height: 0;
+}
+.simban--results .simban__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  justify-self: stretch;
+  width: auto;
+  margin: 0;
+  padding: 12px 18px 16px;
+  background: #0d1430;
+  text-align: left;
+}
+.simban--results .simban__text > small,
+.simban--results .simban__text h3 {
+  display: none;
+}
+.simban--results .simban__text p {
+  margin: 0;
+}
+.simban--results .simban__go {
+  margin: 0 0 0 auto;
+}
+@media (max-width: 640px) {
+  .fanstage--in {
+    --h: clamp(230px, 40vh, 340px);
+  }
+  .simban--results .simban__text {
+    justify-content: center;
+    padding: 8px 12px 14px;
+    text-align: center;
+  }
+  .simban--results .simban__text p {
+    font-size: 12px;
+  }
+  .simban--results .simban__go {
+    width: 100%;
+    margin: 6px 0 0;
+    flex-wrap: nowrap;
+  }
+}
+
 /* ---- The reveal */
 .rev {
   position: fixed;
@@ -397,49 +444,55 @@
   color: #f0dca8;
 }
 
-/* Quick reveal: the glass over the picture cracks, holds a moment and bursts. */
-.rvcard--quick .rvcard__art {
-  animation: rvcard-knock 0.5s ease-out both;
-}
-.rvcard--quick .rvcard__pic {
-  animation: rvcard-clear 0.6s ease-out 0.3s both;
-}
-.rvcard--quick .rvcard__ring {
-  animation-delay: 0.35s;
-}
-.rvcard--quick .rvcard__info,
-.rvcard--quick .rvcard__bonus {
-  animation-delay: 0.6s;
-}
-.rvcard--quick .rvcard__arc svg {
-  animation-delay: calc(0.6s + var(--i) * 0.07s);
-}
-.rvcard__glass {
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  pointer-events: none;
-}
-.rvcard__glass i {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  background-color: rgb(var(--tier));
-  background-blend-mode: luminosity;
-  animation: rvcard-burst 1.15s cubic-bezier(0.3, 0.1, 0.4, 1) both;
-}
-
 /* All results: a fan of tall, slanted strips. */
 .rev--fan {
   background: linear-gradient(#0a0f26, #141d42 60%, #0d1430);
+  overflow-x: hidden;
 }
 .rev__end {
   display: grid;
+  width: 100%;
+  min-height: 100%;
+}
+.fanstage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
   justify-items: center;
   gap: 12px;
   width: 100%;
   padding: 64px 0 24px;
+  container-type: inline-size;
+  --h: min(56vh, 460px);
+}
+.fanstage:not(.is-play) > * {
+  visibility: hidden;
+}
+/* Inside the page, in the banner panel */
+.fanstage--in {
+  padding: 40px 0 12px;
+  background: linear-gradient(#0a0f26, #141d42 60%, #0d1430);
+  color: #f1f2f7;
+  --h: clamp(210px, 40vh, 330px);
+}
+.fan__rift {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.has-five.is-play::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #030409;
+  opacity: 0;
+  animation: fan-dark 1.5s ease-in-out 0.95s both;
 }
 .fan {
   list-style: none;
@@ -456,7 +509,42 @@
   max-width: 118px;
   /* outer strips sit lower and lean away from the middle */
   translate: 0 calc(var(--k) * var(--k) * 34px);
-  animation: fstrip-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--i) * 0.06s) both;
+  position: relative;
+}
+.is-play .fan li {
+  animation: fstrip-in 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) calc(0.12s + var(--far) * 0.09s) both;
+}
+.has-five.is-play .fstrip:not(.fstrip--5) {
+  animation: fan-dim 1.5s ease-in-out 0.95s backwards;
+}
+.is-play .fstrip--5 {
+  animation: fan-ignite 0.9s ease-out 1.1s backwards;
+}
+/* gold light shooting out of a 5-star strip, above and below */
+.fan__beam {
+  --lean: calc(var(--k) * 11deg);
+  position: absolute;
+  z-index: -1;
+  inset: -34px -5px;
+  transform: skewX(var(--lean));
+  background: linear-gradient(transparent, #ffe08a 12%, #ffc74d 50%, #ffe08a 88%, transparent);
+  filter: blur(5px);
+}
+.is-play .fan__beam {
+  animation: fan-beam 0.7s ease-out 1.1s backwards;
+}
+.fan__beam i {
+  position: absolute;
+  left: var(--ex);
+  top: var(--ey);
+  width: 6px;
+  height: 6px;
+  background: #fff0c0;
+  clip-path: polygon(50% 0, 100% 100%, 0 80%);
+  opacity: 0;
+}
+.is-play .fan__beam i {
+  animation: fan-ember 1s ease-out calc(1.15s + var(--ed)) 2;
 }
 .fan--one li {
   max-width: 240px;
@@ -465,7 +553,7 @@
   display: block;
   position: relative;
   width: 100%;
-  height: min(56vh, 460px);
+  height: var(--h);
   padding: 0;
   border: 0;
   background: #14204a;
@@ -592,7 +680,7 @@
   background: transparent;
 }
 
-@media (max-width: 640px) {
+@container (max-width: 600px) {
   .fan:not(.fan--one) {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -601,13 +689,21 @@
   }
   .fan:not(.fan--one) li {
     translate: none;
+    --push: 0%;
   }
   .fan:not(.fan--one) .fstrip,
   .fan:not(.fan--one) .fstrip__in {
     transform: none;
   }
+  .fan--one .fstrip {
+    height: calc(var(--h) * 1.04 + 14px);
+  }
+  .fan__beam {
+    --lean: 0deg;
+    inset: -16px -4px;
+  }
   .fan:not(.fan--one) .fstrip {
-    height: min(27vh, 230px);
+    height: calc(var(--h) * 0.52);
   }
   .fstrip__foot .rstars {
     font-size: 10px;
@@ -648,12 +744,13 @@
 }
 /* Phones on their side. */
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
-  .rev__end {
+  .fanstage {
     padding: 46px 0 10px;
     gap: 6px;
+    --h: 42vh;
   }
-  .fstrip {
-    height: 42vh;
+  .fanstage--in {
+    padding-top: 26px;
   }
   .fan li {
     translate: 0 calc(var(--k) * var(--k) * 14px);
@@ -709,46 +806,6 @@
     filter: brightness(4);
   }
 }
-@keyframes rvcard-knock {
-  0% {
-    opacity: 0;
-    scale: 0.9;
-  }
-  30%,
-  50% {
-    opacity: 1;
-    scale: 1;
-  }
-  62% {
-    scale: 1.05;
-  }
-}
-@keyframes rvcard-clear {
-  0% {
-    opacity: 0;
-    filter: brightness(5);
-  }
-  30% {
-    opacity: 1;
-    filter: brightness(3);
-  }
-}
-/* whole, then pulled slightly apart so the cracks show, then gone */
-@keyframes rvcard-burst {
-  0%,
-  12% {
-    transform: none;
-  }
-  16%,
-  28% {
-    transform: translate(calc(var(--x) * 0.025), calc(var(--y) * 0.025));
-    opacity: 1;
-  }
-  100% {
-    transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(0.55);
-    opacity: 0;
-  }
-}
 @keyframes rvcard-star {
   from {
     opacity: 0;
@@ -764,12 +821,68 @@
 @keyframes fstrip-in {
   from {
     opacity: 0;
-    transform: translateY(-60px);
+    transform: translate(calc(var(--k) * var(--push, -90%)), -3%) scale(1.45);
+  }
+  45% {
+    opacity: 1;
+  }
+}
+/* the lights go down for everything but the 5-stars, then come back */
+@keyframes fan-dim {
+  0%,
+  100% {
+    filter: none;
+  }
+  10%,
+  35% {
+    filter: brightness(0.22) saturate(0.7);
+  }
+}
+@keyframes fan-dark {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  35% {
+    opacity: 1;
+  }
+}
+@keyframes fan-ignite {
+  0% {
+    filter: none;
+    box-shadow: 0 0 0 1px rgb(var(--tier), 0.4);
+  }
+  25% {
+    filter: brightness(1.55);
+    box-shadow: 0 0 0 3px #fff3cf, 0 0 80px 22px rgb(var(--tier), 0.95);
+  }
+}
+@keyframes fan-beam {
+  from {
+    opacity: 0;
+    transform: skewX(var(--lean)) scaleY(0.4);
+  }
+  30% {
+    opacity: 1;
+    transform: skewX(var(--lean)) scaleY(1.35);
+  }
+}
+@keyframes fan-ember {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc((var(--ex) - 50%) * 9), -34px) rotate(120deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .rev *,
-  .rev {
+  .rev,
+  .fanstage *,
+  .fanstage::before {
     animation: none !important;
   }
 }

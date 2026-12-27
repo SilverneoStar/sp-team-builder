@@ -6,14 +6,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { art } from '../data/game.js';
 import { sized } from '../lib/artSizes.js';
-import { SHOT_MS, drawShot } from '../lib/shotScene.js';
+import { RIFT_MS, SHOT_MS, drawRift, drawShot } from '../lib/shotScene.js';
 import { motiveSrc } from './MotivePicture.jsx';
 
 export const still = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 const pic = (x, px) => sized(x.type === 'motive' ? motiveSrc(x.id) : art.portrait(x.id), px);
 
-const STAR = 'M0 -10 L1.7 -3.2 L6 -6 L3.2 -1.7 L10 0 L3.2 1.7 L6 6 L1.7 3.2 L0 10 L-1.7 3.2 L-6 6 L-3.2 1.7 L-10 0 L-3.2 -1.7 L-6 -6 L-1.7 -3.2 Z';
+const STAR =
+  'M0 -10 L1.7 -3.2 L6 -6 L3.2 -1.7 L10 0 L3.2 1.7 L6 6 L1.7 3.2 L0 10 L-1.7 3.2 L-6 6 L-3.2 1.7 L-10 0 L-3.2 -1.7 L-6 -6 L-1.7 -3.2 Z';
 export const StarRow = ({ n, className = '' }) => (
   <svg className={`rstars ${className}`} viewBox={`0 0 ${n * 24} 24`} aria-hidden="true" style={{ '--n': n }}>
     {Array.from({ length: n }, (_, i) => (
@@ -37,6 +38,8 @@ export const BonusIcon = ({ kind }) =>
       <path d="M6 5.5h1.4v1.4H6z M16 4h1.4v1.4H16z M11 3h1.2v1.2H11z" fill="#eef0f4" />
     </svg>
   );
+
+export const sumBonus = (list, k) => list.reduce((t, x) => t + (x.bonus[k] || 0), 0);
 
 export function BonusList({ shards, grains }) {
   return (
@@ -73,11 +76,14 @@ function Cylinder({ spinning }) {
       <circle r="106" fill="none" stroke="#8f8be0" strokeOpacity=".5" strokeWidth="1" strokeDasharray="2 7" />
       <g className="cyl__turn">
         <path
-          d={Array.from({ length: 6 }, (_, i) => {
-            const at = (deg, r) => `${(Math.cos((deg * Math.PI) / 180) * r).toFixed(2)} ${(Math.sin((deg * Math.PI) / 180) * r).toFixed(2)}`;
-            const a = i * 60;
-            return `${i ? 'L' : 'M'}${at(a - 20, 92)} A92 92 0 0 1 ${at(a + 20, 92)} L${at(a + 25, 84)} A9 9 0 0 0 ${at(a + 35, 84)}`;
-          }).join(' ') + ' Z'}
+          d={
+            Array.from({ length: 6 }, (_, i) => {
+              const at = (deg, r) =>
+                `${(Math.cos((deg * Math.PI) / 180) * r).toFixed(2)} ${(Math.sin((deg * Math.PI) / 180) * r).toFixed(2)}`;
+              const a = i * 60;
+              return `${i ? 'L' : 'M'}${at(a - 20, 92)} A92 92 0 0 1 ${at(a + 20, 92)} L${at(a + 25, 84)} A9 9 0 0 0 ${at(a + 35, 84)}`;
+            }).join(' ') + ' Z'
+          }
           fill="url(#cyl-steel)"
           stroke="#171933"
           strokeWidth="3"
@@ -130,28 +136,16 @@ function Shot({ tier, onDone }) {
 }
 
 // Loose sparks behind a result, in fixed places so they don't jump on redraw.
-const SPARKS = Array.from({ length: 22 }, (_, i) => ({ left: `${(i * 37 + 7) % 100}%`, top: `${(i * 53 + 11) % 82}%`, '--s': 0.5 + ((i * 7) % 10) / 10, '--d': `${-(i % 9) * 0.7}s` }));
+const SPARKS = Array.from({ length: 22 }, (_, i) => ({
+  left: `${(i * 37 + 7) % 100}%`,
+  top: `${(i * 53 + 11) % 82}%`,
+  '--s': 0.5 + ((i * 7) % 10) / 10,
+  '--d': `${-(i % 9) * 0.7}s`,
+}));
 
-// The quick reveal: the picture under a pane of glass that cracks and flies apart.
-// Each piece is cut from one of the slices around the middle, inner and outer.
-const RAYS = 11;
-const PIECES = Array.from({ length: RAYS }, (_, i) => {
-  const ray = (k) => (((k % RAYS) + ((k * 7) % 5) * 0.09) / RAYS) * Math.PI * 2;
-  const at = (a, r) => `${(50 + Math.cos(a) * r).toFixed(1)}% ${(50 + Math.sin(a) * r).toFixed(1)}%`;
-  const a = ray(i);
-  const b = ray(i + 1) + (i === RAYS - 1 ? Math.PI * 2 : 0);
-  const mid = (a + b) / 2;
-  const ring = [17, 23, 19, 26][i % 4];
-  const move = (far, k) => ({ '--x': `${(Math.cos(mid) * far).toFixed(1)}%`, '--y': `${(Math.sin(mid) * far + 12).toFixed(1)}%`, '--r': `${((i * 47 + k) % 160) - 80}deg` });
-  return [
-    { clipPath: `polygon(50% 50%, ${at(a, ring)}, ${at(b, ring)})`, ...move(75, 20) },
-    { clipPath: `polygon(${at(a, ring)}, ${at(a, 90)}, ${at(b, 90)}, ${at(b, ring)})`, ...move(48, 90) },
-  ];
-}).flat();
-
-function Result({ x, quick }) {
+function Result({ x }) {
   return (
-    <div className={`rvcard rvcard--${x.rarity} rvcard--${x.type}${quick ? ' rvcard--quick' : ''}`}>
+    <div className={`rvcard rvcard--${x.rarity} rvcard--${x.type}`}>
       <span className="rvcard__ring" />
       {SPARKS.map((s, i) => (
         <i key={i} className="rvcard__spark" style={s} />
@@ -169,13 +163,6 @@ function Result({ x, quick }) {
         <span className="rvcard__pic">
           <img src={pic(x, x.type === 'motive' ? 800 : 600)} alt="" />
         </span>
-        {quick && (
-          <span className="rvcard__glass" aria-hidden="true">
-            {PIECES.map((s, k) => (
-              <i key={k} style={{ ...s, backgroundImage: `url("${pic(x, x.type === 'motive' ? 800 : 600)}")` }} />
-            ))}
-          </span>
-        )}
       </div>
       <div className="rvcard__info">
         {x.isNew && <span className="rvcard__new">New</span>}
@@ -196,17 +183,77 @@ function Result({ x, quick }) {
   );
 }
 
-function Fan({ items }) {
+function Rift() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const cv = ref.current;
+    const ctx = cv.getContext('2d');
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = cv.clientWidth * d;
+    cv.height = cv.clientHeight * d;
+    const seed = Math.floor(Math.random() * 1e6);
+    let t0;
+    let id;
+    const frame = (now) => {
+      t0 ??= now;
+      drawRift(ctx, cv.width, cv.height, now - t0, seed);
+      if (now - t0 < RIFT_MS) id = requestAnimationFrame(frame);
+    };
+    id = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(id);
+  }, []);
+  return <canvas ref={ref} className="fan__rift" aria-hidden="true" />;
+}
+
+const EMBERS = Array.from({ length: 9 }, (_, i) => ({
+  '--ex': `${((i * 41) % 130) - 15}%`,
+  '--ey': `${(i * 29) % 100}%`,
+  '--ed': `${(i % 5) * 0.12}s`,
+}));
+
+/**
+ * All the results of one press, side by side: the glass opens, the strips land
+ * from the middle outwards, then everything darkens while the 5-stars light up.
+ * Used full screen at the end of the full reveal and inside the page for the
+ * quick one.
+ */
+export function FanStage({ items, className = '', children }) {
   // Best results first, as the game lays them out.
   const list = [...items].sort((a, b) => b.rarity - a.rarity || b.featured - a.featured);
   const [on, setOn] = useState(0);
+  const [play, setPlay] = useState(false);
+  const box = useRef(null);
   const mid = (list.length - 1) / 2;
   const x = list[on];
+
+  // Nothing moves until the pictures are here (or after a moment's wait).
+  useEffect(() => {
+    let live = true;
+    const go = () => live && setPlay(true);
+    Promise.allSettled([...box.current.querySelectorAll('.fan img')].map((img) => img.decode())).then(go);
+    const t = setTimeout(go, 3000);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, []);
+
   return (
-    <>
+    <div
+      ref={box}
+      className={`fanstage ${className}${play ? ' is-play' : ''}${list[0].rarity === 5 ? ' has-five' : ''}`}
+    >
+      {play && !still() && <Rift />}
       <ol className={`fan${list.length > 1 ? '' : ' fan--one'}`}>
         {list.map((r, i) => (
-          <li key={r.n} style={{ '--i': i, '--k': mid ? (mid - i) / mid : 0 }}>
+          <li key={r.n} style={{ '--k': mid ? (mid - i) / mid : 0, '--far': Math.floor(Math.abs(i - mid)) }}>
+            {r.rarity === 5 && (
+              <span className="fan__beam" aria-hidden="true">
+                {EMBERS.map((e, k) => (
+                  <i key={k} style={e} />
+                ))}
+              </span>
+            )}
             <button
               type="button"
               className={`fstrip fstrip--${r.rarity} fstrip--${r.type}${i === on ? ' is-on' : ''}`}
@@ -234,25 +281,21 @@ function Fan({ items }) {
       <p className={`fan__name fan__name--${x.rarity}`} aria-live="polite">
         <b>{x.name}</b> <StarRow n={x.rarity} />
       </p>
-    </>
+      <p className="rev__bonus">
+        Bonus Rewards <BonusList shards={sumBonus(items, 'shards')} grains={sumBonus(items, 'grains')} />
+      </p>
+      {children}
+    </div>
   );
 }
 
-const QUICK_MS = 2600;
-
-/**
- * items: the results of one press, in pull order. onAgain(n) pulls again.
- * quick: no cylinder or shot; only the 5-stars (or the best result) break out of
- * the glass, moving on by themselves, and then everything is shown.
- */
-export default function Revelation({ items, quick = false, onAgain, onClose }) {
-  const [stage, setStage] = useState(still() ? 'fan' : quick ? 'load' : 'cylinder');
+/** items: the results of one press, in pull order. onAgain(n) pulls again. */
+export default function Revelation({ items, onAgain, onClose }) {
+  const [stage, setStage] = useState(still() ? 'fan' : 'cylinder');
   const [i, setI] = useState(0);
   const box = useRef(null);
   const drag = useRef(null);
   const best = Math.max(...items.map((x) => x.rarity));
-  const fives = items.filter((x) => x.rarity === 5);
-  const cards = !quick ? items : fives.length ? fives : [items.find((x) => x.rarity === best)];
 
   useEffect(() => {
     const before = document.activeElement;
@@ -272,32 +315,15 @@ export default function Revelation({ items, quick = false, onAgain, onClose }) {
     return () => clearTimeout(t);
   }, [stage]);
 
-  // The glass only breaks once its picture is here (or after a moment's wait).
-  useEffect(() => {
-    if (stage !== 'load') return undefined;
-    const go = () => setStage((s) => (s === 'load' ? 'card' : s));
-    const img = new Image();
-    img.src = pic(cards[0], cards[0].type === 'motive' ? 800 : 600);
-    img.decode().then(go, go);
-    const t = setTimeout(go, 3000);
-    return () => clearTimeout(t);
-  }, [stage]);
-
-  useEffect(() => {
-    if (!quick || stage !== 'card') return undefined;
-    const t = setTimeout(() => (i + 1 < cards.length ? setI(i + 1) : setStage('fan')), QUICK_MS);
-    return () => clearTimeout(t);
-  }, [quick, stage, i]);
-
   const toCards = useCallback(() => setStage('card'), []);
   const next = () => {
     if (stage === 'cylinder') setStage('spin');
-    else if (stage === 'card') i + 1 < cards.length ? setI(i + 1) : setStage('fan');
+    else if (stage === 'card') i + 1 < items.length ? setI(i + 1) : setStage('fan');
   };
   // Skip still stops at every 5-star.
   const skip = () => {
     const from = stage === 'card' ? i + 1 : 0;
-    const five = cards.findIndex((x, k) => k >= from && x.rarity === 5);
+    const five = items.findIndex((x, k) => k >= from && x.rarity === 5);
     if (five < 0) return setStage('fan');
     setI(five);
     setStage('card');
@@ -316,8 +342,7 @@ export default function Revelation({ items, quick = false, onAgain, onClose }) {
       next();
     }
   };
-  const sum = (k) => items.reduce((t, x) => t + (x.bonus[k] || 0), 0);
-  const x = cards[i];
+  const x = items[i];
 
   return createPortal(
     <div
@@ -343,24 +368,24 @@ export default function Revelation({ items, quick = false, onAgain, onClose }) {
       {stage === 'shot' && <Shot tier={best} onDone={toCards} />}
       {stage === 'card' && (
         <>
-          <Result key={i} x={x} quick={quick} />
-          <p className="rev__hint">Press anywhere to continue{cards.length > 1 ? ` · ${i + 1} / ${cards.length}` : ''}</p>
+          <Result key={i} x={x} />
+          <p className="rev__hint">
+            Press anywhere to continue{items.length > 1 ? ` · ${i + 1} / ${items.length}` : ''}
+          </p>
         </>
       )}
       {stage === 'fan' && (
         <div className="rev__end" onClick={(e) => e.stopPropagation()}>
-          <Fan items={items} />
-          <p className="rev__bonus">
-            Bonus Rewards <BonusList shards={sum('shards')} grains={sum('grains')} />
-          </p>
-          <div className="rev__actions">
-            <button type="button" className="ticket" onClick={() => onAgain(items.length)}>
-              Revelation ×{items.length}
-            </button>
-            <button type="button" className="btn btn--ghost" onClick={onClose}>
-              Done
-            </button>
-          </div>
+          <FanStage items={items}>
+            <div className="rev__actions">
+              <button type="button" className="ticket" onClick={() => onAgain(items.length)}>
+                Revelation ×{items.length}
+              </button>
+              <button type="button" className="btn btn--ghost" onClick={onClose}>
+                Done
+              </button>
+            </div>
+          </FanStage>
         </div>
       )}
       <button
