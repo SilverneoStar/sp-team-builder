@@ -102,12 +102,15 @@
   justify-content: space-between;
   gap: 10px;
 }
-.simopts label {
-  display: inline-flex;
+.simopts__mode {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  cursor: pointer;
+  gap: 6px 12px;
+}
+.simopts__mode .pbar {
+  margin: 0;
+  flex-wrap: nowrap;
 }
 .bonuslist {
   display: inline-flex;
@@ -394,6 +397,39 @@
   color: #f0dca8;
 }
 
+/* Quick reveal: the glass over the picture cracks, holds a moment and bursts. */
+.rvcard--quick .rvcard__art {
+  animation: rvcard-knock 0.5s ease-out both;
+}
+.rvcard--quick .rvcard__pic {
+  animation: rvcard-clear 0.6s ease-out 0.3s both;
+}
+.rvcard--quick .rvcard__ring {
+  animation-delay: 0.35s;
+}
+.rvcard--quick .rvcard__info,
+.rvcard--quick .rvcard__bonus {
+  animation-delay: 0.6s;
+}
+.rvcard--quick .rvcard__arc svg {
+  animation-delay: calc(0.6s + var(--i) * 0.07s);
+}
+.rvcard__glass {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+.rvcard__glass i {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-color: rgb(var(--tier));
+  background-blend-mode: luminosity;
+  animation: rvcard-burst 1.15s cubic-bezier(0.3, 0.1, 0.4, 1) both;
+}
+
 /* All results: a fan of tall, slanted strips. */
 .rev--fan {
   background: linear-gradient(#0a0f26, #141d42 60%, #0d1430);
@@ -671,6 +707,46 @@
     opacity: 0;
     scale: 0.25;
     filter: brightness(4);
+  }
+}
+@keyframes rvcard-knock {
+  0% {
+    opacity: 0;
+    scale: 0.9;
+  }
+  30%,
+  50% {
+    opacity: 1;
+    scale: 1;
+  }
+  62% {
+    scale: 1.05;
+  }
+}
+@keyframes rvcard-clear {
+  0% {
+    opacity: 0;
+    filter: brightness(5);
+  }
+  30% {
+    opacity: 1;
+    filter: brightness(3);
+  }
+}
+/* whole, then pulled slightly apart so the cracks show, then gone */
+@keyframes rvcard-burst {
+  0%,
+  12% {
+    transform: none;
+  }
+  16%,
+  28% {
+    transform: translate(calc(var(--x) * 0.025), calc(var(--y) * 0.025));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(0.55);
+    opacity: 0;
   }
 }
 @keyframes rvcard-star {

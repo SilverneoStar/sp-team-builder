@@ -24,11 +24,21 @@ const TYPE = { character: 'Limited-Time Repertoire', motive: 'Limited-Time Monol
 const listed = CALENDAR.calendar.banners;
 const bannerName = (kind, who) => listed.find((b) => b.type === TYPE[kind] && (b.featured ?? null) === (BANNERS[kind].limited ? who : null))?.name ?? BANNERS[kind].label;
 
+const REVEALS = [
+  ['full', 'Full', 'Cylinder, shot, then every result'],
+  ['quick', 'Quick', 'Your best result breaks out of the glass, then all of them'],
+  ['off', 'Off', 'Just the list'],
+];
+
 export default function PullSimulator() {
   const [banner, setBanner] = useState('character');
   const [featured, setFeatured] = useState(LIMITED[0].id);
   const [log, setLog] = useState([]);
-  const [show, setShow] = useState(() => load('simReveal', true));
+  const [show, setShow] = useState(() => {
+    const saved = load('simReveal', 'full');
+    // It used to be a plain on/off choice.
+    return saved === false ? 'off' : REVEALS.some(([k]) => k === saved) ? saved : 'full';
+  });
   const [reveal, setReveal] = useState(null); // { items, key }
   const state = useRef({ sinceFeatured: 0, sinceFour: 0, owned: {} }).current;
   const b = BANNERS[banner];
@@ -49,7 +59,7 @@ export default function PullSimulator() {
       out.push({ ...r, type, id: it.id, name: it.name, title: it.title, identity: it.identity, isNew: copy === 1, bonus: bonusFor(type, r.rarity, copy), n: log.length + i + 1 });
     }
     setLog([...out.slice().reverse(), ...log]);
-    setReveal(show ? { items: out, key: Date.now() } : null);
+    setReveal(show !== 'off' ? { items: out, key: Date.now() } : null);
   };
   const reset = () => {
     Object.assign(state, { sinceFeatured: 0, sinceFour: 0, owned: {} });
@@ -104,9 +114,17 @@ export default function PullSimulator() {
         </div>
       </div>
       <div className="simopts">
-        <label className="check">
-          <input type="checkbox" checked={show} onChange={(e) => (setShow(e.target.checked), save('simReveal', e.target.checked))} /> Play the reveal
-        </label>
+        <div className="simopts__mode">
+          <span id="sim-reveal">Reveal</span>
+          <div className="pbar" role="radiogroup" aria-labelledby="sim-reveal">
+            {REVEALS.map(([k, label]) => (
+              <button key={k} role="radio" aria-checked={k === show} className={k === show ? 'on' : ''} onClick={() => (setShow(k), save('simReveal', k))}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <em className="muted small">{REVEALS.find(([k]) => k === show)[2]}</em>
+        </div>
         <button className="btn btn--ghost" onClick={reset} disabled={!log.length}>
           Reset
         </button>
@@ -127,7 +145,7 @@ export default function PullSimulator() {
         </>
       )}
       <p className="muted small">Just for fun: random pulls with the same odds as the calculator. Nothing is spent, and featured 4-stars aren’t made more likely here.</p>
-      {reveal && <Revelation key={reveal.key} items={reveal.items} onAgain={run} onClose={() => setReveal(null)} />}
+      {reveal && <Revelation key={reveal.key} items={reveal.items} quick={show === 'quick'} onAgain={run} onClose={() => setReveal(null)} />}
     </section>
   );
 }

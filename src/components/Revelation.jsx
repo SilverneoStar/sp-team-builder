@@ -132,9 +132,26 @@ function Shot({ tier, onDone }) {
 // Loose sparks behind a result, in fixed places so they don't jump on redraw.
 const SPARKS = Array.from({ length: 22 }, (_, i) => ({ left: `${(i * 37 + 7) % 100}%`, top: `${(i * 53 + 11) % 82}%`, '--s': 0.5 + ((i * 7) % 10) / 10, '--d': `${-(i % 9) * 0.7}s` }));
 
-function Result({ x }) {
+// The quick reveal: the picture under a pane of glass that cracks and flies apart.
+// Each piece is cut from one of the slices around the middle, inner and outer.
+const RAYS = 11;
+const PIECES = Array.from({ length: RAYS }, (_, i) => {
+  const ray = (k) => (((k % RAYS) + ((k * 7) % 5) * 0.09) / RAYS) * Math.PI * 2;
+  const at = (a, r) => `${(50 + Math.cos(a) * r).toFixed(1)}% ${(50 + Math.sin(a) * r).toFixed(1)}%`;
+  const a = ray(i);
+  const b = ray(i + 1) + (i === RAYS - 1 ? Math.PI * 2 : 0);
+  const mid = (a + b) / 2;
+  const ring = [17, 23, 19, 26][i % 4];
+  const move = (far, k) => ({ '--x': `${(Math.cos(mid) * far).toFixed(1)}%`, '--y': `${(Math.sin(mid) * far + 12).toFixed(1)}%`, '--r': `${((i * 47 + k) % 160) - 80}deg` });
+  return [
+    { clipPath: `polygon(50% 50%, ${at(a, ring)}, ${at(b, ring)})`, ...move(75, 20) },
+    { clipPath: `polygon(${at(a, ring)}, ${at(a, 90)}, ${at(b, 90)}, ${at(b, ring)})`, ...move(48, 90) },
+  ];
+}).flat();
+
+function Result({ x, quick }) {
   return (
-    <div className={`rvcard rvcard--${x.rarity} rvcard--${x.type}`}>
+    <div className={`rvcard rvcard--${x.rarity} rvcard--${x.type}${quick ? ' rvcard--quick' : ''}`}>
       <span className="rvcard__ring" />
       {SPARKS.map((s, i) => (
         <i key={i} className="rvcard__spark" style={s} />
@@ -152,6 +169,13 @@ function Result({ x }) {
         <span className="rvcard__pic">
           <img src={pic(x, x.type === 'motive' ? 800 : 600)} alt="" />
         </span>
+        {quick && (
+          <span className="rvcard__glass" aria-hidden="true">
+            {PIECES.map((s, k) => (
+              <i key={k} style={{ ...s, backgroundImage: `url("${pic(x, x.type === 'motive' ? 800 : 600)}")` }} />
+            ))}
+          </span>
+        )}
       </div>
       <div className="rvcard__info">
         {x.isNew && <span className="rvcard__new">New</span>}
@@ -214,13 +238,21 @@ function Fan({ items }) {
   );
 }
 
-/** items: the results of one press, in pull order. onAgain(n) pulls again. */
-export default function Revelation({ items, onAgain, onClose }) {
-  const [stage, setStage] = useState(still() ? 'fan' : 'cylinder');
+const QUICK_MS = 2600;
+
+/**
+ * items: the results of one press, in pull order. onAgain(n) pulls again.
+ * quick: no cylinder or shot; only the 5-stars (or the best result) break out of
+ * the glass, moving on by themselves, and then everything is shown.
+ */
+export default function Revelation({ items, quick = false, onAgain, onClose }) {
+  const [stage, setStage] = useState(still() ? 'fan' : quick ? 'load' : 'cylinder');
   const [i, setI] = useState(0);
   const box = useRef(null);
   const drag = useRef(null);
   const best = Math.max(...items.map((x) => x.rarity));
+  const fives = items.filter((x) => x.rarity === 5);
+  const cards = !quick ? items : fives.length ? fives : [items.find((x) => x.rarity === best)];
 
   useEffect(() => {
     const before = document.activeElement;
@@ -240,15 +272,32 @@ export default function Revelation({ items, onAgain, onClose }) {
     return () => clearTimeout(t);
   }, [stage]);
 
+  // The glass only breaks once its picture is here (or after a moment's wait).
+  useEffect(() => {
+    if (stage !== 'load') return undefined;
+    const go = () => setStage((s) => (s === 'load' ? 'card' : s));
+    const img = new Image();
+    img.src = pic(cards[0], cards[0].type === 'motive' ? 800 : 600);
+    img.decode().then(go, go);
+    const t = setTimeout(go, 3000);
+    return () => clearTimeout(t);
+  }, [stage]);
+
+  useEffect(() => {
+    if (!quick || stage !== 'card') return undefined;
+    const t = setTimeout(() => (i + 1 < cards.length ? setI(i + 1) : setStage('fan')), QUICK_MS);
+    return () => clearTimeout(t);
+  }, [quick, stage, i]);
+
   const toCards = useCallback(() => setStage('card'), []);
   const next = () => {
     if (stage === 'cylinder') setStage('spin');
-    else if (stage === 'card') i + 1 < items.length ? setI(i + 1) : setStage('fan');
+    else if (stage === 'card') i + 1 < cards.length ? setI(i + 1) : setStage('fan');
   };
   // Skip still stops at every 5-star.
   const skip = () => {
     const from = stage === 'card' ? i + 1 : 0;
-    const five = items.findIndex((x, k) => k >= from && x.rarity === 5);
+    const five = cards.findIndex((x, k) => k >= from && x.rarity === 5);
     if (five < 0) return setStage('fan');
     setI(five);
     setStage('card');
@@ -268,7 +317,7 @@ export default function Revelation({ items, onAgain, onClose }) {
     }
   };
   const sum = (k) => items.reduce((t, x) => t + (x.bonus[k] || 0), 0);
-  const x = items[i];
+  const x = cards[i];
 
   return createPortal(
     <div
@@ -294,8 +343,8 @@ export default function Revelation({ items, onAgain, onClose }) {
       {stage === 'shot' && <Shot tier={best} onDone={toCards} />}
       {stage === 'card' && (
         <>
-          <Result key={i} x={x} />
-          <p className="rev__hint">Press anywhere to continue{items.length > 1 ? ` · ${i + 1} / ${items.length}` : ''}</p>
+          <Result key={i} x={x} quick={quick} />
+          <p className="rev__hint">Press anywhere to continue{cards.length > 1 ? ` · ${i + 1} / ${cards.length}` : ''}</p>
         </>
       )}
       {stage === 'fan' && (
