@@ -3996,11 +3996,13 @@ body::before {
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: repeat(var(--rows), auto);
-  grid-auto-columns: var(--w);
-  gap: 12px;
+  --gap: 12px;
+  /* --n whole cards across (set in Shelf.jsx) */
+  grid-auto-columns: calc((100% - (var(--n, 1) - 1) * var(--gap)) / var(--n, 1));
+  gap: var(--gap);
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
+  scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--rule-2) transparent;
   padding-bottom: 10px;
@@ -4115,10 +4117,8 @@ body::before {
     padding: 0;
   }
   .shelf__track {
-    grid-auto-columns: min(var(--w), 80%);
+    --gap: 10px;
     grid-template-rows: repeat(var(--prows), auto);
-    scroll-snap-type: x mandatory;
-    gap: 10px;
   }
   .shelf__btn,
   .shelf__all {

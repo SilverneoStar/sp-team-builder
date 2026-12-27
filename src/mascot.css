@@ -252,6 +252,14 @@
     justify-content: start;
     width: 100%;
   }
+  .foot__col .social__link {
+    gap: 5px; /* so “Community server” fits narrow columns */
+    padding: 6px 8px 6px 4px;
+  }
+  .foot__col .social__icon {
+    width: 26px;
+    height: 26px;
+  }
 }
 
 .social__title {

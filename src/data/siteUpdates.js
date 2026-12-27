@@ -2,6 +2,10 @@
 // three lists: added, improved, fixed.
 export const SITE_UPDATES = [
   {
+    date: '2026-12-27',
+    fixed: ['Sliding rows (Motives, Epiphanies, Implements, teams and more) now show only whole cards; none is cut off at the edge.'],
+  },
+  {
     date: '2026-12-26',
     fixed: ['Acetic Acid, Alkali and Tin are gone: they came from pre-launch lists and aren’t in the game. Auto-pick no longer uses them, and saved teams and share codes drop them.'],
     improved: ['Epiphanies: covers for all 29, sharper than before, and exact numbers in their effects.', 'Alf: P5 is now her key copy instead of P1, and auto-pick uses her guide’s Catalysts.'],
