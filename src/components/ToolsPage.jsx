@@ -2,10 +2,11 @@
 // Epiphany line checker. "Worth pulling" sits on My Characters.
 import { ADDENDUMS, addendumValue } from '../lib/addendums.js';
 import { useMemo, useState } from 'react';
-import { CHARACTERS, CHARACTER_BY_ID, EPIPHANIES, METHOD_ORDER, MOTIVES, MOTIVE_BY_ID, PLAYABLE } from '../data/game.js';
-import { BANNERS, CRYSTALS_PER_PULL, SOFT_FROM, averagePulls, chanceOfCopies, pullOnce, worstCase } from '../lib/gacha.js';
+import { CHARACTER_BY_ID, EPIPHANIES, METHOD_ORDER, MOTIVES, MOTIVE_BY_ID, PLAYABLE } from '../data/game.js';
+import { BANNERS, CRYSTALS_PER_PULL, SOFT_FROM, averagePulls, chanceOfCopies, worstCase } from '../lib/gacha.js';
 import { load, save } from '../lib/storage.js';
 import { statFocus } from '../lib/statFocus.js';
+import PullSimulator from './PullSimulator.jsx';
 import { Portrait, TagIcons } from './Tags.jsx';
 
 export const TOOLS = [
@@ -56,7 +57,7 @@ function PullCalculator() {
   const pulls = Math.floor(s.crystals / CRYSTALS_PER_PULL) + s.shots + Math.floor((s.perDay * s.days) / CRYSTALS_PER_PULL);
   const maxCopies = s.banner === 'character' ? 7 : 5;
   const chances = useMemo(() => chanceOfCopies(s.banner, pulls, Math.min(s.pity, b.hard - 1), maxCopies), [s.banner, pulls, s.pity]);
-  const label = (n) => (s.banner === 'character' ? `P${n - 1}` : s.banner === 'motive' ? `T${n}` : `${n}×`);
+  const label = (n) => (s.banner === 'character' ? `P${n - 1}` : b.motive ? `T${n}` : `${n}×`);
   return (
     <section className="tool box">
       <div className="pbar" role="radiogroup" aria-label="Banner">
@@ -105,89 +106,6 @@ function PullCalculator() {
         {b.other5 ? `, plus ${(b.other5 * 100).toFixed(1)}% for another 5-star` : ''}, rising from pull {SOFT_FROM} to {(b.top * 100).toFixed(1)}% on pull {b.hard - 1}, guaranteed by pull {b.hard}. Rates from
         Silver Studio's letter of 19 December 2026; how fast they rise in between is our estimate, matched to the official overall rate.
       </p>
-    </section>
-  );
-}
-
-const STANDARD_5 = PLAYABLE.filter((c) => c.rarity === 5 && /^Standard/.test(c.obtain ?? ''));
-const FOUR = PLAYABLE.filter((c) => c.rarity === 4);
-const pick = (list) => list[Math.floor(Math.random() * list.length)];
-
-function PullSimulator() {
-  const featuredChars = CHARACTERS.filter((c) => /^Limited/.test(c.obtain ?? '') && !c.upcoming);
-  const [banner, setBanner] = useState('character');
-  const [featured, setFeatured] = useState(featuredChars[0]?.id ?? 'cinderella');
-  const [state] = useState(() => ({ sinceFeatured: 0, sinceFour: 0 }));
-  const [log, setLog] = useState([]);
-  const [total, setTotal] = useState(0);
-  const motives5 = MOTIVES.filter((m) => m.rarity === 5);
-  const run = (n) => {
-    const out = [];
-    for (let i = 0; i < n; i += 1) {
-      const r = pullOnce(banner, state);
-      let name;
-      if (r.rarity === 5) {
-        if (banner === 'character') name = r.featured ? CHARACTER_BY_ID[featured]?.name : pick(STANDARD_5).name;
-        else if (banner === 'motive') name = r.featured ? `${CHARACTER_BY_ID[featured]?.name}'s signature Motive` : pick(motives5).name;
-        else name = pick(STANDARD_5).name;
-      } else if (r.rarity === 4) name = banner === 'motive' ? pick(MOTIVES.filter((m) => m.rarity === 4)).name : pick(FOUR).name;
-      else name = '3-star Motive';
-      out.push({ ...r, name, n: total + i + 1 });
-    }
-    setTotal(total + n);
-    setLog((l) => [...out.reverse(), ...l].slice(0, 300));
-  };
-  const reset = () => {
-    state.sinceFeatured = 0;
-    state.sinceFour = 0;
-    setLog([]);
-    setTotal(0);
-  };
-  const fives = log.filter((x) => x.rarity === 5);
-  return (
-    <section className="tool box">
-      <div className="pbar" role="radiogroup" aria-label="Banner">
-        {Object.entries(BANNERS).map(([k, x]) => (
-          <button key={k} role="radio" aria-checked={k === banner} className={k === banner ? 'on' : ''} onClick={() => (setBanner(k), reset())}>
-            {x.label}
-          </button>
-        ))}
-      </div>
-      {banner !== 'standard' && (
-        <label className="field">
-          <span>Featured</span>
-          <select value={featured} onChange={(e) => (setFeatured(e.target.value), reset())}>
-            {featuredChars.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      <div className="mybuild__actions">
-        <button className="btn" onClick={() => run(1)}>
-          Pull ×1
-        </button>
-        <button className="btn" onClick={() => run(10)}>
-          Pull ×10
-        </button>
-        <button className="btn btn--ghost" onClick={reset}>
-          Reset
-        </button>
-      </div>
-      <p className="small">
-        {total} pulls · {total * CRYSTALS_PER_PULL} Reactor Crystals · {fives.length} five-star · counter {state.sinceFeatured} / {BANNERS[banner].hard}
-      </p>
-      <ol className="pulls" reversed>
-        {log.map((x, i) => (
-          <li key={i} className={`pull pull--${x.rarity}${x.featured ? ' pull--feat' : ''}`}>
-            <span>#{x.n}</span> {x.name}
-            {x.rarity === 5 && !x.featured && banner !== 'standard' && <em> (not featured)</em>}
-          </li>
-        ))}
-      </ol>
-      <p className="muted small">Just for fun: random pulls with the same odds as the calculator. Nothing is spent.</p>
     </section>
   );
 }

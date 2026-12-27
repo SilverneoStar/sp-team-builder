@@ -8,7 +8,7 @@ import Pic from './Pic.jsx';
 
 const BASE = import.meta.env.BASE_URL;
 // Some Motives have art for each Detective; `who` defaults to the reader's chosen one.
-const src = (id, who, enigma) =>
+export const motiveSrc = (id, who = detective(), enigma = false) =>
   `${BASE}motives/${MOTIVE_ART_BY_DETECTIVE[id]?.[who] ?? id}${enigma && MOTIVE_ART_ENIGMA.has(id) ? '--enigma' : ''}.jpg?v=${__ASSET_VERSION__}`;
 
 /** startEnigma: which version to open on (the Motives page follows its level choice). */
@@ -25,7 +25,7 @@ export default function MotivePicture({ m, who = detective(), startEnigma = fals
   const pending = MOTIVE_ENIGMA_PENDING.has(m.id);
   return (
     <>
-      <Pic className={`${className}${enigma && !art ? ' art--enigma' : ''}`} src={src(m.id, who, enigma)} alt="" loading="lazy" width="632" height="338" />
+      <Pic className={`${className}${enigma && !art ? ' art--enigma' : ''}`} src={motiveSrc(m.id, who, enigma)} alt="" loading="lazy" width="632" height="338" />
       <button
         type="button"
         className="artswitch"

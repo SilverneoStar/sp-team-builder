@@ -1,0 +1,699 @@
+/* Pull simulator: the banner panel and the full-screen reveal. The reveal is
+   dark in both themes, so it sets its own colours. */
+.ticket {
+  position: relative;
+  min-height: 44px;
+  padding: 8px 26px;
+  border: 1px solid #a98d55;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #fbf5e2, #e2d2a4);
+  box-shadow: inset 0 0 0 3px #f6ecd0, inset 0 0 0 4px rgb(169 141 85 / 0.6);
+  color: #33291a;
+  font: 600 14px var(--font-title);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ticket::before,
+.ticket::after {
+  content: '◆';
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 7px;
+  color: #8a6d35;
+}
+.ticket::before {
+  left: 10px;
+}
+.ticket::after {
+  right: 10px;
+}
+.ticket:hover {
+  filter: brightness(1.06);
+}
+
+.simban {
+  position: relative;
+  display: grid;
+  min-height: 260px;
+  overflow: hidden;
+  border: 1px solid #3a4468;
+  background: radial-gradient(circle at 25% 40%, #27356f, #0d142f 70%);
+  color: #e9ecf1;
+}
+.simban__art {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  mask-image: linear-gradient(90deg, #000 36%, transparent 60%);
+}
+.simban__art img {
+  flex: none;
+  width: 60%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+.simban--3 .simban__art {
+  mask-image: none;
+}
+.simban--3 .simban__art img {
+  width: 19%;
+  margin-right: -2%;
+  clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%);
+}
+.simban__text {
+  position: relative;
+  justify-self: end;
+  align-self: center;
+  width: min(52%, 460px);
+  padding: 20px;
+  text-align: right;
+  text-shadow: 0 1px 6px #0a1028;
+}
+.simban__text small {
+  font-size: 12px;
+  color: #c9ced6;
+}
+.simban__text h3 {
+  margin: 2px 0 10px;
+  font: 500 clamp(19px, 2.6vw, 27px) / 1.2 var(--font-title);
+  color: #fff;
+}
+.simban__text p {
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+.simban__text b {
+  font-size: 18px;
+  color: #f0d48c;
+}
+.simban__go {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+.simopts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.simopts label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.bonuslist {
+  display: inline-flex;
+  gap: 14px;
+  vertical-align: middle;
+}
+.bonuslist > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.bonusicon {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 640px) {
+  .simban__art {
+    height: 210px;
+    mask-image: linear-gradient(#000 60%, transparent);
+  }
+  .simban__art img {
+    width: 100%;
+  }
+  .simban--3 .simban__art {
+    mask-image: linear-gradient(#000 60%, transparent);
+  }
+  .simban--3 .simban__art img {
+    width: 35%;
+    margin-right: -2.4%;
+  }
+  .simban__text {
+    width: 100%;
+    margin-top: 170px;
+    text-align: center;
+  }
+  .simban__go {
+    justify-content: center;
+  }
+  .simban__go .ticket {
+    flex: 1 1 130px;
+    padding-inline: 18px;
+    font-size: 13px;
+  }
+}
+
+/* ---- The reveal */
+.rev {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #07080f;
+  color: #f1f2f7;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  outline: 0;
+  --tier: 126, 170, 255;
+}
+.rev--r4 {
+  --tier: 172, 124, 255;
+}
+.rev--r5 {
+  --tier: 255, 194, 92;
+}
+.rev--fan {
+  cursor: default;
+  touch-action: auto;
+  overflow-y: auto;
+}
+.rev__x {
+  position: absolute;
+  z-index: 5;
+  top: max(14px, env(safe-area-inset-top));
+  right: 16px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  background: rgb(8 10 24 / 0.6);
+  color: #f1f2f7;
+  font-size: 13px;
+  cursor: pointer;
+}
+.rev__hint {
+  position: absolute;
+  z-index: 3;
+  bottom: max(6%, 26px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font: 500 16px var(--font-flavour);
+  color: #e6e4dc;
+  text-shadow: 0 0 3px #000, 0 1px 8px #000;
+  animation: rev-breathe 2.4s ease-in-out infinite;
+}
+.rev__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rev__load {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, #6a62c4, #2c2964 45%, #0d0e27 85%);
+}
+.cyl {
+  width: min(62vmin, 440px);
+  filter: drop-shadow(0 18px 40px rgb(5 5 25 / 0.7));
+}
+.cyl__turn {
+  animation: cyl-idle 5s ease-in-out infinite;
+}
+.cyl--spin .cyl__turn {
+  animation: cyl-spin 1s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+.rev--spin .rev__load {
+  animation: rev-flash 1s ease-in forwards;
+}
+
+.rstars {
+  height: 1em;
+  width: calc(var(--n) * 1em);
+  fill: #fff;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px rgb(var(--tier, 255, 214, 140)));
+}
+
+.rvcard {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse 60% 55% at 50% 44%, rgb(var(--tier), 0.42), transparent 75%), #0a0d1c;
+}
+.rvcard::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 26%;
+  background: linear-gradient(rgb(var(--tier), 0), rgb(var(--tier), 0.3));
+  filter: blur(6px);
+}
+/* Five stars: near black with drifts of gold sand along the floor. */
+.rvcard--5 {
+  background: radial-gradient(ellipse 45% 45% at 50% 44%, rgb(var(--tier), 0.3), transparent 75%), #0b0a08;
+}
+.rvcard--5::after {
+  height: 32%;
+  filter: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .022' numOctaves='5' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .82 0 0 0 0 .66 0 0 0 0 .36 2.6 0 0 0 -.95'/%3E%3C/filter%3E%3Crect width='900' height='300' filter='url(%23s)'/%3E%3C/svg%3E")
+      center / 100% 100%,
+    linear-gradient(transparent, rgb(120 94 44 / 0.75));
+  mask-image: linear-gradient(transparent, #000 60%);
+}
+.rvcard__ring {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: min(96vw, 150vh);
+  aspect-ratio: 2.1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--tier), 0.6);
+  box-shadow: 0 0 60px 14px rgb(var(--tier), 0.3), inset 0 0 70px 18px rgb(var(--tier), 0.24);
+  filter: blur(5px);
+  animation: rvcard-ring 1.3s ease-out both;
+}
+.rvcard__spark {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 4px solid transparent;
+  border-bottom-color: rgb(var(--tier));
+  scale: var(--s);
+  animation: rvcard-drift 6s ease-in-out var(--d) infinite alternate;
+}
+.rvcard__art {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 44%;
+  translate: -50% -50%;
+  width: min(44vw, 88vh, 860px);
+  animation: rvcard-in 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.rvcard__pic {
+  display: block;
+}
+.rvcard__pic img {
+  display: block;
+  width: 100%;
+}
+.rvcard--motive .rvcard__pic {
+  filter: drop-shadow(0 0 16px rgb(var(--tier), 0.85));
+}
+/* Characters come out of a broken piece of the glass. */
+.rvcard--character .rvcard__art {
+  width: min(48vw, 72vh, 760px);
+}
+.rvcard--character .rvcard__pic {
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 24px rgb(var(--tier), 0.9));
+}
+.rvcard--character .rvcard__pic img {
+  clip-path: polygon(12% 9%, 31% 3%, 47% 6%, 63% 0, 88% 8%, 95% 27%, 91% 46%, 100% 63%, 89% 85%, 70% 92%, 57% 100%, 36% 94%, 17% 97%, 7% 78%, 9% 56%, 0 38%);
+}
+.rvcard__arc svg {
+  position: absolute;
+  z-index: 3;
+  width: 7.5%;
+  fill: #fff;
+  filter: drop-shadow(0 0 5px rgb(var(--tier)));
+  /* along a curve over the top left corner */
+  left: calc(-9% + var(--i) * 3.6% + var(--i) * var(--i) * 0.35%);
+  top: calc(8% - var(--i) * 9.5% + var(--i) * var(--i) * 1.1%);
+  scale: calc(1 - var(--i) * 0.09);
+  animation: rvcard-star 0.35s ease-out calc(0.3s + var(--i) * 0.07s) both;
+}
+.rvcard__info {
+  position: absolute;
+  z-index: 3;
+  left: max(4vw, 20px);
+  top: 44%;
+  width: calc(28vw - 66px);
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  text-shadow: 0 1px 8px #000;
+  animation: rvcard-side 0.5s ease-out 0.35s both;
+}
+.rvcard__new,
+.fstrip__foot small {
+  padding: 1px 9px;
+  border-radius: 7px 2px;
+  background: #efe6cb;
+  color: #3a301c;
+  font: 500 13px var(--font-flavour);
+  text-shadow: none;
+}
+.rvcard__title {
+  font: 500 15px var(--font-flavour);
+  color: #d5d2c8;
+}
+.rvcard__name {
+  font: 500 clamp(17px, 2vw, 27px) / 1.2 var(--font-title);
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+.rvcard__info .rstars {
+  font-size: 22px;
+}
+.rvcard__id {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 16px var(--font-flavour);
+}
+.rvcard__id img {
+  width: 22px;
+  height: 22px;
+}
+.rvcard__bonus {
+  position: absolute;
+  z-index: 3;
+  right: max(5vw, 20px);
+  top: 47%;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  border: 1px solid rgb(var(--tier), 0.6);
+  border-radius: 6px;
+  background: rgb(8 10 22 / 0.65);
+  animation: rvcard-side 0.5s ease-out 0.45s both;
+}
+.rvcard__bonus small {
+  font: 500 13px var(--font-flavour);
+  color: #f0dca8;
+}
+
+/* All results: a fan of tall, slanted strips. */
+.rev--fan {
+  background: linear-gradient(#0a0f26, #141d42 60%, #0d1430);
+}
+.rev__end {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 64px 0 24px;
+}
+.fan {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0 clamp(50px, 7vw, 110px);
+  width: 100%;
+  max-width: 1250px;
+}
+.fan li {
+  flex: 1 1 0;
+  max-width: 118px;
+  /* outer strips sit lower and lean away from the middle */
+  translate: 0 calc(var(--k) * var(--k) * 34px);
+  animation: fstrip-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--i) * 0.06s) both;
+}
+.fan--one li {
+  max-width: 240px;
+}
+.fstrip {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: min(56vh, 460px);
+  padding: 0;
+  border: 0;
+  background: #14204a;
+  transform: skewX(calc(var(--k) * 11deg));
+  overflow: hidden;
+  cursor: pointer;
+  --tier: 126, 170, 255;
+  box-shadow: 0 0 0 1px rgb(var(--tier), 0.35);
+  transition: filter 0.15s;
+}
+.fstrip--4 {
+  --tier: 172, 124, 255;
+}
+.fstrip--5 {
+  --tier: 255, 194, 92;
+  box-shadow: 0 0 0 2px rgb(var(--tier)), 0 0 34px 5px rgb(var(--tier), 0.65);
+}
+.fstrip.is-on {
+  filter: brightness(1.18);
+}
+.fstrip:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.fstrip__in {
+  position: absolute;
+  inset: 0 -32%;
+  transform: skewX(calc(var(--k) * -11deg));
+}
+.fstrip__in::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, rgb(var(--tier), 0.28) 62%, #0c1534 96%);
+}
+.fstrip__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+.fstrip--motive .fstrip__bg {
+  height: 48%;
+  filter: grayscale(0.55) brightness(0.62);
+  transform: scale(1.5);
+}
+.fstrip--5 .fstrip__bg {
+  height: 100%;
+  filter: none;
+  transform: none;
+}
+.fstrip--5 .fstrip__in::after {
+  background: linear-gradient(transparent 58%, rgb(255 206 110 / 0.75));
+}
+.fstrip__band {
+  position: absolute;
+  top: 31%;
+  left: 8%;
+  right: 8%;
+  height: 27%;
+  overflow: hidden;
+  border-block: 2px solid rgb(255 255 255 / 0.8);
+  transform: rotate(6deg);
+}
+.fstrip__band img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.18);
+}
+.fstrip__foot {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 7%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.fstrip__foot .rstars {
+  font-size: clamp(9px, 1.15vw, 15px);
+}
+.fstrip--5 .rstars {
+  fill: #3d2a08;
+  filter: none;
+}
+.fan__name {
+  margin: 34px 16px 0;
+  min-height: 1.5em;
+  text-align: center;
+  font: 500 19px var(--font-title);
+  --tier: 126, 170, 255;
+}
+.fan__name--4 {
+  --tier: 172, 124, 255;
+}
+.fan__name--5 {
+  --tier: 255, 194, 92;
+  color: #f4d790;
+}
+.fan__name .rstars {
+  margin-left: 8px;
+  vertical-align: -2px;
+}
+.rev__bonus {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 7px 26px;
+  background: rgb(6 9 26 / 0.6);
+  font: 500 16px var(--font-flavour);
+}
+.rev__actions {
+  display: flex;
+  gap: 12px;
+}
+.rev__actions .btn {
+  min-height: 44px;
+  color: #e9ecf1;
+  border-color: rgb(255 255 255 / 0.35);
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .fan:not(.fan--one) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px 6px;
+    padding: 0 16px;
+  }
+  .fan:not(.fan--one) li {
+    translate: none;
+  }
+  .fan:not(.fan--one) .fstrip,
+  .fan:not(.fan--one) .fstrip__in {
+    transform: none;
+  }
+  .fan:not(.fan--one) .fstrip {
+    height: min(27vh, 230px);
+  }
+  .fstrip__foot .rstars {
+    font-size: 10px;
+  }
+  .fan__name {
+    margin-top: 6px;
+    font-size: 16px;
+  }
+}
+/* Upright phones: the picture on top, the name and bonus under it. */
+@media (max-aspect-ratio: 1/1) {
+  .rvcard__art,
+  .rvcard--character .rvcard__art {
+    top: 34%;
+    width: min(82vw, 52vh);
+  }
+  .rvcard__info {
+    top: 62%;
+    left: 20px;
+    right: 20px;
+    width: auto;
+    justify-items: center;
+    text-align: center;
+  }
+  .rvcard__name {
+    font-size: 21px;
+  }
+  .rvcard__bonus {
+    top: auto;
+    bottom: 13%;
+    right: 50%;
+    translate: 50% 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 14px;
+  }
+}
+/* Phones on their side. */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .rev__end {
+    padding: 46px 0 10px;
+    gap: 6px;
+  }
+  .fstrip {
+    height: 42vh;
+  }
+  .fan li {
+    translate: 0 calc(var(--k) * var(--k) * 14px);
+  }
+  .fan__name {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  .rev__hint {
+    bottom: 10px;
+  }
+}
+
+@keyframes rev-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes rev-flash {
+  85% {
+    filter: none;
+  }
+  100% {
+    filter: brightness(2.4);
+  }
+}
+@keyframes cyl-idle {
+  50% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes cyl-spin {
+  to {
+    transform: rotate(-780deg);
+  }
+}
+@keyframes rvcard-ring {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+@keyframes rvcard-drift {
+  to {
+    transform: translateY(-18px) rotate(70deg);
+    opacity: 0.3;
+  }
+}
+@keyframes rvcard-in {
+  from {
+    opacity: 0;
+    scale: 0.25;
+    filter: brightness(4);
+  }
+}
+@keyframes rvcard-star {
+  from {
+    opacity: 0;
+    scale: 3;
+  }
+}
+@keyframes rvcard-side {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes fstrip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rev *,
+  .rev {
+    animation: none !important;
+  }
+}

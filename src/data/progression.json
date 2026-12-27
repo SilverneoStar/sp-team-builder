@@ -28,13 +28,14 @@
     "mindShards": {
       "summary": "Paid out for duplicates",
       "fiveStar": {
-        "firstCopy": 20,
-        "copies2to7": 20,
-        "copy8plus": 50
+        "firstCopy": 15,
+        "copies2to7": 15,
+        "copy8plus": 40
       },
       "fourStar": {
-        "copies2to7": 4,
-        "copy8plus": 10
+        "firstCopy": 3,
+        "copies2to7": 3,
+        "copy8plus": 8
       },
       "shardExchange": {
         "12": "one Shot of any banner",

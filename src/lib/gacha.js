@@ -18,10 +18,21 @@
 export const CRYSTALS_PER_PULL = 160;
 
 export const BANNERS = {
-  character: { label: 'Limited character', shot: 'Judgement Shots', featured: 0.004, other5: 0.004, hard: 100, top: 0.3, curve: 1.8, four: 0.06, item: 'character' },
-  motive: { label: 'Limited Motive', shot: 'Deduction Shots', featured: 0.004, other5: 0.004, hard: 80, top: 0.144, curve: 1, four: 0.06, item: 'Motive' },
+  character: { label: 'Limited character', shot: 'Judgement Shots', featured: 0.004, other5: 0.004, hard: 100, top: 0.3, curve: 1.8, four: 0.06, limited: true, item: 'character' },
+  motive: { label: 'Limited Motive', shot: 'Deduction Shots', featured: 0.004, other5: 0.004, hard: 80, top: 0.144, curve: 1, four: 0.06, limited: true, motive: true, item: 'Motive' },
   standard: { label: 'Standard character', shot: 'Standard Shots', featured: 0.008, other5: 0, hard: 80, top: 0.358, curve: 1, four: 0.06, item: '5-star character' },
+  standardMotive: { label: 'Standard Motive', shot: 'Standard Shots', featured: 0.008, other5: 0, hard: 80, top: 0.358, curve: 1, four: 0.06, motive: true, item: '5-star Motive' },
 };
+
+// The Motive on each limited character's Limited-Time Monologue.
+export const FEATURED_MOTIVE = { cinderella: 'the-burning-stone-mystery', 'red-rose': 'the-bloodbath-mystery' };
+
+/** What a pull pays on top: Mind Shards, or Mind Grains for a 3-star. `copy` counts from 1. */
+export function bonusFor(type, rarity, copy) {
+  if (rarity === 3) return { grains: 15 };
+  if (type === 'character' && copy > 7) return { shards: rarity === 5 ? 40 : 8 };
+  return { shards: rarity === 5 ? 15 : 3 };
+}
 
 export const SOFT_FROM = 66;
 
