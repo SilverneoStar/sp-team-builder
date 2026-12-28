@@ -87,6 +87,15 @@ function CharacterPage({ c, tab }) {
         Export card
       </button>
       <CaseFile c={c} mine={mine} />
+      {GUIDES[c.id] && (
+        <p className="credit">
+          <b>Credit</b> {c.name}’s guide advice comes from the{' '}
+          <a href={GUIDES[c.id].url} target="_blank" rel="noreferrer">
+            {GUIDES[c.id].title}
+          </a>{' '}
+          by {GUIDES[c.id].by} on Discord.
+        </p>
+      )}
       <div className="cpage__body">
         <div className="cpage__main">
           <nav className="ctabs" aria-label={`${c.name} sections`}>

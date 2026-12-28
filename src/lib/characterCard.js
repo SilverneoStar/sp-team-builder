@@ -129,7 +129,10 @@ async function frame(ctx, c, type) {
   const link = `${SITE}#/character-files/${c.id}`;
   drawQR(ctx, link, x + 20, 512, 92);
   ctx.fillStyle = BROWN;
-  block(ctx, 'Scan to open the full case file', x + 124, 530, w - 144, 50, { size: 12.5, color: BROWN });
+  // Cards that use a community guide name its authors.
+  const g = ['guide', 'build', 'teams', 'skills'].includes(type) && GUIDES[c.id];
+  block(ctx, 'Scan to open the full case file', x + 124, g ? 510 : 530, w - 144, g ? 32 : 50, { size: 12.5, color: BROWN });
+  if (g) block(ctx, `Guide credit: ${g.by} on Discord`, x + 124, 545, w - 144, 60, { size: 12, min: 8.5, weight: 700, color: '#7D1F2C', family: SANS });
 
   // title card
   ctx.save();
