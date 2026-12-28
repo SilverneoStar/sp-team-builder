@@ -160,6 +160,7 @@ function Farming({ c, onExport }) {
       {group('4★\u00a0Motive', `Lv. 1 to 80, for a Motive of the same Identity · ${MOTIVE4_OUNCE.toLocaleString()} Ounce`, f.motive4)}
       {group('Stand-ins', 'when you run short', f.standIns)}
       {group('2★ and 3★\u00a0versions', 'use these up first', f.small)}
+      {group('Epiphany\u00a0lines', 'save these for your 5★ Epiphanies', f.gear)}
       {f.riding && group('Riding skills', 'the Detective only · 39 in all, these are the key ones', f.riding)}
       <h2 className="rule">
         Ounce <small>{OUNCE_TOTAL.toLocaleString()} in all for the character</small>

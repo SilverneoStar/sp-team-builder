@@ -5,7 +5,7 @@ export const SITE_UPDATES = [
     date: '2026-12-27',
     fixed: ['Sliding rows (Motives, Epiphanies, Implements, teams and more) now show only whole cards; none is cut off at the edge.'],
     improved: ['Matcha, Cortado’s sister, now introduces the other team builders in the footer.'],
-    added: ['Detective hats: click Cortado at the top to see his detective hat, top hat and fedora. Matcha wears matching ones in the footer.', 'A deduction emote for Cortado, with a magnifying glass.', 'Pull simulator: a full reveal like the game’s. Turn the cylinder, fire, and see each result, then all ten side by side. It now has the standard Motive banner, real Motive names and Mind Shards. Or pick Quick to open the results right on the page.', 'A Guide card for every character: how to play, the best Motive at each rarity, gear, stats, extra copies and teammates on one image. Press Export card on their page.', 'Farming: pictures for the 2★ and 3★ materials and the 2★ enemy drops.'],
+    added: ['Detective hats: click Cortado at the top to see his detective hat, top hat and fedora. Matcha wears matching ones in the footer.', 'A deduction emote for Cortado, with a magnifying glass.', 'Pull simulator: a full reveal like the game’s. Turn the cylinder, fire, and see each result, then all ten side by side. It now has the standard Motive banner, real Motive names and Mind Shards. Or pick Quick to open the results right on the page.', 'A Guide card for every character: how to play, the best Motive at each rarity, gear, stats, extra copies and teammates on one image. Press Export card on their page.', 'Farming: pictures for the 2★ and 3★ materials and enemy drops, and where Surplus Materials come from.'],
   },
   {
     date: '2026-12-26',

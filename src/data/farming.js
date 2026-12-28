@@ -80,7 +80,7 @@ export function farmingFor(id) {
     level: [
       { name: `Rectified ${CONCENTRATE[c.attribute]} Concentrate`, icon: `concentrate-${c.attribute.toLowerCase()}`, stars: 4, qty: 47, from: `Potential Exploration: ${c.attribute}` },
       { name: GATHER[w[0]], qty: 93, from: 'Gathered around the city · Curio Exchange' },
-      { name: drop.name, tiers: drop.tiers.map((t, i) => [t, [3, 8, 13, 5][i], [`drop2-${w[1]}`, null, `drop4-${w[1]}`, `drop-${w[1]}`][i]]), from: `${drop.from} · Curio Exchange` },
+      { name: drop.name, tiers: drop.tiers.map((t, i) => [t, [3, 8, 13, 5][i], [`drop2-${w[1]}`, `drop3-${w[1]}`, `drop4-${w[1]}`, `drop-${w[1]}`][i]]), from: `${drop.from} · Curio Exchange` },
       { name: 'The Science of All Things: Volume IV', icon: 'science-iv', stars: 5, qty: 239, from: 'Daily Routine: Combat Training · 4,771,400 EXP in all' },
     ],
     methods: [
@@ -113,6 +113,8 @@ export function farmingFor(id) {
       { name: 'Paper Bookmark of Conspiracy', icon: 'paper-bookmark', stars: 2, from: 'The lowest Motive EXP item' },
       { name: 'Bronze Key of Acquaintance', icon: 'bronze-key', stars: 3, from: 'The 3★ key, below Silver and Gold' },
     ],
+    // For gear, which the amounts above leave out.
+    gear: [{ name: 'Surplus Materials', icon: 'surplus-materials', stars: 3, from: 'Salvage spare Implements and Epiphanies: a 5★ Epiphany gives 10 · 600 make a Sketch Ink' }],
     // Riding skills belong to the Detective.
     riding: c.isDetective ? RIDING.known.map((k) => ({ name: k.name, icon: 'bridle-set', stars: 4, from: `${k.cost} · ${k.effect}` })) : null,
   };
