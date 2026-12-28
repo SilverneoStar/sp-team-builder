@@ -1,7 +1,7 @@
 // Epiphany Ending Effects (Addenda): up to four different extra lines on a
 // character's Epiphany. Rolling a line again adds a dot, up to 5 (3 for skill
 // levels), and every dot is worth the same fixed amount.
-// Values: the "Alf sheet" calculator (maximums, used with its owner's
+// Values: the "Alf sheet" calculator by Flamberk (fighter106) (maximums, used with
 // permission) and silverpalacegame.wiki (value per dot). See SOURCES.md.
 //
 // IMPORTANT: APPEND-ONLY. Team codes store positions in this list.
