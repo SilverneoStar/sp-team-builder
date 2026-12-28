@@ -438,12 +438,13 @@ function material(ctx, it, x, y, w, h, im, icons) {
     rr(ctx, x + 8, y + (h - s) / 2, s, s, 5);
     ctx.clip();
     const g = ctx.createLinearGradient(0, y + (h - s) / 2, 0, y + (h + s) / 2);
-    g.addColorStop(0, it.stars === 4 ? '#2C1A44' : '#422812');
-    g.addColorStop(1, TIER_COLORS[it.stars === 4 ? 2 : 3]);
+    const [top, low, edge] = { 1: ['#323230', '#8C8C80', '#B4B4A6'], 4: ['#2C1A44', TIER_COLORS[2], '#B98BE8'] }[it.stars] ?? ['#422812', TIER_COLORS[3], '#E8BF62'];
+    g.addColorStop(0, top);
+    g.addColorStop(1, low);
     ctx.fillStyle = g;
     ctx.fillRect(x + 8, y + (h - s) / 2, s, s);
     ctx.drawImage(im, x + 8, y + (h - s) / 2, s, s);
-    ctx.fillStyle = it.stars === 4 ? '#B98BE8' : '#E8BF62';
+    ctx.fillStyle = edge;
     ctx.fillRect(x + 8, y + (h + s) / 2 - 3, s, 3);
     ctx.restore();
     x += s + 6;

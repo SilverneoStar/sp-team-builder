@@ -4666,6 +4666,10 @@ body::before {
   background: linear-gradient(#1b3350, #3f7fc4); /* 3-star blue */
   border-bottom-color: #7fb2ee;
 }
+.mat__icon--1 {
+  background: linear-gradient(#323230, #8c8c80); /* 1-star grey */
+  border-bottom-color: #b4b4a6;
+}
 .mat__icon--2 {
   background: linear-gradient(#1f3c28, #4e9a5b); /* 2-star green */
   border-bottom-color: #7fca8c;
