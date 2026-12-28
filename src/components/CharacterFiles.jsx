@@ -173,7 +173,7 @@ function Farming({ c, onExport }) {
           </div>
         ))}
       </dl>
-      <p className="muted small">Spare materials craft up 3 to 1. Amounts from silverpalacemeta.com; gear is extra.</p>
+      <p className="muted small">Spare materials craft up 3 to 1. Amounts from silverpalacemeta.com, pictures from silverpalace.gg; gear is extra.</p>
       <button className="btn btn--ghost" onClick={() => onExport('farming')}>
         Export farming card
       </button>
