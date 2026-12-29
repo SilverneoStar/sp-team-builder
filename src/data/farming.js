@@ -8,22 +8,22 @@ import { CHARACTER_BY_ID } from './game.js';
 
 const RIDING = activities.activities.detectiveTalents.equestrianSkills;
 
-const CONCENTRATE = { Ignis: 'High-Temp', Glacies: 'Condensate', Fulmen: 'Conductive', Gravitas: 'Darkmatter', Radiatio: 'Decay', Alba: 'Essence', Ferrugo: 'Ferrugo' };
-const STAGE = { Hero: "Hero's Path", Guardian: "Guardian's Resilience", Outlaw: "Outlaw's Determination", Victim: "Victim's Decree", Saviour: "Saviour's Aid", Witness: "Witness's Verdict" };
-const GATHER = { mistletoe: 'Golden Bough Mistletoe', whitesand: 'Recyclable Whitesand', core: 'Ephemeral Electrified Core', conch: 'Can Conch' };
-const DROPS = {
+export const CONCENTRATE = { Ignis: 'High-Temp', Glacies: 'Condensate', Fulmen: 'Conductive', Gravitas: 'Darkmatter', Radiatio: 'Decay', Alba: 'Essence', Ferrugo: 'Ferrugo' };
+export const STAGE = { Hero: "Hero's Path", Guardian: "Guardian's Resilience", Outlaw: "Outlaw's Determination", Victim: "Victim's Decree", Saviour: "Saviour's Aid", Witness: "Witness's Verdict" };
+export const GATHER = { mistletoe: 'Golden Bough Mistletoe', whitesand: 'Recyclable Whitesand', core: 'Ephemeral Electrified Core', conch: 'Can Conch' };
+export const DROPS = {
   claw: { name: 'Metal-Blooded Claw', tiers: ['Crude', 'Intact', 'Rare', 'Heirloom'], from: 'Werewolves' },
   maid: { name: 'Maid Name Tag', tiers: ['Intern', 'Official', 'Advanced', 'Royal'], from: 'MISS members' },
   receiver: { name: 'Signal Receiver', tiers: ['Broken', 'Intact', 'Special', 'Customised'], from: "UMI's security personnel" },
   chains: { name: 'Chains', tiers: ['Old', 'Mass-Produced', 'Newly-Forged', 'Artificed'], from: 'Street Punksters' },
   power: { name: 'Power Core', tiers: ['Damaged', 'Short-Circuited', 'Complete', 'Custom'], from: 'Automata' },
 };
-const BOSS = {
+export const BOSS = {
   chainsword: { name: 'Everburning Chainsword', icon: 'chainsword', from: 'Case Review: Farewells and Cinders' },
   embryo: { name: 'Embryo in a Bottle', icon: 'embryo', from: 'Case Review: The Eternal and the Ephemeral' },
 };
 // character: [gathered, enemy drop, weekly boss]
-const WHO = {
+export const WHO = {
   munin: ['mistletoe', 'claw', 'chainsword'],
   hugin: ['mistletoe', 'claw', 'chainsword'],
   cinderella: ['mistletoe', 'claw', 'chainsword'],

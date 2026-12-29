@@ -6,7 +6,7 @@ export const VIEWS = [
   { id: 'team-files', label: 'Team Files', about: 'Your saved teams of four. Pick characters, gear each one, add Catalysts, and keep several files side by side.' },
   { id: 'news', label: 'What’s New', about: 'The next banner, what’s on now, redeem codes, coming dates, and what changed on this site.' },
   { id: 'character-files', label: 'Character Files', about: 'Every playable character with their three tags, Methods (skills) and Psyche nodes.' },
-  { id: 'my-characters', label: 'My Characters', about: "Mark which characters and Motives you own, and see which banner is worth your pulls." },
+  { id: 'my-characters', label: 'My Characters', about: "Mark which characters and Motives you own, track your materials, and see which banner is worth your pulls." },
   { id: 'weapons', label: 'Motives', game: 'Weapons', about: "Every Motive (weapon) with its stats and skill. A Motive's skill only works on a character with the same Identity." },
   { id: 'gear-sets', label: 'Implements', game: 'Gear sets', about: 'Equipment sets and their 4-piece bonuses.' },
   { id: 'bonus-gear', label: 'Epiphanies', game: 'Bonus gear', about: 'The fifth gear slot: main stat, substat and effect.' },

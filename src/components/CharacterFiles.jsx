@@ -15,6 +15,7 @@ import { Dossier, stampFor, fileNo } from './Dossier.jsx';
 import { autoGear, isGuidePick, isPartialGuidePick } from '../lib/autoPick.js';
 import { MOTIVE_TIERS, RECOMMENDED, RECOMMENDED_SOURCES } from '../data/recommended.js';
 import { teammatesFor } from '../lib/synergy.js';
+import { setPlan, useInventory } from '../lib/inventory.js';
 import { PRESETS, PRESET_SOURCES, presetsWith } from '../data/presets.js';
 import { openPreset } from '../lib/teamActions.js';
 import { buildOf, clearBuild, emptyBuild, setBuild, useStore } from '../lib/myBuilds.js';
@@ -131,6 +132,7 @@ function CardExport({ c, mine, initial, onClose }) {
 }
 
 function Farming({ c, onExport }) {
+  const { plans } = useInventory();
   const f = farmingFor(c.id);
   if (!f) return <section className="ctab__body box"><p className="muted">Materials not known yet.</p></section>;
   const group = (title, note, list) => (
@@ -163,6 +165,9 @@ function Farming({ c, onExport }) {
   );
   return (
     <section className="ctab__body box">
+      <a className="btn btn--ghost" href="#/my-characters/inventory" onClick={() => !plans[c.id] && setPlan(c.id, {})}>
+        Track what I’m missing
+      </a>
       {group('Level up', 'Lv. 1 to 80, all six Potential Breaks', f.level)}
       {group('Methods', 'all four to Lv. 10, the passive and the 12 bonus nodes', f.methods)}
       {group('5★\u00a0Motive', `Lv. 1 to 80, for a Motive of the same Identity · ${MOTIVE_OUNCE.toLocaleString()} Ounce`, f.motive5)}

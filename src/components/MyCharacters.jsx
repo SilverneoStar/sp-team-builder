@@ -6,6 +6,7 @@ import calendarJson from '../data/calendar.json';
 import { PRESETS } from '../data/presets.js';
 import { setOwned, useStore } from '../lib/myBuilds.js';
 import { Portrait } from './Tags.jsx';
+import Inventory from './Inventory.jsx';
 import DetectivePicker from './DetectivePicker.jsx';
 import { oneDetective, useDetective } from '../lib/detective.js';
 import { nextCopy, nodeAt, psycheOf, sameBuff } from '../lib/psyche.js';
@@ -24,6 +25,7 @@ const displayName = (c) => (c.isDetective ? 'The Detective' : c.name);
 const TABS = [
   ['characters', 'Characters'],
   ['weapons', 'Motives'],
+  ['inventory', 'Inventory'],
   ['worth-pulling', 'Worth pulling'],
 ];
 
@@ -41,10 +43,11 @@ export default function MyCharacters({ id }) {
         ))}
       </nav>
       <p className="note">
-        {owned} of {ROSTER.length} characters marked (the Detective counts once). Saved in this browser only.
+        {tab === 'inventory' ? 'Your amounts and goals stay in this browser only.' : <>{owned} of {ROSTER.length} characters marked (the Detective counts once). Saved in this browser only.</>}
       </p>
       {tab === 'characters' && <CharGrid collection={collection} />}
       {tab === 'weapons' && <WeaponList collection={collection} />}
+      {tab === 'inventory' && <Inventory />}
       {tab === 'worth-pulling' && <WorthPulling collection={collection} />}
     </div>
   );

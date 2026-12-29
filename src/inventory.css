@@ -1,0 +1,220 @@
+/* Inventory (My Characters): faces to pick, one plan each, and material cards. */
+.inv {
+  display: grid;
+  gap: 18px;
+}
+.inv > * {
+  min-width: 0;
+}
+.inv__who {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 8px;
+}
+.inv__face .portrait__badges {
+  display: none;
+}
+.inv__face {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 4px;
+  border: 1px solid var(--rule-2);
+  background: var(--slate-2);
+  color: var(--silver);
+  font: 12px/1.25 var(--font-body);
+  cursor: pointer;
+  min-width: 0;
+}
+.inv__face span {
+  display: block;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+.inv__face--on {
+  border-color: var(--brass);
+  box-shadow: inset 0 0 0 2px var(--brass);
+}
+.inv__plans,
+.inv__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 12px;
+}
+.inv__plan,
+.inv__card {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--rule-2);
+  background: var(--slate-2);
+}
+.inv__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.inv__card--done {
+  border-color: #4e9a5b;
+}
+.inv__card p,
+.inv__plan p {
+  margin: 0;
+}
+.inv__card > p:last-child {
+  margin-top: auto;
+}
+.inv__card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.inv__card h3,
+.inv__plan h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.inv__card header b {
+  font-size: 13px;
+  text-align: right;
+  color: var(--brass);
+}
+.inv__plan header {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.inv__plan .portrait__badges {
+  display: none;
+}
+.inv select,
+.inv__in {
+  min-width: 0;
+  width: 100%;
+  min-height: 38px;
+  padding: 4px 6px;
+  border: 1px solid var(--rule-2);
+  background: var(--slate);
+  color: var(--white);
+  font: 14px var(--font-body);
+}
+.inv__in {
+  font-size: 16px; /* stops phones zooming in */
+  text-align: center;
+  font-weight: 600;
+}
+.inv__row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.inv__row--motive {
+  grid-template-columns: 78px minmax(0, 1fr);
+}
+.inv__row i {
+  font-style: normal;
+  color: var(--dim);
+}
+.inv__methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.inv__methods label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.inv__goal select {
+  border-color: var(--brass);
+}
+.inv__cards + .btn {
+  margin-top: 14px;
+}
+.inv__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-bottom: 14px;
+}
+.inv__bar .pbar {
+  margin: 0;
+}
+.inv__ounce {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-weight: 600;
+}
+.inv__ounce .inv__in {
+  width: 150px;
+}
+.inv__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px 8px;
+}
+.inv__items--1 {
+  grid-template-columns: minmax(0, 150px);
+}
+.inv__items--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.inv__items--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.inv__items li {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 6;
+  align-items: start;
+  justify-items: center;
+  row-gap: 3px;
+  min-width: 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.inv__items li > span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.inv__items .mat__icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+.inv small {
+  font-size: 12px;
+}
+.inv__left {
+  color: var(--gold);
+  font-weight: 700;
+}
+.inv__ok {
+  color: #8fd49b !important;
+  font-weight: 700;
+}
+.inv__none {
+  color: var(--dim);
+}
+:root[data-theme='light'] .inv__left {
+  color: #8a4b12;
+}
+:root[data-theme='light'] .inv__ok {
+  color: #23703a !important;
+}
