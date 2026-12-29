@@ -45,6 +45,8 @@ export const WHO = {
   grimm: ['conch', 'maid', 'embryo'],
   morgane: ['conch', 'maid', 'embryo'],
   skink: ['conch', 'maid', 'chainsword'],
+  // Not out yet: the amounts are known (the same for everyone), these three names aren't.
+  bunsen: [null, null, null],
 };
 
 export const OUNCE = [
@@ -74,13 +76,15 @@ export function farmingFor(id) {
   const c = CHARACTER_BY_ID[id];
   const w = WHO[id];
   if (!c || !w) return null;
-  const drop = DROPS[w[1]];
-  const boss = BOSS[w[2]];
+  const drop = DROPS[w[1]] ?? { name: 'Enemy drop, not known yet', tiers: ['Tier 1', 'Tier 2', 'Tier 3', 'Tier 4'], from: 'Not known yet' };
+  const boss = BOSS[w[2]] ?? { name: 'Weekly boss drop, not known yet', icon: null, from: 'Case Review' };
   return {
     level: [
       { name: `Rectified ${CONCENTRATE[c.attribute]} Concentrate`, icon: `concentrate-${c.attribute.toLowerCase()}`, stars: 4, qty: 47, from: `Potential Exploration: ${c.attribute}` },
-      { name: GATHER[w[0]], icon: `gather-${w[0]}`, stars: 1, qty: 93, from: 'Gathered around the city · Curio Exchange' },
-      { name: drop.name, tiers: drop.tiers.map((t, i) => [t, [3, 8, 13, 5][i], [`drop2-${w[1]}`, `drop3-${w[1]}`, `drop4-${w[1]}`, `drop-${w[1]}`][i]]), from: `${drop.from} · Curio Exchange` },
+      w[0]
+        ? { name: GATHER[w[0]], icon: `gather-${w[0]}`, stars: 1, qty: 93, from: 'Gathered around the city · Curio Exchange' }
+        : { name: 'Gathered material, not known yet', icon: null, stars: 1, qty: 93, from: 'Not known yet' },
+      { name: drop.name, tiers: drop.tiers.map((t, i) => [t, [3, 8, 13, 5][i], w[1] ? [`drop2-${w[1]}`, `drop3-${w[1]}`, `drop4-${w[1]}`, `drop-${w[1]}`][i] : null]), from: w[1] ? `${drop.from} · Curio Exchange` : drop.from },
       { name: 'The Science of All Things: Volume IV', icon: 'science-iv', stars: 5, qty: 239, from: 'Daily Routine: Combat Training · 4,771,400 EXP in all' },
     ],
     methods: [

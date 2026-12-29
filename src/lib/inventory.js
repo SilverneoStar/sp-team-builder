@@ -21,6 +21,9 @@ export const GROUPS = [
   ...Object.entries(DROPS).map(([k, d]) => ({ id: `drop-${k}`, kind: 'ladder', name: d.name, from: `${d.from} · Curio Exchange`, items: d.tiers.map((t, i) => ({ id: `${DROP_TIERS[i]}-${k}`, label: t, name: `${t} ${d.name}`, stars: i + 2 })) })),
   { id: 'gathered', kind: 'single', name: 'Gathered materials', from: 'Around the city · Curio Exchange', items: Object.entries(GATHER).map(([k, n]) => ({ id: `gather-${k}`, label: n, name: n, stars: 1 })) },
   { id: 'boss', kind: 'single', name: 'Weekly bosses', from: 'Case Review', items: Object.values(BOSS).map((b) => ({ id: b.icon, label: b.name, name: b.name, stars: 5 })) },
+  // Drops of characters who aren't out yet; amounts are the same for everyone.
+  { id: 'tba-drop', kind: 'single', tba: true, name: 'Enemy drop, not known yet', from: 'The amounts are the same for everyone', items: DROP_TIERS.map((t, i) => ({ id: `${t}-tba`, label: `Tier ${i + 1}`, name: `Tier ${i + 1}`, stars: i + 2 })) },
+  { id: 'tba', kind: 'single', tba: true, name: 'Not known yet', from: 'The amounts are the same for everyone', items: [['gather-tba', 'Gathered material', 1], ['tba-boss', 'Weekly boss drop', 5]].map(([id, name, stars]) => ({ id, label: name, name, stars })) },
   { id: 'rare', kind: 'single', name: 'Exchange items', from: 'Curio Exchange', items: [['twin-argent-strands', 'Twin Argent Strands', 5], ['gold-key', 'Gold Key of Enlightenment', 5], ['silver-key', 'Silver Key of Perception', 4]].map(([id, name, stars]) => ({ id, label: name, name, stars })) },
 ];
 
@@ -38,7 +41,7 @@ export function planCost(id, plan) {
   const add = (k, n) => n && (need[k] = (need[k] ?? 0) + n);
   const study = ([tier, n, b, strands, ounce]) => {
     add(`${TIERS[tier]}-${who}`, n);
-    add(BOSS[boss].icon, b);
+    add(boss ? BOSS[boss].icon : 'tba-boss', b);
     add('twin-argent-strands', strands);
     add('ounce', ounce);
   };
@@ -49,8 +52,8 @@ export function planCost(id, plan) {
     else {
       const b = BREAKS[k];
       add(`concentrate-${attr}`, b.conc);
-      add(`gather-${gather}`, b.gather);
-      add(`${DROP_TIERS[b.drop[0]]}-${drop}`, b.drop[1]);
+      add(`gather-${gather ?? 'tba'}`, b.gather);
+      add(`${DROP_TIERS[b.drop[0]]}-${drop ?? 'tba'}`, b.drop[1]);
       add('ounce', b.ounce);
     }
   }

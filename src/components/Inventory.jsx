@@ -1,7 +1,7 @@
 // Inventory (#/my-characters/inventory): type in the materials you own, pick who
 // you are farming for, and see what is left. The sums are in lib/inventory.js.
 import { useState } from 'react';
-import { CHARACTER_BY_ID, PLAYABLE } from '../data/game.js';
+import { CHARACTERS, PLAYABLE } from '../data/game.js';
 import { itemArt } from '../data/farming.js';
 import { MOTIVE_STOPS, NODES, STOPS } from '../data/upgradeCosts.js';
 import { GROUPS, canPlan, clearHave, groupLeft, newPlan, planCost, removePlan, setCraft, setHave, setPlan, totalNeed, useInventory } from '../lib/inventory.js';
@@ -119,10 +119,14 @@ function Card({ g, r, planning }) {
       <ul className={`inv__items inv__items--${items.length}`}>
         {items.map((it) => (
           <li key={it.id}>
-            <img className={`mat__icon mat__icon--${it.stars}`} src={itemArt(it.id)} alt="" title={it.name} loading="lazy" width="208" height="208" />
+            {g.tba ? (
+              <b className={`mat__icon mat__icon--${it.stars} inv__tba`}>?</b>
+            ) : (
+              <img className={`mat__icon mat__icon--${it.stars}`} src={itemArt(it.id)} alt="" title={it.name} loading="lazy" width="208" height="208" />
+            )}
             <span>{it.label}</span>
-            <Amount id={it.id} name={it.name} />
-            {planning && !exp && (
+            {g.tba ? <small>needs {fmt(it.want)}</small> : <Amount id={it.id} name={it.name} />}
+            {planning && !exp && !g.tba && (
               <>
                 {it.want > 0 && <small>needs {fmt(it.want)}</small>}
                 <Left want={it.want} left={it.left} />
@@ -144,7 +148,7 @@ export default function Inventory() {
   const det = useDetective();
   const { collection } = useStore();
   const [show, setShow] = useState('needed');
-  const roster = oneDetective(PLAYABLE, det).filter((c) => canPlan(c.id));
+  const roster = [...oneDetective(PLAYABLE, det), ...CHARACTERS.filter((c) => c.upcoming)].filter((c) => canPlan(c.id));
   // The Detective keeps one plan whichever twin is shown.
   const twin = (id) => (id === 'munin' ? 'hugin' : id === 'hugin' ? 'munin' : null);
   const planned = roster.filter((c) => inv.plans[c.id] || inv.plans[twin(c.id)]);
@@ -155,14 +159,15 @@ export default function Inventory() {
   };
   const planning = planned.length > 0;
   const need = totalNeed(plans);
-  const cards = GROUPS.map((g) => ({ g, r: groupLeft(g, need, inv.have, inv.craft) }));
+  const cards = GROUPS.map((g) => ({ g, r: groupLeft(g, need, inv.have, inv.craft) })).filter(({ g, r }) => !g.tba || r.want > 0);
   const wanted = cards.filter((x) => x.r.want > 0);
   const mode = planning ? show : 'all';
   const list = mode === 'all' ? cards : mode === 'left' ? wanted.filter((x) => !x.r.done) : wanted;
   // Single items (gathered, weekly, exchange) drop the ones nobody needs.
   const trim = ({ g, r }) => (mode === 'all' || g.kind !== 'single' ? { g, r } : { g, r: { ...r, rows: r.rows.filter((x) => (mode === 'left' ? x.left : x.want)) } });
   const ounceLeft = Math.max(0, (need.ounce ?? 0) - (inv.have.ounce ?? 0));
-  const ready = wanted.filter((x) => x.r.done).length;
+  const named = wanted.filter((x) => !x.g.tba);
+  const ready = named.filter((x) => x.r.done).length;
   return (
     <div className="inv">
       <section className="box">
@@ -185,7 +190,7 @@ export default function Inventory() {
         )}
       </section>
       <section className="box">
-        <h2 className="rule">Your materials {planning && <small>{ready} of {wanted.length} ready</small>}</h2>
+        <h2 className="rule">Your materials {planning && <small>{ready} of {named.length} ready</small>}</h2>
         {!planning && <p className="small muted">Type in what you own. Pick a character to see what’s left to farm.</p>}
         <div className="inv__bar">
           <label className="inv__ounce">

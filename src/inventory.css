@@ -218,3 +218,10 @@
 :root[data-theme='light'] .inv__ok {
   color: #23703a !important;
 }
+/* A drop without a name yet */
+.inv__tba {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 24px;
+}

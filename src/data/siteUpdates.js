@@ -3,7 +3,7 @@
 export const SITE_UPDATES = [
   {
     date: '2026-12-29',
-    added: ['Inventory, on My Characters: type in the materials you own, pick who you’re farming for, and see what’s left. A fan’s idea!', 'Two new Alf teams: her best team right now, and one with no 5★ pulls.'],
+    added: ['Inventory, on My Characters: type in the materials you own, pick who you’re farming for, and see what’s left. A fan’s idea!', 'Bunsen’s farming list, with everything known so far.', 'Two new Alf teams: her best team right now, and one with no 5★ pulls.'],
     improved: ['A character’s Teams tab and card now show the teams they lead first.'],
   },
   {
