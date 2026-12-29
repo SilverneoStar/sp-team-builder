@@ -1,8 +1,10 @@
-// Ready-made teams. The first 13 are the teams the game itself suggests on
+// Ready-made teams, strongest first: the team community guides agree on for the
+// current version (1.0) opens the list. Then come the 13 the game itself suggests on
 // its Partners screen (lead first; "MC" is the Detective, stored as Munin);
 // the last ones come from community build guides, or are the site owner's own
 // picks (source `site`). Notes are short summaries.
 export const PRESETS = [
+  { id: 'cinderella-tinsley', name: 'Cinderella with Tinsley', source: 'guide', lead: 'cinderella', members: ['cinderella', 'tinsley', 'cynthia-ii', 'gratia'], note: 'The strongest team in most 1.0 guides: Tinsley breaks, Cynthia II supports and Gratia keeps everyone safe. Cordelia can take Tinsley’s place, Firtho Gratia’s.' },
   { id: 'starter', name: 'Free starter squad', source: 'game', lead: 'munin', members: ['munin', 'lorin', 'alf', 'firtho'], note: 'Only the free Detective and 4-stars: run it before pulling any 5-star.' },
   { id: 'detective-skill', name: 'Detective Gravitas Skill', source: 'game', lead: 'munin', members: ['munin', 'captain-kaboom', 'susan', 'firtho'], note: 'Gravitas Skill team; Susan boosts Gravitas DMG.' },
   { id: 'cinderella', name: 'Cinderella Ignis', source: 'game', lead: 'cinderella', members: ['cinderella', 'cordelia', 'argos', 'cynthia-ii'], note: "The game's suggested Cinderella lineup." },
