@@ -47,7 +47,12 @@ export default function App() {
             <Mascot />
             <div>
               <p className="brand__name">Silver Palace</p>
-              <p className="brand__sub">Team builder · fan-made</p>
+              <p className="brand__sub">
+                Team builder · fan-made<span className="hub-link__dot"> · </span>
+                <a className="hub-link" href="https://silverneostar.github.io/">
+                  All builders
+                </a>
+              </p>
             </div>
           </div>
           <ThemeToggle />

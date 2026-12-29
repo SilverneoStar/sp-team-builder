@@ -24,8 +24,8 @@ Recommended gear (`src/data/recommended.js`) and ready-made teams (`src/data/pre
 | --- | --- | --- |
 | Character portraits in `public/characters/` (cropped from Elementa's official character art) | Official game art by Elementa | © Elementa; publisher's terms apply; not covered by this repository's license |
 | Attribute, Identity and combat-style icons in `public/icons/` (redrawn as vectors from the official in-game icons) | Based on official game icons by Elementa | © Elementa; publisher's terms apply; not covered by this repository's license |
-| Cortado, the site mascot, and site icons (`public/mascot*.svg`, `public/cortado-loading*.svg`, `public/favicon.ico`, `public/icon-*.png`, `public/apple-touch-icon.png`, `src/components/Mascot.jsx`) | Original artwork by SilverneoStar (SilverStarneo-Cortado) | [CC BY-NC-ND 4.0](LICENSE-ARTWORK.md); not covered by the MIT License |
-| Matcha, Cortado's sister (`public/matcha/`) | Original artwork by SilverneoStar (SilverStarneo-Cortado) | All rights reserved; not covered by the MIT License |
+| Cortado, the site mascot, and site icons (`public/mascot*.svg`, `public/cortado-loading*.svg`, `public/favicon.ico`, `public/icon-*.png`, `public/apple-touch-icon.png`, `src/components/Mascot.jsx`) | Original artwork by SilverStarNeo | [CC BY-NC-ND 4.0](LICENSE-ARTWORK.md); not covered by the MIT License |
+| Matcha, Cortado's sister (`public/matcha/`) | Original artwork by SilverStarNeo | All rights reserved; not covered by the MIT License |
 
 Six portraits from small official images (Susan, Feys, Tinsley, Alf, Morgane, Skink) are 2× upscaled with the EDSR model in OpenCV, and the others lightly sharpened, so they stay crisp; nothing is added or changed beyond cropping, resizing and sharpening.
 

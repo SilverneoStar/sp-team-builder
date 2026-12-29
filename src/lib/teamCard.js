@@ -19,7 +19,7 @@ import { encodeTeam, qrText } from './teamCode.js';
 /** A QR code for `text` in a white square of `size`, top-left at x, y. */
 /** The bottom line: credit on the left, team code and address on the right, shrunk together until they don't touch. */
 function footerLine(ctx, code, x, right, y) {
-  const a = 'Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarneo';
+  const a = 'Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarNeo';
   const b = `${code} · ${SITE}`;
   let px = 9.5;
   const set = () => (ctx.font = `400 ${px}px Inter, system-ui, sans-serif`);

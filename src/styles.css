@@ -4874,3 +4874,25 @@ body::before {
   flex-wrap: wrap;
   gap: 10px;
 }
+
+/* Link back to the hub page that lists every team builder */
+.hub-link {
+  color: var(--fg);
+  font-weight: 600;
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+.hub-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* On phones the link sits on its own line, so the theme button stays beside the title. */
+@media (max-width: 700px) {
+  .brand__sub .hub-link {
+    display: block;
+    width: fit-content;
+  }
+  .hub-link__dot {
+    display: none;
+  }
+}

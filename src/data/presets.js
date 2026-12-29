@@ -27,7 +27,7 @@ export const PRESETS = [
 export const PRESET_SOURCES = {
   game: "Suggested by the game (Partners screen)",
   guide: 'Community build guides',
-  site: "SilverStarneo's pick",
+  site: "SilverStarNeo's pick",
 };
 
 /** Presets that include a character, the ones they lead first (the Detective's twin counts for both). */
