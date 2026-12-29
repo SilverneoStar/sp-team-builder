@@ -1,6 +1,7 @@
 // Ready-made teams. The first 13 are the teams the game itself suggests on
 // its Partners screen (lead first; "MC" is the Detective, stored as Munin);
-// the last ones come from community build guides. Notes are short summaries.
+// the last ones come from community build guides, or are the site owner's own
+// picks (source `site`). Notes are short summaries.
 export const PRESETS = [
   { id: 'starter', name: 'Free starter squad', source: 'game', lead: 'munin', members: ['munin', 'lorin', 'alf', 'firtho'], note: 'Only the free Detective and 4-stars: run it before pulling any 5-star.' },
   { id: 'detective-skill', name: 'Detective Gravitas Skill', source: 'game', lead: 'munin', members: ['munin', 'captain-kaboom', 'susan', 'firtho'], note: 'Gravitas Skill team; Susan boosts Gravitas DMG.' },
@@ -15,7 +16,9 @@ export const PRESETS = [
   { id: 'gratia-susan', name: 'Gratia with Susan', source: 'game', lead: 'gratia', members: ['gratia', 'captain-kaboom', 'munin', 'susan'], note: 'Susan adds a Gravitas DMG buff.' },
   { id: 'susan', name: 'Susan Gravitas Skill', source: 'game', lead: 'susan', members: ['susan', 'captain-kaboom', 'argos', 'firtho'], note: 'Susan’s Ultimate gives +15% Gravitas DMG.' },
   { id: 'gucia', name: 'Gucia Alba Resonance', source: 'game', lead: 'gucia', members: ['gucia', 'lorin', 'cynthia-ii', 'feys'], note: 'Another Alba and Fulmen Resonance option.' },
-  { id: 'alf', name: 'Alf Resonance', source: 'guide', lead: 'alf', members: ['alf', 'tinsley', 'morgane', 'gratia'], note: 'Community build: Tinsley breaks, Morgane adds Resonance CRIT, Gratia shields.' },
+  { id: 'alf-best', name: 'Alf: best team right now', source: 'site', lead: 'alf', members: ['alf', 'cynthia-ii', 'morgane', 'firtho'], note: 'Cynthia II pulls enemies in, Morgane adds Resonance CRIT, Firtho heals. Swap Firtho for Gratia if you have her instead.' },
+  { id: 'alf-free', name: 'Alf: no 5★ pulls', source: 'site', lead: 'alf', members: ['alf', 'cordelia', 'cynthia-ii', 'firtho'], note: 'Cynthia II is free on your 3rd login day (Fortnight of Deduction), with no end date.' },
+  { id: 'alf', name: 'Alf with a stunner', source: 'guide', lead: 'alf', members: ['alf', 'tinsley', 'morgane', 'gratia'], note: 'Community build: Tinsley breaks, Morgane adds Resonance CRIT, Gratia shields.' },
   { id: 'rex-grimm', name: 'Rex with Grimm', source: 'guide', lead: 'rex', members: ['rex', 'tinsley', 'grimm', 'gratia'], note: 'Community build with an all-round Fulmen support.' },
   { id: 'detective-tinsley', name: 'Detective with Tinsley', source: 'guide', lead: 'munin', members: ['munin', 'tinsley', 'susan', 'gratia'], note: 'Community build for the free Detective.' },
   { id: 'bunsen-f2p', name: 'Bunsen Gravitas (upcoming)', source: 'guide', lead: 'bunsen', members: ['munin', 'susan', 'cynthia-ii', 'bunsen'], note: 'Suggested for Bunsen once she is out (25 Jan 2027): the Detective, Susan and Cynthia II, built around Gravitas.' },
@@ -24,10 +27,13 @@ export const PRESETS = [
 export const PRESET_SOURCES = {
   game: "Suggested by the game (Partners screen)",
   guide: 'Community build guides',
+  site: "SilverStarneo's pick",
 };
 
-/** Presets that include a character (the Detective's twin counts for both). */
+/** Presets that include a character, the ones they lead first (the Detective's twin counts for both). */
 export const presetsWith = (id) => {
   const ids = id === 'hugin' ? ['hugin', 'munin'] : [id];
-  return PRESETS.filter((p) => p.members.some((m) => ids.includes(m)));
+  const list = PRESETS.filter((p) => p.members.some((m) => ids.includes(m)));
+  const leads = (p) => ids.includes(p.lead);
+  return [...list.filter(leads), ...list.filter((p) => !leads(p))];
 };

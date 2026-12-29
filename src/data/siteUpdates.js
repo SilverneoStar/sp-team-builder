@@ -2,6 +2,11 @@
 // three lists: added, improved, fixed.
 export const SITE_UPDATES = [
   {
+    date: '2026-12-29',
+    added: ['Two new Alf teams: her best team right now, and one with no 5★ pulls.'],
+    improved: ['A character’s Teams tab and card now show the teams they lead first.'],
+  },
+  {
     date: '2026-12-27',
     fixed: ['Sliding rows (Motives, Epiphanies, Implements, teams and more) now show only whole cards; none is cut off at the edge.'],
     improved: ['Matcha, Cortado’s sister, now introduces the other team builders in the footer.'],

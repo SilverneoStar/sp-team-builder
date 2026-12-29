@@ -581,7 +581,7 @@ async function drawTeams(ctx, c) {
       const one = list.length === 1; // a single team gets the whole row, note on the right
       const tw = one ? W : cw;
       sheet(ctx, x, y, tw, ch, '#C9A04A');
-      heading(ctx, 'Team', x + 18, y + 32, tw - 36, p.source === 'game' ? 'suggested by the game' : 'community guides');
+      heading(ctx, 'Team', x + 18, y + 32, tw - 36, { game: 'suggested by the game', site: "SilverStarneo's pick" }[p.source] ?? 'community guides');
       ctx.fillStyle = INK;
       shrinkFit(ctx, p.name, x + 18, y + 58, cw - 36, 16, 9, 700, MONO);
       const pw = one ? 112 : (cw - 36 - 30) / 4;
