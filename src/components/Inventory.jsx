@@ -120,12 +120,12 @@ function Card({ g, r, planning }) {
         {items.map((it) => (
           <li key={it.id}>
             {g.tba ? (
-              <b className={`mat__icon mat__icon--${it.stars} inv__tba`}>?</b>
+              <b className={`mat__icon mat__icon--${it.stars} inv__tba`}>×{fmt(it.want)}</b>
             ) : (
               <img className={`mat__icon mat__icon--${it.stars}`} src={itemArt(it.id)} alt="" title={it.name} loading="lazy" width="208" height="208" />
             )}
             <span>{it.label}</span>
-            {g.tba ? <small>needs {fmt(it.want)}</small> : <Amount id={it.id} name={it.name} />}
+            {!g.tba && <Amount id={it.id} name={it.name} />}
             {planning && !exp && !g.tba && (
               <>
                 {it.want > 0 && <small>needs {fmt(it.want)}</small>}

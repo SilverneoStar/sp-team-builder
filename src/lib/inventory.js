@@ -22,8 +22,8 @@ export const GROUPS = [
   { id: 'gathered', kind: 'single', name: 'Gathered materials', from: 'Around the city · Curio Exchange', items: Object.entries(GATHER).map(([k, n]) => ({ id: `gather-${k}`, label: n, name: n, stars: 1 })) },
   { id: 'boss', kind: 'single', name: 'Weekly bosses', from: 'Case Review', items: Object.values(BOSS).map((b) => ({ id: b.icon, label: b.name, name: b.name, stars: 5 })) },
   // Drops of characters who aren't out yet; amounts are the same for everyone.
-  { id: 'tba-drop', kind: 'single', tba: true, name: 'Enemy drop, not known yet', from: 'The amounts are the same for everyone', items: DROP_TIERS.map((t, i) => ({ id: `${t}-tba`, label: `Tier ${i + 1}`, name: `Tier ${i + 1}`, stars: i + 2 })) },
-  { id: 'tba', kind: 'single', tba: true, name: 'Not known yet', from: 'The amounts are the same for everyone', items: [['gather-tba', 'Gathered material', 1], ['tba-boss', 'Weekly boss drop', 5]].map(([id, name, stars]) => ({ id, label: name, name, stars })) },
+  { id: 'tba-drop', kind: 'single', tba: true, name: 'Enemy drops, names to come', from: 'The amounts are the same for everyone', items: DROP_TIERS.map((t, i) => ({ id: `${t}-tba`, label: `${i + 2}★ enemy drop`, name: `${i + 2}★ enemy drop`, stars: i + 2 })) },
+  { id: 'tba', kind: 'single', tba: true, name: 'Other drops, names to come', from: 'The amounts are the same for everyone', items: [['gather-tba', 'Gathered material', 1], ['tba-boss', 'Weekly boss drop', 5]].map(([id, name, stars]) => ({ id, label: name, name, stars })) },
   { id: 'rare', kind: 'single', name: 'Exchange items', from: 'Curio Exchange', items: [['twin-argent-strands', 'Twin Argent Strands', 5], ['gold-key', 'Gold Key of Enlightenment', 5], ['silver-key', 'Silver Key of Perception', 4]].map(([id, name, stars]) => ({ id, label: name, name, stars })) },
 ];
 

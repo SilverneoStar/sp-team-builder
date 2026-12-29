@@ -76,14 +76,14 @@ export function farmingFor(id) {
   const c = CHARACTER_BY_ID[id];
   const w = WHO[id];
   if (!c || !w) return null;
-  const drop = DROPS[w[1]] ?? { name: 'Enemy drop, not known yet', tiers: ['Tier 1', 'Tier 2', 'Tier 3', 'Tier 4'], from: 'Not known yet' };
-  const boss = BOSS[w[2]] ?? { name: 'Weekly boss drop, not known yet', icon: null, from: 'Case Review' };
+  const drop = DROPS[w[1]] ?? { name: 'Enemy drop (name to come)', tiers: ['2★ drop', '3★ drop', '4★ drop', '5★ drop'], from: 'Defeating enemies' };
+  const boss = BOSS[w[2]] ?? { name: 'Weekly boss drop (name to come)', icon: null, from: 'Case Review' };
   return {
     level: [
       { name: `Rectified ${CONCENTRATE[c.attribute]} Concentrate`, icon: `concentrate-${c.attribute.toLowerCase()}`, stars: 4, qty: 47, from: `Potential Exploration: ${c.attribute}` },
       w[0]
         ? { name: GATHER[w[0]], icon: `gather-${w[0]}`, stars: 1, qty: 93, from: 'Gathered around the city · Curio Exchange' }
-        : { name: 'Gathered material, not known yet', icon: null, stars: 1, qty: 93, from: 'Not known yet' },
+        : { name: 'Gathered material (name to come)', icon: null, stars: 1, qty: 93, from: 'Around the city' },
       { name: drop.name, tiers: drop.tiers.map((t, i) => [t, [3, 8, 13, 5][i], w[1] ? [`drop2-${w[1]}`, `drop3-${w[1]}`, `drop4-${w[1]}`, `drop-${w[1]}`][i] : null]), from: w[1] ? `${drop.from} · Curio Exchange` : drop.from },
       { name: 'The Science of All Things: Volume IV', icon: 'science-iv', stars: 5, qty: 239, from: 'Daily Routine: Combat Training · 4,771,400 EXP in all' },
     ],
