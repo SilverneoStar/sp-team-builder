@@ -54,7 +54,7 @@ public/
 
 This is a free, non-commercial fan project. *Silver Palace* and all related names, characters, artwork and game data belong to their respective owners. See [NOTICE.md](NOTICE.md) for sources and attribution.
 
-The source code is released under the [MIT License](LICENSE). Cortado, the site mascot, is original artwork under [CC BY-NC-ND 4.0](LICENSE-ARTWORK.md) and is not covered by the MIT License.
+The source code is released under the [MIT License](LICENSE). Cortado, the site mascot, and his sister Matcha are original artwork under [CC BY-NC-ND 4.0](LICENSE-ARTWORK.md) and are not covered by the MIT License.
 
 Rights holders may request changes or removal of any content by [opening an issue](https://github.com/SilverneoStar/sp-team-builder/issues).
 
