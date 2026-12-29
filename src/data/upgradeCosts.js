@@ -48,3 +48,8 @@ export const BOOKS = { 'science-i': 2000, 'science-ii': 5000, 'science-iii': 100
 export const BOOKMARKS = { 'paper-bookmark': 1600, 'steel-bookmark': 4000, 'gold-bookmark': 8000, 'crystal-bookmark': 16000 };
 /** Three of one tier craft into one of the next, with no Ounce cost. */
 export const CRAFT = 3;
+/** Stand-ins: how many replace one missing item of each tier (0: can't). Which ladder: the start of its card's id. */
+export const STAND_INS = [
+  { id: 'narrative-threads', for: 'crystal-', rates: [1, 3, 9, 27] },
+  { id: 'polymerised-solution', for: 'conc-', rates: [0, 0, 1] },
+];

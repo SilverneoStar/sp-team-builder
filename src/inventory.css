@@ -180,7 +180,7 @@
 .inv__items li {
   display: grid;
   grid-template-rows: subgrid;
-  grid-row: span 6;
+  grid-row: span 7;
   align-items: start;
   justify-items: center;
   row-gap: 3px;

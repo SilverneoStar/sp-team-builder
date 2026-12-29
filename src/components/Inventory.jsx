@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { CHARACTERS, PLAYABLE } from '../data/game.js';
 import { itemArt } from '../data/farming.js';
 import { MOTIVE_STOPS, NODES, STOPS } from '../data/upgradeCosts.js';
-import { GROUPS, canPlan, clearHave, groupLeft, newPlan, planCost, removePlan, setCraft, setHave, setPlan, totalNeed, useInventory } from '../lib/inventory.js';
+import { allCards, canPlan, clearHave, newPlan, planCost, removePlan, setCraft, setHave, setPlan, totalNeed, useInventory } from '../lib/inventory.js';
 import { oneDetective, useDetective } from '../lib/detective.js';
 import { useStore } from '../lib/myBuilds.js';
 import { Portrait } from './Tags.jsx';
@@ -107,7 +107,7 @@ function Plan({ c, plan }) {
 
 const Left = ({ want, left }) => (!want ? <small className="inv__none">not needed</small> : left ? <small className="inv__left">{fmt(left)} left</small> : <small className="inv__ok">✓ done</small>);
 
-function Card({ g, r, planning }) {
+function Card({ g, r, planning, used }) {
   const exp = g.kind === 'exp';
   const items = exp ? g.items : r.rows;
   return (
@@ -126,11 +126,14 @@ function Card({ g, r, planning }) {
             )}
             <span>{it.label}</span>
             {!g.tba && <Amount id={it.id} name={it.name} />}
-            {planning && !exp && !g.tba && (
+            {g.kind === 'stand' && <small>{it.does}</small>}
+            {g.kind === 'stand' && planning && used[it.id] > 0 && <small className="inv__ok">{fmt(used[it.id])} used</small>}
+            {planning && !exp && !g.tba && g.kind !== 'stand' && (
               <>
                 {it.want > 0 && <small>needs {fmt(it.want)}</small>}
                 <Left want={it.want} left={it.left} />
                 {it.crafted > 0 && <small className="inv__ok">+{fmt(it.crafted)} crafted</small>}
+                {it.filled > 0 && <small className="inv__ok">+{fmt(it.filled)} filled</small>}
               </>
             )}
             {exp && <small>{fmt(g.worth[it.id])} EXP</small>}
@@ -159,10 +162,11 @@ export default function Inventory() {
   };
   const planning = planned.length > 0;
   const need = totalNeed(plans);
-  const cards = GROUPS.map((g) => ({ g, r: groupLeft(g, need, inv.have, inv.craft) })).filter(({ g, r }) => !g.tba || r.want > 0);
+  const { cards: every, used } = allCards(need, inv.have, inv.craft);
+  const cards = every.filter(({ g, r }) => !g.tba || r.want > 0);
   const wanted = cards.filter((x) => x.r.want > 0);
   const mode = planning ? show : 'all';
-  const list = mode === 'all' ? cards : mode === 'left' ? wanted.filter((x) => !x.r.done) : wanted;
+  const list = mode === 'all' ? cards : cards.filter(({ g, r }) => (r.want > 0 && (mode === 'needed' || !r.done)) || (g.kind === 'stand' && wanted.some((x) => x.r.done === false)));
   // Single items (gathered, weekly, exchange) drop the ones nobody needs.
   const trim = ({ g, r }) => (mode === 'all' || g.kind !== 'single' ? { g, r } : { g, r: { ...r, rows: r.rows.filter((x) => (mode === 'left' ? x.left : x.want)) } });
   const ounceLeft = Math.max(0, (need.ounce ?? 0) - (inv.have.ounce ?? 0));
@@ -212,7 +216,7 @@ export default function Inventory() {
           )}
         </div>
         <div className="inv__cards">
-          {list.map(trim).map(({ g, r }) => <Card key={g.id} g={g} r={r} planning={planning} />)}
+          {list.map(trim).map(({ g, r }) => <Card key={g.id} g={g} r={r} planning={planning} used={used} />)}
         </div>
         {!list.length && <p className="note">Everything on the list is ready.</p>}
         {Object.keys(inv.have).length > 0 && (

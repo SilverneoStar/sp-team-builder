@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'react';
 import { CHARACTER_BY_ID } from '../data/game.js';
 import { BOSS, CONCENTRATE, DROPS, GATHER, STAGE, WHO } from '../data/farming.js';
-import { BOOKMARKS, BOOKS, BREAKS, CHAR_EXP, CRAFT, METHOD_STEPS, MOTIVE_BREAKS, MOTIVE_EXP, NODES, PASSIVE, stopLevel } from '../data/upgradeCosts.js';
+import { BOOKMARKS, BOOKS, BREAKS, CHAR_EXP, CRAFT, METHOD_STEPS, MOTIVE_BREAKS, MOTIVE_EXP, NODES, PASSIVE, STAND_INS, stopLevel } from '../data/upgradeCosts.js';
 import { load, save } from './storage.js';
 
 const TIERS = ['instinct', 'insight', 'gauntlet', 'legacy'];
@@ -24,6 +24,7 @@ export const GROUPS = [
   // Drops of characters who aren't out yet; amounts are the same for everyone.
   { id: 'tba-drop', kind: 'single', tba: true, name: 'Enemy drops, names to come', from: 'The amounts are the same for everyone', items: DROP_TIERS.map((t, i) => ({ id: `${t}-tba`, label: `${i + 2}★ enemy drop`, name: `${i + 2}★ enemy drop`, stars: i + 2 })) },
   { id: 'tba', kind: 'single', tba: true, name: 'Other drops, names to come', from: 'The amounts are the same for everyone', items: [['gather-tba', 'Gathered material', 1], ['tba-boss', 'Weekly boss drop', 5]].map(([id, name, stars]) => ({ id, label: name, name, stars })) },
+  { id: 'stand-ins', kind: 'stand', name: 'Stand-ins', from: 'City Roaming', items: [['narrative-threads', 'Threads of the Narrative', 'for crystals'], ['polymerised-solution', 'Standard Polymerised Solution', 'for Concentrates']].map(([id, name, does]) => ({ id, label: name, name, does, stars: 4 })) },
   { id: 'rare', kind: 'single', name: 'Exchange items', from: 'Curio Exchange', items: [['twin-argent-strands', 'Twin Argent Strands', 5], ['gold-key', 'Gold Key of Enlightenment', 5], ['silver-key', 'Silver Key of Perception', 4]].map(([id, name, stars]) => ({ id, label: name, name, stars })) },
 ];
 
@@ -100,6 +101,32 @@ export function groupLeft(g, need, have, craft) {
     return { ...it, want, own, crafted, left: Math.max(0, want - own - crafted) };
   });
   return { rows, want: rows.reduce((t, r) => t + r.want, 0), done: rows.every((r) => !r.left) };
+}
+
+/**
+ * Every card with its numbers. After your own items and crafting, stand-ins
+ * fill what is still missing, lowest tier first so the most cards get finished.
+ */
+export function allCards(need, have, craft) {
+  const cards = GROUPS.map((g) => ({ g, r: groupLeft(g, need, have, craft) }));
+  const used = {};
+  for (const s of STAND_INS) {
+    let pool = have[s.id] ?? 0;
+    const mine = cards.filter((x) => x.g.id.startsWith(s.for));
+    s.rates.forEach((rate, tier) => {
+      if (!rate) return;
+      for (const { r } of mine) {
+        const row = r.rows[tier];
+        const n = Math.min(row.left, Math.floor(pool / rate));
+        row.filled = n;
+        row.left -= n;
+        pool -= n * rate;
+      }
+    });
+    mine.forEach(({ r }) => (r.done = r.rows.every((x) => !x.left)));
+    used[s.id] = (have[s.id] ?? 0) - pool;
+  }
+  return { cards, used };
 }
 
 // ---- saved in this browser, shared by the Inventory page and the Farming tab
