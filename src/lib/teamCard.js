@@ -647,7 +647,8 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
   ctx.font = F.foot;
   ctx.fillStyle = '#5A4E3E';
   const code = encodeTeam(file);
-  footerLine(ctx, code, L, R, P.y + P.h - 14);
+  // Stops short of the QR code, which reaches down past this line.
+  footerLine(ctx, code, L, R - QR - 14, P.y + P.h - 14);
   drawQR(ctx, qrText(code), R - QR, tagY - 18, QR);
   return cv;
 }
