@@ -129,15 +129,6 @@ Guides used for the free 5-star selector posts (December 2026). They feed the po
 | [silverpalacebuild.com selector guide](https://www.silverpalacebuild.com/news/silver-palace-standard-banner-selector-which-5-star) | Which extra copy to take when you own all five | Image 2 |
 | [Game8](https://game8.co/games/Silver-Palace/archives/653175), [allthings.how](https://allthings.how/silver-palace-free-5-star-selector-and-who-to-pick/), [gurugamer.com](https://gurugamer.com/pc-console/silver-palace-free-standard-5-star-characters-and-motives-tier-list-guide-27734), [setsunaepic.com](https://setsunaepic.com/silver-palace-5-star-selector/), [rosenberryrooms.com](https://www.rosenberryrooms.com/silver-palace-free-rewards-guide) | Their overall pick, compared to see where guides agree | Image 2 ("Most guides pick Tinsley") |
 
-Guides used for the "Who takes your first case?" newspaper post (30 December 2026: the Detective, Tinsley, Rex, Cinderella). They feed the post only; the wording is our own.
-
-| Source | What it gave | Used in |
-| --- | --- | --- |
-| [games.gg tier list](https://games.gg/silver-palace/guides/silver-palace-character-tier-list-best-dichotomy-beta-picks/) and [selector guide](https://games.gg/silver-palace/guides/silver-palace-free-5-star-selector-best-character-picks/) | Cinderella as the top attacker; Tinsley beside the Detective | Page 2 |
-| [setsunaepic.com](https://setsunaepic.com/silver-palace-5-star-selector/) and [Game8](https://game8.co/games/Silver-Palace/archives/653175) | When to take Tinsley or Rex; Rex wanting teammates such as Grimm | Page 2 |
-| [silverpalacemeta.com banners](https://www.silverpalacemeta.com/banners) and [dotesports.com](https://dotesports.com/silver-palace/guides/all-current-and-upcoming-banners-in-silver-palace) | Cinderella's banner end date (4 January 2027) | Page 2 |
-| [silverpalacemeta.com](https://www.silverpalacemeta.com/blog/silver-palace-apology-letter-free-5-star-selector) | How to claim the free selector | Page 2 |
-
 The Epiphany checker's line weights, the synergy score, build review targets and the "Worth pulling" verdicts are this site's own rules of thumb, not taken from a source.
 
 ## Software and services
