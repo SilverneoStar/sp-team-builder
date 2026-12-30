@@ -129,6 +129,19 @@ Guides used for the free 5-star selector posts (December 2026). They feed the po
 | [silverpalacebuild.com selector guide](https://www.silverpalacebuild.com/news/silver-palace-standard-banner-selector-which-5-star) | Which extra copy to take when you own all five | Image 2 |
 | [Game8](https://game8.co/games/Silver-Palace/archives/653175), [allthings.how](https://allthings.how/silver-palace-free-5-star-selector-and-who-to-pick/), [gurugamer.com](https://gurugamer.com/pc-console/silver-palace-free-standard-5-star-characters-and-motives-tier-list-guide-27734), [setsunaepic.com](https://setsunaepic.com/silver-palace-5-star-selector/), [rosenberryrooms.com](https://www.rosenberryrooms.com/silver-palace-free-rewards-guide) | Their overall pick, compared to see where guides agree | Image 2 ("Most guides pick Tinsley") |
 
+Guides used for the Cinderella and Detective newspaper guides (30 December 2026). They feed those eight post images only; gear, stats and skill numbers come from the data listed above, and the wording is our own.
+
+| Source | What it gave | Used in |
+| --- | --- | --- |
+| [silverpalacebuild.com Cinderella rotation](https://www.silverpalacebuild.com/guides/cinderella-rotation) (credits a Nia video and NaruVT gameplay) | Order of her combo, Overheat before the Ultimate, Psyche numbers | Cinderella pages 3 and 4 |
+| [GachaFans](https://gachafans.com/silver-palace/guides/cinderella-build-and-teams) | Second check of her combo; CRIT Rate target; Catalysts; four-star team | Cinderella pages 2, 3 and 4 |
+| [silverpalacebuild.com Detective rotation](https://www.silverpalacebuild.com/guides/detective-rotation) (credits a Nia video and NaruVT gameplay) | Order of the combo with Ammunition and Gravity Overdrive counts; shortcuts | Detective page 3 |
+| [silverpalacemeta.com](https://www.silverpalacemeta.com/guides/all-characters/detective) | Catalysts for the Detective | Detective page 2 |
+| [gamsgo.com](https://www.gamsgo.com/blog/silver-palace-red-rose) and [tooltip.gg](https://tooltip.gg/silver-palace/guides/best-teams/) | Red Rose in Cinderella's team | Cinderella page 4 |
+| [mobalytics.gg](https://mobalytics.gg/gamebase/guides/silver-palace-susan-build-guide) | The Detective, Tinsley, Susan and Gratia team | Detective page 4 |
+| Prydwen character pages (Cinderella, Detective) | Cross-check of stats, Catalysts, teams and Psyche ranking only; no figures or text used | Checked |
+| Official Cinderella, Munin and Hugin artwork (© Elementa; files shared by the project owner) | Cover pictures | Page 1 of both |
+
 The Epiphany checker's line weights, the synergy score, build review targets and the "Worth pulling" verdicts are this site's own rules of thumb, not taken from a source.
 
 ## Software and services
