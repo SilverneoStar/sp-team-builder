@@ -12,8 +12,8 @@ Collected December 2026 for game version 1.0.
 | --- | --- | --- |
 | Silver Palace (the game itself: in-game screens and text) | Resonance Effect texts, Partner (team) presets, Methods screens, reset times, menu paths | `src/data/attributes.json`, `src/data/activities.json`, `src/data/characters.json` |
 | Official Version Calendar images | Versions, banners and events with start dates | `src/data/calendar.json`, What's New page (`src/components/NewsPage.jsx`), Worth pulling (`src/components/MyCharacters.jsx`) |
-| [silverpalacemeta.com tier list](https://www.silverpalacemeta.com/guides/tier-list) (table shared by the project owner), matched against [silverpalacetracker.com](https://silverpalacetracker.com/en/wiki/characters/detective) | Munin's and Hugin's damage values | `src/data/twins.js`, `src/data/characters.json`, Detective newspaper guide pages 1 and 3 |
-| [timesaver.gg](https://timesaver.gg/blog/silver-palace-male-or-female-mc), reporting a Bilibili timing test (BV1gQ2jzvEsW, 27 Dec 2026) | Hugin's late fifth hit and how to handle it | `src/data/twins.js`, Detective newspaper guide page 3 |
+| [silverpalacemeta.com tier list](https://www.silverpalacemeta.com/guides/tier-list) (table shared by the project owner), matched against [silverpalacetracker.com](https://silverpalacetracker.com/en/wiki/characters/detective) | Munin's and Hugin's damage values | `src/data/twins.js`, `src/data/characters.json`, Detective newspaper guide pages 1, 2 and 3 |
+| [timesaver.gg](https://timesaver.gg/blog/silver-palace-male-or-female-mc), reporting a Bilibili timing test (BV1gQ2jzvEsW, 27 Dec 2026) | Hugin's late fifth hit and how to handle it | `src/data/twins.js`, Detective newspaper guide page 3 (Hugin) |
 | [silverpalacemeta.com team buffs](https://www.silverpalacemeta.com/guides/team-buffs) and [silverpalacetracker.com Red Rose](https://silverpalacetracker.com/en/wiki/characters/red-rose), after a correction from the project owner | Which team buffs are DMG Amp; Red Rose's +60% CRIT DMG limit and +10% Ignis DMG | `src/data/characters.json`, `src/data/glossary.json`, newspaper guides (team pages) |
 | Official "Handbook to Short Jaunts" event notice (Elementa; text and picture shared by the project owner, 30 Dec 2026) | Event dates, rewards, requirements and picture | `src/data/calendar.json`, `public/events/handbook-to-short-jaunts.webp`, What's New page |
 | Official "Combat Styles and Damage Types" chart | The 11 combat styles and their icons | `src/data/roles.json`, `public/icons/combat-*.svg` |
@@ -133,16 +133,16 @@ Guides used for the free 5-star selector posts (December 2026). They feed the po
 | [silverpalacebuild.com selector guide](https://www.silverpalacebuild.com/news/silver-palace-standard-banner-selector-which-5-star) | Which extra copy to take when you own all five | Image 2 |
 | [Game8](https://game8.co/games/Silver-Palace/archives/653175), [allthings.how](https://allthings.how/silver-palace-free-5-star-selector-and-who-to-pick/), [gurugamer.com](https://gurugamer.com/pc-console/silver-palace-free-standard-5-star-characters-and-motives-tier-list-guide-27734), [setsunaepic.com](https://setsunaepic.com/silver-palace-5-star-selector/), [rosenberryrooms.com](https://www.rosenberryrooms.com/silver-palace-free-rewards-guide) | Their overall pick, compared to see where guides agree | Image 2 ("Most guides pick Tinsley") |
 
-Guides used for the Cinderella and Detective newspaper guides (30 December 2026). They feed those eight post images only; gear, stats and skill numbers come from the data listed above, and the wording is our own.
+Guides used for the Cinderella and Detective newspaper guides (30 December 2026). They feed those ten post images only; gear, stats and skill numbers come from the data listed above, and the wording is our own.
 
 | Source | What it gave | Used in |
 | --- | --- | --- |
 | [silverpalacebuild.com Cinderella rotation](https://www.silverpalacebuild.com/guides/cinderella-rotation) (credits a Nia video and NaruVT gameplay) | Order of her combo, Overheat before the Ultimate, Psyche numbers | Cinderella pages 3 and 4 |
 | [GachaFans](https://gachafans.com/silver-palace/guides/cinderella-build-and-teams) | Second check of her combo; CRIT Rate target; Catalysts; four-star team | Cinderella pages 2, 3 and 4 |
-| [silverpalacebuild.com Detective rotation](https://www.silverpalacebuild.com/guides/detective-rotation) (credits a Nia video and NaruVT gameplay) | Order of the combo with Ammunition and Gravity Overdrive counts; shortcuts | Detective page 3 |
-| [silverpalacemeta.com](https://www.silverpalacemeta.com/guides/all-characters/detective) | Catalysts for the Detective | Detective page 2 |
+| [silverpalacebuild.com Detective rotation](https://www.silverpalacebuild.com/guides/detective-rotation) (credits a Nia video and NaruVT gameplay) | Order of the combo with Ammunition and Gravity Overdrive counts; shortcuts | Detective pages 3 and 4 |
+| [silverpalacemeta.com](https://www.silverpalacemeta.com/guides/all-characters/detective) | Catalysts for the Detective | Detective page 5 |
 | [gamsgo.com](https://www.gamsgo.com/blog/silver-palace-red-rose) and [tooltip.gg](https://tooltip.gg/silver-palace/guides/best-teams/) | Red Rose in Cinderella's team | Cinderella page 4 |
-| [mobalytics.gg](https://mobalytics.gg/gamebase/guides/silver-palace-susan-build-guide) | The Detective, Tinsley, Susan and Gratia team | Detective page 4 |
+| [mobalytics.gg](https://mobalytics.gg/gamebase/guides/silver-palace-susan-build-guide) | The Detective, Tinsley, Susan and Gratia team | Detective page 6 |
 | Prydwen character pages (Cinderella, Detective) | Cross-check of stats, Catalysts, teams and Psyche ranking only; no figures or text used | Checked |
 | Official Cinderella, Munin and Hugin artwork (© Elementa; files shared by the project owner) | Cover pictures | Page 1 of both |
 
