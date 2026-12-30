@@ -14,6 +14,7 @@ const CAL = calendarJson.calendar;
 // daily reset (04:00 UTC+8), so times are marked as expected.
 const at = (date) => `${date}T04:00:00+08:00`;
 const started = (x) => new Date(at(x.start)).getTime() <= Date.now();
+const ended = (x) => x.end && new Date(at(x.end)).getTime() <= Date.now();
 const day = (d, year) =>
   new Date(`${d}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', ...(year && { year: 'numeric' }) });
 
@@ -44,13 +45,55 @@ function Banner({ b }) {
   );
 }
 
+const daysTo = (d) => {
+  const n = Math.ceil((new Date(at(d)) - Date.now()) / 864e5);
+  return n <= 1 ? 'within a day' : `in ${n} days`;
+};
+
+// An event with an official notice: picture, dates, rewards and what ends early.
+function EventCard({ e }) {
+  const on = started(e);
+  return (
+    <article className="event">
+      <img src={`${import.meta.env.BASE_URL}${e.picture}`} alt="" width="1200" height="675" loading="lazy" />
+      <div className="event__text">
+        <h4>{e.name}</h4>
+        <p className="event__when">
+          <strong>
+            {day(e.start)} to {day(e.end)}
+          </strong>{' '}
+          <span className="muted small">{on ? `ends ${daysTo(e.end)}` : `starts ${daysTo(e.start)}`} · changes at 04:00 server time</span>
+        </p>
+        <p>{e.summary}</p>
+        <dl className="facts">
+          <div>
+            <dt>Rewards</dt>
+            <dd>{e.rewards.join(', ')}</dd>
+          </div>
+          <div>
+            <dt>You need</dt>
+            <dd>{e.needs}</dd>
+          </div>
+          {e.parts.map((p) => (
+            <div key={p.until}>
+              <dt>{p.from ? `From ${day(p.from)}` : `Until ${day(p.until)}`}</dt>
+              <dd>{p.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </article>
+  );
+}
+
 // Everything the calendar has opened since this version began. Limited banners
 // replace each other, so only the newest start date counts.
 function OnNow() {
   const version = CAL.versions.filter(started).at(-1);
   const limited = CAL.banners.filter((b) => !b.permanent && started(b));
   const latest = limited.map((b) => b.start).sort().at(-1);
-  const events = CAL.events.filter((e) => started(e) && e.start >= (version?.start ?? ''));
+  const events = CAL.events.filter((e) => started(e) && !ended(e) && e.start >= (version?.start ?? ''));
+  const cards = events.filter((e) => e.picture);
   return (
     <section className="box">
       <h2 className="rule">
@@ -61,9 +104,12 @@ function OnNow() {
           <Banner key={b.name} b={b} />
         ))}
       </div>
+      {cards.map((e) => (
+        <EventCard key={e.name} e={e} />
+      ))}
       <div className="onnow">
         {EVENT_GROUPS.map(([title, types]) => {
-          const list = events.filter((e) => types.includes(e.type));
+          const list = events.filter((e) => types.includes(e.type) && !e.picture);
           return (
             list.length > 0 && (
               <div key={title}>
@@ -83,7 +129,7 @@ function OnNow() {
       </div>
       <p className="muted small">
         Banners with no end: {CAL.banners.filter((b) => b.permanent).map((b) => `${b.name} (${(CAL.bannerTypes[b.type] ?? b.type).toLowerCase()})`).join(', ')}. The official
-        calendar gives start dates only, so check in game when a limited event ends.
+        calendar gives start dates only, so check in game when the other events end.
       </p>
     </section>
   );
@@ -131,11 +177,6 @@ function Codes() {
   );
 }
 
-const daysTo = (d) => {
-  const n = Math.ceil((new Date(at(d)) - Date.now()) / 864e5);
-  return n <= 1 ? 'within a day' : `in ${n} days`;
-};
-
 // One row per date, under the version it belongs to.
 function ComingUp() {
   const coming = [...CAL.banners, ...CAL.events].filter((x) => !x.permanent && !started(x));
@@ -172,7 +213,10 @@ function ComingUp() {
                         ))}
                       </div>
                     )}
-                    {events.map((e) => (
+                    {events.filter((e) => e.picture).map((e) => (
+                      <EventCard key={e.name} e={e} />
+                    ))}
+                    {events.filter((e) => !e.picture).map((e) => (
                       <p key={e.name}>
                         <strong>{e.name}</strong> <span className="muted small">{e.type}</span>
                       </p>
@@ -184,7 +228,7 @@ function ComingUp() {
           </ol>
         </div>
       ))}
-      <p className="muted small">The calendar gives start dates only, and they can still change.</p>
+      <p className="muted small">Most of these have a start date only, and dates can still change.</p>
     </section>
   );
 }

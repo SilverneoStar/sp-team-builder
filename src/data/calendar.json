@@ -122,7 +122,16 @@
       {
         "name": "Handbook to Short Jaunts",
         "type": "Limited-Time Event",
-        "start": "2026-12-31"
+        "start": "2026-12-31",
+        "end": "2027-01-14",
+        "picture": "events/handbook-to-short-jaunts.webp",
+        "summary": "Complete quests on the event page and claim a reward for each.",
+        "rewards": ["Reactor Crystals", "The Science of All Things: Volume III", "Gold Bookmark of Simulation", "Ounces"],
+        "needs": "Finish Burned to Cinders, Act I, Scene III: “Assistant”, and unlock the Agenda feature.",
+        "parts": [
+          { "until": "2027-01-07", "text": "First quests. Once they end, you can’t finish them or claim their rewards." },
+          { "from": "2027-01-07", "until": "2027-01-14", "text": "The rest of the quests." }
+        ]
       },
       {
         "name": "Daily Procurement",
