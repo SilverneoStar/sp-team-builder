@@ -24,6 +24,7 @@ import BuildReview from './BuildReview.jsx';
 import { MOTIVE_ART } from '../data/motiveArt.js';
 import { gearArt } from '../data/gearArt.js';
 import { GUIDES } from '../data/guides.js';
+import { TWINS } from '../data/twins.js';
 import ImplementPieces from './ImplementPieces.jsx';
 import GuideTab from './GuideTab.jsx';
 import MotivePicture from './MotivePicture.jsx';
@@ -205,6 +206,7 @@ function Overview({ c }) {
           <p>{c.kitSummary}</p>
         </>
       )}
+      {c.isDetective && <TwinTable />}
       <h2 className="rule">File</h2>
       <dl className="facts">
         {[
@@ -233,6 +235,50 @@ function Overview({ c }) {
         </blockquote>
       )}
     </section>
+  );
+}
+
+// Which twin hits harder with what: the numbers are close, but not the same.
+function TwinTable() {
+  return (
+    <>
+      <h2 className="rule">Munin or Hugin?</h2>
+      <p>
+        Same stats, skills and Psyches, but most of their damage values differ. Neither is far ahead, so play the one you like.
+      </p>
+      <ul className="simple">
+        {TWINS.tips.map(([n, t]) => (
+          <li key={n}>
+            <strong>{n}:</strong> {t}
+          </li>
+        ))}
+      </ul>
+      <details className="twins">
+        <summary>See the damage values at skill Lv. {TWINS.level}</summary>
+        <table className="stats twins__table">
+          <thead>
+            <tr>
+              <th>Attack</th>
+              <th>Munin</th>
+              <th>Hugin</th>
+              <th>Ahead</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TWINS.rows.map(([name, h, m]) => (
+              <tr key={name}>
+                <th>{name}</th>
+                <td className={m > h ? 'gold' : ''}>{m}%</td>
+                <td className={h > m ? 'gold' : ''}>{h}%</td>
+                <td>
+                  {h > m ? 'Hugin' : 'Munin'} +{Math.round((Math.max(h, m) / Math.min(h, m) - 1) * 100)}%
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </>
   );
 }
 

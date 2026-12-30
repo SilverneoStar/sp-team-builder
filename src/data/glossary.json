@@ -42,6 +42,11 @@
       "plain": "A state that makes an enemy take more damage and trigger Resonance Effects sooner"
     },
     {
+      "id": "dmg-amp",
+      "term": "DMG Amp",
+      "plain": "A buff that multiplies your damage after all your other bonuses. Amps from different characters add together"
+    },
+    {
       "id": "methods",
       "term": "Methods",
       "plain": "A character's skills"

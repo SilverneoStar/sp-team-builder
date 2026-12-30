@@ -145,7 +145,7 @@
         "epithet": "The Raven's Beak",
         "appearance": "Male twin: short hair, top hat"
       },
-      "kitSummary": "Same kit and stats as Munin.",
+      "kitSummary": "Same skills and stats as Munin, but different damage values: his sword string hits harder, her Ultimate and Charged Attack do.",
       "splash": "assets/splash/hugin.png",
       "card": "assets/cards/hugin.jpg",
       "cardFull": "assets/cards-full/hugin.png",
@@ -362,11 +362,11 @@
         },
         "skill": {
           "name": "War of the Roses",
-          "summary": "At 6 Rose Petals, multi-strike Ignis attack and Bright Rhythm for 10s; Crimson Bloom boosts team DMG by 20% for 50s and spawns Rose Blooms."
+          "summary": "At 6 Rose Petals, multi-strike Ignis attack and Bright Rhythm for 10s; Crimson Bloom (hold Basic Attack) gives the team DMG +20% (DMG Amp) for 50s and spawns Rose Blooms."
         },
         "ultimate": {
           "name": "Grand Finale",
-          "summary": "Ignis thorns; team CRIT DMG +40% for 50s (more with ATK); sprouts 8 Rose Blooms."
+          "summary": "Ignis thorns; team CRIT DMG +40% for 50s, plus 1% per 100 of her ATK, up to +60% at 2,000 ATK; sprouts 8 Rose Blooms."
         },
         "tacticalAssault": {
           "name": "Epic Debut",
@@ -374,14 +374,14 @@
         },
         "passive": {
           "name": "Onstage Preparation",
-          "summary": "Each Rose Bloom hit gives the team +2% Ignis DMG for 50s, up to 5 stacks."
+          "summary": "Each Rose Bloom hit gives the team +2% Ignis DMG for 50s, up to 5 stacks (+10%)."
         }
       },
       "psyche": [
         {
           "node": 1,
           "name": "A Prelude in Scarlet",
-          "effect": "More Rose Blooms in Bright Rhythm; stronger passive with more stacks."
+          "effect": "More Rose Blooms in Bright Rhythm; the passive gives +3% Ignis DMG a stack, up to 10 stacks (+30%)."
         },
         {
           "node": 2,
@@ -459,7 +459,7 @@
         },
         "skill": {
           "name": "Cakeball's Frolic",
-          "summary": "Repeated Alba jumps that build Fluffiness; at full Fluffiness, Boosted Leaping Strike gives the team Fluffy (+12% DMG for 50s)."
+          "summary": "Repeated Alba jumps that build Fluffiness; at full Fluffiness, Boosted Leaping Strike gives the team Fluffy (+12% DMG for 50s, a DMG Amp)."
         },
         "ultimate": {
           "name": "Crescent Boon",
@@ -561,7 +561,7 @@
         },
         "ultimate": {
           "name": "Spear of Glory",
-          "summary": "Spiral spear for Glacies damage; team DMG +8% for 50s."
+          "summary": "Spiral spear for Glacies damage; team DMG +8% (DMG Amp) for 50s."
         },
         "tacticalAssault": {
           "name": "Severe Deterrent",
@@ -852,7 +852,7 @@
         },
         "ultimate": {
           "name": "The End Draws Nigh",
-          "summary": "A flower deals area Ferrugo damage and keeps attacking; it explodes after 15s or when someone swaps in, giving the team Truth Undenied (+12% DMG for 50s)."
+          "summary": "A flower deals area Ferrugo damage and keeps attacking; it explodes after 15s or when someone swaps in, giving the team Truth Undenied (+12% DMG for 50s, a DMG Amp)."
         },
         "tacticalAssault": {
           "name": "Soul Projection",
@@ -1062,7 +1062,7 @@
         },
         "passive": {
           "name": "Bartending Insight",
-          "summary": "After his Ultimate, team DMG +8% for 50s."
+          "summary": "After his Ultimate, team DMG +8% (DMG Amp) for 50s."
         }
       },
       "psyche": [
@@ -1646,7 +1646,7 @@
         },
         "passive": {
           "name": "Live Recording",
-          "summary": "After his Ultimate, team DMG +8% for 50s."
+          "summary": "After his Ultimate, team DMG +8% (DMG Amp) for 50s."
         }
       },
       "psyche": [
@@ -1736,7 +1736,7 @@
         },
         "ultimate": {
           "name": "Unknown Species Detected",
-          "summary": "5 Fireflies for Alba damage; team DMG +8% for 50s."
+          "summary": "5 Fireflies for Alba damage; team DMG +8% (DMG Amp) for 50s."
         },
         "tacticalAssault": {
           "name": "Interdisciplinary",
@@ -1938,7 +1938,7 @@
         },
         "passive": {
           "name": "Shadow Gaze",
-          "summary": "Hold Skill gives the team +8% DMG for 50s."
+          "summary": "Hold Skill gives the team +8% DMG (DMG Amp) for 50s."
         }
       },
       "psyche": [
@@ -2031,7 +2031,7 @@
         },
         "tacticalAssault": {
           "name": "Tactical Assault",
-          "summary": "Multi-strike Gravitas attack that pulls once and grants Multi-Line Delivery; team DMG +8% for 50s."
+          "summary": "Multi-strike Gravitas attack that pulls once and grants Multi-Line Delivery; team DMG +8% (DMG Amp) for 50s."
         },
         "passive": {
           "name": "Map Marker",

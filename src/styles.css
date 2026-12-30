@@ -4916,3 +4916,10 @@ body::before {
 @media (max-width: 860px) {
   .event { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Munin or Hugin table, closed until asked for */
+.twins { margin: 10px 0 18px; }
+.twins summary { cursor: pointer; color: var(--brass); padding: 6px 0; }
+@media (max-width: 560px) {
+  .twins__table th, .twins__table td { padding: 6px 7px; font-size: 13px; }
+}
