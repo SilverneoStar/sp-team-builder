@@ -6,6 +6,7 @@ import { decodeTeam } from '../lib/teamCode.js';
 import { teamSynergy } from '../lib/synergy.js';
 import { Portrait, TagIcons } from './Tags.jsx';
 import { openDecoded } from './SharePanel.jsx';
+import { TeamPress } from './PressCard.jsx';
 import SynergyPanel from './SynergyPanel.jsx';
 
 export default function SharedTeam({ id, tab }) {
@@ -69,6 +70,7 @@ export default function SharedTeam({ id, tab }) {
         </div>
         <SynergyPanel result={teamSynergy(members, team.onField, team.slots.map((s) => s?.psyche))} />
       </div>
+      <TeamPress members={members} onField={team.onField} />
       <button className="btn" onClick={() => openDecoded(team, name)}>
         Save to my Team Files
       </button>

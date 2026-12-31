@@ -146,6 +146,24 @@ Guides used for the Cinderella and Detective newspaper guides (30 December 2026)
 | Prydwen character pages (Cinderella, Detective) | Cross-check of stats, Catalysts, teams and Psyche ranking only; no figures or text used | Checked |
 | Official Cinderella, Munin and Hugin artwork (© Elementa; files shared by the project owner) | Cover pictures | Page 1 of both |
 
+"What to press" (31 December 2026). The steps are written in our own words from the skill data above, then checked against the pages below.
+
+| Source | What it gave | Used in |
+| --- | --- | --- |
+| [silverpalacemeta.com: how to play every character](https://www.silverpalacemeta.com/guides/how-to-play-every-character) (lists the in-game Character Tutorial combos), [team rotation](https://www.silverpalacemeta.com/guides/team-rotation) and [team buffs](https://www.silverpalacemeta.com/guides/team-buffs) | Core combos; who needs a Tactical Assault; swap order; what triggers each buff | `src/data/press.js`, `src/components/PressCard.jsx` |
+| [kaiden.gg four-star](https://www.kaiden.gg/silver-palace/guides/all-4-star-characters-guide/) and [five-star](https://www.kaiden.gg/silver-palace/guides/standard-5-star-characters-guide/) guides | Second check of button order and resources | `src/data/press.js` |
+| [silverpalacetracker.com Red Rose](https://silverpalacetracker.com/en/wiki/characters/red-rose) | How Crimson Bloom is triggered | `src/data/press.js` |
+| [allthings.how Gucia](https://allthings.how/silver-palace-how-to-get-gucia-and-her-best-build/) and [gmtreks.com Captain Kaboom](https://gmtreks.com/silver-palace/page/01M9T2HJYKSWHE8S86Q605ZNQY) | Zeal and Pressure amounts | `src/data/press.js` |
+| Extended Alf guide (Flamberk and BlueYoshi) and the Cinderella and Detective guides listed above | Those three combos | `src/data/press.js` |
+
+Damage sim (31 December 2026; first version: Cinderella, Munin and Hugin).
+
+| Source | What it gave | Used in |
+| --- | --- | --- |
+| [hakugincalc.com formula page](https://hakugincalc.com/en/keisanshiki/), which explains the community guide "Silver Palace Data Mechanics" v3.0 (dataset: AmicBeam/silver_palace_lab) | Damage formula, Thought Experiment DEF, usual RES, and the two worked examples we check against | `src/lib/damage.js` |
+| [silverpalacetracker.com](https://silverpalacetracker.com/en/wiki/characters/cinderella) | Skill damage values at Lv. 10 | `src/data/moves.js` |
+| [silverpalacemeta.com team buffs](https://www.silverpalacemeta.com/guides/team-buffs) | Teammates' buffs at one copy | `src/data/moves.js` (`SIM_BUFFS`) |
+
 The Epiphany checker's line weights, the synergy score, build review targets and the "Worth pulling" verdicts are this site's own rules of thumb, not taken from a source.
 
 ## Software and services

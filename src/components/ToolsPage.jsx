@@ -6,6 +6,7 @@ import { CHARACTER_BY_ID, EPIPHANIES, METHOD_ORDER, MOTIVES, MOTIVE_BY_ID, PLAYA
 import { BANNERS, CRYSTALS_PER_PULL, SOFT_FROM, averagePulls, chanceOfCopies, worstCase } from '../lib/gacha.js';
 import { load, save } from '../lib/storage.js';
 import { statFocus } from '../lib/statFocus.js';
+import DamageSim from './DamageSim.jsx';
 import PullSimulator from './PullSimulator.jsx';
 import { Portrait, TagIcons } from './Tags.jsx';
 
@@ -14,11 +15,12 @@ export const TOOLS = [
   ['pull-simulator', 'Pull simulator'],
   ['compare', 'Compare'],
   ['epiphany-checker', 'Epiphany checker'],
+  ['damage-sim', 'Damage sim'],
 ];
 
 export default function ToolsPage({ id }) {
   const tool = TOOLS.some(([k]) => k === id) ? id : TOOLS[0][0];
-  const Body = { 'pull-calculator': PullCalculator, 'pull-simulator': PullSimulator, compare: Compare, 'epiphany-checker': EpiphanyChecker }[tool];
+  const Body = { 'pull-calculator': PullCalculator, 'pull-simulator': PullSimulator, compare: Compare, 'epiphany-checker': EpiphanyChecker, 'damage-sim': DamageSim }[tool];
   return (
     <div className="tools">
       <nav className="ctabs" aria-label="Tools">

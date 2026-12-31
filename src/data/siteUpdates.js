@@ -2,6 +2,14 @@
 // three lists: added, improved, fixed.
 export const SITE_UPDATES = [
   {
+    date: '2026-12-31',
+    added: [
+      'What to press: every character’s combo in a few plain steps, on their Overview tab.',
+      'Team Files and shared teams show the same for your whole team, in the order to swap.',
+      'Damage sim in Tools, first version: Cinderella, Munin and Hugin. See what each button does in numbers, compare builds, and find out what to raise next.',
+    ],
+  },
+  {
     date: '2026-12-30',
     added: ['Handbook to Short Jaunts event: dates, rewards, what you need, and which quests end early.', 'Munin or Hugin: a table of who hits harder with what, on the Detective’s Overview tab.', 'Glossary: what DMG Amp does.'],
     fixed: ['Red Rose: her CRIT DMG buff now shows its +60% limit, and team DMG buffs say when they are a DMG Amp.'],

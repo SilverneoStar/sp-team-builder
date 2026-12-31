@@ -29,6 +29,7 @@ const ExportDialog = lazy(() => import('./ExportDialog.jsx'));
 import { loadFiles, FILES_EVENT, NAME_MAX, NOTE_MAX, NUM, emptySlot, newFile } from '../lib/teamActions.js';
 import { teamSynergy } from '../lib/synergy.js';
 import SubstatPicker from './SubstatPicker.jsx';
+import { TeamPress } from './PressCard.jsx';
 import SynergyPanel from './SynergyPanel.jsx';
 import PresetsPanel from './PresetsPanel.jsx';
 import SharePanel from './SharePanel.jsx';
@@ -330,6 +331,8 @@ export default function TeamFiles() {
           </section>
         </aside>
       </div>
+
+      <TeamPress members={members} onField={file.onField} />
 
       <PresetsPanel />
 

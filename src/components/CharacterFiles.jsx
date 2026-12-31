@@ -27,6 +27,7 @@ import { GUIDES } from '../data/guides.js';
 import { TWINS } from '../data/twins.js';
 import ImplementPieces from './ImplementPieces.jsx';
 import GuideTab from './GuideTab.jsx';
+import PressCard from './PressCard.jsx';
 import MotivePicture from './MotivePicture.jsx';
 import { statFocus } from '../lib/statFocus.js';
 import { GRADE_LABEL } from '../data/psycheValue.js';
@@ -200,6 +201,7 @@ function Overview({ c }) {
   const p = c.profile ?? {};
   return (
     <section className="ctab__body box">
+      <PressCard c={c} />
       {c.kitSummary && (
         <>
           <h2 className="rule">In one line</h2>
