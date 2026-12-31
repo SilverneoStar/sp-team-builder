@@ -156,12 +156,14 @@ Guides used for the Cinderella and Detective newspaper guides (30 December 2026)
 | [allthings.how Gucia](https://allthings.how/silver-palace-how-to-get-gucia-and-her-best-build/) and [gmtreks.com Captain Kaboom](https://gmtreks.com/silver-palace/page/01M9T2HJYKSWHE8S86Q605ZNQY) | Zeal and Pressure amounts | `src/data/press.js` |
 | Extended Alf guide (Flamberk and BlueYoshi) and the Cinderella and Detective guides listed above | Those three combos | `src/data/press.js` |
 
-Damage sim (31 December 2026; first version: Cinderella, Munin and Hugin).
+Damage sim (31 December 2026; 21 characters).
 
 | Source | What it gave | Used in |
 | --- | --- | --- |
-| [hakugincalc.com formula page](https://hakugincalc.com/en/keisanshiki/), which explains the community guide "Silver Palace Data Mechanics" v3.0 (dataset: AmicBeam/silver_palace_lab) | Damage formula, Thought Experiment DEF, usual RES, and the two worked examples we check against | `src/lib/damage.js` |
-| [silverpalacetracker.com](https://silverpalacetracker.com/en/wiki/characters/cinderella) | Skill damage values at Lv. 10 | `src/data/moves.js` |
+| [hakugincalc.com formula page](https://hakugincalc.com/en/keisanshiki/), which explains the community guide "Silver Palace Data Mechanics" v3.0 | Damage formula, Thought Experiment DEF, usual RES, Resonance gauge and RES, and the two worked examples we check against | `src/lib/damage.js`, `src/data/moves.js` (`ENEMIES`) |
+| [AmicBeam/silver_palace_lab](https://github.com/AmicBeam/silver_palace_lab) community dataset (no licence file: numbers and documented rules only, no code or files copied) | Skill damage values at Lv. 10, Resonance points per hit, Resonance damage and CRIT odds, Break coefficients, passives, Psyche numbers, the hardest Thought Experiment target | `src/data/moves.js`, `src/lib/damage.js` |
+| [silverpalacetracker.com character pages](https://silverpalacetracker.com/en/wiki/characters/cinderella) (Cinderella, the Detective, Alf, Tinsley, Lorin, Cordelia, Cynthia II, Grimm, Skink, Morgane, Feys) | Skill damage values at Lv. 10, and a cross-check of the dataset | `src/data/moves.js` |
+| allthings.how: [how to increase damage](https://allthings.how/silver-palace-how-to-increase-damage/) and [Resonance Effects](https://allthings.how/silver-palace-resonance-effects-explained-all-7-attributes/) | +42.7% Final DMG with three attributes (`PHASE_TRANSITION`); Alf's two in-game Extreme Heat numbers, used only as a check | `src/data/moves.js` |
 | [silverpalacemeta.com team buffs](https://www.silverpalacemeta.com/guides/team-buffs) | Teammates' buffs at one copy | `src/data/moves.js` (`SIM_BUFFS`) |
 
 The Epiphany checker's line weights, the synergy score, build review targets and the "Worth pulling" verdicts are this site's own rules of thumb, not taken from a source.

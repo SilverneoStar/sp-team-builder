@@ -6,7 +6,7 @@ export const SITE_UPDATES = [
     added: [
       'What to press: every character’s combo in a few plain steps, on their Overview tab.',
       'Team Files and shared teams show the same for your whole team, in the order to swap.',
-      'Damage sim in Tools, first version: Cinderella, Munin and Hugin. See what each button does in numbers, compare builds, and find out what to raise next.',
+      'Damage sim in Tools, for 21 characters: what each button does in numbers, Resonance damage, Psyches P0 to P6, a stunned enemy, and what to raise next. It can fill in your stats from My build.',
     ],
   },
   {

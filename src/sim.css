@@ -32,7 +32,15 @@
 .sim__buffs .portrait__badges { display: none; }
 .sim__buffs b { display: block; }
 .linkbtn { padding: 0; border: 0; background: none; color: var(--gold); font: inherit; text-decoration: underline; cursor: pointer; }
+.sim__who { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 14px; align-items: baseline; margin-top: 8px; }
+.sim .sim__who h3 { margin: 0; font-size: 0.95rem; }
+.sim__set { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 18px; margin-top: 14px; }
+.sim__set p { flex: 1 1 260px; margin: 0 0 8px; }
+.sim__check { display: flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+.sim__reso b { color: var(--gold); }
+.sim__reso .sim__count { justify-content: center; }
 @media (max-width: 760px) {
+  .sim__who { grid-template-columns: minmax(0, 1fr); }
   .sim__moves li { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
   .sim__share { grid-row: 2; grid-column: 2; }
   .sim__cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
