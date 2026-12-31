@@ -143,6 +143,8 @@ Guides used for the Cinderella and Detective newspaper guides (30 December 2026)
 | [silverpalacemeta.com](https://www.silverpalacemeta.com/guides/all-characters/detective) | Catalysts for the Detective | Detective page 5 |
 | [gamsgo.com](https://www.gamsgo.com/blog/silver-palace-red-rose) and [tooltip.gg](https://tooltip.gg/silver-palace/guides/best-teams/) | Red Rose in Cinderella's team | Cinderella page 4 |
 | [mobalytics.gg](https://mobalytics.gg/gamebase/guides/silver-palace-susan-build-guide) | The Detective, Tinsley, Susan and Gratia team | Detective page 6 |
+| silverpalacemeta.com character pages for [Munin](https://www.silverpalacemeta.com/characters/munin) and [Cinderella](https://www.silverpalacemeta.com/characters/cinderella) (31 Dec 2026) | The Detective's team with Red Rose; Cinderella's P1 and P2 effects; Motive durations; The Murders in Morgue Street as the other Epiphany | Cinderella pages 2 and 4, Detective pages 5 and 6 |
+| [Icy Veins: The Undying Flesh Mystery](https://www.icy-veins.com/silver-palace/motives/the-undying-flesh-mystery), The Games Wiki: [Undying Flesh](https://thegameswiki.com/silver-palace/wiki/the-undying-flesh-mystery), [Furious Speed](https://thegameswiki.com/silver-palace/wiki/the-furious-speed-mystery) (31 Dec 2026) | Both bonuses last 20 seconds | `src/data/motives.json` (those two), Cinderella page 2 |
 | Prydwen character pages (Cinderella, Detective) | Cross-check of stats, Catalysts, teams and Psyche ranking only; no figures or text used | Checked |
 | Official Cinderella, Munin and Hugin artwork (© Elementa; files shared by the project owner) | Cover pictures | Page 1 of both |
 

@@ -702,7 +702,7 @@
         "atk": 367
       },
       "effectAtAttunement": 5,
-      "effectSummary": "+28% ATK; skills give a brief +36% DMG"
+      "effectSummary": "+28% ATK; skills give +36% DMG for 20s"
     },
     {
       "id": "the-wild-ones-mystery",
@@ -870,7 +870,7 @@
         "atk": 288
       },
       "effectAtAttunement": 5,
-      "effectSummary": "+16% ATK; dodging gives a brief +20% DMG"
+      "effectSummary": "+16% ATK; dodging gives +20% DMG for 20s"
     },
     {
       "id": "the-pincers-mystery",
