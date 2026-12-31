@@ -156,6 +156,14 @@ Guides used for the Cinderella and Detective newspaper guides (30 December 2026)
 | [allthings.how Gucia](https://allthings.how/silver-palace-how-to-get-gucia-and-her-best-build/) and [gmtreks.com Captain Kaboom](https://gmtreks.com/silver-palace/page/01M9T2HJYKSWHE8S86Q605ZNQY) | Zeal and Pressure amounts | `src/data/press.js` |
 | Extended Alf guide (Flamberk and BlueYoshi) and the Cinderella and Detective guides listed above | Those three combos | `src/data/press.js` |
 
+Names in plain words, and why a button changes (31 December 2026; all wording is our own).
+
+| Source | What it gave | Used in |
+| --- | --- | --- |
+| [AmicBeam/silver_palace_lab](https://github.com/AmicBeam/silver_palace_lab) community dataset, which holds the game's own skill rules | What each meter, mark and mode does, its limit, and when a button changes | `src/data/terms.js`, `src/components/Plain.jsx` |
+| [silverpalacetracker.com Cordelia](https://silverpalacetracker.com/en/wiki/characters/cordelia) | Check of her Chainsaw Speed levels | `src/data/terms.js` |
+| Comments from a player in our community | The idea: say what kind of thing each name is, with details on hover | `src/components/Plain.jsx` |
+
 Damage sim (31 December 2026; 21 characters).
 
 | Source | What it gave | Used in |

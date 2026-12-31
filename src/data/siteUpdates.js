@@ -6,6 +6,8 @@ export const SITE_UPDATES = [
     added: [
       'What to press: every character’s combo in a few plain steps, on their Overview tab.',
       'Team Files and shared teams show the same for your whole team, in the order to swap.',
+      'The game’s odd names now say what they are, like “Fluffiness (Meter)”. Hover or tap one for the details, or see the full list on the Methods tab. Thanks to the player who asked for this.',
+      'Why a button changes: when the same button does something else, and what to fill first.',
       'Damage sim in Tools, for 21 characters: what each button does in numbers, Resonance damage, Psyches P0 to P6, a stunned enemy, and what to raise next. It can fill in your stats from My build.',
     ],
   },

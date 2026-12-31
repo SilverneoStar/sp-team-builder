@@ -1,18 +1,23 @@
 // "What to press": the short version of how to play one character, or a whole
 // team in the order they should come in.
 import { PRESS, PRESS_KEY } from '../data/press.js';
+import Plain, { ButtonChanges } from './Plain.jsx';
 import { Portrait } from './Tags.jsx';
 import '../press.css';
 
 const kind = (b) => (/swap/i.test(b) ? 'swap' : /Ultimate/.test(b) ? 'ult' : /Skill/.test(b) ? 'skill' : 'atk');
 
-function Steps({ steps, tag }) {
+function Steps({ steps, tag, id }) {
   return (
     <ol className="press__steps">
       {steps.map(([b, why, only], i) => (
         <li key={i} className={`press__step press__step--${kind(b)}`}>
           <b>{b}</b>
-          {why && <span>{why}</span>}
+          {why && (
+            <span>
+              <Plain id={id}>{why}</Plain>
+            </span>
+          )}
           {tag && only && <em>{only} teams</em>}
         </li>
       ))}
@@ -37,11 +42,16 @@ export default function PressCard({ c }) {
     <div className="press">
       <h2 className="rule">What to press</h2>
       <p className="press__job">{p.job}</p>
-      <Steps steps={p.steps} tag />
-      {p.after && <p>{p.after}</p>}
+      <Steps steps={p.steps} tag id={c.id} />
+      {p.after && (
+        <p>
+          <Plain id={c.id}>{p.after}</Plain>
+        </p>
+      )}
       <p className="press__remember">
-        <b>If you remember one thing:</b> {p.remember}
+        <b>If you remember one thing:</b> <Plain id={c.id}>{p.remember}</Plain>
       </p>
+      <ButtonChanges c={c} />
       <Key />
     </div>
   );
@@ -74,7 +84,7 @@ export function TeamPress({ members, onField }) {
               </span>
             </a>
             {/* leave out steps that only help another attribute */}
-            <Steps steps={PRESS[c.id].steps.filter(([, , only]) => !only || only === main?.attribute)} />
+            <Steps id={c.id} steps={PRESS[c.id].steps.filter(([, , only]) => !only || only === main?.attribute)} />
           </li>
         ))}
       </ol>

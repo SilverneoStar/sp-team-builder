@@ -18,6 +18,7 @@ import { teammatesFor } from '../lib/synergy.js';
 import { setPlan, useInventory } from '../lib/inventory.js';
 import { PRESETS, PRESET_SOURCES, presetsWith } from '../data/presets.js';
 import { openPreset } from '../lib/teamActions.js';
+import Plain, { NameList } from './Plain.jsx';
 import { buildOf, clearBuild, emptyBuild, setBuild, useStore } from '../lib/myBuilds.js';
 import Shelf from './Shelf.jsx';
 import BuildReview from './BuildReview.jsx';
@@ -296,13 +297,16 @@ function Methods({ c }) {
             <p className="eyebrow">{label}</p>
             <div>
               <h3>{c.methods[k].name}</h3>
-              <p>{c.methods[k].summary}</p>
+              <p>
+                <Plain id={c.id}>{c.methods[k].summary}</Plain>
+              </p>
             </div>
           </article>
         ))
       ) : (
         <p className="muted">Not revealed yet.</p>
       )}
+      <NameList c={c} />
     </section>
   );
 }
@@ -357,7 +361,9 @@ function Psyche({ c }) {
               Node {['I', 'II', 'III', 'IV', 'V', 'VI'][i]} <span>{i < p ? 'Unlocked' : 'Locked'}</span>
             </p>
             <h3>{n.name}</h3>
-            <p>{n.effect}</p>
+            <p>
+              <Plain id={c.id}>{n.effect}</Plain>
+            </p>
             <NodeValue c={c} p={n.node} />
           </article>
         ))}
