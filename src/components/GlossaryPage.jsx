@@ -6,37 +6,43 @@ import { ATTRIBUTES, COMBAT_STYLES, GLOSSARY, IDENTITIES, art } from '../data/ga
 
 const Terms = () => (
   <>
-  <section className="box">
-    <h2 className="rule">Terms</h2>
-    <dl className="terms">
-      {GLOSSARY.map((g) => (
-        <div key={g.id}>
-          <dt>{g.term}</dt>
-          <dd>{g.plain}</dd>
+    <section className="box">
+      <h2 className="rule">Terms</h2>
+      <dl className="terms">
+        {GLOSSARY.map((g) => (
+          <div key={g.id}>
+            <dt>{g.term}</dt>
+            <dd>{g.plain}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <section className="box">
+      <h2 className="rule">
+        Vulnerability <small>from the game’s own tutorial</small>
+      </h2>
+      <div className="lesson">
+        <img
+          src={`${import.meta.env.BASE_URL}glossary/vulnerability.webp`}
+          alt="In a fight, a glowing stunned enemy with x101% shown beside its gauge"
+          loading="lazy"
+          width="1126"
+          height="623"
+        />
+        <div>
+          <p>When an enemy becomes Vulnerable, two things go up:</p>
+          <ul>
+            <li>
+              <strong>DEF Reduction:</strong> your hits do more damage.
+            </li>
+            <li>
+              <strong>Resonance Accumulation:</strong> Resonance Effects trigger sooner.
+            </li>
+          </ul>
+          <p>Each one can rise to 150% at most.</p>
         </div>
-      ))}
-    </dl>
-  </section>
-  <section className="box">
-    <h2 className="rule">
-      Vulnerability <small>from the game’s own tutorial</small>
-    </h2>
-    <div className="lesson">
-      <img src={`${import.meta.env.BASE_URL}glossary/vulnerability.webp`} alt="In a fight, a glowing stunned enemy with x101% shown beside its gauge" loading="lazy" width="1126" height="623" />
-      <div>
-        <p>When an enemy becomes Vulnerable, two things go up:</p>
-        <ul>
-          <li>
-            <strong>DEF Reduction:</strong> your hits do more damage.
-          </li>
-          <li>
-            <strong>Resonance Accumulation:</strong> Resonance Effects trigger sooner.
-          </li>
-        </ul>
-        <p>Each one can rise to 150% at most.</p>
       </div>
-    </div>
-  </section>
+    </section>
   </>
 );
 
@@ -47,20 +53,20 @@ const Attributes = () => (
     note="and their Resonance Effects"
     items={ATTRIBUTES}
     render={(a) => (
-        <article key={a.id} className="gcard" style={{ borderTopColor: a.uiColor }}>
-          <div className="gcard__head">
-            <img src={art.attribute(a.name)} alt="" />
-            <div>
-              <h3 style={{ color: a.uiTextColor }}>{a.name}</h3>
-              <p className="muted small">{a.meaning}</p>
-            </div>
+      <article key={a.id} className="gcard" style={{ borderTopColor: a.uiColor }}>
+        <div className="gcard__head">
+          <img src={art.attribute(a.name)} alt="" />
+          <div>
+            <h3 style={{ color: a.uiTextColor }}>{a.name}</h3>
+            <p className="muted small">{a.meaning}</p>
           </div>
-          {a.resonanceEffect && (
-            <p>
-              <strong>{a.resonanceEffect.name}:</strong> {a.resonanceEffect.text}
-            </p>
-          )}
-        </article>
+        </div>
+        {a.resonanceEffect && (
+          <p>
+            <strong>{a.resonanceEffect.name}:</strong> {a.resonanceEffect.text}
+          </p>
+        )}
+      </article>
     )}
   />
 );

@@ -1,5 +1,6 @@
 // Export a Team File, or a character card (the `card` prop), as a 1200×675 case-board image: preview, pick a size,
 // then save, copy or share it (sharing opens the phone's share sheet).
+import { useDialog } from '../lib/a11y.js';
 import { useEffect, useState } from 'react';
 import { load, save } from '../lib/storage.js';
 
@@ -23,7 +24,9 @@ export default function ExportDialog({ file, fileNo, card, initial, onClose }) {
   const [scale, setScale] = useState(() => load('exportScale', 2));
   const options = card ? card.types : LAYOUTS;
   const key = card ? 'exportCard' : 'exportLayout';
-  const [layout, setLayout] = useState(() => [initial, load(key, null)].find((x) => options.some((o) => o.id === x && !o.go)) ?? options[0].id);
+  const [layout, setLayout] = useState(
+    () => [initial, load(key, null)].find((x) => options.some((o) => o.id === x && !o.go)) ?? options[0].id,
+  );
   const [url, setUrl] = useState(null);
   const [blob, setBlob] = useState(null);
   const [msg, setMsg] = useState('');
@@ -46,7 +49,10 @@ export default function ExportDialog({ file, fileNo, card, initial, onClose }) {
           return;
         }
         const cv = await m.renderTeamCard(file, { scale, fileNo, layout });
-        const [{ withCode }, { encodeTeam }] = await Promise.all([import('../lib/pngText.js'), import('../lib/teamCode.js')]);
+        const [{ withCode }, { encodeTeam }] = await Promise.all([
+          import('../lib/pngText.js'),
+          import('../lib/teamCode.js'),
+        ]);
         const b = await withCode(await m.canvasToBlob(cv), encodeTeam(file));
         if (!alive) return;
         made = URL.createObjectURL(b);
@@ -60,11 +66,7 @@ export default function ExportDialog({ file, fileNo, card, initial, onClose }) {
     };
   }, [file, fileNo, scale, layout]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => {
-    const k = (e) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', k);
-    return () => window.removeEventListener('keydown', k);
-  }, [onClose]);
+  const box = useDialog(onClose);
 
   const what = card ? card.name : file.name;
   const name = card
@@ -98,7 +100,14 @@ export default function ExportDialog({ file, fileNo, card, initial, onClose }) {
   };
 
   return (
-    <div className="sheet" role="dialog" aria-modal="true" aria-label={card ? card.title : 'Export team image'} onClick={onClose}>
+    <div
+      ref={box}
+      className="sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-label={card ? card.title : 'Export team image'}
+      onClick={onClose}
+    >
       <div className="sheet__card export" onClick={(e) => e.stopPropagation()}>
         <div className="sheet__head">
           <h2>{card ? card.title : 'Export Team File'}</h2>
@@ -107,19 +116,33 @@ export default function ExportDialog({ file, fileNo, card, initial, onClose }) {
           </button>
         </div>
         <div className="export__preview">
-          {url ? <img src={url} alt={`${what} ${card ? 'card' : 'team image'}`} /> : <p className="muted">Drawing the card…</p>}
+          {url ? (
+            <img src={url} alt={`${what} ${card ? 'card' : 'team image'}`} />
+          ) : (
+            <p className="muted">Drawing the card…</p>
+          )}
         </div>
-        <div className="export__sizes export__layouts" role="radiogroup" aria-label={card ? 'Card type' : 'Layout'}>
+        <div className="export__sizes export__layouts" role="group" aria-label={card ? 'Card type' : 'Layout'}>
           {options.map((l) => (
-            <button key={l.id} role="radio" aria-checked={layout === l.id} className={`fchip ${layout === l.id ? 'fchip--on' : ''}`} onClick={() => (l.go ? (onClose(), (window.location.hash = l.go)) : setLayout(l.id))}>
+            <button
+              key={l.id}
+              aria-pressed={layout === l.id}
+              className={`fchip ${layout === l.id ? 'fchip--on' : ''}`}
+              onClick={() => (l.go ? (onClose(), (window.location.hash = l.go)) : setLayout(l.id))}
+            >
               {l.label} <span className="muted small">{l.note}</span>
             </button>
           ))}
         </div>
         <div className="export__row">
-          <div className="export__sizes" role="radiogroup" aria-label="Image size">
+          <div className="export__sizes" role="group" aria-label="Image size">
             {SIZES.map((s) => (
-              <button key={s.id} role="radio" aria-checked={scale === s.id} className={`fchip ${scale === s.id ? 'fchip--on' : ''}`} onClick={() => setScale(s.id)}>
+              <button
+                key={s.id}
+                aria-pressed={scale === s.id}
+                className={`fchip ${scale === s.id ? 'fchip--on' : ''}`}
+                onClick={() => setScale(s.id)}
+              >
                 {s.label} <span className="muted small">{s.note}</span>
               </button>
             ))}

@@ -55,7 +55,12 @@ export default function SharedTeam({ id, tab }) {
                       ['Motive', MOTIVE_BY_ID[s.motive]?.name],
                       ['Implements', IMPLEMENT_BY_ID[s.impl]?.name],
                       ['Epiphany', EPIPHANY_BY_ID[s.epi]?.name],
-                      ['Substats', cleanAddenda(s.addenda).map((a) => `${ADDENDUM_BY_ID[a.id].name} ${addendumValue(a.id, a.up)}`).join(' · ') || undefined],
+                      [
+                        'Substats',
+                        cleanAddenda(s.addenda)
+                          .map((a) => `${ADDENDUM_BY_ID[a.id].name} ${addendumValue(a.id, a.up)}`)
+                          .join(' · ') || undefined,
+                      ],
                     ].map(([k, v]) => (
                       <div key={k}>
                         <dt>{k}</dt>
@@ -68,7 +73,13 @@ export default function SharedTeam({ id, tab }) {
             ) : null,
           )}
         </div>
-        <SynergyPanel result={teamSynergy(members, team.onField, team.slots.map((s) => s?.psyche))} />
+        <SynergyPanel
+          result={teamSynergy(
+            members,
+            team.onField,
+            team.slots.map((s) => s?.psyche),
+          )}
+        />
       </div>
       <TeamPress members={members} onField={team.onField} />
       <button className="btn" onClick={() => openDecoded(team, name)}>

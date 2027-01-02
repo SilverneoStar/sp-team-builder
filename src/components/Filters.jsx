@@ -26,10 +26,22 @@ const Toggle = ({ on, onClick, children, label }) => (
 export function Filters({ f }) {
   return (
     <div className="filters">
-      <input className="search" type="search" placeholder="Search by name" value={f.q} onChange={(e) => f.setQ(e.target.value)} aria-label="Search characters" />
+      <input
+        className="search"
+        type="search"
+        placeholder="Search by name"
+        value={f.q}
+        onChange={(e) => f.setQ(e.target.value)}
+        aria-label="Search characters"
+      />
       <div className="filters__row" aria-label="Attribute">
         {ATTRIBUTES.map((a) => (
-          <Toggle key={a.id} on={f.attr === a.name} onClick={() => f.setAttr(f.attr === a.name ? null : a.name)} label={a.name}>
+          <Toggle
+            key={a.id}
+            on={f.attr === a.name}
+            onClick={() => f.setAttr(f.attr === a.name ? null : a.name)}
+            label={a.name}
+          >
             <img src={art.attribute(a.name)} alt="" />
             {a.name}
           </Toggle>
@@ -43,7 +55,12 @@ export function Filters({ f }) {
         ))}
         <span className="filters__gap" />
         {IDENTITIES.map((i) => (
-          <Toggle key={i.id} on={f.ident === i.name} onClick={() => f.setIdent(f.ident === i.name ? null : i.name)} label={i.name}>
+          <Toggle
+            key={i.id}
+            on={f.ident === i.name}
+            onClick={() => f.setIdent(f.ident === i.name ? null : i.name)}
+            label={i.name}
+          >
             <img src={art.identity(i.name)} alt="" />
             {i.name}
           </Toggle>

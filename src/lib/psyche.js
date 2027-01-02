@@ -19,7 +19,10 @@ export function canUse(c, node) {
 /** Highest Psyche known for a character: the collection, or a saved build. */
 export const psycheOf = (id, collection) => Math.max(collection?.chars?.[id]?.psyche ?? 0, buildOf(id)?.psyche ?? 0);
 
-export const buffText = (n) => (n.amt == null ? n.buff : `${n.buff === 'Resonance RES Penetration' || /cut|taken|ignored/.test(n.buff) ? '' : '+'}${n.amt}% ${n.buff}`);
+export const buffText = (n) =>
+  n.amt == null
+    ? n.buff
+    : `${n.buff === 'Resonance RES Penetration' || /cut|taken|ignored/.test(n.buff) ? '' : '+'}${n.amt}% ${n.buff}`;
 const single = (id) => (id === 'hugin' ? 'munin' : id);
 
 /** The same named team buff on other characters: [{ c, p, amt }], strongest first. */
@@ -37,7 +40,8 @@ export function sameBuff(id, p) {
 /** Next node that is worth stopping at, from psyche p: { p, node, copies } or null. */
 export function nextStop(id, p) {
   const nodes = nodesOf(id);
-  for (let i = p; i < nodes.length; i++) if (nodes[i].grade === 'key') return { p: i + 1, node: nodes[i], copies: i + 1 - p };
+  for (let i = p; i < nodes.length; i++)
+    if (nodes[i].grade === 'key') return { p: i + 1, node: nodes[i], copies: i + 1 - p };
   return null;
 }
 
@@ -52,13 +56,20 @@ export function nextCopy(c, p, owned, collection) {
     const users = owned.filter((o) => o.id !== c.id && o.id !== 'hugin' && canUse(o, node));
     if (users.length) {
       if (node.grade !== 'minor') score += 2;
-      why.push(`Helps the whole team; useful for your ${users.map((u) => (u.isDetective ? 'Detective' : u.name)).join(', ')}.`);
+      why.push(
+        `Helps the whole team; useful for your ${users.map((u) => (u.isDetective ? 'Detective' : u.name)).join(', ')}.`,
+      );
     } else {
       score = Math.min(score, 1);
-      why.push(`Only ${node.fits?.style ?? node.fits?.attr ?? 'other'} damage dealers use this, and you have none marked.`);
+      why.push(
+        `Only ${node.fits?.style ?? node.fits?.attr ?? 'other'} damage dealers use this, and you have none marked.`,
+      );
     }
-  } else if (node.grade === 'key' || node.grade === 'good') why.push(`Only raises ${c.name}’s own damage, so it pays off if you play ${c.name} a lot.`);
-  const have = sameBuff(c.id, p + 1).filter((s) => owned.some((o) => o.id === s.c.id) && psycheOf(s.c.id, collection) >= s.p);
+  } else if (node.grade === 'key' || node.grade === 'good')
+    why.push(`Only raises ${c.name}’s own damage, so it pays off if you play ${c.name} a lot.`);
+  const have = sameBuff(c.id, p + 1).filter(
+    (s) => owned.some((o) => o.id === s.c.id) && psycheOf(s.c.id, collection) >= s.p,
+  );
   if (have.length) {
     const top = have[0];
     score -= 2;
@@ -76,7 +87,10 @@ export function nextCopy(c, p, owned, collection) {
 }
 
 /** Team buffs that a team's Psyche levels switch on: [{ c, p, node }]. */
-export const activeTeamNodes = (c, psyche) => nodesOf(c?.id).map((node, i) => ({ c, p: i + 1, node })).filter((x) => x.node.team && x.p <= psyche);
+export const activeTeamNodes = (c, psyche) =>
+  nodesOf(c?.id)
+    .map((node, i) => ({ c, p: i + 1, node }))
+    .filter((x) => x.node.team && x.p <= psyche);
 
 // The Detective is never on a banner: their nodes take Munin's or Hugin's Trait, which main
 // quests give. Version 1.0 has two of them, so P2 is as far as the known sources go.

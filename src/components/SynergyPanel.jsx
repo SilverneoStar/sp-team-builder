@@ -10,7 +10,7 @@ export default function SynergyPanel({ result }) {
         <>
           <div className="synergy__head">
             <span className={`synergy__grade synergy__grade--${grade}`}>{grade}</span>
-            <div className="meter" aria-label={`Synergy ${score} of 100`}>
+            <div className="meter" role="img" aria-label={`Synergy ${score} of 100`}>
               <span style={{ width: `${score}%` }} />
             </div>
             <b>{score}</b>

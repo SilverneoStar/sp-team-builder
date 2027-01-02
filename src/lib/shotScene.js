@@ -124,7 +124,9 @@ export function drawShot(c, w, h, t, tier, seed) {
   const RAYS = 18;
   const RINGS = 5;
   const ang = Array.from({ length: RAYS }, (_, i) => ((i + (r() - 0.5) * 0.7) / RAYS) * Math.PI * 2);
-  const rad = Array.from({ length: RAYS }, () => Array.from({ length: RINGS + 1 }, (_, k) => (k ? ((k + (r() - 0.5) * 0.6) / RINGS) ** 1.5 * span * 1.15 : 0)));
+  const rad = Array.from({ length: RAYS }, () =>
+    Array.from({ length: RINGS + 1 }, (_, k) => (k ? ((k + (r() - 0.5) * 0.6) / RINGS) ** 1.5 * span * 1.15 : 0)),
+  );
   const pt = (i, k) => [Math.cos(ang[i % RAYS]) * rad[i % RAYS][k], Math.sin(ang[i % RAYS]) * rad[i % RAYS][k]];
 
   if (t < BREAK) {
@@ -238,12 +240,21 @@ export function drawRift(c, w, h, t, seed) {
   const fade = clamp(p / 0.12) * (1 - clamp((p - 0.75) / 0.25));
   const u = Math.min(w, h * 1.8) / 1000;
   const at = (a, k) => [w / 2 + Math.cos(a) * k * w * 0.5, h / 2 + Math.sin(a) * k * h * 0.5];
-  const rays = Array.from({ length: N }, (_, i) => ({ a: ((i + (r() - 0.5) * 0.8) / N) * Math.PI * 2, k: open * (0.86 + r() * 0.4), m: 1.12 + r() * 0.35, tint: r() }));
+  const rays = Array.from({ length: N }, (_, i) => ({
+    a: ((i + (r() - 0.5) * 0.8) / N) * Math.PI * 2,
+    k: open * (0.86 + r() * 0.4),
+    m: 1.12 + r() * 0.35,
+    tint: r(),
+  }));
   c.globalAlpha = fade;
   for (let i = 0; i < N; i += 1) {
     const A = rays[i];
     const B = rays[(i + 1) % N];
-    const inner = [at(A.a, A.k), at((A.a + (i === N - 1 ? B.a + Math.PI * 2 : B.a)) / 2, Math.min(A.k, B.k) * (0.82 + A.tint * 0.12)), at(B.a, B.k)];
+    const inner = [
+      at(A.a, A.k),
+      at((A.a + (i === N - 1 ? B.a + Math.PI * 2 : B.a)) / 2, Math.min(A.k, B.k) * (0.82 + A.tint * 0.12)),
+      at(B.a, B.k),
+    ];
     const far = [at(B.a, 3), at(A.a, 3)];
     const [x0, y0] = at(A.a, A.k * 0.85);
     const [x1, y1] = at(A.a, A.k * 1.7);

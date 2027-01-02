@@ -10,7 +10,7 @@ import DamageSim from './DamageSim.jsx';
 import PullSimulator from './PullSimulator.jsx';
 import { Portrait, TagIcons } from './Tags.jsx';
 
-export const TOOLS = [
+const TOOLS = [
   ['pull-calculator', 'Pull calculator'],
   ['pull-simulator', 'Pull simulator'],
   ['compare', 'Compare'],
@@ -20,12 +20,23 @@ export const TOOLS = [
 
 export default function ToolsPage({ id }) {
   const tool = TOOLS.some(([k]) => k === id) ? id : TOOLS[0][0];
-  const Body = { 'pull-calculator': PullCalculator, 'pull-simulator': PullSimulator, compare: Compare, 'epiphany-checker': EpiphanyChecker, 'damage-sim': DamageSim }[tool];
+  const Body = {
+    'pull-calculator': PullCalculator,
+    'pull-simulator': PullSimulator,
+    compare: Compare,
+    'epiphany-checker': EpiphanyChecker,
+    'damage-sim': DamageSim,
+  }[tool];
   return (
     <div className="tools">
       <nav className="ctabs" aria-label="Tools">
         {TOOLS.map(([k, label]) => (
-          <a key={k} href={`#/tools/${k}`} className={`ctab ${k === tool ? 'ctab--on' : ''}`} aria-current={k === tool ? 'page' : undefined}>
+          <a
+            key={k}
+            href={`#/tools/${k}`}
+            className={`ctab ${k === tool ? 'ctab--on' : ''}`}
+            aria-current={k === tool ? 'page' : undefined}
+          >
             {label}
           </a>
         ))}
@@ -49,30 +60,51 @@ function NumField({ label, value, onChange, hint }) {
 }
 
 function PullCalculator() {
-  const [s, setS] = useState(() => load('pullCalc', { banner: 'character', crystals: 0, shots: 0, pity: 0, perDay: 0, days: 0 }));
+  const [s, setS] = useState(() =>
+    load('pullCalc', { banner: 'character', crystals: 0, shots: 0, pity: 0, perDay: 0, days: 0 }),
+  );
   const set = (patch) => {
     const n = { ...s, ...patch };
     setS(n);
     save('pullCalc', n);
   };
   const b = BANNERS[s.banner];
-  const pulls = Math.floor(s.crystals / CRYSTALS_PER_PULL) + s.shots + Math.floor((s.perDay * s.days) / CRYSTALS_PER_PULL);
+  const pulls =
+    Math.floor(s.crystals / CRYSTALS_PER_PULL) + s.shots + Math.floor((s.perDay * s.days) / CRYSTALS_PER_PULL);
   const maxCopies = s.banner === 'character' ? 7 : 5;
-  const chances = useMemo(() => chanceOfCopies(s.banner, pulls, Math.min(s.pity, b.hard - 1), maxCopies), [s.banner, pulls, s.pity]);
+  const chances = useMemo(
+    () => chanceOfCopies(s.banner, pulls, Math.min(s.pity, b.hard - 1), maxCopies),
+    [s.banner, pulls, s.pity],
+  );
   const label = (n) => (s.banner === 'character' ? `P${n - 1}` : b.motive ? `T${n}` : `${n}×`);
   return (
     <section className="tool box">
-      <div className="pbar" role="radiogroup" aria-label="Banner">
+      <div className="pbar" role="group" aria-label="Banner">
         {Object.entries(BANNERS).map(([k, x]) => (
-          <button key={k} role="radio" aria-checked={k === s.banner} className={k === s.banner ? 'on' : ''} onClick={() => set({ banner: k })}>
+          <button
+            key={k}
+            aria-pressed={k === s.banner}
+            className={k === s.banner ? 'on' : ''}
+            onClick={() => set({ banner: k })}
+          >
             {x.label}
           </button>
         ))}
       </div>
       <div className="mybuild__grid">
-        <NumField label="Reactor Crystals" value={s.crystals} onChange={(v) => set({ crystals: v })} hint={`${CRYSTALS_PER_PULL} per pull`} />
+        <NumField
+          label="Reactor Crystals"
+          value={s.crystals}
+          onChange={(v) => set({ crystals: v })}
+          hint={`${CRYSTALS_PER_PULL} per pull`}
+        />
         <NumField label={b.shot} value={s.shots} onChange={(v) => set({ shots: v })} />
-        <NumField label="Pulls since your last featured" value={s.pity} onChange={(v) => set({ pity: Math.min(v, b.hard - 1) })} hint={`guaranteed by ${b.hard}`} />
+        <NumField
+          label="Pulls since your last featured"
+          value={s.pity}
+          onChange={(v) => set({ pity: Math.min(v, b.hard - 1) })}
+          hint={`guaranteed by ${b.hard}`}
+        />
         <NumField label="Crystals you earn a day" value={s.perDay} onChange={(v) => set({ perDay: v })} />
         <NumField label="Days until the banner" value={s.days} onChange={(v) => set({ days: v })} />
       </div>
@@ -104,9 +136,11 @@ function PullCalculator() {
         </tbody>
       </table>
       <p className="muted small">
-        Average {averagePulls(s.banner).toFixed(0)} pulls each. {b.label}: {(b.featured * 100).toFixed(1)}% base for the featured {b.item}
-        {b.other5 ? `, plus ${(b.other5 * 100).toFixed(1)}% for another 5-star` : ''}, rising from pull {SOFT_FROM} to {(b.top * 100).toFixed(1)}% on pull {b.hard - 1}, guaranteed by pull {b.hard}. Rates from
-        Silver Studio's letter of 19 December 2026; how fast they rise in between is our estimate, matched to the official overall rate.
+        Average {averagePulls(s.banner).toFixed(0)} pulls each. {b.label}: {(b.featured * 100).toFixed(1)}% base for the
+        featured {b.item}
+        {b.other5 ? `, plus ${(b.other5 * 100).toFixed(1)}% for another 5-star` : ''}, rising from pull {SOFT_FROM} to{' '}
+        {(b.top * 100).toFixed(1)}% on pull {b.hard - 1}, guaranteed by pull {b.hard}. Rates from Silver Studio's letter
+        of 19 December 2026; how fast they rise in between is our estimate, matched to the official overall rate.
       </p>
     </section>
   );
@@ -120,12 +154,12 @@ function Compare() {
   const [mb, setMb] = useState('');
   return (
     <section className="tool box">
-      <div className="pbar" role="radiogroup" aria-label="Compare">
+      <div className="pbar" role="group" aria-label="Compare">
         {[
           ['characters', 'Characters'],
           ['weapons', 'Motives'],
         ].map(([k, label]) => (
-          <button key={k} role="radio" aria-checked={k === mode} className={k === mode ? 'on' : ''} onClick={() => setMode(k)}>
+          <button key={k} aria-pressed={k === mode} className={k === mode ? 'on' : ''} onClick={() => setMode(k)}>
             {label}
           </button>
         ))}
@@ -242,7 +276,8 @@ function WeaponCol({ id, onChange, other }) {
           <div>
             <dt>ATK · HP at Lv. 80</dt>
             <dd>
-              {atk ?? '–'} {d ? <span className={d > 0 ? 'up' : 'down'}>{d > 0 ? `+${d}` : d}</span> : null} · {m.baseStatsLv80?.hp ?? '–'}
+              {atk ?? '–'} {d ? <span className={d > 0 ? 'up' : 'down'}>{d > 0 ? `+${d}` : d}</span> : null} ·{' '}
+              {m.baseStatsLv80?.hp ?? '–'}
             </dd>
           </div>
           <div>
@@ -265,14 +300,60 @@ const LINE = Object.fromEntries(ADDENDUMS.map((x) => [x.name, x]));
 function lineWeight(c, line) {
   const f = c.role?.function;
   const p = c.role?.prefix;
-  const w = {
-    Striker: p === 'Resonance'
-      ? { 'Resonance CRIT': 1, 'Resonance CRIT Multiplier': 1, 'ATK %': 0.8, 'Tactical Assault level': 0.9, 'Skill level': 0.7, 'All Skill Level': 1, ATK: 0.4, 'Ultimate level': 0.5, 'Ultimate Charge Efficiency': 0.3 }
-      : { 'CRIT Rate': 1, 'CRIT DMG': 1, 'ATK %': 0.8, 'Skill DMG Bonus': 0.9, 'Skill level': 0.9, 'All Skill Level': 1, 'Charged Attack DMG Bonus': 0.5, 'Basic Attack DMG Bonus': 0.5, 'Ultimate DMG Bonus': 0.6, 'Tactical Assault DMG Bonus': 0.4, ATK: 0.4, 'Ultimate level': 0.5 },
-    Breaker: { 'Break DMG': 1, 'ATK %': 0.6, 'Skill level': 0.6, 'All Skill Level': 0.8, 'Ultimate Charge Efficiency': 0.5, 'CRIT Rate': 0.4 },
-    Support: { 'Ultimate Charge Efficiency': 1, 'ATK %': 0.7, 'Ultimate level': 0.8, 'All Skill Level': 0.9, 'Skill level': 0.5, 'HP %': 0.3 },
-    Healer: { 'HP %': 1, 'Ultimate Charge Efficiency': 0.9, 'Ultimate level': 0.7, 'All Skill Level': 0.8, HP: 0.5, 'Skill level': 0.5 },
-  }[f] ?? {};
+  const w =
+    {
+      Striker:
+        p === 'Resonance'
+          ? {
+              'Resonance CRIT': 1,
+              'Resonance CRIT Multiplier': 1,
+              'ATK %': 0.8,
+              'Tactical Assault level': 0.9,
+              'Skill level': 0.7,
+              'All Skill Level': 1,
+              ATK: 0.4,
+              'Ultimate level': 0.5,
+              'Ultimate Charge Efficiency': 0.3,
+            }
+          : {
+              'CRIT Rate': 1,
+              'CRIT DMG': 1,
+              'ATK %': 0.8,
+              'Skill DMG Bonus': 0.9,
+              'Skill level': 0.9,
+              'All Skill Level': 1,
+              'Charged Attack DMG Bonus': 0.5,
+              'Basic Attack DMG Bonus': 0.5,
+              'Ultimate DMG Bonus': 0.6,
+              'Tactical Assault DMG Bonus': 0.4,
+              ATK: 0.4,
+              'Ultimate level': 0.5,
+            },
+      Breaker: {
+        'Break DMG': 1,
+        'ATK %': 0.6,
+        'Skill level': 0.6,
+        'All Skill Level': 0.8,
+        'Ultimate Charge Efficiency': 0.5,
+        'CRIT Rate': 0.4,
+      },
+      Support: {
+        'Ultimate Charge Efficiency': 1,
+        'ATK %': 0.7,
+        'Ultimate level': 0.8,
+        'All Skill Level': 0.9,
+        'Skill level': 0.5,
+        'HP %': 0.3,
+      },
+      Healer: {
+        'HP %': 1,
+        'Ultimate Charge Efficiency': 0.9,
+        'Ultimate level': 0.7,
+        'All Skill Level': 0.8,
+        HP: 0.5,
+        'Skill level': 0.5,
+      },
+    }[f] ?? {};
   return w[line] ?? 0.1;
 }
 
@@ -297,7 +378,11 @@ function EpiphanyChecker() {
   const filled = scored.filter(Boolean);
   const total = filled.length ? filled.reduce((t, x) => t + x.score, 0) / 4 : 0;
   const grade = total >= 0.75 ? 'S' : total >= 0.55 ? 'A' : total >= 0.35 ? 'B' : total >= 0.2 ? 'C' : 'D';
-  const mainFits = e && c && (e.substatAtPlus5?.stat === `${c.attribute} DMG` || statFocus(c).some((s) => e.mainStatMasterwork?.stat && s.startsWith(e.mainStatMasterwork.stat)));
+  const mainFits =
+    e &&
+    c &&
+    (e.substatAtPlus5?.stat === `${c.attribute} DMG` ||
+      statFocus(c).some((s) => e.mainStatMasterwork?.stat && s.startsWith(e.mainStatMasterwork.stat)));
   return (
     <section className="tool box">
       <div className="mybuild__grid">
@@ -324,8 +409,9 @@ function EpiphanyChecker() {
       </div>
       {e && (
         <p className="small">
-          <b className="gold">{e.name}:</b> {e.mainStatMasterwork?.stat} {e.mainStatMasterwork?.value} · {e.substatAtPlus5?.stat} {e.substatAtPlus5?.value} at +5 ·{' '}
-          {e.effectSummary}. {mainFits ? 'Its fixed stats suit this character.' : ''}
+          <b className="gold">{e.name}:</b> {e.mainStatMasterwork?.stat} {e.mainStatMasterwork?.value} ·{' '}
+          {e.substatAtPlus5?.stat} {e.substatAtPlus5?.value} at +5 · {e.effectSummary}.{' '}
+          {mainFits ? 'Its fixed stats suit this character.' : ''}
         </p>
       )}
       <h3 className="subhead">
@@ -334,7 +420,13 @@ function EpiphanyChecker() {
       <div className="addenda">
         {lines.map((l, i) => (
           <div key={i} className="addendum">
-            <select value={l.stat} onChange={(ev) => setLine(i, { stat: ev.target.value, up: Math.min(l.up, LINE[ev.target.value]?.max ?? 5) })} aria-label={`Line ${i + 1}`}>
+            <select
+              value={l.stat}
+              onChange={(ev) =>
+                setLine(i, { stat: ev.target.value, up: Math.min(l.up, LINE[ev.target.value]?.max ?? 5) })
+              }
+              aria-label={`Line ${i + 1}`}
+            >
               <option value="">Empty line</option>
               {LINES.map((x) => (
                 <option key={x} value={x}>
@@ -342,14 +434,25 @@ function EpiphanyChecker() {
                 </option>
               ))}
             </select>
-            <select value={l.up} onChange={(ev) => setLine(i, { up: +ev.target.value })} aria-label={`Line ${i + 1} upgrades`} disabled={!l.stat}>
+            <select
+              value={l.up}
+              onChange={(ev) => setLine(i, { up: +ev.target.value })}
+              aria-label={`Line ${i + 1} upgrades`}
+              disabled={!l.stat}
+            >
               {[1, 2, 3, 4, 5].slice(0, scored[i]?.maxUp ?? 5).map((n) => (
                 <option key={n} value={n}>
                   {l.stat ? addendumValue(LINE[l.stat].id, n) : '–'}
                 </option>
               ))}
             </select>
-            {scored[i] && <span className={`addendum__fit addendum__fit--${scored[i].w >= 0.8 ? 'good' : scored[i].w >= 0.4 ? 'ok' : 'bad'}`}>{scored[i].w >= 0.8 ? 'Great' : scored[i].w >= 0.4 ? 'Useful' : 'Wasted'}</span>}
+            {scored[i] && (
+              <span
+                className={`addendum__fit addendum__fit--${scored[i].w >= 0.8 ? 'good' : scored[i].w >= 0.4 ? 'ok' : 'bad'}`}
+              >
+                {scored[i].w >= 0.8 ? 'Great' : scored[i].w >= 0.4 ? 'Useful' : 'Wasted'}
+              </span>
+            )}
           </div>
         ))}
       </div>
@@ -363,8 +466,8 @@ function EpiphanyChecker() {
         </div>
       )}
       <p className="muted small">
-        For a {c?.role.label}: {c ? statFocus(c).join(' > ') : ''}. Empty lines count as zero, so four good lines with upgrades score highest. A rough guide; overwrite
-        a wasted line with Custom Ink.
+        For a {c?.role.label}: {c ? statFocus(c).join(' > ') : ''}. Empty lines count as zero, so four good lines with
+        upgrades score highest. A rough guide; overwrite a wasted line with Custom Ink.
       </p>
     </section>
   );

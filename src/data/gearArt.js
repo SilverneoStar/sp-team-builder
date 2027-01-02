@@ -7,7 +7,7 @@
 import catalysts from './catalysts.json';
 import epiphanies from './epiphanies.json';
 
-export const IMPLEMENT_ART = new Set(['queen-s-divine-right', 'to-serve-and-protect', 'retainer-s-code', 'the-pre-argent-light', 'hippocratic-oath', 'cogs-of-the-city', 'illusion-of-life', 'elitism', 'centuries-of-wisdom', 'hey-jack', 'the-hunter-and-the-hunted', 's-ance-whispers', 'embers-and-flame', 'city-grime-alliance', 'born-with-a-silver-spoon', 'flora-and-fate']);
+const IMPLEMENT_ART = new Set(['queen-s-divine-right', 'to-serve-and-protect', 'retainer-s-code', 'the-pre-argent-light', 'hippocratic-oath', 'cogs-of-the-city', 'illusion-of-life', 'elitism', 'centuries-of-wisdom', 'hey-jack', 'the-hunter-and-the-hunted', 's-ance-whispers', 'embers-and-flame', 'city-grime-alliance', 'born-with-a-silver-spoon', 'flora-and-fate']);
 export const IMPLEMENT_SLOTS = [
   ['head', 'Head'],
   ['neck', 'Neck'],

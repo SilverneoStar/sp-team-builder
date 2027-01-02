@@ -18,10 +18,54 @@
 export const CRYSTALS_PER_PULL = 160;
 
 export const BANNERS = {
-  character: { label: 'Limited character', shot: 'Judgement Shots', featured: 0.004, other5: 0.004, hard: 100, top: 0.3, curve: 1.8, four: 0.06, limited: true, item: 'character' },
-  motive: { label: 'Limited Motive', shot: 'Deduction Shots', featured: 0.004, other5: 0.004, hard: 80, top: 0.144, curve: 1, four: 0.06, limited: true, motive: true, item: 'Motive' },
-  standard: { label: 'Standard character', shot: 'Standard Shots', featured: 0.008, other5: 0, hard: 80, top: 0.358, curve: 1, four: 0.06, item: '5-star character' },
-  standardMotive: { label: 'Standard Motive', shot: 'Standard Shots', featured: 0.008, other5: 0, hard: 80, top: 0.358, curve: 1, four: 0.06, motive: true, item: '5-star Motive' },
+  character: {
+    label: 'Limited character',
+    shot: 'Judgement Shots',
+    featured: 0.004,
+    other5: 0.004,
+    hard: 100,
+    top: 0.3,
+    curve: 1.8,
+    four: 0.06,
+    limited: true,
+    item: 'character',
+  },
+  motive: {
+    label: 'Limited Motive',
+    shot: 'Deduction Shots',
+    featured: 0.004,
+    other5: 0.004,
+    hard: 80,
+    top: 0.144,
+    curve: 1,
+    four: 0.06,
+    limited: true,
+    motive: true,
+    item: 'Motive',
+  },
+  standard: {
+    label: 'Standard character',
+    shot: 'Standard Shots',
+    featured: 0.008,
+    other5: 0,
+    hard: 80,
+    top: 0.358,
+    curve: 1,
+    four: 0.06,
+    item: '5-star character',
+  },
+  standardMotive: {
+    label: 'Standard Motive',
+    shot: 'Standard Shots',
+    featured: 0.008,
+    other5: 0,
+    hard: 80,
+    top: 0.358,
+    curve: 1,
+    four: 0.06,
+    motive: true,
+    item: '5-star Motive',
+  },
 };
 
 // The Motive on each limited character's Limited-Time Monologue.
@@ -37,7 +81,7 @@ export function bonusFor(type, rarity, copy) {
 export const SOFT_FROM = 66;
 
 /** Chance of the featured item on one pull after `k` pulls without it. */
-export function hit(b, k) {
+function hit(b, k) {
   const n = k + 1;
   if (n >= b.hard) return 1;
   if (n < SOFT_FROM) return b.featured;
@@ -66,7 +110,8 @@ export function chanceOfCopies(banner, pulls, pity = 0, maxCopies = 7) {
     dist = next;
   }
   const atLeast = new Array(maxCopies + 1).fill(0);
-  for (let k = 0; k < b.hard; k += 1) for (let c = 0; c <= maxCopies; c += 1) for (let x = 1; x <= c; x += 1) atLeast[x] += dist[k][c];
+  for (let k = 0; k < b.hard; k += 1)
+    for (let c = 0; c <= maxCopies; c += 1) for (let x = 1; x <= c; x += 1) atLeast[x] += dist[k][c];
   return atLeast;
 }
 

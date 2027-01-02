@@ -71,7 +71,8 @@ export default function GuideTab({ c, onExport }) {
         <a href={g.url} target="_blank" rel="noreferrer">
           {g.title}
         </a>{' '}
-        by {g.by}, read {g.checked}. The full guide has more detail. Its authors are still working on it: {g.unfinished} aren’t written yet.
+        by {g.by}, read {g.checked}. The full guide has more detail. Its authors are still working on it: {g.unfinished}{' '}
+        aren’t written yet.
       </p>
       <button className="btn btn--ghost" onClick={() => onExport('guide')}>
         Export guide card

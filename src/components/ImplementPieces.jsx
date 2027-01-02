@@ -8,7 +8,11 @@ export default function ImplementPieces({ set }) {
         const src = gearArt.implement(set.id, slot);
         return (
           <li key={slot}>
-            {src ? <img src={src} alt="" loading="lazy" width="248" height="248" /> : <span className="pieces__none" aria-hidden="true" />}
+            {src ? (
+              <img src={src} alt="" loading="lazy" width="248" height="248" />
+            ) : (
+              <span className="pieces__none" aria-hidden="true" />
+            )}
             <span>
               <span className="tiny muted">{label}</span>
               <br />

@@ -89,7 +89,8 @@ export function TeamPress({ members, onField }) {
         ))}
       </ol>
       <p className="small">
-        Most buffs last 50 seconds, so once everyone has had a turn, stay on {main ? main.name : 'your main damage'} and start again when they run out.
+        Most buffs last 50 seconds, so once everyone has had a turn, stay on {main ? main.name : 'your main damage'} and
+        start again when they run out.
       </p>
       <Key />
     </section>

@@ -15,7 +15,7 @@ const pic = (x, px) => sized(x.type === 'motive' ? motiveSrc(x.id) : art.portrai
 
 const STAR =
   'M0 -10 L1.7 -3.2 L6 -6 L3.2 -1.7 L10 0 L3.2 1.7 L6 6 L1.7 3.2 L0 10 L-1.7 3.2 L-6 6 L-3.2 1.7 L-10 0 L-3.2 -1.7 L-6 -6 L-1.7 -3.2 Z';
-export const StarRow = ({ n, className = '' }) => (
+const StarRow = ({ n, className = '' }) => (
   <svg className={`rstars ${className}`} viewBox={`0 0 ${n * 24} 24`} aria-hidden="true" style={{ '--n': n }}>
     {Array.from({ length: n }, (_, i) => (
       <path key={i} d={STAR} transform={`translate(${i * 24 + 12} 12)`} />
@@ -24,7 +24,7 @@ export const StarRow = ({ n, className = '' }) => (
 );
 
 // Mind Shard and Mind Grain, as simple drawings of our own.
-export const BonusIcon = ({ kind }) =>
+const BonusIcon = ({ kind }) =>
   kind === 'shards' ? (
     <svg className="bonusicon" viewBox="0 0 24 24" role="img" aria-label="Mind Shards">
       <path d="M14 2 L20 20 L3 15 Z" fill="#5c63d8" />

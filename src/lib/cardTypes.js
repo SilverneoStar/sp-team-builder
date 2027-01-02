@@ -24,4 +24,3 @@ export function cardTypesFor(c, mine) {
     mine ? CARD_TYPES.mine : { ...CARD_TYPES.mine, note: 'fill it in first', go: `#/character-files/${c.id}/mine` },
   ].filter(Boolean);
 }
-

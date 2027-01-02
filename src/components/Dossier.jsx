@@ -50,7 +50,9 @@ export function Dossier({ c }) {
         </div>
         <div>
           <dt>Rating</dt>
-          <dd className={`dossier__stars dossier__stars--${c.rarity ?? 0}`}>{c.rarity ? '★'.repeat(c.rarity) : 'Pending'}</dd>
+          <dd className={`dossier__stars dossier__stars--${c.rarity ?? 0}`}>
+            {c.rarity ? '★'.repeat(c.rarity) : 'Pending'}
+          </dd>
         </div>
       </dl>
     </div>

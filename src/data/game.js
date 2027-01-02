@@ -39,7 +39,7 @@ export const MOTIVE_BY_ID = byId(MOTIVES);
 export const IMPLEMENT_BY_ID = byId(IMPLEMENTS);
 export const EPIPHANY_BY_ID = byId(EPIPHANIES);
 export const CATALYST_BY_ID = byId(CATALYSTS);
-export const ATTRIBUTE_BY_NAME = Object.fromEntries(ATTRIBUTES.map((a) => [a.name, a]));
+const ATTRIBUTE_BY_NAME = Object.fromEntries(ATTRIBUTES.map((a) => [a.name, a]));
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 

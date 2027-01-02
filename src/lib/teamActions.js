@@ -24,7 +24,10 @@ export const FILES_EVENT = 'sp-files-changed';
 
 /** The saved Team Files, without Catalysts that aren't in the game (three pre-launch ones were listed until 26 Dec 2026). */
 export const loadFiles = (fallback) =>
-  load('files', fallback).map((f) => ({ ...f, slots: f.slots.map((s) => ({ ...s, boosts: (s.boosts ?? []).filter((b) => CATALYST_BY_ID[b]) })) }));
+  load('files', fallback).map((f) => ({
+    ...f,
+    slots: f.slots.map((s) => ({ ...s, boosts: (s.boosts ?? []).filter((b) => CATALYST_BY_ID[b]) })),
+  }));
 
 /** Append a file to the saved list, make it the open one, and show Team Files. */
 export function addFile(file) {
@@ -47,6 +50,8 @@ export function openPreset(p) {
   f.note = p.note;
   const members = p.members.map((id) => CHARACTER_BY_ID[asChosen(id)] ?? null);
   const boosts = autoBoosts(members, 0);
-  f.slots = members.map((c, i) => (c ? { ...emptySlot(), char: c.id, ...autoGear(c), boosts: boosts[i] } : emptySlot()));
+  f.slots = members.map((c, i) =>
+    c ? { ...emptySlot(), char: c.id, ...autoGear(c), boosts: boosts[i] } : emptySlot(),
+  );
   addFile(f);
 }

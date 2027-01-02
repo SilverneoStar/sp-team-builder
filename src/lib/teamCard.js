@@ -2,7 +2,15 @@
 // pinned photo tied with red string, a typed record of their gear underneath,
 // and luggage tags for Team Boosts, Attributes and roles. Drawn on a canvas so
 // it can be saved, copied or shared.
-import { CATALYST_BY_ID, CHARACTER_BY_ID, EPIPHANY_BY_ID, IMPLEMENT_BY_ID, MOTIVE_BY_ID, art, attrColor } from '../data/game.js';
+import {
+  CATALYST_BY_ID,
+  CHARACTER_BY_ID,
+  EPIPHANY_BY_ID,
+  IMPLEMENT_BY_ID,
+  MOTIVE_BY_ID,
+  art,
+  attrColor,
+} from '../data/game.js';
 import { ADDENDUM_BY_ID, addendumValue, cleanAddenda } from './addendums.js';
 import { MOTIVE_ART, MOTIVE_ART_BY_DETECTIVE } from '../data/motiveArt.js';
 import { gearArt } from '../data/gearArt.js';
@@ -19,7 +27,8 @@ import { encodeTeam, qrText } from './teamCode.js';
 /** A QR code for `text` in a white square of `size`, top-left at x, y. */
 /** The bottom line: credit on the left, team code and address on the right, shrunk together until they don't touch. */
 function footerLine(ctx, code, x, right, y) {
-  const a = 'Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarNeo';
+  const a =
+    'Made with the Silver Palace Team Builder · fan-made, unofficial · character art © Elementa · SilverStarNeo';
   const b = `${code} · ${SITE}`;
   let px = 9.5;
   const set = () => (ctx.font = `400 ${px}px Inter, system-ui, sans-serif`);
@@ -50,7 +59,8 @@ function drawQR(ctx, text, x, y, size) {
   ctx.lineWidth = 1;
   ctx.strokeRect(x + 0.5, y + 0.5, size - 1, size - 1);
   ctx.fillStyle = '#1A1510';
-  for (let r = 0; r < n; r += 1) for (let c = 0; c < n; c += 1) if (q.isDark(r, c)) ctx.fillRect(ox + (c + 2) * m, oy + (r + 2) * m, m, m);
+  for (let r = 0; r < n; r += 1)
+    for (let c = 0; c < n; c += 1) if (q.isDark(r, c)) ctx.fillRect(ox + (c + 2) * m, oy + (r + 2) * m, m, m);
 }
 
 const F = {
@@ -68,7 +78,9 @@ const F = {
 async function fontsReady() {
   if (!document.fonts) return;
   await Promise.all(
-    [F.title, F.flavour, F.name, F.type, F.typeBold, F.tagTitle, F.label].map((f) => document.fonts.load(f).catch(() => {})),
+    [F.title, F.flavour, F.name, F.type, F.typeBold, F.tagTitle, F.label].map((f) =>
+      document.fonts.load(f).catch(() => {}),
+    ),
   );
 }
 
@@ -98,7 +110,8 @@ function fit(ctx, text, max) {
 /** Team names and notes are capped in the editor (NAME_MAX, NOTE_MAX in teamActions.js); these keep any length inside the card. */
 const TITLE_W = 620;
 
-const spacedWidth = (ctx, text, spacing) => ctx.measureText(text).width + ('letterSpacing' in ctx ? text.length * spacing : 0);
+const spacedWidth = (ctx, text, spacing) =>
+  ctx.measureText(text).width + ('letterSpacing' in ctx ? text.length * spacing : 0);
 
 /** The team name on one line: the title font, shrunk until it fits maxW. Returns the width used. */
 function titleFit(ctx, text, x, y, maxW = TITLE_W, spacing = 1.2) {
@@ -135,12 +148,12 @@ function lineBreak(ctx, text, maxW) {
     while (ctx.measureText(w).width > maxW) {
       let k = w.length;
       while (k > 1 && ctx.measureText(w.slice(0, k)).width > maxW) k--;
-      if (line) (out.push(line), (line = ''));
+      if (line) out.push(line), (line = '');
       out.push(w.slice(0, k));
       w = w.slice(k);
     }
     const t = line ? `${line} ${w}` : w;
-    if (line && ctx.measureText(t).width > maxW) (out.push(line), (line = w));
+    if (line && ctx.measureText(t).width > maxW) out.push(line), (line = w);
     else line = t;
   }
   if (line) out.push(line);
@@ -335,12 +348,6 @@ function luggageTag(ctx, x, y, w, h, title) {
  * Renders the team file to a canvas.
  * file: { name, note, onField, slots: [{ char, motive, impl, epi, psyche, boosts }] }
  */
-export const LAYOUTS = [
-  { id: 'board', label: 'Case board', hint: 'pinned photos and string' },
-  { id: 'build', label: 'Build sheet', hint: 'stats and gear on the cork board' },
-  { id: 'build-clip', label: 'Clipboards', hint: 'stats and gear on clipboards' },
-];
-
 export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = 'board' } = {}) {
   if (layout === 'build') return renderBuild(file, { scale, fileNo, style: 'cork' });
   if (layout === 'build-clip') return renderBuild(file, { scale, fileNo, style: 'navy' });
@@ -359,7 +366,8 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
     ),
   );
   const attrIcons = {};
-  for (const c of members) if (c?.attribute && !attrIcons[c.attribute]) attrIcons[c.attribute] = await loadImage(art.attribute(c.attribute));
+  for (const c of members)
+    if (c?.attribute && !attrIcons[c.attribute]) attrIcons[c.attribute] = await loadImage(art.attribute(c.attribute));
 
   const cv = document.createElement('canvas');
   cv.width = CARD_W * scale;
@@ -426,7 +434,8 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
   ctx.lineWidth = 1.6;
   ctx.beginPath();
   ctx.moveTo(pins[0][0], pins[0][1]);
-  for (let i = 1; i < 4; i++) ctx.quadraticCurveTo((pins[i - 1][0] + pins[i][0]) / 2, pins[i][1] + 30, pins[i][0], pins[i][1]);
+  for (let i = 1; i < 4; i++)
+    ctx.quadraticCurveTo((pins[i - 1][0] + pins[i][0]) / 2, pins[i][1] + 30, pins[i][0], pins[i][1]);
   ctx.stroke();
   ctx.restore();
 
@@ -452,7 +461,14 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
     if (c) {
       cover(ctx, imgs[i].photo, ix, iy, iw, photoH);
       // soft vignette
-      const v = ctx.createRadialGradient(ix + iw / 2, iy + photoH / 2, photoH * 0.35, ix + iw / 2, iy + photoH / 2, photoH * 0.8);
+      const v = ctx.createRadialGradient(
+        ix + iw / 2,
+        iy + photoH / 2,
+        photoH * 0.35,
+        ix + iw / 2,
+        iy + photoH / 2,
+        photoH * 0.8,
+      );
       v.addColorStop(0, 'rgba(0,0,0,0)');
       v.addColorStop(1, 'rgba(30,20,8,0.3)');
       ctx.fillStyle = v;
@@ -595,7 +611,9 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
   let x = L;
   // Team Boosts
   luggageTag(ctx, x, tagY, tw[0] - 14, tagH, 'Catalysts');
-  const boosts = file.slots.flatMap((sl, i) => (members[i] ? sl.boosts.map((b) => CATALYST_BY_ID[b]?.name).filter(Boolean) : []));
+  const boosts = file.slots.flatMap((sl, i) =>
+    members[i] ? sl.boosts.map((b) => CATALYST_BY_ID[b]?.name).filter(Boolean) : [],
+  );
   ctx.font = F.type;
   ctx.fillStyle = '#3A3226';
   const catText = boosts.length ? boosts.join(' · ') : 'None';
@@ -641,7 +659,20 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
   luggageTag(ctx, x, tagY, tw[2], tagH, 'Roles');
   ctx.font = F.type;
   ctx.fillStyle = '#3A3226';
-  shrinkFit(ctx, members.filter(Boolean).map((c) => c.role.function ?? '?').join(' · ') || 'None', x + 30, tagY + 38, tw[2] - 48, 10.5, 6, 400, '"Courier Prime", monospace');
+  shrinkFit(
+    ctx,
+    members
+      .filter(Boolean)
+      .map((c) => c.role.function ?? '?')
+      .join(' · ') || 'None',
+    x + 30,
+    tagY + 38,
+    tw[2] - 48,
+    10.5,
+    6,
+    400,
+    '"Courier Prime", monospace',
+  );
 
   // Footer
   ctx.font = F.foot;
@@ -652,8 +683,6 @@ export async function renderTeamCard(file, { scale = 2, fileNo = 'I', layout = '
   drawQR(ctx, qrText(code), R - QR, tagY - 18, QR);
   return cv;
 }
-
-
 
 /* ---------------------------------------------------------------------------
    Shared bits for the Build sheet and Simplified layouts
@@ -756,12 +785,20 @@ function stamp(ctx, im, x, y, w, h, tilt = 0, label = '') {
   const r = 2.6;
   const step = 7.2;
   for (let px = step / 2; px < w; px += step) {
-    o.beginPath(); o.arc(px, 0, r, 0, Math.PI * 2); o.fill();
-    o.beginPath(); o.arc(px, h, r, 0, Math.PI * 2); o.fill();
+    o.beginPath();
+    o.arc(px, 0, r, 0, Math.PI * 2);
+    o.fill();
+    o.beginPath();
+    o.arc(px, h, r, 0, Math.PI * 2);
+    o.fill();
   }
   for (let py = step / 2; py < h; py += step) {
-    o.beginPath(); o.arc(0, py, r, 0, Math.PI * 2); o.fill();
-    o.beginPath(); o.arc(w, py, r, 0, Math.PI * 2); o.fill();
+    o.beginPath();
+    o.arc(0, py, r, 0, Math.PI * 2);
+    o.fill();
+    o.beginPath();
+    o.arc(w, py, r, 0, Math.PI * 2);
+    o.fill();
   }
   ctx.save();
   ctx.translate(Math.round((x + w / 2) * k) / k, Math.round((y + h / 2) * k) / k);
@@ -934,7 +971,7 @@ function tape(ctx, cx, cy, w, h, angle) {
   const tooth = (side) => {
     const pts = [];
     const n = Math.max(4, Math.round(h / 3));
-    for (let i = 0; i <= n; i++) pts.push([side * (w / 2) + side * ((i % 2) ? -1.6 : 0.6), -h / 2 + (h * i) / n]);
+    for (let i = 0; i <= n; i++) pts.push([side * (w / 2) + side * (i % 2 ? -1.6 : 0.6), -h / 2 + (h * i) / n]);
     return pts;
   };
   const left = tooth(-1);
@@ -1086,7 +1123,7 @@ function corkBoard(ctx) {
   ctx.fillRect(ix, iy, iw, ih);
   // cork speckles from a fixed seed, so every export looks the same
   let seed = 7;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let k = 0; k < 4200; k++) {
     const x = ix + rnd() * iw;
     const y = iy + rnd() * ih;
@@ -1165,7 +1202,9 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
   await fontsReady();
   const { members, imgs } = await loadMembers(file);
   const boostIds = [...new Set(file.slots.flatMap((sl, i) => (members[i] ? sl.boosts : [])))];
-  const boostImgs = await Promise.all(boostIds.map(async (b) => (gearArt.catalyst(b) ? loadImage(gearArt.catalyst(b)) : null)));
+  const boostImgs = await Promise.all(
+    boostIds.map(async (b) => (gearArt.catalyst(b) ? loadImage(gearArt.catalyst(b)) : null)),
+  );
 
   const cv = document.createElement('canvas');
   cv.width = CARD_W * scale;
@@ -1235,7 +1274,17 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
     ctx.restore();
     const nx = tx + ps + pf * 2 + 14;
     ctx.fillStyle = '#1A1510';
-    shrinkFit(ctx, c.name.toUpperCase(), nx, T + 34, tr - nx, 16, 11, 400, '"Special Elite", "Courier Prime", monospace');
+    shrinkFit(
+      ctx,
+      c.name.toUpperCase(),
+      nx,
+      T + 34,
+      tr - nx,
+      16,
+      11,
+      400,
+      '"Special Elite", "Courier Prime", monospace',
+    );
     ctx.font = F.typeBold;
     ctx.fillStyle = c.rarity === 5 ? '#7A5410' : '#5A3A90';
     ctx.fillText(stars(c.rarity), nx, T + 52);
@@ -1297,7 +1346,17 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
     if (mot) {
       ctx.font = F.type;
       ctx.fillStyle = '#2E271D';
-      shrinkFit(ctx, `ATK ${fmt(mw.atk)} · HP ${fmt(mw.hp)}`, wx, y + 40 + nameLines * 13 + 4, tr - wx, 10.5, 8, 400, '"Courier Prime", monospace');
+      shrinkFit(
+        ctx,
+        `ATK ${fmt(mw.atk)} · HP ${fmt(mw.hp)}`,
+        wx,
+        y + 40 + nameLines * 13 + 4,
+        tr - wx,
+        10.5,
+        8,
+        400,
+        '"Courier Prime", monospace',
+      );
     }
 
     // what the weapon does, under the stamp
@@ -1311,10 +1370,14 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
     y += 130;
     const rows = [
       ['IMPLEMENTS', IMPLEMENT_BY_ID[s.impl], im.impl, (g) => (g?.bonus4pc ? `4-pc: ${g.bonus4pc}` : '')],
-      ['EPIPHANY', EPIPHANY_BY_ID[s.epi], im.epi, (g) =>
-        g?.mainStatMasterwork
-          ? `${g.mainStatMasterwork.stat} ${g.mainStatMasterwork.value}${g.substatAtPlus5 ? ` · ${g.substatAtPlus5.stat} ${g.substatAtPlus5.value}` : ''}`
-          : '',
+      [
+        'EPIPHANY',
+        EPIPHANY_BY_ID[s.epi],
+        im.epi,
+        (g) =>
+          g?.mainStatMasterwork
+            ? `${g.mainStatMasterwork.stat} ${g.mainStatMasterwork.value}${g.substatAtPlus5 ? ` · ${g.substatAtPlus5.stat} ${g.substatAtPlus5.value}` : ''}`
+            : '',
       ],
     ];
     let ry = y;
@@ -1340,7 +1403,8 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.moveTo(pins[0][0], pins[0][1]);
-    for (let i = 1; i < 4; i++) ctx.quadraticCurveTo((pins[i - 1][0] + pins[i][0]) / 2, pins[i][1] + 22, pins[i][0], pins[i][1]);
+    for (let i = 1; i < 4; i++)
+      ctx.quadraticCurveTo((pins[i - 1][0] + pins[i][0]) / 2, pins[i][1] + 22, pins[i][0], pins[i][1]);
     ctx.stroke();
     ctx.restore();
     pins.forEach(([px, py]) => pin(ctx, px, py, false));
@@ -1404,4 +1468,22 @@ async function renderBuild(file, { scale = 2, fileNo = 'I', style = 'navy' } = {
 export const canvasToBlob = (cv) => new Promise((res) => cv.toBlob(res, 'image/png'));
 
 // shared with characterCard.js
-export { corkBoard, cover, drawQR, endingsWindow, fontsReady, footerLine, gearIcon, lineBreak, loadImage, motiveArtSrc, pin, pinnedSheet, rr, shrinkFit, spaced, stamp, tape };
+export {
+  corkBoard,
+  cover,
+  drawQR,
+  endingsWindow,
+  fontsReady,
+  footerLine,
+  gearIcon,
+  lineBreak,
+  loadImage,
+  motiveArtSrc,
+  pin,
+  pinnedSheet,
+  rr,
+  shrinkFit,
+  spaced,
+  stamp,
+  tape,
+};

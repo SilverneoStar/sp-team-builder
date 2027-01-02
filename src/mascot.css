@@ -313,10 +313,6 @@
   text-align: center;
 }
 
-.foot__notes {
-  margin: 0;
-}
-
 .foot__grid {
   display: grid;
   gap: 22px;
@@ -352,14 +348,6 @@
   border: 1px dashed var(--line);
   border-radius: 12px;
   color: var(--fg);
-}
-
-.foot__legal {
-  margin: 18px auto 0;
-  padding-top: 12px;
-  max-width: 1100px;
-  border-top: 1px solid var(--line);
-  font-size: 0.75rem;
 }
 
 @media (min-width: 900px) {
@@ -528,15 +516,6 @@
   min-width: 0;
 }
 
-.sister__kicker {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 .sister__name {
   font-weight: 800;
   font-size: 0.95rem;
@@ -560,37 +539,6 @@
   .sister:hover {
     transform: none;
   }
-}
-
-.page-loading {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 40px 0;
-  color: var(--muted);
-  font: 700 0.95rem var(--font-body);
-  /* Quick loads stay blank; Cortado only appears if it takes a moment. */
-  animation: page-loading-in 0.25s ease-out 0.35s both;
-}
-
-.page-loading img {
-  display: block;
-  width: 112px;
-  height: 112px;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.18));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-loading {
-    animation: none;
-  }
-}
-
-.checks__mascot {
-  flex: none;
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
 }
 
 @keyframes cortado-hop {
@@ -924,17 +872,6 @@
   100% {
     opacity: 0;
     transform: scale(0.4) rotate(90deg);
-  }
-}
-
-@keyframes page-loading-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 

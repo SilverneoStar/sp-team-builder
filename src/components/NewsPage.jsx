@@ -16,7 +16,11 @@ const at = (date) => `${date}T04:00:00+08:00`;
 const started = (x) => new Date(at(x.start)).getTime() <= Date.now();
 const ended = (x) => x.end && new Date(at(x.end)).getTime() <= Date.now();
 const day = (d, year) =>
-  new Date(`${d}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', ...(year && { year: 'numeric' }) });
+  new Date(`${d}T12:00:00`).toLocaleDateString(undefined, {
+    day: 'numeric',
+    month: 'short',
+    ...(year && { year: 'numeric' }),
+  });
 
 const EVENT_GROUPS = [
   ['Limited-time events', ['Limited-Time Event']],
@@ -57,12 +61,14 @@ function EventCard({ e }) {
     <article className="event">
       <img src={`${import.meta.env.BASE_URL}${e.picture}`} alt="" width="1200" height="675" loading="lazy" />
       <div className="event__text">
-        <h4>{e.name}</h4>
+        <h3>{e.name}</h3>
         <p className="event__when">
           <strong>
             {day(e.start)} to {day(e.end)}
           </strong>{' '}
-          <span className="muted small">{on ? `ends ${daysTo(e.end)}` : `starts ${daysTo(e.start)}`} · changes at 04:00 server time</span>
+          <span className="muted small">
+            {on ? `ends ${daysTo(e.end)}` : `starts ${daysTo(e.start)}`} · changes at 04:00 server time
+          </span>
         </p>
         <p>{e.summary}</p>
         <dl className="facts">
@@ -91,18 +97,28 @@ function EventCard({ e }) {
 function OnNow() {
   const version = CAL.versions.filter(started).at(-1);
   const limited = CAL.banners.filter((b) => !b.permanent && started(b));
-  const latest = limited.map((b) => b.start).sort().at(-1);
+  const latest = limited
+    .map((b) => b.start)
+    .sort()
+    .at(-1);
   const events = CAL.events.filter((e) => started(e) && !ended(e) && e.start >= (version?.start ?? ''));
   const cards = events.filter((e) => e.picture);
   return (
     <section className="box">
       <h2 className="rule">
-        On now {version && <small>Version {version.version}: {version.name}</small>}
+        On now{' '}
+        {version && (
+          <small>
+            Version {version.version}: {version.name}
+          </small>
+        )}
       </h2>
       <div className="tl__banners">
-        {limited.filter((b) => b.start === latest).map((b) => (
-          <Banner key={b.name} b={b} />
-        ))}
+        {limited
+          .filter((b) => b.start === latest)
+          .map((b) => (
+            <Banner key={b.name} b={b} />
+          ))}
       </div>
       {cards.map((e) => (
         <EventCard key={e.name} e={e} />
@@ -128,8 +144,12 @@ function OnNow() {
         })}
       </div>
       <p className="muted small">
-        Banners with no end: {CAL.banners.filter((b) => b.permanent).map((b) => `${b.name} (${(CAL.bannerTypes[b.type] ?? b.type).toLowerCase()})`).join(', ')}. The official
-        calendar gives start dates only, so check in game when the other events end.
+        Banners with no end:{' '}
+        {CAL.banners
+          .filter((b) => b.permanent)
+          .map((b) => `${b.name} (${(CAL.bannerTypes[b.type] ?? b.type).toLowerCase()})`)
+          .join(', ')}
+        . The official calendar gives start dates only, so check in game when the other events end.
       </p>
     </section>
   );
@@ -153,9 +173,7 @@ function Code({ c }) {
         {done ? 'Copied' : 'Copy'}
       </button>
       <span className="code__text">{c.rewards}</span>
-      <span className="code__text muted small">
-        Since {day(c.since)} · no end date announced
-      </span>
+      <span className="code__text muted small">Since {day(c.since)} · no end date announced</span>
     </li>
   );
 }
@@ -166,13 +184,18 @@ function Codes() {
       <h2 className="rule">
         Redeem codes <small>checked {day(CODES.checked)}</small>
       </h2>
-      <p className="muted small">In game: Settings › Account › Redemption Code. Each works once per character; rewards arrive by Mail, so claim them within 30 days.</p>
+      <p className="muted small">
+        In game: Settings › Account › Redemption Code. Each works once per character; rewards arrive by Mail, so claim
+        them within 30 days.
+      </p>
       <ul className="codes">
         {CODES.list.map((c) => (
           <Code key={c.code} c={c} />
         ))}
       </ul>
-      <p className="muted small">Ended: {CODES.ended.map((c) => (c.when ? `${c.code} (${c.when})` : c.code)).join(', ')}</p>
+      <p className="muted small">
+        Ended: {CODES.ended.map((c) => (c.when ? `${c.code} (${c.when})` : c.code)).join(', ')}
+      </p>
     </section>
   );
 }
@@ -182,7 +205,10 @@ function ComingUp() {
   const coming = [...CAL.banners, ...CAL.events].filter((x) => !x.permanent && !started(x));
   const dates = [...new Set(coming.map((x) => x.start))].sort();
   const groups = CAL.versions
-    .map((v, i) => ({ v, dates: dates.filter((d) => d >= v.start && (!CAL.versions[i + 1] || d < CAL.versions[i + 1].start)) }))
+    .map((v, i) => ({
+      v,
+      dates: dates.filter((d) => d >= v.start && (!CAL.versions[i + 1] || d < CAL.versions[i + 1].start)),
+    }))
     .filter((g) => g.dates.length);
   return (
     <section className="box">
@@ -213,14 +239,18 @@ function ComingUp() {
                         ))}
                       </div>
                     )}
-                    {events.filter((e) => e.picture).map((e) => (
-                      <EventCard key={e.name} e={e} />
-                    ))}
-                    {events.filter((e) => !e.picture).map((e) => (
-                      <p key={e.name}>
-                        <strong>{e.name}</strong> <span className="muted small">{e.type}</span>
-                      </p>
-                    ))}
+                    {events
+                      .filter((e) => e.picture)
+                      .map((e) => (
+                        <EventCard key={e.name} e={e} />
+                      ))}
+                    {events
+                      .filter((e) => !e.picture)
+                      .map((e) => (
+                        <p key={e.name}>
+                          <strong>{e.name}</strong> <span className="muted small">{e.type}</span>
+                        </p>
+                      ))}
                   </div>
                 </li>
               );
@@ -242,7 +272,10 @@ function SiteUpdates() {
         return (
           <details key={u.date} name="updates" className="update" open={n === 0}>
             <summary className="tl__date">
-              {day(u.date, true)} <span className="muted small">{total} {total === 1 ? 'change' : 'changes'}</span>
+              {day(u.date, true)}{' '}
+              <span className="muted small">
+                {total} {total === 1 ? 'change' : 'changes'}
+              </span>
             </summary>
             {CHANGE_GROUPS.filter(([k]) => u[k]).map(([k, label]) => (
               <div key={k} className="update__group">
@@ -266,7 +299,12 @@ export default function NewsPage({ id }) {
     ...CAL.versions.map((v) => ({ label: `Version ${v.version}: ${v.name}`, at: at(v.start), expected: true })),
     ...CAL.banners
       .filter((b) => b.featured && b.type === 'Limited-Time Repertoire')
-      .map((b) => ({ label: `${CHARACTER_BY_ID[b.featured]?.name ?? b.featured} banner`, detail: b.name, at: at(b.start), expected: true })),
+      .map((b) => ({
+        label: `${CHARACTER_BY_ID[b.featured]?.name ?? b.featured} banner`,
+        detail: b.name,
+        at: at(b.start),
+        expected: true,
+      })),
   ];
   return (
     <div className="news">

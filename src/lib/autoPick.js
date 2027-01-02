@@ -4,7 +4,16 @@
 // Skill/Resonance lean; weapons must share the character's Identity so their
 // skill works. These are suggestions to start from, not best-in-slot claims.
 import { GUIDES } from '../data/guides.js';
-import { ATTRIBUTES, CATALYSTS, CATALYST_BY_ID, EPIPHANIES, IMPLEMENTS, MOTIVES, MOTIVE_BY_ID, REACTOR } from '../data/game.js';
+import {
+  ATTRIBUTES,
+  CATALYSTS,
+  CATALYST_BY_ID,
+  EPIPHANIES,
+  IMPLEMENTS,
+  MOTIVES,
+  MOTIVE_BY_ID,
+  REACTOR,
+} from '../data/game.js';
 import { RECOMMENDED } from '../data/recommended.js';
 
 const ATTR_NAMES = ATTRIBUTES.map((a) => a.name);
@@ -16,10 +25,29 @@ const ROLE_WORDS = {
   Healer: [/heal/i, /shield/i, /\bHP\b/i, /Healing/i],
 };
 
-const KIT_WORDS = ['shield', 'heal', 'Break', 'Charged Attack', 'Basic Attack', 'Tactical Assault', 'Ultimate', 'dodge', 'parr', 'Bleed', 'Trauma', 'Pursuit', 'Max HP', 'DEF'];
+const KIT_WORDS = [
+  'shield',
+  'heal',
+  'Break',
+  'Charged Attack',
+  'Basic Attack',
+  'Tactical Assault',
+  'Ultimate',
+  'dodge',
+  'parr',
+  'Bleed',
+  'Trauma',
+  'Pursuit',
+  'Max HP',
+  'DEF',
+];
 const count = (text, re) => (text.match(re) || []).length;
 const kitText = (c) =>
-  [c.kitSummary, ...Object.values(c.methods ?? {}).map((m) => m.summary), ...(c.psyche ?? []).map((p) => p.effect)].join(' ');
+  [
+    c.kitSummary,
+    ...Object.values(c.methods ?? {}).map((m) => m.summary),
+    ...(c.psyche ?? []).map((p) => p.effect),
+  ].join(' ');
 
 /** How well an item's text suits a character; higher is better. */
 function score(text, c) {
@@ -36,7 +64,8 @@ function score(text, c) {
   if (c.role.prefix === 'Resonance') s += 2 * Math.min(2, reso) - (skill && !reso ? 1.5 : 0);
   // words the character's own kit uses (shields, Break, Charged Attacks...)
   const kit = kitText(c);
-  for (const w of KIT_WORDS) if (text.toLowerCase().includes(w.toLowerCase()) && kit.toLowerCase().includes(w.toLowerCase())) s += 1.5;
+  for (const w of KIT_WORDS)
+    if (text.toLowerCase().includes(w.toLowerCase()) && kit.toLowerCase().includes(w.toLowerCase())) s += 1.5;
   return s;
 }
 
@@ -45,13 +74,15 @@ const best = (items, rank) => items.map((it) => [rank(it), it]).sort((a, b) => b
 /** True when the pick comes from the build guides rather than a tag-based guess. */
 export const isGuidePick = (c) => !!RECOMMENDED[c?.id];
 /** True when the guides only cover part of the gear. */
-export const isPartialGuidePick = (c) => !!RECOMMENDED[c?.id] && !(RECOMMENDED[c.id].motive && RECOMMENDED[c.id].impl && RECOMMENDED[c.id].epi);
+export const isPartialGuidePick = (c) =>
+  !!RECOMMENDED[c?.id] && !(RECOMMENDED[c.id].motive && RECOMMENDED[c.id].impl && RECOMMENDED[c.id].epi);
 
 export function autoGear(c) {
   if (!c?.identity) return {};
   // Guide picks first; a weapon is only kept if its Identity matches.
   const rec = RECOMMENDED[c.id];
-  if (rec && MOTIVE_BY_ID[rec.motive]?.identity === c.identity && rec.impl && rec.epi) return { motive: rec.motive, impl: rec.impl, epi: rec.epi };
+  if (rec && MOTIVE_BY_ID[rec.motive]?.identity === c.identity && rec.impl && rec.epi)
+    return { motive: rec.motive, impl: rec.impl, epi: rec.epi };
   // Partial guide picks (a character not out yet): use what the guides give, guess the rest.
   const guess = guessGear(c);
   if (rec)
@@ -91,7 +122,10 @@ export function autoBoosts(members, onField) {
     used.add(cat.id);
   };
   const idx = (pred) => members.findIndex((c, i) => c && pred(c, i));
-  let carrier = members[onField] && members[onField].role.function !== 'Healer' ? onField : idx((c) => c.role.function === 'Striker');
+  let carrier =
+    members[onField] && members[onField].role.function !== 'Healer'
+      ? onField
+      : idx((c) => c.role.function === 'Striker');
   if (carrier < 0) carrier = idx(() => true);
   if (carrier < 0) return out;
   const main = members[carrier];
@@ -114,7 +148,9 @@ export function autoBoosts(members, onField) {
 
   const second = idx((c, i) => i !== carrier && i !== healer && ['Striker', 'Breaker'].includes(c.role.function));
   if (second >= 0) {
-    const crit = CATALYSTS.find((x) => x.type === members[second].attribute && x.category === 'CRIT Bonus' && !used.has(x.id));
+    const crit = CATALYSTS.find(
+      (x) => x.type === members[second].attribute && x.category === 'CRIT Bonus' && !used.has(x.id),
+    );
     give(second, crit ?? byName('Concentrated Nitric Acid'));
   }
   return out;

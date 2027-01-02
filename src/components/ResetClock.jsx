@@ -41,8 +41,17 @@ const modes = ACTIVITIES.otherModes ?? [];
 const mode = (name) => modes.find((m) => m.name === name) ?? {};
 const TASKS = [
   { id: 'case', name: 'Case Review', detail: 'Claim all 3 weekly boss rewards, 60 Vitality each.' },
-  { id: 'hotel', name: "Hilbert's Hotel", detail: 'Reach 3,000 Weekly Merits: 50 Reactor Crystals, 1 Deduction Shot, 60,000 to 120,000 Ounces and materials. No Vitality needed.' },
-  { id: 'warrant', name: "Truthfinder's Warrant", detail: 'Finish the Weekly Records: 8 tasks worth 7,200 Journal EXP (weekly cap 12,000).' },
+  {
+    id: 'hotel',
+    name: "Hilbert's Hotel",
+    detail:
+      'Reach 3,000 Weekly Merits: 50 Reactor Crystals, 1 Deduction Shot, 60,000 to 120,000 Ounces and materials. No Vitality needed.',
+  },
+  {
+    id: 'warrant',
+    name: "Truthfinder's Warrant",
+    detail: 'Finish the Weekly Records: 8 tasks worth 7,200 Journal EXP (weekly cap 12,000).',
+  },
 ].map((t) => ({ ...t, unlock: mode(t.name).unlock, route: mode(t.name).access }));
 
 export default function ResetClock({ id }) {
@@ -70,7 +79,8 @@ export default function ResetClock({ id }) {
       return 'Local time';
     }
   }, []);
-  const localFmt = (t) => new Date(t).toLocaleString(undefined, { weekday: 'long', hour: '2-digit', minute: '2-digit' });
+  const localFmt = (t) =>
+    new Date(t).toLocaleString(undefined, { weekday: 'long', hour: '2-digit', minute: '2-digit' });
   const serverFmt = (t) => {
     const d = new Date(t + sv.offset * 3600e3);
     return `${DAYS[d.getUTCDay()]} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} (UTC+${sv.offset})`;
@@ -79,9 +89,14 @@ export default function ResetClock({ id }) {
   const servers = (
     <section aria-label="Server" className="box">
       <h2 className="rule">Server</h2>
-      <div className="servers" role="radiogroup">
+      <div className="servers" role="group">
         {SERVERS.map((s) => (
-          <button key={s.id} role="radio" aria-checked={s.id === sv.id} className={`server ${s.id === sv.id ? 'server--on' : ''}`} onClick={() => setServer(s.id)}>
+          <button
+            key={s.id}
+            aria-pressed={s.id === sv.id}
+            className={`server ${s.id === sv.id ? 'server--on' : ''}`}
+            onClick={() => setServer(s.id)}
+          >
             <strong>{s.name}</strong>
             <span>{s.sub}</span>
           </button>
@@ -105,7 +120,11 @@ export default function ResetClock({ id }) {
       {TASKS.map((t) => (
         <div key={t.id} className="task">
           <label className="task__check">
-            <input type="checkbox" checked={!!ticks[t.id]} onChange={() => setDone({ week, ticks: { ...ticks, [t.id]: !ticks[t.id] } })} />
+            <input
+              type="checkbox"
+              checked={!!ticks[t.id]}
+              onChange={() => setDone({ week, ticks: { ...ticks, [t.id]: !ticks[t.id] } })}
+            />
             <span className={ticks[t.id] ? 'muted' : ''}>
               <strong>{t.name}</strong>
               <span className="small">{t.detail}</span>
@@ -132,7 +151,14 @@ export default function ResetClock({ id }) {
       <div className="clock__device panel">
         <p className="muted small">Your device</p>
         <p className="mono">{tz}</p>
-        <p className="mono">{new Date(now).toLocaleString(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' })}</p>
+        <p className="mono">
+          {new Date(now).toLocaleString(undefined, {
+            weekday: 'short',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+          })}
+        </p>
       </div>
 
       <div className="resets">
@@ -142,7 +168,7 @@ export default function ResetClock({ id }) {
         ].map(([title, rule, t]) => (
           <article key={title} className="panel reset">
             <div className="reset__head">
-              <h3>{title}</h3>
+              <h2>{title}</h2>
               <span className="muted small">{rule}</span>
             </div>
             <p className="reset__count mono" aria-live="off">
@@ -159,7 +185,12 @@ export default function ResetClock({ id }) {
         label="Reset Clock sections"
         active={id}
         tabs={[
-          { id: 'week', label: 'This week', count: `${TASKS.filter((t) => ticks[t.id]).length}/${TASKS.length}`, body: checklist },
+          {
+            id: 'week',
+            label: 'This week',
+            count: `${TASKS.filter((t) => ticks[t.id]).length}/${TASKS.length}`,
+            body: checklist,
+          },
           { id: 'server', label: 'Server', body: servers },
         ]}
       />

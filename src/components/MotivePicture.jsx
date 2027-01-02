@@ -25,13 +25,16 @@ export default function MotivePicture({ m, who = detective(), startEnigma = fals
   const pending = MOTIVE_ENIGMA_PENDING.has(m.id);
   return (
     <>
-      <Pic className={`${className}${enigma && !art ? ' art--enigma' : ''}`} src={motiveSrc(m.id, who, enigma)} alt="" loading="lazy" width="632" height="338" />
-      <button
-        type="button"
-        className="artswitch"
-        aria-label={`${m.name}: show ${enigma ? 'normal' : 'Enigma'} ${art ? 'art' : 'border'}`}
-        onClick={() => setEnigma(!enigma)}
-      >
+      <Pic
+        className={`${className}${enigma && !art ? ' art--enigma' : ''}`}
+        src={motiveSrc(m.id, who, enigma)}
+        alt=""
+        loading="lazy"
+        width="632"
+        height="338"
+      />
+      <button type="button" className="artswitch" aria-pressed={enigma} onClick={() => setEnigma(!enigma)}>
+        <span className="sr-only">{m.name}: </span>
         <span className={enigma ? '' : 'is-on'}>Normal</span>
         <span className={enigma ? 'is-on' : ''}>Enigma</span>
       </button>

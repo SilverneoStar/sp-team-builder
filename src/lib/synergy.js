@@ -2,7 +2,7 @@
 // suggestions for one character. It reads only the tags (Attribute, combat
 // style, Identity) and the suggested teams, so it is a rule of thumb, not a
 // damage simulation.
-import { CHARACTER_BY_ID, PLAYABLE } from '../data/game.js';
+import { PLAYABLE } from '../data/game.js';
 import { PRESETS } from '../data/presets.js';
 import { activeTeamNodes, buffText, canUse, nodesOf } from './psyche.js';
 
@@ -17,7 +17,7 @@ function pairCount(a, b) {
 }
 
 /** The team's main damage dealer: the on-field Striker, else the first Striker, else the first member. */
-export function carryOf(members, onField = 0) {
+function carryOf(members, onField = 0) {
   if (fn(members[onField]) === 'Striker') return members[onField];
   return members.find((c) => fn(c) === 'Striker') ?? members.find(Boolean) ?? null;
 }
@@ -36,13 +36,24 @@ export function teamSynergy(members, onField = 0, psyches = []) {
   const count = (f) => ms.filter((c) => fn(c) === f).length;
   const strikers = count('Striker');
   if (strikers === 1) (score += 20), checks.push({ ok: true, text: `${carry.name} is the one main damage dealer.` });
-  else if (strikers === 2) (score += 14), checks.push({ ok: true, text: 'Two Strikers: fine, but only one is on the field at a time.' });
-  else if (strikers > 2) (score += 6), checks.push({ ok: false, warn: true, text: `${strikers} Strikers: the others mostly sit idle, so swap one for a Support or Breaker.` });
+  else if (strikers === 2)
+    (score += 14), checks.push({ ok: true, text: 'Two Strikers: fine, but only one is on the field at a time.' });
+  else if (strikers > 2)
+    (score += 6),
+      checks.push({
+        ok: false,
+        warn: true,
+        text: `${strikers} Strikers: the others mostly sit idle, so swap one for a Support or Breaker.`,
+      });
   else checks.push({ ok: false, text: 'No Striker: the team lacks a main damage dealer.' });
 
   const lead = members[onField];
   if (lead && carry && lead !== carry && fn(carry) === 'Striker')
-    checks.push({ ok: false, warn: true, text: `${lead.name} is set on field, but ${carry.name} is the main damage dealer: put ${carry.name} on field.` });
+    checks.push({
+      ok: false,
+      warn: true,
+      text: `${lead.name} is set on field, but ${carry.name} is the main damage dealer: put ${carry.name} on field.`,
+    });
 
   if (count('Breaker')) (score += 15), checks.push({ ok: true, text: 'A Breaker builds Stun for Executes.' });
   else checks.push({ ok: false, text: 'No Breaker: Stun builds slowly, so Executes come later.' });
@@ -55,8 +66,19 @@ export function teamSynergy(members, onField = 0, psyches = []) {
   const supports = ms.filter((c) => fn(c) === 'Support');
   if (supports.length && carry) {
     const fit = supports.filter((s) => pre(s) === 'Universal' || pre(s) === pre(carry));
-    if (fit.length) (score += 20), checks.push({ ok: true, text: `${fit.map((s) => s.name).join(' and ')} support ${carry.name}'s ${pre(carry)} damage.` });
-    else (score += 8), checks.push({ ok: false, warn: true, text: `The Support leans ${pre(supports[0])}, but ${carry.name} deals ${pre(carry)} damage.` });
+    if (fit.length)
+      (score += 20),
+        checks.push({
+          ok: true,
+          text: `${fit.map((s) => s.name).join(' and ')} support ${carry.name}'s ${pre(carry)} damage.`,
+        });
+    else
+      (score += 8),
+        checks.push({
+          ok: false,
+          warn: true,
+          text: `The Support leans ${pre(supports[0])}, but ${carry.name} deals ${pre(carry)} damage.`,
+        });
   } else if (carry) checks.push({ ok: false, text: 'No Support: buffs would raise the damage.' });
 
   // Shared Attribute with the carry: many buffs raise one Attribute's DMG.
@@ -65,8 +87,15 @@ export function teamSynergy(members, onField = 0, psyches = []) {
     score += Math.min(15, same * 7.5);
     checks.push(
       same
-        ? { ok: true, text: `${same} teammate${same > 1 ? 's share' : ' shares'} ${carry.name}'s ${carry.attribute} Attribute, so Attribute buffs count twice.` }
-        : { ok: false, warn: true, text: `Nobody shares ${carry.name}'s ${carry.attribute} Attribute; Attribute DMG buffs from teammates won't line up.` },
+        ? {
+            ok: true,
+            text: `${same} teammate${same > 1 ? 's share' : ' shares'} ${carry.name}'s ${carry.attribute} Attribute, so Attribute buffs count twice.`,
+          }
+        : {
+            ok: false,
+            warn: true,
+            text: `Nobody shares ${carry.name}'s ${carry.attribute} Attribute; Attribute DMG buffs from teammates won't line up.`,
+          },
     );
   }
 
@@ -74,19 +103,35 @@ export function teamSynergy(members, onField = 0, psyches = []) {
   if (carry) {
     const pairs = ms.filter((c) => c !== carry && pairCount(carry.id, c.id) > 0).length;
     score += Math.min(15, pairs * 5);
-    if (pairs) checks.push({ ok: true, text: `${pairs} teammate${pairs > 1 ? 's appear' : ' appears'} with ${carry.name} in suggested teams.` });
+    if (pairs)
+      checks.push({
+        ok: true,
+        text: `${pairs} teammate${pairs > 1 ? 's appear' : ' appears'} with ${carry.name} in suggested teams.`,
+      });
   }
 
   // Team buffs switched on by Psyche levels, and doubled-up ones.
   if (carry) {
-    const on = members.flatMap((c, i) => (c && c !== carry ? activeTeamNodes(c, psyches[i] ?? 0) : [])).filter((x) => canUse(carry, x.node) && x.node.grade !== 'minor');
+    const on = members
+      .flatMap((c, i) => (c && c !== carry ? activeTeamNodes(c, psyches[i] ?? 0) : []))
+      .filter((x) => canUse(carry, x.node) && x.node.grade !== 'minor');
     if (on.length) {
-      score += Math.min(12, on.reduce((n, x) => n + (x.node.grade === 'key' ? 4 : 2), 0));
-      checks.push({ ok: true, text: `Psyche buffs for ${carry.name}: ${on.map((x) => `${x.c.name} P${x.p} (${buffText(x.node)})`).join(', ')}.` });
+      score += Math.min(
+        12,
+        on.reduce((n, x) => n + (x.node.grade === 'key' ? 4 : 2), 0),
+      );
+      checks.push({
+        ok: true,
+        text: `Psyche buffs for ${carry.name}: ${on.map((x) => `${x.c.name} P${x.p} (${buffText(x.node)})`).join(', ')}.`,
+      });
     }
     const rcm = on.filter((x) => x.node.buff === 'Resonance CRIT Multiplier');
     if (new Set(rcm.map((x) => x.c.id)).size > 1)
-      checks.push({ ok: false, warn: true, text: `${[...new Set(rcm.map((x) => x.c.name))].join(' and ')} bring the same buff, Resonance CRIT Multiplier. A different kind of support may add more.` });
+      checks.push({
+        ok: false,
+        warn: true,
+        text: `${[...new Set(rcm.map((x) => x.c.name))].join(' and ')} bring the same buff, Resonance CRIT Multiplier. A different kind of support may add more.`,
+      });
     // A strong first node still locked on a Support who fits.
     members.forEach((c, i) => {
       const n = nodesOf(c?.id)[0];
@@ -111,18 +156,23 @@ export function teammatesFor(c, limit = 8, psycheFor = null) {
       if (n) (s += 4 * n), why.push(`in ${n} suggested team${n > 1 ? 's' : ''}`);
       if (o.attribute && o.attribute === c.attribute) (s += 3), why.push(`same Attribute (${o.attribute})`);
       if (fn(c) === 'Striker') {
-        if (fn(o) === 'Support' && (pre(o) === 'Universal' || pre(o) === pre(c))) (s += 4), why.push(`${o.role.label} fits ${pre(c)} damage`);
+        if (fn(o) === 'Support' && (pre(o) === 'Universal' || pre(o) === pre(c)))
+          (s += 4), why.push(`${o.role.label} fits ${pre(c)} damage`);
         if (fn(o) === 'Breaker') (s += 2), why.push('Breaker for Stun');
         if (fn(o) === 'Healer') (s += 2), why.push('keeps the team alive');
         if (fn(o) === 'Striker') s -= 3;
       } else if (fn(o) === 'Striker') {
-        if (fn(c) === 'Support' && (pre(c) === 'Universal' || pre(c) === pre(o))) (s += 4), why.push(`${c.name} boosts ${pre(o)} damage`);
+        if (fn(c) === 'Support' && (pre(c) === 'Universal' || pre(c) === pre(o)))
+          (s += 4), why.push(`${c.name} boosts ${pre(o)} damage`);
         else (s += 2), why.push('a damage dealer to support');
       }
       const p = psycheFor?.(o.id) ?? 0;
       const buffs = p ? activeTeamNodes(o, p).filter((x) => canUse(c, x.node) && x.node.grade !== 'minor') : [];
       if (buffs.length) {
-        s += Math.min(5, buffs.reduce((n, x) => n + (x.node.grade === 'key' ? 2 : 1), 0));
+        s += Math.min(
+          5,
+          buffs.reduce((n, x) => n + (x.node.grade === 'key' ? 2 : 1), 0),
+        );
         why.push(`yours at P${p} gives ${buffs.map((x) => buffText(x.node)).join(', ')}`);
       }
       return { c: o, score: s, why };
@@ -131,5 +181,3 @@ export function teammatesFor(c, limit = 8, psycheFor = null) {
     .sort((a, b) => b.score - a.score || (b.c.rarity ?? 0) - (a.c.rarity ?? 0))
     .slice(0, limit);
 }
-
-export const charOf = (id) => (id ? CHARACTER_BY_ID[id] ?? null : null);

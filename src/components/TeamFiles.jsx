@@ -7,12 +7,9 @@ import {
   CATALYST_BY_ID,
   CHARACTER_BY_ID,
   EPIPHANIES,
-  EPIPHANY_BY_ID,
   IMPLEMENTS,
-  IMPLEMENT_BY_ID,
   MOTIVES,
   MOTIVE_BY_ID,
-  PLAYABLE,
   REACTOR,
   attrColor,
 } from '../data/game.js';
@@ -55,7 +52,8 @@ export default function TeamFiles() {
   }, []);
 
   const file = files[Math.min(active, files.length - 1)];
-  const update = (fn) => setFiles((fs) => fs.map((f, i) => (i === Math.min(active, fs.length - 1) ? fn(structuredClone(f)) : f)));
+  const update = (fn) =>
+    setFiles((fs) => fs.map((f, i) => (i === Math.min(active, fs.length - 1) ? fn(structuredClone(f)) : f)));
   const setSlot = (i, patch) => update((f) => ((f.slots[i] = { ...f.slots[i], ...patch }), f));
 
   const members = file.slots.map((s) => (s.char ? CHARACTER_BY_ID[s.char] : null));
@@ -74,13 +72,16 @@ export default function TeamFiles() {
 
   return (
     <div className="teamfiles">
-      <div className="filetabs" role="tablist" aria-label="Team files">
+      <div className="filetabs" role="group" aria-label="Team files">
         {files.map((f, i) => (
-          <button key={f.id} role="tab" aria-selected={i === active} className="filetab" onClick={() => setActive(i)}>
+          <button key={f.id} aria-pressed={i === active} className="filetab" onClick={() => setActive(i)}>
             File {NUM[i] ?? i + 1}
           </button>
         ))}
-        <button className="filetab filetab--new" onClick={() => (setFiles((fs) => [...fs, newFile(fs.length)]), setActive(files.length))}>
+        <button
+          className="filetab filetab--new"
+          onClick={() => (setFiles((fs) => [...fs, newFile(fs.length)]), setActive(files.length))}
+        >
           + New file
         </button>
       </div>
@@ -88,7 +89,13 @@ export default function TeamFiles() {
       <div className="teamfiles__grid">
         <section aria-label="Team" className="teamfiles__main">
           <div className="filehead box">
-            <input className="filehead__name" value={file.name} maxLength={NAME_MAX} aria-label="Team name" onChange={(e) => update((f) => ((f.name = e.target.value), f))} />
+            <input
+              className="filehead__name"
+              value={file.name}
+              maxLength={NAME_MAX}
+              aria-label="Team name"
+              onChange={(e) => update((f) => ((f.name = e.target.value), f))}
+            />
             <input
               className="filehead__note"
               value={file.note}
@@ -136,7 +143,10 @@ export default function TeamFiles() {
               const mot = MOTIVE_BY_ID[s.motive];
               const ok = !mot || !c || mot.identity === c.identity;
               return (
-                <article key={i} className={`slot ${file.onField === i ? 'slot--on' : ''} ${c?.isDetective ? 'slot--det' : ''}`}>
+                <article
+                  key={i}
+                  className={`slot ${file.onField === i ? 'slot--on' : ''} ${c?.isDetective ? 'slot--det' : ''}`}
+                >
                   <div className="dossier__head slot__head">
                     <span>Subject {NUM[i]}</span>
                     <span>{c ? (file.onField === i ? 'On field' : 'Standby') : 'Vacant'}</span>
@@ -187,7 +197,11 @@ export default function TeamFiles() {
                             ))}
                           </optgroup>
                         </select>
-                        {!ok && <em className="warn">Skill inactive: Motive is {mot.identity}, {c.name} is {c.identity}.</em>}
+                        {!ok && (
+                          <em className="warn">
+                            Skill inactive: Motive is {mot.identity}, {c.name} is {c.identity}.
+                          </em>
+                        )}
                       </label>
                       <label className="field">
                         <span>Implements</span>
@@ -223,7 +237,11 @@ export default function TeamFiles() {
                             ))}
                           </select>
                         </label>
-                        <button className="btn btn--small btn--auto" title={`Pick a Motive and gear for ${c.name}`} onClick={() => setSlot(i, autoGear(c))}>
+                        <button
+                          className="btn btn--small btn--auto"
+                          title={`Pick a Motive and gear for ${c.name}`}
+                          onClick={() => setSlot(i, autoGear(c))}
+                        >
                           Auto
                         </button>
                         <button
@@ -241,13 +259,19 @@ export default function TeamFiles() {
             })}
           </div>
           <p className="note autonote">
-            Auto picks use the gear community build guides recommend for each character (Motives always match the Identity, so their skill
-            works). Catalysts are still picked from tags.
+            Auto picks use the gear community build guides recommend for each character (Motives always match the
+            Identity, so their skill works). Catalysts are still picked from tags.
           </p>
         </section>
 
         <aside className="teamfiles__side">
-          <SynergyPanel result={teamSynergy(members, file.onField, file.slots.map((s) => s.psyche))} />
+          <SynergyPanel
+            result={teamSynergy(
+              members,
+              file.onField,
+              file.slots.map((s) => s.psyche),
+            )}
+          />
           <SharePanel file={file} />
           <section className="panel">
             <h2>
@@ -267,11 +291,12 @@ export default function TeamFiles() {
             >
               Auto-pick Catalysts
             </button>
-            <div className="meter" aria-label={`Reactor Power ${power} of ${REACTOR.teamPowerMax}`}>
+            <div className="meter" role="img" aria-label={`Reactor Power ${power} of ${REACTOR.teamPowerMax}`}>
               <span style={{ width: `${Math.min(100, (power / REACTOR.teamPowerMax) * 100)}%` }} />
             </div>
             <p className={`muted ${power > REACTOR.teamPowerMax ? 'warn' : ''}`}>
-              {power} of {REACTOR.teamPowerMax} Reactor Power. Up to {REACTOR.maxCatalystsPerCharacter} per character, each once per team; slots cost 1, 2 and 4.
+              {power} of {REACTOR.teamPowerMax} Reactor Power. Up to {REACTOR.maxCatalystsPerCharacter} per character,
+              each once per team; slots cost 1, 2 and 4.
             </p>
             {file.slots.map((s, i) =>
               members[i] ? (
@@ -281,8 +306,14 @@ export default function TeamFiles() {
                   </p>
                   <div className="chips">
                     {s.boosts.map((b) => (
-                      <button key={b} className="chip" onClick={() => setSlot(i, { boosts: s.boosts.filter((x) => x !== b) })} title="Remove">
-                        <img className="chip__cat" src={gearArt.catalyst(b)} alt="" width="20" height="20" /> {CATALYST_BY_ID[b]?.name} ×
+                      <button
+                        key={b}
+                        className="chip"
+                        onClick={() => setSlot(i, { boosts: s.boosts.filter((x) => x !== b) })}
+                        title="Remove"
+                      >
+                        <img className="chip__cat" src={gearArt.catalyst(b)} alt="" width="20" height="20" />{' '}
+                        {CATALYST_BY_ID[b]?.name} ×
                       </button>
                     ))}
                     {s.boosts.length < REACTOR.maxCatalystsPerCharacter && (
@@ -324,7 +355,9 @@ export default function TeamFiles() {
               {['Striker', 'Breaker', 'Support', 'Healer'].map((r) => (
                 <li key={r}>
                   <span>{r}</span>
-                  <span className={coverage.roles[r] ? 'gold' : 'muted'}>{coverage.roles[r] ? `×${coverage.roles[r]}` : 'open'}</span>
+                  <span className={coverage.roles[r] ? 'gold' : 'muted'}>
+                    {coverage.roles[r] ? `×${coverage.roles[r]}` : 'open'}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -338,7 +371,11 @@ export default function TeamFiles() {
 
       {exporting && (
         <Suspense fallback={null}>
-          <ExportDialog file={file} fileNo={NUM[Math.min(active, files.length - 1)] ?? String(active + 1)} onClose={() => setExporting(false)} />
+          <ExportDialog
+            file={file}
+            fileNo={NUM[Math.min(active, files.length - 1)] ?? String(active + 1)}
+            onClose={() => setExporting(false)}
+          />
         </Suspense>
       )}
       {picking != null && (

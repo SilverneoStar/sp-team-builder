@@ -58,6 +58,10 @@ select {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
+/* Focus is moved here after changing page; it isn't a control, so no ring. */
+[tabindex='-1']:focus {
+  outline: none;
+}
 .skip {
   position: absolute;
   left: -999px;
@@ -166,13 +170,15 @@ select {
   border-bottom: 1px solid var(--rule);
   background: var(--slate-2);
 }
-.strip p {
+.strip__text {
   max-width: 1240px;
   margin: 0 auto;
   padding: 10px 24px;
   font-size: 13px;
 }
-.strip b {
+.strip__text > :is(b, h1) {
+  display: inline;
+  margin: 0;
   font: 400 13px var(--font-title);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -336,10 +342,6 @@ select {
 .tags__tile {
   border-radius: 4px;
 }
-.tagtext {
-  font-size: 12px;
-  color: var(--dim);
-}
 .stars {
   font-size: 12px;
   letter-spacing: 1px;
@@ -404,9 +406,6 @@ select {
   text-transform: uppercase;
   transform: rotate(-6deg);
 }
-.portrait--big {
-  border: 1px solid var(--rule-2);
-}
 
 /* ---- Team Files */
 .filetabs {
@@ -425,7 +424,7 @@ select {
   text-transform: uppercase;
   cursor: pointer;
 }
-.filetab[aria-selected='true'] {
+.filetab[aria-pressed='true'] {
   background: var(--parchment);
   color: #1a1510;
   border-color: var(--parchment);
@@ -644,11 +643,6 @@ select {
 .pick .portrait {
   width: 100%;
 }
-.pick__name {
-  font: 13px var(--font-title);
-  color: var(--white);
-  margin-top: 6px;
-}
 .pick--clear {
   justify-content: center;
   padding: 12px;
@@ -670,24 +664,8 @@ select {
 .rcard:hover {
   border-color: var(--brass);
 }
-.rcard__body {
-  padding: 10px 12px 12px;
-}
-.rcard__body h3 {
-  margin: 0;
-  font: 700 16px var(--font-title);
-  color: var(--white);
-}
-.rcard__body p {
-  margin: 2px 0 6px;
-}
 .back {
   margin-bottom: 16px;
-}
-.cpage__grid {
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: 28px;
 }
 .cpage__name {
   margin: 2px 0;
@@ -697,29 +675,6 @@ select {
 .epithet {
   font: italic 18px var(--font-flavour);
   margin: 4px 0 10px;
-}
-.cpage__side .eyebrow {
-  margin-top: 14px;
-}
-.cpage__tags {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 10px 0;
-}
-.tagrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-}
-.tagrow img {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-}
-.tagrow img.sq {
-  border-radius: 4px;
 }
 .cpage__main > section:first-child .rule {
   margin-top: 0;
@@ -989,8 +944,7 @@ select {
 
 /* ---- Narrow screens */
 @media (max-width: 980px) {
-  .teamfiles__grid,
-  .cpage__grid {
+  .teamfiles__grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .slots {
@@ -998,9 +952,6 @@ select {
   }
   .nodes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cpage__side .portrait {
-    max-width: 280px;
   }
 }
 @media (max-width: 600px) {
@@ -1044,10 +995,8 @@ select {
   --gold-line: linear-gradient(90deg, rgba(226, 194, 122, 0) 0%, #e2c27a 50%, rgba(226, 194, 122, 0) 100%);
 }
 body {
-  background:
-    radial-gradient(ellipse 90% 40% at 50% -8%, rgba(226, 194, 122, 0.16), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(184, 150, 90, 0.08), transparent 70%),
-    var(--ink);
+  background: radial-gradient(ellipse 90% 40% at 50% -8%, rgba(226, 194, 122, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(184, 150, 90, 0.08), transparent 70%), var(--ink);
   background-attachment: fixed;
 }
 .mast {
@@ -1109,7 +1058,7 @@ body {
   background: linear-gradient(0deg, rgba(201, 160, 74, 0.28), transparent);
   pointer-events: none;
 }
-.filetab[aria-selected='true'],
+.filetab[aria-pressed='true'],
 .pbar button.on,
 .server--on,
 .fchip--on {
@@ -1183,8 +1132,7 @@ body::before {
   background: url('/bg/case-board.svg') center / cover no-repeat;
 }
 body::after {
-  background-image:
-    linear-gradient(rgba(201, 206, 214, 0.035) 1px, transparent 1px),
+  background-image: linear-gradient(rgba(201, 206, 214, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(201, 206, 214, 0.035) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at 50% 30%, #000 40%, transparent 85%);
@@ -1254,16 +1202,22 @@ body::after {
 }
 .slot__pic .portrait,
 .pick .portrait,
-.rcard .portrait,
-.cpage__side .portrait {
-  background-image:
-    linear-gradient(135deg, #2a2416 0 9px, transparent 9px),
-    linear-gradient(225deg, #2a2416 0 9px, transparent 9px),
-    linear-gradient(45deg, #2a2416 0 9px, transparent 9px),
-    linear-gradient(315deg, #2a2416 0 9px, transparent 9px),
-    linear-gradient(160deg, #f7f2e4, #e6dcc4);
-  background-position: top left, top right, bottom left, bottom right, 0 0;
-  background-size: 16px 16px, 16px 16px, 16px 16px, 16px 16px, 100% 100%;
+.rcard .portrait {
+  background-image: linear-gradient(135deg, #2a2416 0 9px, transparent 9px),
+    linear-gradient(225deg, #2a2416 0 9px, transparent 9px), linear-gradient(45deg, #2a2416 0 9px, transparent 9px),
+    linear-gradient(315deg, #2a2416 0 9px, transparent 9px), linear-gradient(160deg, #f7f2e4, #e6dcc4);
+  background-position:
+    top left,
+    top right,
+    bottom left,
+    bottom right,
+    0 0;
+  background-size:
+    16px 16px,
+    16px 16px,
+    16px 16px,
+    16px 16px,
+    100% 100%;
   background-repeat: no-repeat;
 }
 .slot,
@@ -1316,11 +1270,9 @@ body::after {
   --ink-soft: #6e5a3c;
   position: relative;
   color: var(--ink-type);
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.55), transparent 45%),
+  background: radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.55), transparent 45%),
     radial-gradient(circle at 90% 95%, rgba(140, 105, 50, 0.18), transparent 50%),
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.018) 0 1px, transparent 1px 3px),
-    var(--paper);
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.018) 0 1px, transparent 1px 3px), var(--paper);
   box-shadow:
     0 1px 0 #fff8 inset,
     0 8px 18px rgba(0, 0, 0, 0.45);
@@ -1455,11 +1407,6 @@ body::after {
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-.stamp--small {
-  font-size: 9px;
-  padding: 2px 5px;
-  right: 6px;
-}
 .stamp--det {
   color: #22408a;
 }
@@ -1493,10 +1440,6 @@ body::after {
 }
 .slot__body {
   position: relative;
-}
-.slot__stamp {
-  top: -34px;
-  right: 14px;
 }
 .slot__title h3 a,
 .slot__title h3 {
@@ -1561,27 +1504,8 @@ body::after {
   gap: 18px;
 }
 /* stamps sit on the photo's top-right corner, clear of the centred face */
-.stamp--photo {
-  top: 12px;
-  right: 10px;
-  bottom: auto;
-  transform: rotate(8deg);
-  background: rgba(237, 229, 210, 0.78);
-  mix-blend-mode: normal;
-  opacity: 0.92;
-}
-.dossier--mini .stamp--photo {
-  top: 10px;
-  right: 8px;
-  bottom: auto;
-}
 .dossier__head span {
   white-space: nowrap;
-}
-.dossier:not(.dossier--mini) .stamp--photo {
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  padding: 2px 6px;
 }
 
 /* ---- Thinner photo border, smaller corner mounts */
@@ -1601,20 +1525,20 @@ body::after {
 }
 .slot__pic .portrait,
 .pick .portrait,
-.rcard .portrait,
-.cpage__side .portrait {
-  background-size: 9px 9px, 9px 9px, 9px 9px, 9px 9px, 100% 100%;
+.rcard .portrait {
+  background-size:
+    9px 9px,
+    9px 9px,
+    9px 9px,
+    9px 9px,
+    100% 100%;
 }
 .slot__pic .portrait,
 .pick .portrait,
-.rcard .portrait,
-.cpage__side .portrait {
-  background-image:
-    linear-gradient(135deg, #2a2416 0 5px, transparent 5px),
-    linear-gradient(225deg, #2a2416 0 5px, transparent 5px),
-    linear-gradient(45deg, #2a2416 0 5px, transparent 5px),
-    linear-gradient(315deg, #2a2416 0 5px, transparent 5px),
-    linear-gradient(160deg, #f7f2e4, #e6dcc4);
+.rcard .portrait {
+  background-image: linear-gradient(135deg, #2a2416 0 5px, transparent 5px),
+    linear-gradient(225deg, #2a2416 0 5px, transparent 5px), linear-gradient(45deg, #2a2416 0 5px, transparent 5px),
+    linear-gradient(315deg, #2a2416 0 5px, transparent 5px), linear-gradient(160deg, #f7f2e4, #e6dcc4);
 }
 .portrait__badges {
   top: 8px;
@@ -2310,10 +2234,12 @@ table.stats td .bar {
 }
 .own {
   text-align: center;
-  opacity: 0.55;
+}
+.own .portrait {
+  opacity: 0.45;
   transition: opacity 0.15s;
 }
-.own--yes {
+.own--yes .portrait {
   opacity: 1;
 }
 .own__pic {
@@ -2477,33 +2403,6 @@ table.stats td .bar {
   padding-left: 16px;
   max-width: 260px;
 }
-.timeline {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 18px;
-  border-left: 2px solid var(--rule-2);
-}
-.tl {
-  position: relative;
-  margin-bottom: 18px;
-}
-.tl::before {
-  content: '';
-  position: absolute;
-  left: -25px;
-  top: 4px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--brass);
-  border: 2px solid var(--ink);
-}
-.tl--past::before {
-  background: var(--rule-2);
-}
-.tl--past {
-  opacity: 0.7;
-}
 .tl__date {
   margin: 0 0 6px;
   font: 600 14px var(--font-title);
@@ -2609,8 +2508,7 @@ table.stats td .bar {
   opacity: 0.22;
 }
 :root[data-theme='light'] body::after {
-  background-image:
-    linear-gradient(rgba(60, 50, 30, 0.05) 1px, transparent 1px),
+  background-image: linear-gradient(rgba(60, 50, 30, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(60, 50, 30, 0.05) 1px, transparent 1px);
 }
 :root[data-theme='light'] .mast,
@@ -2692,7 +2590,6 @@ table.stats td .bar {
   display: none;
 }
 /* Keep every page inside a phone screen: grid columns may shrink below their content. */
-.cpage__grid > *,
 .teamfiles__grid > *,
 .shared__grid > * {
   min-width: 0;
@@ -2758,7 +2655,7 @@ table.stats td .bar {
 }
 .casefile__tab span {
   font-weight: 400;
-  opacity: 0.75;
+  opacity: 0.95;
 }
 .casefile__paper {
   --ink-type: #2a241c;
@@ -2769,11 +2666,9 @@ table.stats td .bar {
   gap: 22px;
   padding: 18px;
   color: var(--ink-type);
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.55), transparent 45%),
+  background: radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.55), transparent 45%),
     radial-gradient(circle at 90% 95%, rgba(140, 105, 50, 0.18), transparent 50%),
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.018) 0 1px, transparent 1px 3px),
-    #ede5d2;
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.018) 0 1px, transparent 1px 3px), #ede5d2;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 .casefile__photo {
@@ -2818,7 +2713,9 @@ table.stats td .bar {
 }
 .casefile__name {
   margin: 2px 0 4px;
-  font: 400 clamp(26px, 6vw, 40px) / 1.1 'Special Elite', var(--font-mono);
+  font:
+    400 clamp(26px, 6vw, 40px) / 1.1 'Special Elite',
+    var(--font-mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-type);
@@ -3103,8 +3000,7 @@ table.stats td .bar {
   --gold-line: linear-gradient(90deg, rgba(140, 104, 216, 0) 0%, #8c68d8 50%, rgba(140, 104, 216, 0) 100%);
 }
 :root[data-theme='light'] body {
-  background:
-    radial-gradient(ellipse 90% 40% at 50% -8%, rgba(140, 104, 216, 0.14), transparent 70%),
+  background: radial-gradient(ellipse 90% 40% at 50% -8%, rgba(140, 104, 216, 0.14), transparent 70%),
     radial-gradient(ellipse 60% 40% at 100% 100%, rgba(170, 176, 194, 0.25), transparent 70%),
     linear-gradient(180deg, #f3f4f8, #e4e7ee);
 }
@@ -3113,8 +3009,7 @@ table.stats td .bar {
   opacity: 0.16;
 }
 :root[data-theme='light'] body::after {
-  background-image:
-    linear-gradient(rgba(60, 50, 110, 0.05) 1px, transparent 1px),
+  background-image: linear-gradient(rgba(60, 50, 110, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(60, 50, 110, 0.05) 1px, transparent 1px);
 }
 :root[data-theme='light'] .mast,
@@ -3163,7 +3058,9 @@ table.stats td .bar {
   background: linear-gradient(90deg, #5b3aa6, #8c68d8, #c9b4f5);
 }
 :root[data-theme='light'] .slot--on {
-  box-shadow: 0 0 0 2px #8c68d8, 0 10px 24px rgba(60, 40, 120, 0.25);
+  box-shadow:
+    0 0 0 2px #8c68d8,
+    0 10px 24px rgba(60, 40, 120, 0.25);
 }
 :root[data-theme='light'] .reset {
   border-image: linear-gradient(90deg, #5b3aa6, #d6c6fa, #5b3aa6) 1;
@@ -3183,12 +3080,12 @@ table.stats td .bar {
   --paper: #f7f6fc;
   --ink-type: #221c38;
   --ink-soft: #6a5c94;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.9), transparent 45%),
+  background: radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.9), transparent 45%),
     radial-gradient(circle at 90% 95%, rgba(140, 104, 216, 0.12), transparent 50%),
-    repeating-linear-gradient(0deg, rgba(60, 50, 110, 0.02) 0 1px, transparent 1px 3px),
-    var(--paper);
-  box-shadow: 0 6px 16px rgba(60, 50, 110, 0.16), 0 1px 2px rgba(60, 50, 110, 0.2);
+    repeating-linear-gradient(0deg, rgba(60, 50, 110, 0.02) 0 1px, transparent 1px 3px), var(--paper);
+  box-shadow:
+    0 6px 16px rgba(60, 50, 110, 0.16),
+    0 1px 2px rgba(60, 50, 110, 0.2);
 }
 :root[data-theme='light'] .dossier__head,
 :root[data-theme='light'] .slot__head {
@@ -3253,11 +3150,9 @@ table.stats td .bar {
 :root[data-theme='light'] .casefile__paper {
   --ink-type: #221c38;
   --ink-soft: #6a5c94;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.9), transparent 45%),
+  background: radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.9), transparent 45%),
     radial-gradient(circle at 90% 95%, rgba(140, 104, 216, 0.12), transparent 50%),
-    repeating-linear-gradient(0deg, rgba(60, 50, 110, 0.02) 0 1px, transparent 1px 3px),
-    #f7f6fc;
+    repeating-linear-gradient(0deg, rgba(60, 50, 110, 0.02) 0 1px, transparent 1px 3px), #f7f6fc;
 }
 :root[data-theme='light'] .casefile__epithet {
   color: #5b4a8c;
@@ -3331,7 +3226,7 @@ table.stats td .bar {
 }
 :root[data-theme='light'] .fchip,
 :root[data-theme='light'] .pbar button:not(.on),
-:root[data-theme='light'] .filetab:not([aria-selected='true']),
+:root[data-theme='light'] .filetab:not([aria-pressed='true']),
 :root[data-theme='light'] .theme-toggle {
   background: #ffffff;
   border-color: #c9cdda;
@@ -3386,7 +3281,7 @@ table.stats td .bar {
 }
 :root[data-theme='light'] .fchip--on,
 :root[data-theme='light'] .pbar button.on,
-:root[data-theme='light'] .filetab[aria-selected='true'],
+:root[data-theme='light'] .filetab[aria-pressed='true'],
 :root[data-theme='light'] .btn--small[aria-pressed='true'],
 :root[data-theme='light'] .slot .btn--small[aria-pressed='true'] {
   background: linear-gradient(180deg, #6e6194, #554877);
@@ -3427,12 +3322,12 @@ table.stats td .bar {
   --paper: #faf7ef;
   --ink-type: #2a2633;
   --ink-soft: #7a6c52;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.9), transparent 45%),
+  background: radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.9), transparent 45%),
     radial-gradient(circle at 90% 95%, rgba(190, 170, 120, 0.14), transparent 50%),
-    repeating-linear-gradient(0deg, rgba(80, 70, 40, 0.02) 0 1px, transparent 1px 3px),
-    var(--paper);
-  box-shadow: 0 6px 16px rgba(40, 42, 60, 0.14), 0 1px 2px rgba(40, 42, 60, 0.18);
+    repeating-linear-gradient(0deg, rgba(80, 70, 40, 0.02) 0 1px, transparent 1px 3px), var(--paper);
+  box-shadow:
+    0 6px 16px rgba(40, 42, 60, 0.14),
+    0 1px 2px rgba(40, 42, 60, 0.18);
 }
 :root[data-theme='light'] .dossier__head,
 :root[data-theme='light'] .slot__head {
@@ -3468,11 +3363,9 @@ table.stats td .bar {
 :root[data-theme='light'] .casefile__paper {
   --ink-type: #2a2633;
   --ink-soft: #7a6c52;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.9), transparent 45%),
+  background: radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.9), transparent 45%),
     radial-gradient(circle at 90% 95%, rgba(190, 170, 120, 0.14), transparent 50%),
-    repeating-linear-gradient(0deg, rgba(80, 70, 40, 0.02) 0 1px, transparent 1px 3px),
-    #faf7ef;
+    repeating-linear-gradient(0deg, rgba(80, 70, 40, 0.02) 0 1px, transparent 1px 3px), #faf7ef;
 }
 :root[data-theme='light'] .casefile__epithet {
   color: #6a5e48;
@@ -3529,11 +3422,9 @@ table.stats td .bar {
   --paper: #f7f6f5;
   --ink-type: #2b2326;
   --ink-soft: #7d3442;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.95), transparent 45%),
+  background: radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.95), transparent 45%),
     radial-gradient(circle at 90% 95%, rgba(125, 52, 66, 0.08), transparent 50%),
-    repeating-linear-gradient(0deg, rgba(60, 30, 36, 0.018) 0 1px, transparent 1px 3px),
-    var(--paper);
+    repeating-linear-gradient(0deg, rgba(60, 30, 36, 0.018) 0 1px, transparent 1px 3px), var(--paper);
 }
 :root[data-theme='light'] .dossier__head,
 :root[data-theme='light'] .slot__head {
@@ -3574,11 +3465,9 @@ table.stats td .bar {
 :root[data-theme='light'] .casefile__paper {
   --ink-type: #2b2326;
   --ink-soft: #7d3442;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.95), transparent 45%),
+  background: radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.95), transparent 45%),
     radial-gradient(circle at 90% 95%, rgba(125, 52, 66, 0.08), transparent 50%),
-    repeating-linear-gradient(0deg, rgba(60, 30, 36, 0.018) 0 1px, transparent 1px 3px),
-    #f7f6f5;
+    repeating-linear-gradient(0deg, rgba(60, 30, 36, 0.018) 0 1px, transparent 1px 3px), #f7f6f5;
 }
 :root[data-theme='light'] .casefile__title,
 :root[data-theme='light'] .casefile__note {
@@ -3600,7 +3489,9 @@ table.stats td .bar {
   background: radial-gradient(circle at 34% 30%, #fff6dc 0 12%, #d8c491 38%, #a68a4e 76%, #7a6232 100%);
 }
 :root[data-theme='light'] .slot--on {
-  box-shadow: 0 0 0 2px #7a2a3a, 0 10px 24px rgba(70, 20, 30, 0.22);
+  box-shadow:
+    0 0 0 2px #7a2a3a,
+    0 10px 24px rgba(70, 20, 30, 0.22);
 }
 
 /* ---- Light theme case files, take four: green-tinted white paper (like the
@@ -3610,21 +3501,17 @@ table.stats td .bar {
 :root[data-theme='light'] .slot {
   --paper: #eef1e5;
   --ink-type: #262a22;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 250, 0.85), transparent 45%),
+  background: radial-gradient(circle at 12% 8%, rgba(255, 255, 250, 0.85), transparent 45%),
     radial-gradient(circle at 88% 92%, rgba(120, 140, 95, 0.16), transparent 52%),
     radial-gradient(circle at 70% 20%, rgba(170, 160, 120, 0.08), transparent 40%),
-    repeating-linear-gradient(0deg, rgba(60, 70, 40, 0.022) 0 1px, transparent 1px 3px),
-    var(--paper);
+    repeating-linear-gradient(0deg, rgba(60, 70, 40, 0.022) 0 1px, transparent 1px 3px), var(--paper);
 }
 :root[data-theme='light'] .casefile__paper {
   --ink-type: #262a22;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 250, 0.85), transparent 45%),
+  background: radial-gradient(circle at 12% 8%, rgba(255, 255, 250, 0.85), transparent 45%),
     radial-gradient(circle at 88% 92%, rgba(120, 140, 95, 0.16), transparent 52%),
     radial-gradient(circle at 70% 20%, rgba(170, 160, 120, 0.08), transparent 40%),
-    repeating-linear-gradient(0deg, rgba(60, 70, 40, 0.022) 0 1px, transparent 1px 3px),
-    #eef1e5;
+    repeating-linear-gradient(0deg, rgba(60, 70, 40, 0.022) 0 1px, transparent 1px 3px), #eef1e5;
 }
 :root[data-theme='light'] .dossier__fields dd,
 :root[data-theme='light'] .casefile__fields dd {
@@ -3651,12 +3538,12 @@ table.stats td .bar {
 :root[data-theme='light'] .slot {
   --paper: #f4f4ec;
   --ink-soft: #5b6a4e;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 250, 0.9), transparent 45%),
+  background: radial-gradient(circle at 12% 8%, rgba(255, 255, 250, 0.9), transparent 45%),
     radial-gradient(circle at 88% 92%, rgba(120, 140, 95, 0.12), transparent 52%),
-    repeating-linear-gradient(0deg, rgba(60, 70, 40, 0.02) 0 1px, transparent 1px 3px),
-    var(--paper);
-  box-shadow: 0 6px 16px rgba(40, 50, 35, 0.14), 0 1px 2px rgba(40, 50, 35, 0.18);
+    repeating-linear-gradient(0deg, rgba(60, 70, 40, 0.02) 0 1px, transparent 1px 3px), var(--paper);
+  box-shadow:
+    0 6px 16px rgba(40, 50, 35, 0.14),
+    0 1px 2px rgba(40, 50, 35, 0.18);
 }
 :root[data-theme='light'] .dossier__head,
 :root[data-theme='light'] .slot__head {
@@ -3676,11 +3563,9 @@ table.stats td .bar {
 }
 :root[data-theme='light'] .casefile__paper {
   --ink-soft: #5b6a4e;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 250, 0.9), transparent 45%),
+  background: radial-gradient(circle at 12% 8%, rgba(255, 255, 250, 0.9), transparent 45%),
     radial-gradient(circle at 88% 92%, rgba(120, 140, 95, 0.12), transparent 52%),
-    repeating-linear-gradient(0deg, rgba(60, 70, 40, 0.02) 0 1px, transparent 1px 3px),
-    #f4f4ec;
+    repeating-linear-gradient(0deg, rgba(60, 70, 40, 0.02) 0 1px, transparent 1px 3px), #f4f4ec;
 }
 :root[data-theme='light'] .casefile__title,
 :root[data-theme='light'] .casefile__note {
@@ -3695,7 +3580,9 @@ table.stats td .bar {
   color: #fff;
 }
 :root[data-theme='light'] .slot--on {
-  box-shadow: 0 0 0 2px #627656, 0 10px 24px rgba(40, 50, 35, 0.22);
+  box-shadow:
+    0 0 0 2px #627656,
+    0 10px 24px rgba(40, 50, 35, 0.22);
 }
 
 /* ---- Motive card art */
@@ -3722,11 +3609,6 @@ table.stats td .bar {
   height: auto;
   max-width: none;
   margin-top: 0;
-}
-.own__sub {
-  display: block;
-  font-size: 11px;
-  color: var(--dim);
 }
 /* Text buttons in a switch row (All / Owned / Missing, banners) size to their words. */
 .pbar.pbar--wide button,
@@ -3760,7 +3642,7 @@ table.stats td .bar {
   border: 1px solid var(--rule-2);
   border-radius: 999px;
   background: var(--slate-2);
-  color: var(--silver);
+  color: #9aa1b5;
   font: 600 12px var(--font-body);
   cursor: pointer;
 }
@@ -3771,7 +3653,10 @@ table.stats td .bar {
   object-fit: cover;
   object-position: 50% 30%;
 }
-.det-pick__btn[aria-checked='true'] {
+:root[data-theme='light'] .det-pick__btn {
+  color: var(--dim);
+}
+.det-pick__btn[aria-pressed='true'] {
   border-color: var(--brass);
   background: var(--gold-grad);
   color: #1a1510;
@@ -3781,7 +3666,7 @@ table.stats td .bar {
   color: #2a241c;
   border-color: #b9a886;
 }
-.casefile .det-pick__btn[aria-checked='true'] {
+.casefile .det-pick__btn[aria-pressed='true'] {
   background: #2a241c;
   color: #f3ead6;
   border-color: #2a241c;
@@ -3824,11 +3709,19 @@ body::before {
 }
 
 /* Motive cards: label for the Enigma Resolution picture */
-.gcard--art { position: relative; }
+.gcard--art {
+  position: relative;
+}
 
 /* Export: layout choice row */
-.export__layouts { margin: 10px 0 4px; flex-wrap: wrap; }
-.export .fchip--on .muted { color: inherit; opacity: 0.75; }
+.export__layouts {
+  margin: 10px 0 4px;
+  flex-wrap: wrap;
+}
+.export .fchip--on .muted {
+  color: inherit;
+  opacity: 0.75;
+}
 
 /* Epiphany substats picker on a Team File slot */
 .endings {
@@ -4038,15 +3931,6 @@ body::before {
 }
 
 /* calendar cards */
-.calendar .tl {
-  padding: 12px 14px;
-}
-.calendar .tl::before {
-  display: none;
-}
-.calendar .tl--past {
-  opacity: 0.75;
-}
 .calendar .tl__banners {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -4289,7 +4173,11 @@ body::before {
   font-size: 12px;
   text-align: center;
   border-bottom: 3px solid var(--tier);
-  background: linear-gradient(color-mix(in srgb, var(--tier) 40%, #14101c) 0, var(--tier) 58px, color-mix(in srgb, var(--tier) 34%, var(--slate)) 58px);
+  background: linear-gradient(
+    color-mix(in srgb, var(--tier) 40%, #14101c) 0,
+    var(--tier) 58px,
+    color-mix(in srgb, var(--tier) 34%, var(--slate)) 58px
+  );
 }
 .mat li img,
 .mat__stars {
@@ -4388,7 +4276,6 @@ body::before {
   grid-column: 1 / -1;
   font-size: 13px;
 }
-
 
 /* A case folder with overlapping file tabs (components/FileTabs.jsx) */
 .folder {
@@ -4490,11 +4377,9 @@ body::before {
   min-height: 72vh;
   padding: 18px 20px;
   color: var(--silver);
-  background:
-    radial-gradient(circle at 12% 4%, rgba(255, 255, 255, 0.55), transparent 42%),
+  background: radial-gradient(circle at 12% 4%, rgba(255, 255, 255, 0.55), transparent 42%),
     radial-gradient(circle at 92% 98%, rgba(140, 105, 50, 0.16), transparent 50%),
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.016) 0 1px, transparent 1px 3px),
-    var(--paper);
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.016) 0 1px, transparent 1px 3px), var(--paper);
   /* the edges of the sheets underneath */
   box-shadow:
     0 1px 3px rgba(0, 0, 0, 0.3),
@@ -4519,7 +4404,9 @@ body::before {
 }
 .folder__sheet .shelf__title,
 .folder__sheet .rule {
-  font: 400 21px/1.2 'Special Elite', var(--font-mono);
+  font:
+    400 21px/1.2 'Special Elite',
+    var(--font-mono);
   letter-spacing: 0.05em;
 }
 .folder__sheet .rule::after {
@@ -4608,7 +4495,7 @@ body::before {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.artswitch span {
+.artswitch span:not(.sr-only) {
   min-height: 28px;
   padding: 0 12px;
   display: grid;
@@ -4907,21 +4794,50 @@ body::before {
   border: 1px solid var(--line);
   align-items: start;
 }
-.event img { width: 100%; height: auto; display: block; }
-.event__text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
-.event .facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
-.event__text > * { margin: 0; }
-.event h4 { font-size: 1.15rem; }
-.soon__what .event { margin: 0; }
+.event img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.event__text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+.event .facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+.event__text > * {
+  margin: 0;
+}
+.event h4 {
+  font-size: 1.15rem;
+}
+.soon__what .event {
+  margin: 0;
+}
 @media (max-width: 860px) {
-  .event { grid-template-columns: minmax(0, 1fr); }
+  .event {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Munin or Hugin table, closed until asked for */
-.twins { margin: 10px 0 18px; }
-.twins summary { cursor: pointer; color: var(--brass); padding: 6px 0; }
+.twins {
+  margin: 10px 0 18px;
+}
+.twins summary {
+  cursor: pointer;
+  color: var(--brass);
+  padding: 6px 0;
+}
 @media (max-width: 560px) {
-  .twins__table th, .twins__table td { padding: 6px 7px; font-size: 13px; }
+  .twins__table th,
+  .twins__table td {
+    padding: 6px 7px;
+    font-size: 13px;
+  }
 }
 
 /* Achievements */
@@ -5049,4 +4965,38 @@ body::before {
   .ach-head .rule {
     font-size: 17px;
   }
+}
+
+/* Back to the top of long pages (components/BackToTop.jsx). */
+.to-top {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px 8px 12px;
+  border: 1px solid var(--brass);
+  border-radius: 999px;
+  background: var(--slate-2);
+  color: var(--white);
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+}
+.to-top:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* Words for screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

@@ -37,7 +37,7 @@ const PREFIX = 'SP1';
 const SALT = 0x0b;
 
 const pos = (list, id) => (id ? list.indexOf(id) + 1 : 0);
-const at = (list, n) => (n > 0 ? list[n - 1] ?? '' : '');
+const at = (list, n) => (n > 0 ? (list[n - 1] ?? '') : '');
 
 function write(bits, value, width) {
   for (let i = width - 1; i >= 0; i -= 1) bits.push((value >> i) & 1);
@@ -58,7 +58,7 @@ const check = (bits) => {
     for (let k = 0; k < 5; k += 1) v = (v << 1) | (bits[i + k] ?? 0);
     sum += v * (i / 5 + 3);
   }
-  return (sum % 32) ^ SALT;
+  return sum % 32 ^ SALT;
 };
 const toChars = (bits) => {
   let out = '';
@@ -102,7 +102,7 @@ export function encodeTeam(file) {
 }
 
 /** Normalise what someone typed or scanned: a link, "SP:…", spaces, lower case, I/L/O. */
-export function cleanCode(text) {
+function cleanCode(text) {
   const t = String(text ?? '').trim();
   const fromLink = t.match(/#\/share\/([^/\s]+)/);
   let c = (fromLink ? decodeURIComponent(fromLink[1]) : t).toUpperCase().replace(/^SP:/, '');
@@ -161,4 +161,5 @@ export const qrText = (code) => `SP:${code.replace(/-/g, '')}`;
 
 export const SITE = 'https://silverneostar.github.io/sp-team-builder/';
 /** The share link for a Team File; the name rides along after the code. */
-export const shareLink = (file) => `${SITE}#/share/${encodeTeam(file)}${file.name ? `/${encodeURIComponent(file.name)}` : ''}`;
+export const shareLink = (file) =>
+  `${SITE}#/share/${encodeTeam(file)}${file.name ? `/${encodeURIComponent(file.name)}` : ''}`;

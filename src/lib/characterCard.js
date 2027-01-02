@@ -1,7 +1,15 @@
 // Shareable cards for one character (1200×675 at 1×), on the same cork board as
 // the Build sheet: Guide, Build, Farming, Skills, Teams and My build. The case file is
 // pinned on the left with a QR code to the character's page.
-import { CATALYST_BY_ID, CHARACTER_BY_ID, EPIPHANY_BY_ID, IMPLEMENT_BY_ID, METHOD_ORDER, MOTIVE_BY_ID, art } from '../data/game.js';
+import {
+  CATALYST_BY_ID,
+  CHARACTER_BY_ID,
+  EPIPHANY_BY_ID,
+  IMPLEMENT_BY_ID,
+  METHOD_ORDER,
+  MOTIVE_BY_ID,
+  art,
+} from '../data/game.js';
 import { MOTIVE_TIERS, RECOMMENDED } from '../data/recommended.js';
 import { GUIDES } from '../data/guides.js';
 import { GRADE_LABEL } from '../data/psycheValue.js';
@@ -17,8 +25,25 @@ import { STORY_TRAITS, nodesOf } from './psyche.js';
 import { teammatesFor } from './synergy.js';
 import { SITE } from './teamCode.js';
 import {
-  CARD_H, CARD_W, corkBoard, cover, drawQR, endingsWindow, fontsReady, footerLine, gearIcon, lineBreak,
-  loadImage, motiveArtSrc, pin, pinnedSheet, rr, shrinkFit, spaced, stamp, tape,
+  CARD_H,
+  CARD_W,
+  corkBoard,
+  cover,
+  drawQR,
+  endingsWindow,
+  fontsReady,
+  footerLine,
+  gearIcon,
+  lineBreak,
+  loadImage,
+  motiveArtSrc,
+  pin,
+  pinnedSheet,
+  rr,
+  shrinkFit,
+  spaced,
+  stamp,
+  tape,
 } from './teamCard.js';
 
 const MONO = '"Courier Prime", monospace';
@@ -35,7 +60,15 @@ const GAP = 14;
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
 /** Wrapped text shrunk until it fits w × h; y is the top. Returns the height used. */
-function block(ctx, text, x, y, w, h, { size = 12, min = 7, weight = 400, family = MONO, color = INK, style = '' } = {}) {
+function block(
+  ctx,
+  text,
+  x,
+  y,
+  w,
+  h,
+  { size = 12, min = 7, weight = 400, family = MONO, color = INK, style = '' } = {},
+) {
   let px = size;
   let lines;
   for (; ; px -= 0.25) {
@@ -104,7 +137,15 @@ async function frame(ctx, c, type) {
   polaroid(ctx, photo, x + 20, 58, w - 40, 268, c.rarity);
   ctx.fillStyle = INK;
   shrinkFit(ctx, c.name.toUpperCase(), x + 20, 360, w - 40, 27, 14, 400, '"Special Elite", "Courier Prime", monospace');
-  if (c.profile?.epithet) block(ctx, `“${c.profile.epithet}”`, x + 20, 368, w - 40, 20, { size: 15, min: 10, style: 'italic', weight: 500, family: '"Cormorant Garamond", Georgia, serif', color: BROWN });
+  if (c.profile?.epithet)
+    block(ctx, `“${c.profile.epithet}”`, x + 20, 368, w - 40, 20, {
+      size: 15,
+      min: 10,
+      style: 'italic',
+      weight: 500,
+      family: '"Cormorant Garamond", Georgia, serif',
+      color: BROWN,
+    });
   ctx.fillStyle = '#7A5208';
   ctx.font = `400 15px ${SANS}`;
   if (c.rarity) ctx.fillText('★'.repeat(c.rarity), x + 20, 408);
@@ -131,8 +172,18 @@ async function frame(ctx, c, type) {
   ctx.fillStyle = BROWN;
   // Cards that use a community guide name its authors.
   const g = ['guide', 'build', 'teams', 'skills'].includes(type) && GUIDES[c.id];
-  block(ctx, 'Scan to open the full case file', x + 124, g ? 510 : 530, w - 144, g ? 32 : 50, { size: 12.5, color: BROWN });
-  if (g) block(ctx, `Guide credit: ${g.by} on Discord`, x + 124, 545, w - 144, 60, { size: 12, min: 8.5, weight: 700, color: '#7D1F2C', family: SANS });
+  block(ctx, 'Scan to open the full case file', x + 124, g ? 510 : 530, w - 144, g ? 32 : 50, {
+    size: 12.5,
+    color: BROWN,
+  });
+  if (g)
+    block(ctx, `Guide credit: ${g.by} on Discord`, x + 124, 545, w - 144, 60, {
+      size: 12,
+      min: 8.5,
+      weight: 700,
+      color: '#7D1F2C',
+      family: SANS,
+    });
 
   // title card
   ctx.save();
@@ -184,26 +235,65 @@ function gearRow(ctx, label, g, text, im, alt, x, y, w, h) {
   if (alt) block(ctx, `Also good: ${alt}`, x + 64, y + h - 12, w - 64, 12, { size: 10, min: 7, color: BROWN });
 }
 
-const names = (ids, by) => (ids ?? []).map((id) => by[id]?.name).filter(Boolean).join(', ');
+const names = (ids, by) =>
+  (ids ?? [])
+    .map((id) => by[id]?.name)
+    .filter(Boolean)
+    .join(', ');
 
 async function gearTop(ctx, c, g, { extra = '', alt = {}, h = 262 } = {}) {
   const m = MOTIVE_BY_ID[g.motive];
   const i = IMPLEMENT_BY_ID[g.impl];
   const e = EPIPHANY_BY_ID[g.epi];
   const src = m && motiveArtSrc(m.id, c.id);
-  const [mi, ii, ei] = await Promise.all([src ? loadImage(src) : null, i && gearArt.implement(i.id) ? loadImage(gearArt.implement(i.id)) : null, e && gearArt.epiphany(e.id) ? loadImage(gearArt.epiphany(e.id)) : null]);
+  const [mi, ii, ei] = await Promise.all([
+    src ? loadImage(src) : null,
+    i && gearArt.implement(i.id) ? loadImage(gearArt.implement(i.id)) : null,
+    e && gearArt.epiphany(e.id) ? loadImage(gearArt.epiphany(e.id)) : null,
+  ]);
   const cw = (W - GAP) / 2;
   motiveSheet(ctx, m, mi, X, Y, cw, h, extra, names(alt.motive, MOTIVE_BY_ID));
   const x2 = X + cw + GAP;
   sheet(ctx, x2, Y, cw, h, '#B9A886');
   heading(ctx, 'Gear', x2 + 18, Y + 32, cw - 36);
   const rh = (h - 62) / 2;
-  gearRow(ctx, 'IMPLEMENTS · 4 PIECES', i, i?.bonus4pc ?? '', ii, names(alt.impl, IMPLEMENT_BY_ID), x2 + 18, Y + 50, cw - 36, rh - 8);
-  gearRow(ctx, 'EPIPHANY', e, e ? [e.mainStatMasterwork && `Main: ${e.mainStatMasterwork.stat} ${e.mainStatMasterwork.value}`, e.effectSummary].filter(Boolean).join('. ') : '', ei, names(alt.epi, EPIPHANY_BY_ID), x2 + 18, Y + 50 + rh, cw - 36, rh - 8);
+  gearRow(
+    ctx,
+    'IMPLEMENTS · 4 PIECES',
+    i,
+    i?.bonus4pc ?? '',
+    ii,
+    names(alt.impl, IMPLEMENT_BY_ID),
+    x2 + 18,
+    Y + 50,
+    cw - 36,
+    rh - 8,
+  );
+  gearRow(
+    ctx,
+    'EPIPHANY',
+    e,
+    e
+      ? [e.mainStatMasterwork && `Main: ${e.mainStatMasterwork.stat} ${e.mainStatMasterwork.value}`, e.effectSummary]
+          .filter(Boolean)
+          .join('. ')
+      : '',
+    ei,
+    names(alt.epi, EPIPHANY_BY_ID),
+    x2 + 18,
+    Y + 50 + rh,
+    cw - 36,
+    rh - 8,
+  );
   return { m, cw, x2 };
 }
 
-const SHORT = { 'Resonance CRIT Multiplier': 'Reso. CRIT Mult.', 'Ultimate Charge Efficiency': 'Ult. Charge Eff.', 'Resonance CRIT': 'Reso. CRIT', 'Healing Efficiency': 'Healing Eff.' };
+const SHORT = {
+  'Resonance CRIT Multiplier': 'Reso. CRIT Mult.',
+  'Ultimate Charge Efficiency': 'Ult. Charge Eff.',
+  'Resonance CRIT': 'Reso. CRIT',
+  'Healing Efficiency': 'Healing Eff.',
+};
 
 function statTable(ctx, rows, x, y, w, rh) {
   rows.forEach(([k, v], i) => {
@@ -248,7 +338,11 @@ async function drawGuide(ctx, c) {
 
   sheet(ctx, X, Y, W, hA, stripOf(c));
   heading(ctx, 'How to play', X + 18, Y + 32, W - 36, g ? `from the ${g.title}` : 'in one line');
-  const used = block(ctx, g?.idea ?? c.kitSummary, X + 18, Y + 46, W - 36, g ? 34 : hA - 54, { size: 14, min: 9, weight: 700 });
+  const used = block(ctx, g?.idea ?? c.kitSummary, X + 18, Y + 46, W - 36, g ? 34 : hA - 54, {
+    size: 14,
+    min: 9,
+    weight: 700,
+  });
   if (g) {
     const top = Y + 52 + used;
     const rows = Math.ceil(g.play.length / 2);
@@ -265,11 +359,17 @@ async function drawGuide(ctx, c) {
   // Motives for each budget, and the gear
   const yB = Y + hA + GAP;
   const tiers = MOTIVE_TIERS[c.id];
-  const picks = tiers ? [5, 4, 3].filter((r) => tiers[r]?.length).map((r) => [r, tiers[r]]) : auto.motive ? [[MOTIVE_BY_ID[auto.motive].rarity, [auto.motive]]] : [];
+  const picks = tiers
+    ? [5, 4, 3].filter((r) => tiers[r]?.length).map((r) => [r, tiers[r]])
+    : auto.motive
+      ? [[MOTIVE_BY_ID[auto.motive].rarity, [auto.motive]]]
+      : [];
   sheet(ctx, X, yB, cw, hB, '#C9A04A', false);
   heading(ctx, 'Motive', X + 18, yB + 32, cw - 36, tiers ? 'best at each rarity' : 'a guess for now');
   const mh = Math.min(66, (hB - 54) / 3);
-  const arts = await Promise.all(picks.map(([, ids]) => (motiveArtSrc(ids[0], c.id) ? loadImage(motiveArtSrc(ids[0], c.id)) : null)));
+  const arts = await Promise.all(
+    picks.map(([, ids]) => (motiveArtSrc(ids[0], c.id) ? loadImage(motiveArtSrc(ids[0], c.id)) : null)),
+  );
   picks.forEach(([r, ids], i) => {
     const y = yB + 48 + i * mh;
     const th = mh - 7;
@@ -284,8 +384,13 @@ async function drawGuide(ctx, c) {
     ctx.fillStyle = r === 5 ? '#9A6A08' : r === 4 ? '#6B3FA8' : '#2F67A8';
     ctx.fillText(stars, tx, y + 10);
     const alt = names(ids.slice(1), MOTIVE_BY_ID);
-    const nh = block(ctx, MOTIVE_BY_ID[ids[0]].name, tx, y + 13, lw, alt && mh > 48 ? 18 : 16, { size: 13.5, min: 9, weight: 700 });
-    if (alt && mh > 40) block(ctx, `or ${alt}`, tx, y + 14 + nh, lw, th - 14 - nh, { size: 10.5, min: 7, color: BROWN });
+    const nh = block(ctx, MOTIVE_BY_ID[ids[0]].name, tx, y + 13, lw, alt && mh > 48 ? 18 : 16, {
+      size: 13.5,
+      min: 9,
+      weight: 700,
+    });
+    if (alt && mh > 40)
+      block(ctx, `or ${alt}`, tx, y + 14 + nh, lw, th - 14 - nh, { size: 10.5, min: 7, color: BROWN });
   });
 
   sheet(ctx, x2, yB, cw, hB, '#B9A886', false);
@@ -293,7 +398,10 @@ async function drawGuide(ctx, c) {
   const im = IMPLEMENT_BY_ID[auto.impl];
   const ep = EPIPHANY_BY_ID[auto.epi];
   const alt = RECOMMENDED[c.id]?.alt ?? {};
-  const [ii, ei] = await Promise.all([im && gearArt.implement(im.id) ? loadImage(gearArt.implement(im.id)) : null, ep && gearArt.epiphany(ep.id) ? loadImage(gearArt.epiphany(ep.id)) : null]);
+  const [ii, ei] = await Promise.all([
+    im && gearArt.implement(im.id) ? loadImage(gearArt.implement(im.id)) : null,
+    ep && gearArt.epiphany(ep.id) ? loadImage(gearArt.epiphany(ep.id)) : null,
+  ]);
   const low = g ? 42 : 40; // stats (and Catalysts) under the two rows
   const gh = Math.min(64, (hB - 48 - low) / 2);
   [
@@ -307,20 +415,51 @@ async function drawGuide(ctx, c) {
     ctx.font = `500 8.5px ${SANS}`;
     ctx.fillStyle = GOLD;
     spaced(ctx, label, tx, y + 8, 1.2);
-    const nh = block(ctx, it?.name ?? 'Not known yet', tx, y + 10, cw - 48 - s, 17, { size: 13.5, min: 9, weight: 700 });
-    if (or && gh > 40) block(ctx, `or ${or}`, tx, y + 11 + nh, cw - 48 - s, s - 11 - nh, { size: 10.5, min: 7, color: BROWN });
+    const nh = block(ctx, it?.name ?? 'Not known yet', tx, y + 10, cw - 48 - s, 17, {
+      size: 13.5,
+      min: 9,
+      weight: 700,
+    });
+    if (or && gh > 40)
+      block(ctx, `or ${or}`, tx, y + 11 + nh, cw - 48 - s, s - 11 - nh, { size: 10.5, min: 7, color: BROWN });
   });
   const ys = yB + 46 + gh * 2 + 2;
-  const sh = block(ctx, `Stats: ${statFocus(c).join(' > ')}`, x2 + 18, ys, cw - 36, g ? 15 : yB + hB - ys - 6, { size: 12.5, min: 7.5, weight: 700, color: '#7D1F2C' });
-  if (g) block(ctx, `Catalysts: ${names(g.catalysts.main, CATALYST_BY_ID)}`, x2 + 18, ys + sh + 2, cw - 36, yB + hB - ys - sh - 8, { size: 11.5, min: 7.5 });
+  const sh = block(ctx, `Stats: ${statFocus(c).join(' > ')}`, x2 + 18, ys, cw - 36, g ? 15 : yB + hB - ys - 6, {
+    size: 12.5,
+    min: 7.5,
+    weight: 700,
+    color: '#7D1F2C',
+  });
+  if (g)
+    block(
+      ctx,
+      `Catalysts: ${names(g.catalysts.main, CATALYST_BY_ID)}`,
+      x2 + 18,
+      ys + sh + 2,
+      cw - 36,
+      yB + hB - ys - sh - 8,
+      { size: 11.5, min: 7.5 },
+    );
 
   // Copies worth pulling, and teammates
   const yC = yB + hB + GAP;
   const nodes = nodesOf(c.id);
   sheet(ctx, X, yC, cw, hC, '#B9A886', false);
-  heading(ctx, c.isDetective ? 'Psyche' : 'Extra copies', X + 18, yC + 32, cw - 36, nodes.length ? "this site's ratings" : '');
+  heading(
+    ctx,
+    c.isDetective ? 'Psyche' : 'Extra copies',
+    X + 18,
+    yC + 32,
+    cw - 36,
+    nodes.length ? "this site's ratings" : '',
+  );
   if (nodes.length) {
-    const COLORS = { key: ['#C9912B', '#1A1510'], good: ['#3F7FC4', '#FFFFFF'], comfort: ['#4E9A5B', '#FFFFFF'], minor: ['#E4D8BC', BROWN] };
+    const COLORS = {
+      key: ['#C9912B', '#1A1510'],
+      good: ['#3F7FC4', '#FFFFFF'],
+      comfort: ['#4E9A5B', '#FFFFFF'],
+      minor: ['#E4D8BC', BROWN],
+    };
     const bw = (cw - 36 - 5 * 6) / 6;
     nodes.forEach((n, i) => {
       const bx = X + 18 + i * (bw + 6);
@@ -331,20 +470,36 @@ async function drawGuide(ctx, c) {
       ctx.textAlign = 'center';
       ctx.font = `700 15px ${MONO}`;
       ctx.fillText(`P${i + 1}`, bx + bw / 2, yC + 61);
-      shrinkFit(ctx, n.grade === 'key' ? 'Big' : GRADE_LABEL[n.grade], bx + bw / 2, yC + 74, bw - 4, 9.5, 6.5, 600, SANS);
+      shrinkFit(
+        ctx,
+        n.grade === 'key' ? 'Big' : GRADE_LABEL[n.grade],
+        bx + bw / 2,
+        yC + 74,
+        bw - 4,
+        9.5,
+        6.5,
+        600,
+        SANS,
+      );
       ctx.textAlign = 'left';
     });
     const stops = nodes.map((n, i) => (n.grade === 'key' ? i + 1 : 0)).filter(Boolean);
     const list = stops.map((n) => `P${n}`).join(', ');
     const text = c.isDetective
       ? `Copies aren't pulled: each node takes a story reward. Free up to P${STORY_TRAITS.length} so far.`
-      : (!stops.length ? 'No single copy stands out, so P0 is a fine place to stop.' : stops[0] >= 5 ? `P0 is a fine place to stop. ${list} ${stops.length > 1 ? 'are' : 'is'} the big step, but far away.` : `Good places to stop: ${list}. The other copies add less.`);
+      : !stops.length
+        ? 'No single copy stands out, so P0 is a fine place to stop.'
+        : stops[0] >= 5
+          ? `P0 is a fine place to stop. ${list} ${stops.length > 1 ? 'are' : 'is'} the big step, but far away.`
+          : `Good places to stop: ${list}. The other copies add less.`;
     block(ctx, text, X + 18, yC + 86, cw - 36, hC - 94, { size: 12.5, min: 7.5 });
   } else block(ctx, 'Not revealed yet.', X + 18, yC + 50, cw - 36, 20, { size: 13, color: BROWN });
 
   sheet(ctx, x2, yC, cw, hC, '#C9A04A', false);
   heading(ctx, 'Teammates', x2 + 18, yC + 32, cw - 36, 'best first');
-  const mates = (g ? g.mates.map(([id]) => CHARACTER_BY_ID[id]) : teammatesFor(c).map((t) => t.c)).filter((o) => !DETECTIVES.includes(o.id) || o.id === detective()).slice(0, 5);
+  const mates = (g ? g.mates.map(([id]) => CHARACTER_BY_ID[id]) : teammatesFor(c).map((t) => t.c))
+    .filter((o) => !DETECTIVES.includes(o.id) || o.id === detective())
+    .slice(0, 5);
   const faces = await Promise.all(mates.map((o) => loadImage(art.portrait(o.id))));
   const slot = (cw - 36) / 5;
   const pw = Math.min(slot - 12, hC - 64);
@@ -383,12 +538,32 @@ async function drawBuild(ctx, c) {
     ctx.fillStyle = INK;
     shrinkFit(ctx, s, X + 52, ry, cw - 70, 16, 10, 700, MONO);
   });
-  block(ctx, isPartialGuidePick(c) ? 'Implements from guides; the rest guessed from tags for now.' : isGuidePick(c) ? 'Gear picks from community build guides.' : 'Gear guessed from tags until guides cover this character.', X + 18, y + h - 26, cw - 36, 14, { size: 11, min: 8, color: BROWN });
+  block(
+    ctx,
+    isPartialGuidePick(c)
+      ? 'Implements from guides; the rest guessed from tags for now.'
+      : isGuidePick(c)
+        ? 'Gear picks from community build guides.'
+        : 'Gear guessed from tags until guides cover this character.',
+    X + 18,
+    y + h - 26,
+    cw - 36,
+    14,
+    { size: 11, min: 8, color: BROWN },
+  );
   sheet(ctx, x2, y, cw, h, '#B9A886', false);
   heading(ctx, 'Base stats', x2 + 18, y + 32, cw - 36, m && c.baseStats?.lv80 ? 'Lv. 80 with this Motive' : 'Lv. 80');
   const rows = baseRows(c, m);
   statTable(ctx, rows, x2 + 18, y + 66, cw - 36, 28);
-  block(ctx, rows.length ? 'Before Implements, the Epiphany and buffs.' : 'Not revealed yet.', x2 + 18, y + h - 26, cw - 36, 14, { size: 11, min: 8, color: BROWN });
+  block(
+    ctx,
+    rows.length ? 'Before Implements, the Epiphany and buffs.' : 'Not revealed yet.',
+    x2 + 18,
+    y + h - 26,
+    cw - 36,
+    14,
+    { size: 11, min: 8, color: BROWN },
+  );
 }
 
 async function drawMine(ctx, c, b) {
@@ -420,9 +595,19 @@ async function drawMine(ctx, c, b) {
   sheet(ctx, x2, y, cw, h, '#B9A886', false);
   const typed = Object.entries(b.stats ?? {})
     .filter(([, v]) => v !== '' && v != null)
-    .map(([k, v]) => [k === 'Attribute DMG' ? `${c.attribute} DMG` : k, ['HP', 'ATK', 'DEF', 'Break Exploit'].includes(k) ? fmt(+v) : `${v}%`]);
+    .map(([k, v]) => [
+      k === 'Attribute DMG' ? `${c.attribute} DMG` : k,
+      ['HP', 'ATK', 'DEF', 'Break Exploit'].includes(k) ? fmt(+v) : `${v}%`,
+    ]);
   const rows = typed.length ? typed : baseRows(c, m);
-  heading(ctx, typed.length ? 'My stats' : 'Base stats', x2 + 18, y + 32, cw - 36, typed.length ? 'from the character screen' : m ? 'Lv. 80 with this Motive' : 'Lv. 80');
+  heading(
+    ctx,
+    typed.length ? 'My stats' : 'Base stats',
+    x2 + 18,
+    y + 32,
+    cw - 36,
+    typed.length ? 'from the character screen' : m ? 'Lv. 80 with this Motive' : 'Lv. 80',
+  );
   if (rows.length > 6) {
     const half = Math.ceil(rows.length / 2);
     const tw = (cw - 36 - 18) / 2;
@@ -441,7 +626,9 @@ function material(ctx, it, x, y, w, h, im, icons) {
     rr(ctx, x + 8, y + (h - s) / 2, s, s, 5);
     ctx.clip();
     const g = ctx.createLinearGradient(0, y + (h - s) / 2, 0, y + (h + s) / 2);
-    const [top, low, edge] = { 1: ['#323230', '#8C8C80', '#B4B4A6'], 4: ['#2C1A44', TIER_COLORS[2], '#B98BE8'] }[it.stars] ?? ['#422812', TIER_COLORS[3], '#E8BF62'];
+    const [top, low, edge] = { 1: ['#323230', '#8C8C80', '#B4B4A6'], 4: ['#2C1A44', TIER_COLORS[2], '#B98BE8'] }[
+      it.stars
+    ] ?? ['#422812', TIER_COLORS[3], '#E8BF62'];
     g.addColorStop(0, top);
     g.addColorStop(1, low);
     ctx.fillStyle = g;
@@ -503,7 +690,12 @@ function material(ctx, it, x, y, w, h, im, icons) {
 async function drawFarming(ctx, c) {
   const f = farmingFor(c.id);
   const icons = {};
-  await Promise.all([...f.level, ...f.methods].flatMap((it) => [it.icon, ...(it.tiers ?? []).map((t) => t[2])]).filter(Boolean).map(async (k) => (icons[k] = await loadImage(itemArt(k)))));
+  await Promise.all(
+    [...f.level, ...f.methods]
+      .flatMap((it) => [it.icon, ...(it.tiers ?? []).map((t) => t[2])])
+      .filter(Boolean)
+      .map(async (k) => (icons[k] = await loadImage(itemArt(k)))),
+  );
   const cw = (W - GAP) / 2;
   const h = 386;
   const col = (list, x, title, note) => {
@@ -523,7 +715,15 @@ async function drawFarming(ctx, c) {
   col(f.level, X, 'Level up', 'Lv. 1 to 80');
   const x2 = X + cw + GAP;
   const y2 = col(f.methods, x2, 'Methods', 'all to Lv. 10 + bonus nodes');
-  block(ctx, 'Spare materials craft up 3 to 1: three of one colour make one of the next.', x2 + 18, y2 + 2, cw - 36, Y + h - y2 - 12, { size: 12, min: 8, color: BROWN });
+  block(
+    ctx,
+    'Spare materials craft up 3 to 1: three of one colour make one of the next.',
+    x2 + 18,
+    y2 + 2,
+    cw - 36,
+    Y + h - y2 - 12,
+    { size: 12, min: 8, color: BROWN },
+  );
   const y = Y + h + GAP;
   const bh = Y + H - y;
   sheet(ctx, X, y, W, bh, '#C9A04A', false);
@@ -564,8 +764,19 @@ function drawSkills(ctx, c) {
       }
     });
   };
-  rowsOf(ms.map(([k, l]) => [l, c.methods[k].name, c.methods[k].summary]), X, 'Methods', "the game's word for skills");
-  if (ps.length) rowsOf(ps.map((p, i) => [`Node ${['I', 'II', 'III', 'IV', 'V', 'VI'][i]} · P${p.node}`, p.name, p.effect]), X + cw + GAP, 'Psyche', c.isDetective ? 'Traits from the main story' : 'one extra copy each');
+  rowsOf(
+    ms.map(([k, l]) => [l, c.methods[k].name, c.methods[k].summary]),
+    X,
+    'Methods',
+    "the game's word for skills",
+  );
+  if (ps.length)
+    rowsOf(
+      ps.map((p, i) => [`Node ${['I', 'II', 'III', 'IV', 'V', 'VI'][i]} · P${p.node}`, p.name, p.effect]),
+      X + cw + GAP,
+      'Psyche',
+      c.isDetective ? 'Traits from the main story' : 'one extra copy each',
+    );
 }
 
 async function drawTeams(ctx, c) {
@@ -575,13 +786,22 @@ async function drawTeams(ctx, c) {
   const cell = (i) => [X + (i % 2) * (cw + GAP), Y + Math.floor(i / 2) * (ch + GAP)];
   await Promise.all(
     list.map(async (p, i) => {
-      const who = p.members.map(asChosen).map((id) => (c.isDetective && CHARACTER_BY_ID[id].isDetective ? c : CHARACTER_BY_ID[id]));
+      const who = p.members
+        .map(asChosen)
+        .map((id) => (c.isDetective && CHARACTER_BY_ID[id].isDetective ? c : CHARACTER_BY_ID[id]));
       const ims = await Promise.all(who.map((o) => loadImage(art.portrait(o.id))));
       const [x, y] = cell(i);
       const one = list.length === 1; // a single team gets the whole row, note on the right
       const tw = one ? W : cw;
       sheet(ctx, x, y, tw, ch, '#C9A04A');
-      heading(ctx, 'Team', x + 18, y + 32, tw - 36, { game: 'suggested by the game', site: "SilverStarNeo's pick" }[p.source] ?? 'community guides');
+      heading(
+        ctx,
+        'Team',
+        x + 18,
+        y + 32,
+        tw - 36,
+        { game: 'suggested by the game', site: "SilverStarNeo's pick" }[p.source] ?? 'community guides',
+      );
       ctx.fillStyle = INK;
       shrinkFit(ctx, p.name, x + 18, y + 58, cw - 36, 16, 9, 700, MONO);
       const pw = one ? 112 : (cw - 36 - 30) / 4;
@@ -594,7 +814,12 @@ async function drawTeams(ctx, c) {
         ctx.textAlign = 'left';
       });
       const ny = y + 70 + pw * 1.08 + 26;
-      if (one) block(ctx, p.note, x + 18 + 4 * (pw + 10) + 16, y + 74, W - 36 - 4 * (pw + 10) - 16, ch - 90, { size: 14, min: 9, color: BROWN });
+      if (one)
+        block(ctx, p.note, x + 18 + 4 * (pw + 10) + 16, y + 74, W - 36 - 4 * (pw + 10) - 16, ch - 90, {
+          size: 14,
+          min: 9,
+          color: BROWN,
+        });
       else block(ctx, p.note, x + 18, ny, cw - 36, y + ch - ny - 10, { size: 12.5, min: 8, color: BROWN });
     }),
   );

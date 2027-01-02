@@ -107,12 +107,11 @@ export default function PullSimulator() {
 
   return (
     <section className="tool box">
-      <div className="pbar" role="radiogroup" aria-label="Banner">
+      <div className="pbar" role="group" aria-label="Banner">
         {Object.entries(BANNERS).map(([k, x]) => (
           <button
             key={k}
-            role="radio"
-            aria-checked={k === banner}
+            aria-pressed={k === banner}
             className={k === banner ? 'on' : ''}
             onClick={() => (setBanner(k), reset())}
           >
@@ -163,12 +162,11 @@ export default function PullSimulator() {
       <div className="simopts">
         <div className="simopts__mode">
           <span id="sim-reveal">Reveal</span>
-          <div className="pbar" role="radiogroup" aria-labelledby="sim-reveal">
+          <div className="pbar" role="group" aria-labelledby="sim-reveal">
             {REVEALS.map(([k, label]) => (
               <button
                 key={k}
-                role="radio"
-                aria-checked={k === show}
+                aria-pressed={k === show}
                 className={k === show ? 'on' : ''}
                 onClick={() => (setShow(k), save('simReveal', k))}
               >

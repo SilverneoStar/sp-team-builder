@@ -10,7 +10,19 @@ const FIRST = 8;
  * id: remembers "Show all" for this list. rows / phoneRows: rows in the carousel.
  * width: about how wide a card should be; cards stretch or shrink a little to fill the row. start: index of the card to open on.
  */
-export default function Shelf({ id, title, note, items, render, rows = 1, phoneRows = 1, width = 270, start = 0, first = FIRST, className = '' }) {
+export default function Shelf({
+  id,
+  title,
+  note,
+  items,
+  render,
+  rows = 1,
+  phoneRows = 1,
+  width = 270,
+  start = 0,
+  first = FIRST,
+  className = '',
+}) {
   const [all, setAll] = useState(() => load(`shelf:${id}`, false));
   const [pos, setPos] = useState({ from: 1, to: 1, prev: false, next: false });
   const track = useRef(null);
@@ -36,7 +48,9 @@ export default function Shelf({ id, title, note, items, render, rows = 1, phoneR
     const t = track.current;
     if (!t) return;
     const box = t.getBoundingClientRect();
-    const seen = [...t.children].map((el, i) => [i + 1, el.getBoundingClientRect()]).filter(([, r]) => r.left > box.left - r.width / 2 && r.right < box.right + r.width / 2);
+    const seen = [...t.children]
+      .map((el, i) => [i + 1, el.getBoundingClientRect()])
+      .filter(([, r]) => r.left > box.left - r.width / 2 && r.right < box.right + r.width / 2);
     const now = {
       from: seen[0]?.[0] ?? 1,
       to: seen[seen.length - 1]?.[0] ?? 1,
@@ -107,7 +121,11 @@ export default function Shelf({ id, title, note, items, render, rows = 1, phoneR
       <div
         ref={track}
         className={all ? 'shelf__grid' : 'shelf__track'}
-        style={{ '--w': `${width}px`, '--rows': Math.min(rows, Math.ceil(items.length / 4)), '--prows': Math.min(phoneRows, Math.ceil(items.length / 2)) }}
+        style={{
+          '--w': `${width}px`,
+          '--rows': Math.min(rows, Math.ceil(items.length / 4)),
+          '--prows': Math.min(phoneRows, Math.ceil(items.length / 2)),
+        }}
         tabIndex={!all && moves ? 0 : undefined}
         onScroll={all ? undefined : onScroll}
       >
@@ -125,5 +143,7 @@ export function Shelves({ id, items, groupBy, title, ...rest }) {
     const k = groupBy(x);
     groups.set(k, [...(groups.get(k) ?? []), x]);
   });
-  return [...groups].map(([k, list], i) => <Shelf key={k} first={i ? 2 : FIRST} id={`${id}:${k}`} title={k} items={list} {...rest} />);
+  return [...groups].map(([k, list], i) => (
+    <Shelf key={k} first={i ? 2 : FIRST} id={`${id}:${k}`} title={k} items={list} {...rest} />
+  ));
 }

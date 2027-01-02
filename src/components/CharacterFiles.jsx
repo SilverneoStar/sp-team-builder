@@ -1,13 +1,23 @@
 // Character Files: the roster, and one page per character split into tabs
 // (#/character-files/<id>/<tab>): Overview, Methods, Psyche, Stats, Gear,
 // Teammates, Teams and My build.
-import Pic from './Pic.jsx';
 
 import SubstatPicker from './SubstatPicker.jsx';
 import { MOTIVE4_OUNCE, MOTIVE_OUNCE, OUNCE, OUNCE_TOTAL, TIER_COLORS, farmingFor, itemArt } from '../data/farming.js';
 import { cardTypesFor } from '../lib/cardTypes.js';
 import { Suspense, lazy, useState } from 'react';
-import { CHARACTER_BY_ID, CHARACTERS, EPIPHANIES, IMPLEMENTS, METHOD_ORDER, MOTIVES, MOTIVE_BY_ID, IMPLEMENT_BY_ID, EPIPHANY_BY_ID, art } from '../data/game.js';
+import {
+  CHARACTER_BY_ID,
+  CHARACTERS,
+  EPIPHANIES,
+  IMPLEMENTS,
+  METHOD_ORDER,
+  MOTIVES,
+  MOTIVE_BY_ID,
+  IMPLEMENT_BY_ID,
+  EPIPHANY_BY_ID,
+  art,
+} from '../data/game.js';
 import { navigate } from '../lib/route.js';
 import { Portrait, TagIcons } from './Tags.jsx';
 import { Filters, useFilters } from './Filters.jsx';
@@ -38,7 +48,7 @@ import { asChosen, oneDetective, useDetective } from '../lib/detective.js';
 
 const ExportDialog = lazy(() => import('./ExportDialog.jsx'));
 
-export const CHAR_TABS = [
+const CHAR_TABS = [
   ['overview', 'Overview'],
   ['methods', 'Methods'],
   ['guide', 'Guide'], // only for characters in data/guides.js
@@ -81,7 +91,18 @@ function CharacterPage({ c, tab }) {
   const store = useStore();
   const mine = store.builds[c.id];
   const [card, setCard] = useState(null); // null: closed; otherwise the card type to open on
-  const Body = { overview: Overview, methods: Methods, guide: GuideTab, psyche: Psyche, stats: Stats, gear: Gear, farming: Farming, teammates: Teammates, teams: Teams, mine: MyBuild }[tab];
+  const Body = {
+    overview: Overview,
+    methods: Methods,
+    guide: GuideTab,
+    psyche: Psyche,
+    stats: Stats,
+    gear: Gear,
+    farming: Farming,
+    teammates: Teammates,
+    teams: Teams,
+    mine: MyBuild,
+  }[tab];
   return (
     <div className="cpage">
       <button className="btn btn--ghost back" onClick={() => navigate('character-files')}>
@@ -104,7 +125,12 @@ function CharacterPage({ c, tab }) {
         <div className="cpage__main">
           <nav className="ctabs" aria-label={`${c.name} sections`}>
             {tabsFor(c).map(([k, label]) => (
-              <a key={k} href={`#/character-files/${c.id}/${k}`} className={`ctab ${k === tab ? 'ctab--on' : ''}`} aria-current={k === tab ? 'page' : undefined}>
+              <a
+                key={k}
+                href={`#/character-files/${c.id}/${k}`}
+                className={`ctab ${k === tab ? 'ctab--on' : ''}`}
+                aria-current={k === tab ? 'page' : undefined}
+              >
                 {label}
               </a>
             ))}
@@ -118,14 +144,29 @@ function CharacterPage({ c, tab }) {
 }
 
 // the card that matches the tab the reader is on
-const TAB_CARD = { guide: 'guide', methods: 'skills', psyche: 'skills', stats: 'build', gear: 'build', farming: 'farming', teammates: 'teams', teams: 'teams', mine: 'mine' };
+const TAB_CARD = {
+  guide: 'guide',
+  methods: 'skills',
+  psyche: 'skills',
+  stats: 'build',
+  gear: 'build',
+  farming: 'farming',
+  teammates: 'teams',
+  teams: 'teams',
+  mine: 'mine',
+};
 
 function CardExport({ c, mine, initial, onClose }) {
   const [card] = useState(() => ({
     title: `Export ${c.name}'s card`,
     name: c.name,
     types: cardTypesFor(c, mine),
-    render: async (type, scale) => (await import('../lib/characterCard.js')).renderCharacterCard(c, { type, scale, mine: { ...emptyBuild(), ...mine } }),
+    render: async (type, scale) =>
+      (await import('../lib/characterCard.js')).renderCharacterCard(c, {
+        type,
+        scale,
+        mine: { ...emptyBuild(), ...mine },
+      }),
   }));
   return (
     <Suspense fallback={null}>
@@ -137,7 +178,12 @@ function CardExport({ c, mine, initial, onClose }) {
 function Farming({ c, onExport }) {
   const { plans } = useInventory();
   const f = farmingFor(c.id);
-  if (!f) return <section className="ctab__body box"><p className="muted">Materials not known yet.</p></section>;
+  if (!f)
+    return (
+      <section className="ctab__body box">
+        <p className="muted">Materials not known yet.</p>
+      </section>
+    );
   const group = (title, note, list) => (
     <>
       <h2 className="rule">
@@ -146,7 +192,16 @@ function Farming({ c, onExport }) {
       <div className="mats">
         {list.map((it) => (
           <article key={it.name} className={`mat${it.icon ? ' mat--icon' : ''}`}>
-            {it.icon && <img className={`mat__icon mat__icon--${it.stars}`} src={itemArt(it.icon)} alt="" loading="lazy" width="208" height="208" />}
+            {it.icon && (
+              <img
+                className={`mat__icon mat__icon--${it.stars}`}
+                src={itemArt(it.icon)}
+                alt=""
+                loading="lazy"
+                width="208"
+                height="208"
+              />
+            )}
             <h3>
               {it.name} {it.qty && <b>×{it.qty}</b>}
             </h3>
@@ -154,7 +209,11 @@ function Farming({ c, onExport }) {
               <ul>
                 {it.tiers.map(([t, n, pic], i) => (
                   <li key={t} style={{ '--tier': TIER_COLORS[i] }}>
-                    {pic ? <img src={itemArt(pic)} alt="" loading="lazy" width="208" height="208" /> : <span className="mat__stars">{i + 2}★</span>}
+                    {pic ? (
+                      <img src={itemArt(pic)} alt="" loading="lazy" width="208" height="208" />
+                    ) : (
+                      <span className="mat__stars">{i + 2}★</span>
+                    )}
                     <b>×{n}</b> {t}
                   </li>
                 ))}
@@ -173,8 +232,16 @@ function Farming({ c, onExport }) {
       </a>
       {group('Level up', 'Lv. 1 to 80, all six Potential Breaks', f.level)}
       {group('Methods', 'all four to Lv. 10, the passive and the 12 bonus nodes', f.methods)}
-      {group('5★\u00a0Motive', `Lv. 1 to 80, for a Motive of the same Identity · ${MOTIVE_OUNCE.toLocaleString()} Ounce`, f.motive5)}
-      {group('4★\u00a0Motive', `Lv. 1 to 80, for a Motive of the same Identity · ${MOTIVE4_OUNCE.toLocaleString()} Ounce`, f.motive4)}
+      {group(
+        '5★\u00a0Motive',
+        `Lv. 1 to 80, for a Motive of the same Identity · ${MOTIVE_OUNCE.toLocaleString()} Ounce`,
+        f.motive5,
+      )}
+      {group(
+        '4★\u00a0Motive',
+        `Lv. 1 to 80, for a Motive of the same Identity · ${MOTIVE4_OUNCE.toLocaleString()} Ounce`,
+        f.motive4,
+      )}
       {group('Stand-ins', 'when you run short', f.standIns)}
       {group('2★ and 3★\u00a0versions', 'use these up first', f.small)}
       {group('Epiphany\u00a0lines', 'save these for your 5★ Epiphanies', f.gear)}
@@ -190,7 +257,10 @@ function Farming({ c, onExport }) {
           </div>
         ))}
       </dl>
-      <p className="muted small">Spare materials craft up 3 to 1. Amounts from silverpalacemeta.com, pictures from silverpalace.gg; gear is extra.</p>
+      <p className="muted small">
+        Spare materials craft up 3 to 1. Amounts from silverpalacemeta.com, pictures from silverpalace.gg; gear is
+        extra.
+      </p>
       <button className="btn btn--ghost" onClick={() => onExport('farming')}>
         Export farming card
       </button>
@@ -247,7 +317,8 @@ function TwinTable() {
     <>
       <h2 className="rule">Munin or Hugin?</h2>
       <p>
-        Same stats, skills and Psyches, but most of their damage values differ. Neither is far ahead, so play the one you like.
+        Same stats, skills and Psyches, but most of their damage values differ. Neither is far ahead, so play the one
+        you like.
       </p>
       <ul className="simple">
         {TWINS.tips.map(([n, t]) => (
@@ -315,14 +386,16 @@ function Psyche({ c }) {
   const { collection } = useStore();
   const [p, setP] = useState(() => psycheOf(c.id, collection));
   if (!c.psyche?.length) return <p className="muted">Psyche nodes not revealed yet.</p>;
-  const stops = nodesOf(c.id).map((n, i) => (n.grade === 'key' ? `P${i + 1}` : null)).filter(Boolean);
+  const stops = nodesOf(c.id)
+    .map((n, i) => (n.grade === 'key' ? `P${i + 1}` : null))
+    .filter(Boolean);
   return (
     <section className="ctab__body box">
       <div className="rulebar">
         <h2 className="rule">Psyche</h2>
-        <div className="pbar" role="radiogroup" aria-label="Psyche level">
+        <div className="pbar" role="group" aria-label="Psyche level">
           {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-            <button key={i} role="radio" aria-checked={i === p} className={i === p ? 'on' : ''} onClick={() => setP(i)}>
+            <button key={i} aria-pressed={i === p} className={i === p ? 'on' : ''} onClick={() => setP(i)}>
               P{i}
             </button>
           ))}
@@ -335,15 +408,17 @@ function Psyche({ c }) {
       </p>
       {c.isDetective && (
         <p className="note">
-          <strong>Free up to P{STORY_TRAITS.length} so far.</strong> You get one Trait from the main quest All Aboard and one from Epilogue, at the end of the version 1.0 story
-          (Reputation Level 34). We haven’t found a source for the rest yet; later story chapters may add more.
+          <strong>Free up to P{STORY_TRAITS.length} so far.</strong> You get one Trait from the main quest All Aboard
+          and one from Epilogue, at the end of the version 1.0 story (Reputation Level 34). We haven’t found a source
+          for the rest yet; later story chapters may add more.
         </p>
       )}
       {!c.isDetective && nodesOf(c.id).length > 0 && (
         <p className="note">
           {stops.length && +stops[0][1] >= 5 ? (
             <>
-              <strong>P0 is a fine place to stop.</strong> {stops.join(' and ')} {stops.length > 1 ? 'are' : 'is'} the big step, but {stops[0][1]} extra copies away.
+              <strong>P0 is a fine place to stop.</strong> {stops.join(' and ')} {stops.length > 1 ? 'are' : 'is'} the
+              big step, but {stops[0][1]} extra copies away.
             </>
           ) : stops.length ? (
             <>
@@ -382,9 +457,18 @@ function NodeValue({ c, p }) {
   const same = sameBuff(c.id, p)[0];
   return (
     <p className="nodeval">
-      <span className={`nodeval__tag nodeval__tag--${v.grade}`}>{c.isDetective && v.grade === 'key' ? 'Big step' : GRADE_LABEL[v.grade]}</span>{' '}
+      <span className={`nodeval__tag nodeval__tag--${v.grade}`}>
+        {c.isDetective && v.grade === 'key' ? 'Big step' : GRADE_LABEL[v.grade]}
+      </span>{' '}
       <span className="muted small">
-        {[v.team ? `whole team${fits ? `, for ${fits} damage` : ''}` : v.grade === 'comfort' ? 'safer or smoother play' : `${c.name}’s own damage`, same ? `same buff as ${same.c.name} P${same.p} (+${same.amt}%)` : null]
+        {[
+          v.team
+            ? `whole team${fits ? `, for ${fits} damage` : ''}`
+            : v.grade === 'comfort'
+              ? 'safer or smoother play'
+              : `${c.name}’s own damage`,
+          same ? `same buff as ${same.c.name} P${same.p} (+${same.amt}%)` : null,
+        ]
           .filter(Boolean)
           .join(' · ')}
       </span>
@@ -449,13 +533,12 @@ function Stats({ c }) {
         </select>
       </label>
       <p className="muted small">
-        Motive stats are at Lv. 80 with Enigma Resolved. Implements, the Epiphany and buffs come on top. Stats a {c.role.label ?? 'character'} wants:{' '}
-        {statFocus(c).join(', ')}.
+        Motive stats are at Lv. 80 with Enigma Resolved. Implements, the Epiphany and buffs come on top. Stats a{' '}
+        {c.role.label ?? 'character'} wants: {statFocus(c).join(', ')}.
       </p>
     </section>
   );
 }
-
 
 // The Motive to use at each rarity, for players who don't own the 5★ yet.
 function MotiveTiers({ c }) {
@@ -477,7 +560,9 @@ function MotiveTiers({ c }) {
               <h3>{first.name}</h3>
               <p className="small">{first.effectSummary}</p>
               {rest.length > 0 && <p className="tiny muted">Next: {rest.map((m) => m.name).join(', ')}</p>}
-              {tiers.own?.includes(r) && <p className="tiny muted">Our pick from its effect: no guide covers this rarity for {c.name} yet.</p>}
+              {tiers.own?.includes(r) && (
+                <p className="tiny muted">Our pick from its effect: no guide covers this rarity for {c.name} yet.</p>
+              )}
             </article>
           );
         })}
@@ -493,20 +578,55 @@ function Gear({ c, onExport }) {
   const guide = isGuidePick(c);
   const weapons = MOTIVES.filter((m) => m.identity === c.identity).sort((a, b) => (b.rarity ?? 0) - (a.rarity ?? 0));
   const rows = [
-    ['Motive', 'Weapon', MOTIVE_BY_ID[g.motive], (x) => x.effectSummary, (alt.motive ?? []).map((id) => MOTIVE_BY_ID[id]?.name)],
-    ['Implements', 'Gear set', IMPLEMENT_BY_ID[g.impl], (x) => x.bonus4pc, (alt.impl ?? []).map((id) => IMPLEMENT_BY_ID[id]?.name)],
-    ['Epiphany', 'Bonus gear', EPIPHANY_BY_ID[g.epi], (x) => x.effectSummary, (alt.epi ?? []).map((id) => EPIPHANY_BY_ID[id]?.name)],
+    [
+      'Motive',
+      'Weapon',
+      MOTIVE_BY_ID[g.motive],
+      (x) => x.effectSummary,
+      (alt.motive ?? []).map((id) => MOTIVE_BY_ID[id]?.name),
+    ],
+    [
+      'Implements',
+      'Gear set',
+      IMPLEMENT_BY_ID[g.impl],
+      (x) => x.bonus4pc,
+      (alt.impl ?? []).map((id) => IMPLEMENT_BY_ID[id]?.name),
+    ],
+    [
+      'Epiphany',
+      'Bonus gear',
+      EPIPHANY_BY_ID[g.epi],
+      (x) => x.effectSummary,
+      (alt.epi ?? []).map((id) => EPIPHANY_BY_ID[id]?.name),
+    ],
   ];
   return (
     <section className="ctab__body box">
       <h2 className="rule">
-        {guide ? 'Recommended gear' : 'Suggested gear'} <small>{guide ? 'from community build guides' : 'guessed from tags until guides cover this character'}</small>
+        {guide ? 'Recommended gear' : 'Suggested gear'}{' '}
+        <small>{guide ? 'from community build guides' : 'guessed from tags until guides cover this character'}</small>
       </h2>
       <div className="gearpicks">
         {rows.map(([label, game, x, text, alts]) => (
           <article key={label} className="gearpick">
-            {label === 'Motive' && x && <MotivePicture key={x.id} m={x} who={['munin', 'hugin'].includes(c.id) ? c.id : undefined} className="gearpick__art" />}
-            {label === 'Epiphany' && x && gearArt.epiphany(x.id) && <img className="gcard__book gcard__book--pick" src={gearArt.epiphany(x.id)} alt="" loading="lazy" width="328" height="318" />}
+            {label === 'Motive' && x && (
+              <MotivePicture
+                key={x.id}
+                m={x}
+                who={['munin', 'hugin'].includes(c.id) ? c.id : undefined}
+                className="gearpick__art"
+              />
+            )}
+            {label === 'Epiphany' && x && gearArt.epiphany(x.id) && (
+              <img
+                className="gcard__book gcard__book--pick"
+                src={gearArt.epiphany(x.id)}
+                alt=""
+                loading="lazy"
+                width="328"
+                height="318"
+              />
+            )}
             <p className="eyebrow">
               {label} <span>{game}</span>
             </p>
@@ -522,8 +642,8 @@ function Gear({ c, onExport }) {
         {isPartialGuidePick(c)
           ? 'Not released yet: the Implements come from a guide; the Motive and Epiphany are guessed from tags until guides cover them.'
           : guide
-          ? `Picks shared by community guides (${RECOMMENDED_SOURCES.join(', ')}); they change as players test more.`
-          : "A starting point from the character's Attribute, style and Identity, not a best-in-slot guide."}
+            ? `Picks shared by community guides (${RECOMMENDED_SOURCES.join(', ')}); they change as players test more.`
+            : "A starting point from the character's Attribute, style and Identity, not a best-in-slot guide."}
       </p>
       <div className="cardbtns">
         <button className="btn btn--ghost" onClick={() => onExport('build')}>
@@ -597,9 +717,7 @@ export function PresetCard({ p }) {
       </div>
       <div className="preset__text">
         <h3>{p.name}</h3>
-        <p className="small muted">
-          {p.members.map((id) => CHARACTER_BY_ID[asChosen(id)]?.name).join(' · ')}
-        </p>
+        <p className="small muted">{p.members.map((id) => CHARACTER_BY_ID[asChosen(id)]?.name).join(' · ')}</p>
         <p className="small">{p.note}</p>
         <p className="tiny muted">{PRESET_SOURCES[p.source]}</p>
       </div>
@@ -617,15 +735,34 @@ function Teams({ c }) {
       <h2 className="rule">
         Teams with {c.name} <small>{list.length} found</small>
       </h2>
-      {list.length ? list.map((p) => <PresetCard key={p.id} p={p} />) : <p className="muted">Not in any suggested team yet. Try the Teammates tab.</p>}
-      {c.isDetective && <p className="muted small">Munin and Hugin are the same Detective, so these teams fit whichever you play as.</p>}
+      {list.length ? (
+        list.map((p) => <PresetCard key={p.id} p={p} />)
+      ) : (
+        <p className="muted">Not in any suggested team yet. Try the Teammates tab.</p>
+      )}
+      {c.isDetective && (
+        <p className="muted small">Munin and Hugin are the same Detective, so these teams fit whichever you play as.</p>
+      )}
       <p className="muted small">{PRESETS.length} ready-made teams in all, on the Team Files page.</p>
     </section>
   );
 }
 
 const METHOD_KEYS = METHOD_ORDER.filter(([k]) => k !== 'passive');
-const STAT_FIELDS = ['HP', 'ATK', 'DEF', 'CRIT Rate', 'CRIT DMG', 'Resonance CRIT', 'Resonance CRIT Multiplier', 'Ultimate Charge Efficiency', 'Break DMG', 'Break Exploit', 'Healing Efficiency', 'Attribute DMG'];
+const STAT_FIELDS = [
+  'HP',
+  'ATK',
+  'DEF',
+  'CRIT Rate',
+  'CRIT DMG',
+  'Resonance CRIT',
+  'Resonance CRIT Multiplier',
+  'Ultimate Charge Efficiency',
+  'Break DMG',
+  'Break Exploit',
+  'Healing Efficiency',
+  'Attribute DMG',
+];
 
 function MyBuild({ c, onExport }) {
   const store = useStore();
@@ -641,7 +778,13 @@ function MyBuild({ c, onExport }) {
       <div className="mybuild__grid">
         <label className="field">
           <span>Level</span>
-          <input type="number" min="1" max="80" value={b.level} onChange={(e) => set({ level: num(e.target.value, 1, 80) })} />
+          <input
+            type="number"
+            min="1"
+            max="80"
+            value={b.level}
+            onChange={(e) => set({ level: num(e.target.value, 1, 80) })}
+          />
         </label>
         <label className="field">
           <span>Psyche</span>
@@ -735,7 +878,12 @@ function MyBuild({ c, onExport }) {
 
       <label className="field">
         <span>Notes</span>
-        <textarea rows="2" value={b.note} onChange={(e) => set({ note: e.target.value })} placeholder="Substats you're chasing, what to farm next…" />
+        <textarea
+          rows="2"
+          value={b.note}
+          onChange={(e) => set({ note: e.target.value })}
+          placeholder="Substats you're chasing, what to farm next…"
+        />
       </label>
 
       <div className="mybuild__actions">
@@ -748,7 +896,10 @@ function MyBuild({ c, onExport }) {
           </button>
         )}
         {saved && (
-          <button className="btn btn--ghost" onClick={() => window.confirm(`Clear your ${c.name} build?`) && clearBuild(c.id)}>
+          <button
+            className="btn btn--ghost"
+            onClick={() => window.confirm(`Clear your ${c.name} build?`) && clearBuild(c.id)}
+          >
             Clear build
           </button>
         )}
@@ -770,7 +921,10 @@ function CaseFile({ c, mine }) {
     ['Group', c.group],
   ];
   return (
-    <section className={`casefile casefile--r${c.rarity ?? 0}${c.isDetective ? ' casefile--det' : ''}`} aria-label={`${c.name}'s file`}>
+    <section
+      className={`casefile casefile--r${c.rarity ?? 0}${c.isDetective ? ' casefile--det' : ''}`}
+      aria-label={`${c.name}'s file`}
+    >
       <div className="casefile__tab">
         Case File No. {fileNo(c)}
         <span>{st.text}</span>
@@ -803,7 +957,9 @@ function CaseFile({ c, mine }) {
                 </div>
               ))}
           </dl>
-          {c.isDetective && <DetectivePicker onPick={(id) => id !== c.id && navigate('character-files', id, tabOf())} />}
+          {c.isDetective && (
+            <DetectivePicker onPick={(id) => id !== c.id && navigate('character-files', id, tabOf())} />
+          )}
           {mine && <p className="casefile__note">Your build on file: P{mine.psyche ?? 0}</p>}
         </div>
       </div>

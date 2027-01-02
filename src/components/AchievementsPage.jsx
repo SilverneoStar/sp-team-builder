@@ -15,7 +15,14 @@ const SHOW = [
 
 function Bar({ value, total, label }) {
   return (
-    <div className="ach-bar" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={total} aria-valuenow={value}>
+    <div
+      className="ach-bar"
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={total}
+      aria-valuenow={value}
+    >
       <span style={{ width: `${total ? (value / total) * 100 : 0}%` }} />
     </div>
   );
@@ -81,7 +88,12 @@ export default function AchievementsPage({ id }) {
                     className="btn btn--small"
                     onClick={() => {
                       const ids = g.list.map((a) => a.id);
-                      if (full ? window.confirm(`Clear all ${ids.length} ticks in ${g.name}?`) : ids.length - n < 11 || window.confirm(`Tick all ${ids.length} in ${g.name}?`)) change(ids, !full);
+                      if (
+                        full
+                          ? window.confirm(`Clear all ${ids.length} ticks in ${g.name}?`)
+                          : ids.length - n < 11 || window.confirm(`Tick all ${ids.length} in ${g.name}?`)
+                      )
+                        change(ids, !full);
                     }}
                   >
                     {full ? 'Clear all' : 'Tick all'}
@@ -92,8 +104,17 @@ export default function AchievementsPage({ id }) {
                 {g.shown.map((a) => (
                   <li key={a.id}>
                     <label className={`ach ${done.has(a.id) ? 'ach--done' : ''}`}>
-                      <input type="checkbox" checked={done.has(a.id)} onChange={(e) => change([a.id], e.target.checked)} />
-                      <span className={`ach__medal ach__medal--${a.medal}`} role="img" aria-label={MEDALS[a.medal].label} title={MEDALS[a.medal].label} />
+                      <input
+                        type="checkbox"
+                        checked={done.has(a.id)}
+                        onChange={(e) => change([a.id], e.target.checked)}
+                      />
+                      <span
+                        className={`ach__medal ach__medal--${a.medal}`}
+                        role="img"
+                        aria-label={MEDALS[a.medal].label}
+                        title={MEDALS[a.medal].label}
+                      />
                       <span className="ach__text">
                         <strong>{a.name}</strong>
                         {a.text}
@@ -108,7 +129,9 @@ export default function AchievementsPage({ id }) {
             </section>
           );
         })}
-        {!groups.length && <p className="muted">Nothing in {tab.label} matches. Try another tab, or clear the search and filters.</p>}
+        {!groups.length && (
+          <p className="muted">Nothing in {tab.label} matches. Try another tab, or clear the search and filters.</p>
+        )}
       </>
     );
   };
@@ -124,20 +147,40 @@ export default function AchievementsPage({ id }) {
         </h2>
         <Bar value={got.length} total={ALL.length} label="Achievements done" />
         <p>
-          <strong>{(worth(ALL) - worth(got)).toLocaleString('en')}</strong> of {worth(ALL).toLocaleString('en')} Reactor Crystals left to earn. Bronze gives 5, Silver 10 and Gold 20.
+          <strong>{(worth(ALL) - worth(got)).toLocaleString('en')}</strong> of {worth(ALL).toLocaleString('en')} Reactor
+          Crystals left to earn. Bronze gives 5, Silver 10 and Gold 20.
         </p>
         <div className="ach-tools">
-          <input className="search" type="search" placeholder="Search name or how to get it" aria-label="Search achievements" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input
+            className="search"
+            type="search"
+            placeholder="Search name or how to get it"
+            aria-label="Search achievements"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
           <div className="ach-btns" role="group" aria-label="Show">
             {SHOW.map(([k, label]) => (
-              <button key={k} type="button" className="btn btn--small" aria-pressed={show === k} onClick={() => setShow(k)}>
+              <button
+                key={k}
+                type="button"
+                className="btn btn--small"
+                aria-pressed={show === k}
+                onClick={() => setShow(k)}
+              >
                 {label}
               </button>
             ))}
           </div>
           <div className="ach-btns" role="group" aria-label="Medal">
             {Object.entries(MEDALS).map(([k, m]) => (
-              <button key={k} type="button" className="btn btn--small" aria-pressed={medal === k} onClick={() => setMedal(medal === k ? null : k)}>
+              <button
+                key={k}
+                type="button"
+                className="btn btn--small"
+                aria-pressed={medal === k}
+                onClick={() => setMedal(medal === k ? null : k)}
+              >
                 {m.label}
               </button>
             ))}
@@ -150,13 +193,28 @@ export default function AchievementsPage({ id }) {
         active={id}
         tabs={ACHIEVEMENT_TABS.map((t) => {
           const list = t.groups.flatMap((g) => g.list);
-          return { id: t.id, label: <TabName tab={t} />, count: filtered ? list.filter(fits).length : `${list.filter((a) => done.has(a.id)).length}/${list.length}`, body: body(t) };
+          return {
+            id: t.id,
+            label: <TabName tab={t} />,
+            count: filtered ? list.filter(fits).length : `${list.filter((a) => done.has(a.id)).length}/${list.length}`,
+            body: body(t),
+          };
         })}
       />
       <p className="muted small">
         Version 1.0 list, from community guides, in our own short words. Ticks are saved in this browser only.{' '}
         {got.length > 0 && (
-          <button type="button" className="btn btn--small" onClick={() => window.confirm('Clear every achievement tick?') && change(ALL.map((a) => a.id), false)}>
+          <button
+            type="button"
+            className="btn btn--small"
+            onClick={() =>
+              window.confirm('Clear every achievement tick?') &&
+              change(
+                ALL.map((a) => a.id),
+                false,
+              )
+            }
+          >
             Clear all ticks
           </button>
         )}

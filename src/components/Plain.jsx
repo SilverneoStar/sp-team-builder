@@ -22,7 +22,11 @@ function Term({ t, children }) {
     const r = ref.current.getBoundingClientRect();
     const w = Math.min(290, window.innerWidth - 24);
     const up = r.bottom + 150 > window.innerHeight;
-    setAt({ width: w, left: Math.max(12, Math.min(r.left, window.innerWidth - w - 12)), ...(up ? { bottom: window.innerHeight - r.top + 6 } : { top: r.bottom + 6 }) });
+    setAt({
+      width: w,
+      left: Math.max(12, Math.min(r.left, window.innerWidth - w - 12)),
+      ...(up ? { bottom: window.innerHeight - r.top + 6 } : { top: r.bottom + 6 }),
+    });
   };
   const hide = () => setAt(null);
   useEffect(() => {

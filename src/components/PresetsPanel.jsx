@@ -27,11 +27,25 @@ export default function PresetsPanel() {
       {open && (
         <>
           <label className="check-inline">
-            <input type="checkbox" checked={ownedOnly} disabled={!hasCollection} onChange={(e) => setOwnedOnly(e.target.checked)} /> Only teams I can build
+            <input
+              type="checkbox"
+              checked={ownedOnly}
+              disabled={!hasCollection}
+              onChange={(e) => setOwnedOnly(e.target.checked)}
+            />{' '}
+            Only teams I can build
             {!hasCollection && <span className="muted small"> (mark who you own on My Characters first)</span>}
           </label>
           <div className="presets__list">
-            <Shelf id="presets" title="Teams" items={list} width={300} rows={2} className="shelf--in" render={(p) => <PresetCard key={p.id} p={p} />} />
+            <Shelf
+              id="presets"
+              title="Teams"
+              items={list}
+              width={300}
+              rows={2}
+              className="shelf--in"
+              render={(p) => <PresetCard key={p.id} p={p} />}
+            />
             {!list.length && <p className="muted">None of the ready-made teams are fully in your collection yet.</p>}
           </div>
         </>

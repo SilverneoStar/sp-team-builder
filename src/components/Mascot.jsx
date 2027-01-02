@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 // float ring by itself in water.
 //
 // Clicking Cortado plays the next emote. Every few clicks it swaps its headwear.
-export const MASCOT_HATS = [
+const MASCOT_HATS = [
   { file: 'mascot.svg', label: 'Hard hat' },
   { file: 'mascot-detective.svg', label: 'Detective hat' },
   { file: 'mascot-tophat.svg', label: 'Top hat' },
@@ -111,14 +111,17 @@ const loadHat = () => {
   try {
     const saved = localStorage.getItem(HAT_KEY);
     const file = OLD_HATS[saved] ?? saved;
-    return Math.max(0, MASCOT_HATS.findIndex((h) => h.file === file));
+    return Math.max(
+      0,
+      MASCOT_HATS.findIndex((h) => h.file === file),
+    );
   } catch {
     return 0;
   }
 };
 
 // The fluffy ringed tail, drawn in four layers like the concept sheet.
-export function Tail({ d }) {
+function Tail({ d }) {
   return (
     <>
       <path d={d} stroke="#2B1D16" strokeWidth="7.8" fill="none" strokeLinecap="round" strokeDasharray="0.01 2.6" />
@@ -250,7 +253,7 @@ function Face({ kind, dice }) {
 }
 
 // The CSS animation scales the wrapper; the inner path keeps its own transform.
-export const Star = ({ x, y, s = 1, className }) => (
+const Star = ({ x, y, s = 1, className }) => (
   <g className={className}>
     <path
       transform={`translate(${x} ${y}) scale(${s})`}

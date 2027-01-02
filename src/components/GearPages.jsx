@@ -7,7 +7,18 @@ import ImplementPieces from './ImplementPieces.jsx';
 import MotivePicture from './MotivePicture.jsx';
 import { Shelves } from './Shelf.jsx';
 import { useState } from 'react';
-import { ATTRIBUTES, CATALYSTS, CHARACTER_BY_ID, EPIPHANIES, IDENTITIES, IMPLEMENTS, MOTIVES, PLAYABLE, REACTOR, art } from '../data/game.js';
+import {
+  ATTRIBUTES,
+  CATALYSTS,
+  CHARACTER_BY_ID,
+  EPIPHANIES,
+  IDENTITIES,
+  IMPLEMENTS,
+  MOTIVES,
+  PLAYABLE,
+  REACTOR,
+  art,
+} from '../data/game.js';
 import { RECOMMENDED } from '../data/recommended.js';
 import { EPIPHANY_DROPS, MOTIVE_LEVELS, motiveStatsAt } from '../data/gearExtras.js';
 import { MOTIVE_ART } from '../data/motiveArt.js';
@@ -42,7 +53,12 @@ function Chips({ label, options, value, onChange, render }) {
         const v = typeof o === 'object' ? o.value : o;
         const on = value === v;
         return (
-          <button key={String(v)} className={`fchip ${on ? 'fchip--on' : ''}`} aria-pressed={on} onClick={() => onChange(on ? null : v)}>
+          <button
+            key={String(v)}
+            className={`fchip ${on ? 'fchip--on' : ''}`}
+            aria-pressed={on}
+            onClick={() => onChange(on ? null : v)}
+          >
             {render ? render(o) : typeof o === 'object' ? o.label : o}
           </button>
         );
@@ -55,7 +71,14 @@ function Toolbar({ s, set, label, sorts, children, count, total }) {
   return (
     <div className="filters gearfilters">
       <div className="gearfilters__top">
-        <input className="search" type="search" placeholder={`Search ${label}`} value={s.q} onChange={(e) => set({ q: e.target.value })} aria-label={`Search ${label}`} />
+        <input
+          className="search"
+          type="search"
+          placeholder={`Search ${label}`}
+          value={s.q}
+          onChange={(e) => set({ q: e.target.value })}
+          aria-label={`Search ${label}`}
+        />
         <label className="sortby">
           <span>Sort</span>
           <select value={s.sort} onChange={(e) => set({ sort: e.target.value })}>
@@ -71,7 +94,18 @@ function Toolbar({ s, set, label, sorts, children, count, total }) {
       <p className="muted small gearfilters__count">
         {count} of {total} shown
         {count < total && (
-          <button className="linkbtn" onClick={() => set(Object.fromEntries(Object.keys(s).filter((k) => k !== 'sort').map((k) => [k, k === 'q' ? '' : null])))}>
+          <button
+            className="linkbtn"
+            onClick={() =>
+              set(
+                Object.fromEntries(
+                  Object.keys(s)
+                    .filter((k) => k !== 'sort')
+                    .map((k) => [k, k === 'q' ? '' : null]),
+                ),
+              )
+            }
+          >
             Clear filters
           </button>
         )}
@@ -115,12 +149,22 @@ function RecLine({ field, id }) {
   );
 }
 
-const by = (f, dir = -1) => (a, b) => dir * ((f(a) ?? -Infinity) - (f(b) ?? -Infinity)) || a.name.localeCompare(b.name);
+const by =
+  (f, dir = -1) =>
+  (a, b) =>
+    dir * ((f(a) ?? -Infinity) - (f(b) ?? -Infinity)) || a.name.localeCompare(b.name);
 const byName = (a, b) => a.name.localeCompare(b.name);
 
 export function WeaponsPage() {
   useDetective(); // redraw the art when the Detective changes
-  const [s, set] = useGearState('weapons', { ident: null, grade: null, char: null, art: null, level: '80 · Enigma Resolved', sort: 'grade' });
+  const [s, set] = useGearState('weapons', {
+    ident: null,
+    grade: null,
+    char: null,
+    art: null,
+    level: '80 · Enigma Resolved',
+    sort: 'grade',
+  });
   const charIdent = s.char ? CHARACTER_BY_ID[s.char]?.identity : null;
   const list = MOTIVES.filter(
     (m) =>
@@ -154,7 +198,13 @@ export function WeaponsPage() {
           ['name', 'Name A to Z'],
         ]}
       >
-        <Chips label="Grade" options={[5, 4, 3]} value={s.grade} onChange={(v) => set({ grade: v })} render={(n) => '★'.repeat(n)} />
+        <Chips
+          label="Grade"
+          options={[5, 4, 3]}
+          value={s.grade}
+          onChange={(v) => set({ grade: v })}
+          render={(n) => '★'.repeat(n)}
+        />
         <Chips
           label="Identity"
           options={IDENTITIES.map((i) => i.name)}
@@ -167,7 +217,12 @@ export function WeaponsPage() {
             </>
           )}
         />
-        <Chips label="Card art" options={[{ value: 'yes', label: 'Has art' }]} value={s.art} onChange={(v) => set({ art: v })} />
+        <Chips
+          label="Card art"
+          options={[{ value: 'yes', label: 'Has art' }]}
+          value={s.art}
+          onChange={(v) => set({ art: v })}
+        />
         <div className="filters__row">
           <label className="sortby">
             <span>Skill works on</span>
@@ -192,7 +247,11 @@ export function WeaponsPage() {
           </label>
         </div>
       </Toolbar>
-      <p className="note">A Motive's skill only works on a character with the same Identity; its stats work on anyone. "T" is the ascension tier. Enigma Resolution gives 4★ and 5★ Motives new card art; 3★ ones keep their art and change border.</p>
+      <p className="note">
+        A Motive's skill only works on a character with the same Identity; its stats work on anyone. "T" is the
+        ascension tier. Enigma Resolution gives 4★ and 5★ Motives new card art; 3★ ones keep their art and change
+        border.
+      </p>
       <Shelves
         id="motives"
         title="Motives"
@@ -203,14 +262,20 @@ export function WeaponsPage() {
           const st = motiveStatsAt(m, s.level);
           const enigmaArt = s.level.includes('Enigma');
           return (
-            <article key={m.id} className={`gcard gcard--r${m.rarity ?? 0}${MOTIVE_ART.has(m.id) ? ' gcard--art' : ''}`}>
+            <article
+              key={m.id}
+              className={`gcard gcard--r${m.rarity ?? 0}${MOTIVE_ART.has(m.id) ? ' gcard--art' : ''}`}
+            >
               <MotivePicture m={m} startEnigma={enigmaArt} />
               <div className="gcard__head">
                 <img src={art.identity(m.identity)} alt={m.identity} title={m.identity} />
                 <div>
                   <h3>{m.name}</h3>
                   <p className="muted small">
-                    <span className={`gstars gstars--${m.rarity}`}>{m.rarity ? '★'.repeat(m.rarity) : 'Grade unknown'}</span> · {m.identity}
+                    <span className={`gstars gstars--${m.rarity}`}>
+                      {m.rarity ? '★'.repeat(m.rarity) : 'Grade unknown'}
+                    </span>{' '}
+                    · {m.identity}
                   </p>
                 </div>
               </div>
@@ -227,7 +292,12 @@ export function WeaponsPage() {
               )}
               <p>{m.effectSummary}</p>
               <RecLine field="motive" id={m.id} />
-              <p className="muted small">Works on: {PLAYABLE.filter((c) => c.identity === m.identity).map((c) => c.name).join(', ') || 'no one yet'}</p>
+              <p className="muted small">
+                Works on:{' '}
+                {PLAYABLE.filter((c) => c.identity === m.identity)
+                  .map((c) => c.name)
+                  .join(', ') || 'no one yet'}
+              </p>
             </article>
           );
         }}
@@ -251,15 +321,40 @@ const attrOf = (text) => ATTR.filter((a) => text.includes(a));
 export function GearSetsPage() {
   const [s, set] = useGearState('gear-sets', { focus: null, attr: null, sort: 'recommended' });
   const list = IMPLEMENTS.filter(
-    (m) => has(s.q, m.name, m.bonus4pc, m.pieces.join(' ')) && (!s.focus || focusOf(m.bonus4pc).includes(s.focus)) && (!s.attr || attrOf(m.bonus4pc).includes(s.attr) || (s.attr === 'Any' && !attrOf(m.bonus4pc).length)),
-  ).sort({ recommended: by((m) => recFor('impl', m.id).length * 10 + altFor('impl', m.id).length), name: byName }[s.sort] ?? byName);
+    (m) =>
+      has(s.q, m.name, m.bonus4pc, m.pieces.join(' ')) &&
+      (!s.focus || focusOf(m.bonus4pc).includes(s.focus)) &&
+      (!s.attr || attrOf(m.bonus4pc).includes(s.attr) || (s.attr === 'Any' && !attrOf(m.bonus4pc).length)),
+  ).sort(
+    { recommended: by((m) => recFor('impl', m.id).length * 10 + altFor('impl', m.id).length), name: byName }[s.sort] ??
+      byName,
+  );
   return (
     <div>
-      <Toolbar s={s} set={set} label="Implements" count={list.length} total={IMPLEMENTS.length} sorts={[['recommended', 'Most recommended'], ['name', 'Name A to Z']]}>
+      <Toolbar
+        s={s}
+        set={set}
+        label="Implements"
+        count={list.length}
+        total={IMPLEMENTS.length}
+        sorts={[
+          ['recommended', 'Most recommended'],
+          ['name', 'Name A to Z'],
+        ]}
+      >
         <Chips label="Bonus" options={IMPL_FOCUS.map(([k]) => k)} value={s.focus} onChange={(v) => set({ focus: v })} />
-        <Chips label="Attribute" options={[...ATTR, 'Any']} value={s.attr} onChange={(v) => set({ attr: v })} render={(a) => (a === 'Any' ? 'No Attribute needed' : a)} />
+        <Chips
+          label="Attribute"
+          options={[...ATTR, 'Any']}
+          value={s.attr}
+          onChange={(v) => set({ attr: v })}
+          render={(a) => (a === 'Any' ? 'No Attribute needed' : a)}
+        />
       </Toolbar>
-      <p className="note">Implement sets only have a 4-piece bonus; there is no 2-piece bonus. Piece grade and level depend on the copy you farm, so they aren't listed per set.</p>
+      <p className="note">
+        Implement sets only have a 4-piece bonus; there is no 2-piece bonus. Piece grade and level depend on the copy
+        you farm, so they aren't listed per set.
+      </p>
       <Shelves
         id="implements"
         title="Implement sets"
@@ -326,14 +421,24 @@ export function BonusGearPage() {
           ['name', 'Name A to Z'],
         ]}
       >
-        <Chips label="Drop level" options={[20, 40, 60, 70, 80]} value={s.level} onChange={(v) => set({ level: v })} render={(n) => `Lv. ${n}`} />
+        <Chips
+          label="Drop level"
+          options={[20, 40, 60, 70, 80]}
+          value={s.level}
+          onChange={(v) => set({ level: v })}
+          render={(n) => `Lv. ${n}`}
+        />
         <Chips label="Main stat" options={EPI_MAIN} value={s.main} onChange={(v) => set({ main: v })} />
         <Chips label="Fixed line" options={EPI_SUB} value={s.sub} onChange={(v) => set({ sub: v })} />
       </Toolbar>
       <p className="note">
-        Drop level is the Implement Overhaul box an Epiphany comes from. Each copy also rolls a grade from 1 to 5 stars; a higher grade raises its stats but not its
-        effect, so grade is per copy rather than per title. Any title can also be bought from the Epiphany Archive.
-        The real books are matches by <a href="https://x.com/cinnacali/status/2136087170272436432" target="_blank" rel="noreferrer">@cinnacali</a>, not official.
+        Drop level is the Implement Overhaul box an Epiphany comes from. Each copy also rolls a grade from 1 to 5 stars;
+        a higher grade raises its stats but not its effect, so grade is per copy rather than per title. Any title can
+        also be bought from the Epiphany Archive. The real books are matches by{' '}
+        <a href="https://x.com/cinnacali/status/2136087170272436432" target="_blank" rel="noreferrer">
+          @cinnacali
+        </a>
+        , not official.
       </p>
       <Shelves
         id="epiphanies"
@@ -345,7 +450,16 @@ export function BonusGearPage() {
           const d = EPIPHANY_DROPS[m.id];
           return (
             <article key={m.id} className={`gcard${gearArt.epiphany(m.id) ? ' gcard--book' : ''}`}>
-              {gearArt.epiphany(m.id) && <img className="gcard__book" src={gearArt.epiphany(m.id)} alt="" loading="lazy" width="328" height="318" />}
+              {gearArt.epiphany(m.id) && (
+                <img
+                  className="gcard__book"
+                  src={gearArt.epiphany(m.id)}
+                  alt=""
+                  loading="lazy"
+                  width="328"
+                  height="318"
+                />
+              )}
               <div className="gcard__head gcard__head--text">
                 <h3>{m.name}</h3>
                 {d && <span className="gcard__lv">Lv. {d.level}</span>}
@@ -375,9 +489,18 @@ const BOOST_CATS = [...new Set(CATALYSTS.map((c) => c.category).filter(Boolean))
 
 export function TeamBoostsPage() {
   const [s, set] = useGearState('team-boosts', { type: null, cat: null, sort: 'type' });
-  const list = CATALYSTS.filter((m) => has(s.q, m.name, m.type, m.category, m.tacticalAssaultEffect, m.from) && (!s.type || m.type === s.type) && (!s.cat || m.category === s.cat)).sort(
+  const list = CATALYSTS.filter(
+    (m) =>
+      has(s.q, m.name, m.type, m.category, m.tacticalAssaultEffect, m.from) &&
+      (!s.type || m.type === s.type) &&
+      (!s.cat || m.category === s.cat),
+  ).sort(
     {
-      type: (a, b) => (a.type === 'Omni' ? -1 : 0) - (b.type === 'Omni' ? -1 : 0) || String(a.type).localeCompare(String(b.type)) || String(a.category).localeCompare(String(b.category)) || byName(a, b),
+      type: (a, b) =>
+        (a.type === 'Omni' ? -1 : 0) - (b.type === 'Omni' ? -1 : 0) ||
+        String(a.type).localeCompare(String(b.type)) ||
+        String(a.category).localeCompare(String(b.category)) ||
+        byName(a, b),
       category: (a, b) => String(a.category).localeCompare(String(b.category)) || byName(a, b),
       name: byName,
       from: (a, b) => String(a.from).localeCompare(String(b.from)) || byName(a, b),
@@ -385,19 +508,47 @@ export function TeamBoostsPage() {
   );
   return (
     <div>
-      <Toolbar s={s} set={set} label="Catalysts" count={list.length} total={CATALYSTS.length} sorts={[['type', 'Attribute (Omni first)'], ['category', 'Category'], ['from', 'Where to get it'], ['name', 'Name A to Z']]}>
-        <Chips label="Attribute" options={BOOST_TYPES} value={s.type} onChange={(v) => set({ type: v })} render={(t) => (t === 'Omni' ? 'Omni (any team)' : t)} />
+      <Toolbar
+        s={s}
+        set={set}
+        label="Catalysts"
+        count={list.length}
+        total={CATALYSTS.length}
+        sorts={[
+          ['type', 'Attribute (Omni first)'],
+          ['category', 'Category'],
+          ['from', 'Where to get it'],
+          ['name', 'Name A to Z'],
+        ]}
+      >
+        <Chips
+          label="Attribute"
+          options={BOOST_TYPES}
+          value={s.type}
+          onChange={(v) => set({ type: v })}
+          render={(t) => (t === 'Omni' ? 'Omni (any team)' : t)}
+        />
         <Chips label="Category" options={BOOST_CATS} value={s.cat} onChange={(v) => set({ cat: v })} />
       </Toolbar>
       <p className="note">
-        Up to {REACTOR.maxCatalystsPerCharacter} per character, each once per team. Slots cost 1, 2 and 4 Reactor Power; the team has up to {REACTOR.teamPowerMax}, raised with
-        Crisis Level (1, 3, 7, then 14 from Crisis Level 4). Effects trigger after the holder's Tactical Assault. All {CATALYSTS.length} are one-time rewards, so none need farming.
+        Up to {REACTOR.maxCatalystsPerCharacter} per character, each once per team. Slots cost 1, 2 and 4 Reactor Power;
+        the team has up to {REACTOR.teamPowerMax}, raised with Crisis Level (1, 3, 7, then 14 from Crisis Level 4).
+        Effects trigger after the holder's Tactical Assault. All {CATALYSTS.length} are one-time rewards, so none need
+        farming.
       </p>
       <Shelves
         id="catalysts"
         title="Catalysts"
         items={list}
-        groupBy={s.sort === 'type' ? (m) => (m.type === 'Omni' ? 'Omni (any team)' : m.type) : s.sort === 'category' ? (m) => m.category : s.sort === 'from' ? (m) => m.from.split(/:| [IV]+ /)[0] : null}
+        groupBy={
+          s.sort === 'type'
+            ? (m) => (m.type === 'Omni' ? 'Omni (any team)' : m.type)
+            : s.sort === 'category'
+              ? (m) => m.category
+              : s.sort === 'from'
+                ? (m) => m.from.split(/:| [IV]+ /)[0]
+                : null
+        }
         rows={2}
         phoneRows={2}
         render={(m) => (

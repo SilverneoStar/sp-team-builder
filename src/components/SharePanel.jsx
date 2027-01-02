@@ -68,7 +68,10 @@ export default function SharePanel({ file }) {
               Copy code
             </button>
             {navigator.share && (
-              <button className="btn btn--small btn--ghost" onClick={() => navigator.share({ title: file.name, url: link }).catch(() => {})}>
+              <button
+                className="btn btn--small btn--ghost"
+                onClick={() => navigator.share({ title: file.name, url: link }).catch(() => {})}
+              >
                 Share…
               </button>
             )}

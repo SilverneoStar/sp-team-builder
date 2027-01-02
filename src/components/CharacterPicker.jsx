@@ -1,6 +1,6 @@
 // The sheet for choosing a character for a team slot, with the same filters
 // as Character Files.
-import { useEffect } from 'react';
+import { useDialog } from '../lib/a11y.js';
 import { PLAYABLE } from '../data/game.js';
 import { oneDetective, useDetective } from '../lib/detective.js';
 import DetectivePicker from './DetectivePicker.jsx';
@@ -13,13 +13,9 @@ export default function CharacterPicker({ taken, current, onPick, onClose }) {
   // Keep a Detective already in the team visible even if the other one is chosen.
   const keep = current === 'munin' || current === 'hugin' ? current : det;
   const list = oneDetective(PLAYABLE, keep).filter(f.match);
-  useEffect(() => {
-    const k = (e) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', k);
-    return () => window.removeEventListener('keydown', k);
-  }, [onClose]);
+  const box = useDialog(onClose);
   return (
-    <div className="sheet" role="dialog" aria-modal="true" aria-label="Choose a character" onClick={onClose}>
+    <div ref={box} className="sheet" role="dialog" aria-modal="true" aria-label="Choose a character" onClick={onClose}>
       <div className="sheet__card" onClick={(e) => e.stopPropagation()}>
         <div className="sheet__head">
           <h2>Choose a character</h2>
@@ -38,7 +34,13 @@ export default function CharacterPicker({ taken, current, onPick, onClose }) {
           {list.map((c) => {
             const used = taken.includes(c.id) && c.id !== current;
             return (
-              <button key={c.id} className={`pick ${c.isDetective ? 'pick--det' : ''}`} disabled={used} onClick={() => onPick(c.id)} title={used ? 'Already in this team' : c.name}>
+              <button
+                key={c.id}
+                className={`pick ${c.isDetective ? 'pick--det' : ''}`}
+                disabled={used}
+                onClick={() => onPick(c.id)}
+                title={used ? 'Already in this team' : c.name}
+              >
                 <DossierMini c={c} />
               </button>
             );
