@@ -2,6 +2,10 @@
 // three lists: added, improved, fixed.
 export const SITE_UPDATES = [
   {
+    date: '2027-01-02',
+    added: ['Achievements: all 265, with how to get each one, search, your ticks, and the Reactor Crystals you have left to earn.'],
+  },
+  {
     date: '2026-12-31',
     added: [
       'What to press: every character’s combo in a few plain steps, on their Overview tab.',

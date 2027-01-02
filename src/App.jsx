@@ -13,6 +13,7 @@ import ToolsPage from './components/ToolsPage.jsx';
 import MyCharacters from './components/MyCharacters.jsx';
 import NewsPage from './components/NewsPage.jsx';
 import EndgamePage from './components/EndgamePage.jsx';
+import AchievementsPage from './components/AchievementsPage.jsx';
 import PageGuard from './components/PageGuard.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
 
@@ -30,6 +31,7 @@ const PAGES = {
   'my-characters': MyCharacters,
   news: NewsPage,
   endgame: EndgamePage,
+  achievements: AchievementsPage,
 };
 
 export default function App() {

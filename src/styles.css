@@ -4923,3 +4923,130 @@ body::before {
 @media (max-width: 560px) {
   .twins__table th, .twins__table td { padding: 6px 7px; font-size: 13px; }
 }
+
+/* Achievements */
+.ach-bar {
+  height: 10px;
+  margin: 4px 0 12px;
+  border: 1px solid var(--rule-2);
+  border-radius: 99px;
+  background: var(--slate-2);
+  overflow: hidden;
+}
+.ach-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--brass), var(--gold));
+}
+.ach-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.ach-tools .search {
+  flex: 1 1 240px;
+}
+.ach-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ach-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ach-head .rule {
+  flex: 1;
+  margin-top: 0;
+}
+.ach-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ach {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 11px;
+  height: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--slate-2);
+  cursor: pointer;
+}
+.ach:hover {
+  border-color: var(--brass);
+}
+.ach input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--brass);
+}
+.ach__text {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.ach__text strong {
+  display: block;
+  color: var(--white);
+}
+.ach__medal {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #0006;
+  background: radial-gradient(circle at 35% 30%, #fff8, #fff0 45%), var(--m);
+}
+.ach__medal--B {
+  --m: #b0703f;
+}
+.ach__medal--S {
+  --m: #b9c1cd;
+}
+.ach__medal--G {
+  --m: #e0b545;
+}
+.ach__pay {
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.ach--done .ach__text {
+  opacity: 0.6;
+}
+.ach-long,
+.ach-short {
+  font-weight: inherit;
+}
+.ach-short {
+  display: none;
+}
+.ach-head .rule small {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .ach-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ach-short {
+    display: inline;
+  }
+  .achievements .folder__tab small {
+    display: none;
+  }
+  .ach-head .rule {
+    font-size: 17px;
+  }
+}

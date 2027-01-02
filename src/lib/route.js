@@ -12,6 +12,7 @@ export const VIEWS = [
   { id: 'bonus-gear', label: 'Epiphanies', game: 'Bonus gear', about: 'The fifth gear slot: main stat, substat and effect.' },
   { id: 'team-boosts', label: 'Catalysts', game: 'Team boosts', about: 'Boosts that sit in the shared team Reactor and trigger after Tactical Assaults.' },
   { id: 'endgame', label: 'Endgame', about: "Weekly and permanent modes: resets, how to unlock them, rewards, and the team you take into each." },
+  { id: 'achievements', label: 'Achievements', about: 'All 265 achievements, how to get each one, and the Reactor Crystals you still have to earn. Tick them off as you go.' },
   { id: 'tools', label: 'Tools', about: 'Pull calculator and simulator, side-by-side compare, and a checker for Epiphany substats.' },
   { id: 'glossary', label: 'Glossary', about: 'Game terms in plain words: Reactor Attributes, combat styles, Identities and more.' },
   { id: 'share', hidden: true, label: 'Shared team', about: 'A team someone shared with you. Save it to your Team Files to edit it.' },
@@ -19,7 +20,7 @@ export const VIEWS = [
 ];
 
 // Pages whose second part is a file tab (components/FileTabs.jsx).
-const FOLDERS = new Set(['news', 'glossary', 'reset-clock']);
+const FOLDERS = new Set(['news', 'achievements', 'glossary', 'reset-clock']);
 
 function parse() {
   const [view, sub, tab] = window.location.hash.replace(/^#\/?/, '').split('/');

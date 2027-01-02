@@ -8,6 +8,7 @@ Build teams of four, gear each character, plan Team Boosts and keep track of the
 
 ## Features
 
+- **Achievements tracker.** Every achievement in version 1.0 with how to get it, search and filters, ticks saved in your browser, and the Reactor Crystals you have left to earn.
 - **Team Files.** Several saved teams of four, like the in-game Partners presets. Each member gets a weapon (Motive), Gear Set (Implement), Bonus Gear (Epiphany) and Psyche level, and one member is marked on field.
 - **Identity check.** A weapon's skill only works on a character with the same Identity, so matching weapons are listed first and a mismatch is flagged.
 - **Team Boosts.** Place Catalysts in the shared Reactor, up to three per character and each once per team, with the Reactor Power total against the cap.

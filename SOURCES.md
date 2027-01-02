@@ -111,6 +111,14 @@ The grades in `src/data/psycheValue.js` are this site's own, drawn from each nod
 | --- | --- | --- |
 | [Icy Veins item page](https://www.icy-veins.com/silver-palace/items/munins-trait), [tooltip.gg](https://tooltip.gg/silver-palace/characters/detective/), [showgamer.com](https://showgamer.com/en/guides/9943-epilog-v-silver-palace-prohozhdenie-i-zavershenie-syuzheta) | Munin's and Hugin's Traits come from the main quests All Aboard and Epilogue, one each | `src/lib/psyche.js` (`STORY_TRAITS`), `src/data/progression.json` |
 
+### Achievements
+
+| Source | What it gave | Files |
+| --- | --- | --- |
+| [ShowGamer](https://showgamer.com/en/guides/10012-vse-dostizheniya-silver-palace-kak-poluchit-i-otkryt-achivki) (2 Jan 2027) | The full list by tab and group, conditions and rewards | `src/data/achievements.js` |
+| [silverpalacemeta.com](https://www.silverpalacemeta.com/achievements) (2 Jan 2027) | In-game names for the combat, side-mode and character tabs; medals | `src/data/achievements.js` |
+| [silverpalacebuild.com](https://www.silverpalacebuild.com/achievements), [silverpalacegame.wiki](https://silverpalacegame.wiki/tools/achievements/) (2 Jan 2027) | Totals to check against: 265 achievements, 1,840 Reactor Crystals, counts per tab | Check only |
+
 ### Redeem codes
 
 | Source | What it gave | Files |
