@@ -4868,15 +4868,6 @@ body::before {
   flex-wrap: wrap;
   gap: 6px;
 }
-.ach-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.ach-head .rule {
-  flex: 1;
-  margin-top: 0;
-}
 .ach-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
@@ -4936,7 +4927,7 @@ body::before {
   font-variant-numeric: tabular-nums;
 }
 .ach--done .ach__text {
-  opacity: 0.6;
+  opacity: 0.85;
 }
 .ach-long,
 .ach-short {
@@ -4944,9 +4935,6 @@ body::before {
 }
 .ach-short {
   display: none;
-}
-.ach-head .rule small {
-  white-space: nowrap;
 }
 @media (max-width: 760px) {
   .ach-long {
@@ -4961,9 +4949,6 @@ body::before {
   }
   .achievements .folder__tab small {
     display: none;
-  }
-  .ach-head .rule {
-    font-size: 17px;
   }
 }
 
@@ -4999,4 +4984,76 @@ body::before {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Sections that fold away (FoldGroups) */
+.folds {
+  display: grid;
+  gap: 10px;
+}
+.folds__bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.fold {
+  min-width: 0;
+  border: 1px solid var(--rule-2);
+}
+.fold__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.fold__head::-webkit-details-marker {
+  display: none;
+}
+.fold__head:hover {
+  background: color-mix(in srgb, var(--brass) 12%, transparent);
+}
+.fold__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font:
+    400 19px/1.2 'Special Elite',
+    var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.fold__count {
+  flex: none;
+  font: 600 13px var(--font-body);
+  color: var(--silver);
+}
+.fold__chev {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: -4px 3px 0;
+  border: solid var(--silver);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+.fold[open] > .fold__head .fold__chev {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+.fold__body {
+  padding: 4px 14px 14px;
+}
+.ach-all {
+  display: block;
+  margin: 0 0 10px auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold__chev {
+    transition: none;
+  }
 }

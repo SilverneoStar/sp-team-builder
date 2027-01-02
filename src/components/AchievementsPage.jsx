@@ -2,6 +2,7 @@
 // device, and how many Reactor Crystals are left to claim.
 import { useState } from 'react';
 import FileTabs from './FileTabs.jsx';
+import FoldGroups from './FoldGroups.jsx';
 import { ACHIEVEMENT_TABS, MEDALS } from '../data/achievements.js';
 import { load, save } from '../lib/storage.js';
 
@@ -70,65 +71,67 @@ export default function AchievementsPage({ id }) {
     return (
       <>
         <p className="muted">{tab.about}</p>
-        {groups.map((g) => {
-          const n = g.list.filter((a) => done.has(a.id)).length;
-          const full = n === g.list.length;
-          return (
-            <section key={g.name} className="box">
-              <div className="ach-head">
-                <h2 className="rule">
-                  {g.name}{' '}
-                  <small>
-                    {n} of {g.list.length}
-                  </small>
-                </h2>
-                {!filtered && (
-                  <button
-                    type="button"
-                    className="btn btn--small"
-                    onClick={() => {
-                      const ids = g.list.map((a) => a.id);
-                      if (
-                        full
-                          ? window.confirm(`Clear all ${ids.length} ticks in ${g.name}?`)
-                          : ids.length - n < 11 || window.confirm(`Tick all ${ids.length} in ${g.name}?`)
-                      )
-                        change(ids, !full);
-                    }}
-                  >
-                    {full ? 'Clear all' : 'Tick all'}
-                  </button>
-                )}
-              </div>
-              <ul className="ach-list">
-                {g.shown.map((a) => (
-                  <li key={a.id}>
-                    <label className={`ach ${done.has(a.id) ? 'ach--done' : ''}`}>
-                      <input
-                        type="checkbox"
-                        checked={done.has(a.id)}
-                        onChange={(e) => change([a.id], e.target.checked)}
-                      />
-                      <span
-                        className={`ach__medal ach__medal--${a.medal}`}
-                        role="img"
-                        aria-label={MEDALS[a.medal].label}
-                        title={MEDALS[a.medal].label}
-                      />
-                      <span className="ach__text">
-                        <strong>{a.name}</strong>
-                        {a.text}
-                      </span>
-                      <span className="ach__pay" title={`${MEDALS[a.medal].crystals} Reactor Crystals`}>
-                        ×{MEDALS[a.medal].crystals}
-                      </span>
-                    </label>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
+        <FoldGroups
+          key={tab.id}
+          id={`achievements:${tab.id}`}
+          force={!!q}
+          groups={groups.map((g) => {
+            const n = g.list.filter((a) => done.has(a.id)).length;
+            const full = n === g.list.length;
+            return {
+              id: g.name,
+              title: g.name,
+              count: filtered ? `${g.shown.length} found` : `${n}/${g.list.length}`,
+              body: () => (
+                <>
+                  {!filtered && (
+                    <button
+                      type="button"
+                      className="btn btn--small ach-all"
+                      onClick={() => {
+                        const ids = g.list.map((a) => a.id);
+                        if (
+                          full
+                            ? window.confirm(`Clear all ${ids.length} ticks in ${g.name}?`)
+                            : ids.length - n < 11 || window.confirm(`Tick all ${ids.length} in ${g.name}?`)
+                        )
+                          change(ids, !full);
+                      }}
+                    >
+                      {full ? 'Clear ticks' : 'Tick all'}
+                    </button>
+                  )}
+                  <ul className="ach-list">
+                    {g.shown.map((a) => (
+                      <li key={a.id}>
+                        <label className={`ach ${done.has(a.id) ? 'ach--done' : ''}`}>
+                          <input
+                            type="checkbox"
+                            checked={done.has(a.id)}
+                            onChange={(e) => change([a.id], e.target.checked)}
+                          />
+                          <span
+                            className={`ach__medal ach__medal--${a.medal}`}
+                            role="img"
+                            aria-label={MEDALS[a.medal].label}
+                            title={MEDALS[a.medal].label}
+                          />
+                          <span className="ach__text">
+                            <strong>{a.name}</strong>
+                            {a.text}
+                          </span>
+                          <span className="ach__pay" title={`${MEDALS[a.medal].crystals} Reactor Crystals`}>
+                            ×{MEDALS[a.medal].crystals}
+                          </span>
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ),
+            };
+          })}
+        />
         {!groups.length && (
           <p className="muted">Nothing in {tab.label} matches. Try another tab, or clear the search and filters.</p>
         )}

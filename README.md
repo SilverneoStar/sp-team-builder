@@ -40,6 +40,7 @@ Every push to `main` is built and published to GitHub Pages by `.github/workflow
 
 - Pages are checked with axe-core in light and dark, on phone and computer sizes.
 - `src/lib/a11y.js`: `usePageFocus` (title and focus follow the page) and `useDialog` (keyboard stays in a pop-up, Escape closes it). Use `useDialog` for any new pop-up.
+- `src/components/FoldGroups.jsx`: collapsible sections; what's open is remembered in the browser.
 
 ## Project structure
 
