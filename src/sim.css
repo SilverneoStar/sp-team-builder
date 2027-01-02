@@ -1,5 +1,6 @@
 /* Damage sim */
 .sim h3 { margin: 22px 0 8px; }
+.sim__warn { margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid var(--gold); background: var(--slate-2); font-size: 0.9rem; }
 .sim__total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; margin-top: 14px; padding: 12px 16px; background: var(--slate-2); border: 1px solid var(--rule-2); }
 .sim__total p { margin: 0; }
 .sim__total p b { font-size: 1.9rem; color: var(--gold); font-variant-numeric: tabular-nums; }

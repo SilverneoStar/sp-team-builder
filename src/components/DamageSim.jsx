@@ -115,6 +115,11 @@ export default function DamageSim() {
   return (
     <section className="tool box sim">
       <h2 className="rule">Damage sim</h2>
+      <p className="sim__warn">
+        <b>The combos here are simple examples, not the best ones.</b> Use them to compare builds on one character and see
+        where the damage comes from, not as what you should expect to hit: that depends on your timing, team and enemy.
+        Combos differ in length, so the totals don’t rank characters against each other.
+      </p>
       {PLAYS.map(([job, label]) => (
         <div className="sim__who" key={label}>
           <h3>{label}</h3>
@@ -132,7 +137,7 @@ export default function DamageSim() {
 
       <div className="sim__total">
         <p>
-          <b>{int(r.total)}</b> <span className="muted">average damage for {c.name}’s combo below</span>
+          <b>{int(r.total)}</b> <span className="muted">average damage for the example combo below</span>
         </p>
         <div>
           {kept && (
@@ -226,10 +231,10 @@ export default function DamageSim() {
         </li>
       </ul>
       <p className="muted small">
-        {kit.note}{' '}
+        Example combo: {kit.note}{' '}
         {Object.keys(mine.counts).length > 0 && (
           <button className="linkbtn" onClick={() => setMine({ counts: {} })}>
-            Back to the usual combo
+            Back to the example combo
           </button>
         )}
       </p>
